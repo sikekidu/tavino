@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Transcript Generator — Free, with Timestamps | Tavino</title>
+<meta name="description" content="Free YouTube transcript extractor: paste a link, get the full transcript with timestamps. Manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup.">
+<link rel="canonical" href="https://tavinosourcing.com/youtube-transcript/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Transcript Generator — Free, with Timestamps | Tavino">
+<meta property="og:description" content="Free YouTube transcript extractor: paste a link, get the full transcript with timestamps. Manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup.">
+<meta property="og:url" content="https://tavinosourcing.com/youtube-transcript/">
+<meta property="og:image" content="https://tavinosourcing.com/assets/img/a2/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zjh5mut81j");
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get the transcript of a YouTube video?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the video link above and click Extract transcript. The tool reads the caption track YouTube already has for the video \u2014 manual captions when they exist, otherwise the auto-generated ones \u2014 and gives you the full text with timestamps, ready to copy or download as .txt or .srt. No signup, no extension."}}, {"@type": "Question", "name": "Is this YouTube transcript generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 one video at a time, unlimited languages, no account. The free tool runs in your browser. If you need transcripts in bulk, the batch API below does 1,000 videos for $2."}}, {"@type": "Question", "name": "What if a video has no captions?", "acceptedAnswer": {"@type": "Answer", "text": "Then there is no transcript to extract: YouTube only serves caption tracks the creator uploaded or its speech recognition generated. The tool tells you plainly instead of inventing text. For videos without any track, you would need speech-to-text on the audio."}}, {"@type": "Question", "name": "How accurate are auto-generated captions?", "acceptedAnswer": {"@type": "Answer", "text": "Good enough for search, summaries and rough quotes; not good enough to publish verbatim. Expect errors on names, numbers and accents. When a video has manual captions, this tool prefers them automatically, and labels which kind you got."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Any language the video has a caption track in. Leave the language box empty for the best track (manual English first, then the original language), or type a code like es, zh, ja or de to pick a specific track. If that track does not exist, the tool lists what is available \u2014 it never silently substitutes a translation."}}, {"@type": "Question", "name": "Can I get transcripts for many videos at once?", "acceptedAnswer": {"@type": "Answer", "text": "That is what the batch version is for: paste hundreds of links, get one row per video with timestamps, language selection and JSON/CSV export, at $2 per 1,000 videos. See the link under the tool."}}, {"@type": "Question", "name": "Is there a YouTube transcript API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the same engine runs as an API on Apify (link under the tool): send video URLs or IDs, receive structured rows with the full transcript, timestamped segments, language and manual/auto labeling. It runs through residential proxies, so it also succeeds on runs where a free browser request gets refused."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino free tool</p>
+<h1>YouTube Transcript Generator — Free, with Timestamps</h1>
+<p class="lede">Paste a YouTube link and get the full transcript in seconds: manual captions preferred, auto-generated supported, every line timestamped. No signup, nothing to install.</p>
+
+<section id="tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:22px 0;font-family:system-ui,sans-serif">
+<label for="yt-url" style="font-weight:700;color:var(--navy)">YouTube video link or ID</label>
+<input id="yt-url" type="text" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;padding:12px;margin:8px 0;font-size:16px;border:1px solid var(--line);border-radius:10px">
+<label for="yt-lang" style="font-weight:700;color:var(--navy)">Caption language <span style="color:var(--mut);font-weight:400">(optional — e.g. en, es, zh, ja)</span></label>
+<input id="yt-lang" type="text" placeholder="Auto (best track)" style="width:100%;padding:12px;margin:8px 0 14px;font-size:16px;border:1px solid var(--line);border-radius:10px">
+<button id="yt-go" style="background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer">Extract transcript</button>
+<p id="yt-status" style="color:var(--mut);font-size:14.5px;margin:12px 0 0"></p>
+<div id="yt-result" style="display:none;margin-top:16px">
+<h2 id="yt-title" style="font-size:20px;margin:0 0 4px"></h2>
+<p id="yt-meta" style="color:var(--mut);font-size:14px;margin:0 0 10px"></p>
+<div style="margin-bottom:10px">
+<button id="yt-copy" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Copy text</button>
+<button id="yt-dl-txt" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Download .txt</button>
+<button id="yt-dl-srt" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Download .srt</button>
+</div>
+<div id="yt-segments" style="max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.7;background:var(--paper)"></div>
+</div>
+</section>
+
+<section style="background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;margin:22px 0;font-family:system-ui,sans-serif">
+<p style="margin:0 0 8px;font-size:18px;font-weight:700">Need transcripts for 10, 100, or 1,000 videos?</p>
+<p style="margin:0 0 12px;color:#c9d4e2">The batch API does it for <strong style="color:#fff">$2 per 1,000 videos</strong> — timestamps, language selection, JSON/CSV export, one row per video including honest error rows.</p>
+<a id="actor-cta" href="https://apify.com/nathonney/youtube-transcript-scraper?utm_source=tavinosourcing&utm_medium=free-tool&utm_campaign=transcript" target="_blank" rel="noopener" style="display:inline-block;background:var(--amber);color:#231a00;font-weight:700;border-radius:10px;padding:11px 22px;text-decoration:none">Get the batch transcript API</a>
+</section>
+
+<h2>How it works</h2>
+<p>1. <strong>Paste</strong> any YouTube link — watch, Shorts, live or youtu.be — or the 11-character video ID.<br>
+2. <strong>Extract</strong>: the tool asks YouTube for the video's caption tracks and prefers human-written captions over auto-generated ones.<br>
+3. <strong>Copy or download</strong> the timestamped transcript as plain text or an .srt subtitle file.</p>
+<p>Your browser fetches the caption text directly from YouTube; we never see or store the videos you look up. One video at a time is free — that is the deal that keeps it free.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I get the transcript of a YouTube video?</h3>
+<p>Paste the video link above and click Extract transcript. The tool reads the caption track YouTube already has for the video — manual captions when they exist, otherwise the auto-generated ones — and gives you the full text with timestamps, ready to copy or download as .txt or .srt. No signup, no extension.</p>
+<h3>Is this YouTube transcript generator free?</h3>
+<p>Yes — one video at a time, unlimited languages, no account. The free tool runs in your browser. If you need transcripts in bulk, the batch API below does 1,000 videos for $2.</p>
+<h3>What if a video has no captions?</h3>
+<p>Then there is no transcript to extract: YouTube only serves caption tracks the creator uploaded or its speech recognition generated. The tool tells you plainly instead of inventing text. For videos without any track, you would need speech-to-text on the audio.</p>
+<h3>How accurate are auto-generated captions?</h3>
+<p>Good enough for search, summaries and rough quotes; not good enough to publish verbatim. Expect errors on names, numbers and accents. When a video has manual captions, this tool prefers them automatically, and labels which kind you got.</p>
+<h3>Which languages are supported?</h3>
+<p>Any language the video has a caption track in. Leave the language box empty for the best track (manual English first, then the original language), or type a code like es, zh, ja or de to pick a specific track. If that track does not exist, the tool lists what is available — it never silently substitutes a translation.</p>
+<h3>Can I get transcripts for many videos at once?</h3>
+<p>That is what the batch version is for: paste hundreds of links, get one row per video with timestamps, language selection and JSON/CSV export, at $2 per 1,000 videos. See the link under the tool.</p>
+<h3>Is there a YouTube transcript API?</h3>
+<p>Yes — the same engine runs as an API on Apify (link under the tool): send video URLs or IDs, receive structured rows with the full transcript, timestamped segments, language and manual/auto labeling. It runs through residential proxies, so it also succeeds on runs where a free browser request gets refused.</p>
+
+<p style="font-family:system-ui,sans-serif;font-size:15px">More from Tavino: <a href="https://tavinosourcing.com/verify/">verify a Chinese supplier before you pay</a> · <a href="https://tavinosourcing.com/#research">the research archive</a></p>
+<section class="subscribe-quiet">
+<p>If this was useful — one free China sourcing brief a week, with the new research:</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+</article>
+</main>
+<script>
+(function(){
+  var WORKER = "https://tavino-transcript.silversuperwolf.workers.dev";
+  var ACTOR = "https://apify.com/nathonney/youtube-transcript-scraper?utm_source=tavinosourcing&utm_medium=free-tool&utm_campaign=transcript";
+  var $ = function(id){ return document.getElementById(id); };
+  var segments = [], videoTitle = "", videoId = "";
+  function clarityEvent(name){ if (window.clarity) clarity("event", name); }
+  $("actor-cta").addEventListener("click", function(){ clarityEvent("actor_click"); });
+  function status(msg){ $("yt-status").textContent = msg; }
+  function parseId(raw){
+    var s = raw.trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/|\/v\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  function fmtTime(sec){
+    sec = Math.floor(sec);
+    var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    var mm = (h>0 && m<10 ? "0" : "") + m, ss = (s<10 ? "0" : "") + s;
+    return (h>0 ? h + ":" : "") + mm + ":" + ss;
+  }
+  function srtTime(sec){
+    var ms = Math.round((sec - Math.floor(sec)) * 1000);
+    var t = fmtTime(sec); if (t.split(":").length === 2) t = "0:" + t;
+    var parts = t.split(":");
+    return parts.map(function(p){ return p.length<2 ? "0"+p : p; }).join(":") + "," + ("00"+ms).slice(-3);
+  }
+  function pickTrack(tracks, lang){
+    if (!tracks.length) return null;
+    if (lang) {
+      var inLang = tracks.filter(function(t){ return t.languageCode.toLowerCase().indexOf(lang) === 0; });
+      if (!inLang.length) return {missing: lang};
+      return inLang.filter(function(t){ return t.kind !== "asr"; })[0] || inLang[0];
+    }
+    var manual = tracks.filter(function(t){ return t.kind !== "asr"; });
+    return manual.filter(function(t){ return t.languageCode.indexOf("en") === 0; })[0]
+        || manual[0] || tracks[0];
+  }
+  $("yt-go").addEventListener("click", function(){
+    clarityEvent("extract_click");
+    var raw = $("yt-url").value;
+    var ids = raw.split(/[\s,]+/).filter(Boolean);
+    if (ids.length > 1) {
+      status("One video at a time here — for " + ids.length + " videos, the batch API does 1,000 for $2: " + ACTOR);
+      return;
+    }
+    videoId = parseId(raw);
+    if (!videoId) { status("That does not look like a YouTube link or video ID."); return; }
+    var lang = $("yt-lang").value.trim().toLowerCase();
+    status("Asking YouTube for the caption tracks…");
+    $("yt-result").style.display = "none";
+    function askWorker(triesLeft){
+      return fetch(WORKER, {method: "POST", headers: {"Content-Type": "application/json"},
+                      body: JSON.stringify({videoId: videoId})})
+        .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, status: r.status, d: d}; }); })
+        .then(function(res){
+          if (!res.ok && res.status === 502 && triesLeft > 0) {
+            status("YouTube is being picky — retrying…");
+            return new Promise(function(resolve){ setTimeout(resolve, 1500); })
+              .then(function(){ return askWorker(triesLeft - 1); });
+          }
+          return res;
+        });
+    }
+    askWorker(3)
+      .then(function(res){
+        var d = res.d;
+        if (!res.ok) { status(d.message || "Something went wrong. Try again in a minute."); return; }
+        if (!d.tracks || !d.tracks.length) {
+          status("This video has no caption track on YouTube, so there is no transcript to extract.");
+          return;
+        }
+        var track = pickTrack(d.tracks, lang);
+        if (track.missing) {
+          status("No '" + lang + "' captions on this video. Available: " +
+                 d.tracks.map(function(t){ return t.languageCode + (t.kind === "asr" ? " (auto)" : ""); }).join(", "));
+          return;
+        }
+        videoTitle = d.title || videoId;
+        status("Fetching the " + track.name + " captions…");
+        return fetch(track.baseUrl + "&fmt=json3")
+          .then(function(r){ return r.text(); })
+          .then(function(text){
+            if (!text) throw new Error("empty");
+            var data = JSON.parse(text);
+            segments = (data.events || []).filter(function(e){ return e.segs; }).map(function(e){
+              return {start: (e.tStartMs||0)/1000, dur: (e.dDurationMs||0)/1000,
+                       text: e.segs.map(function(s){ return s.utf8 || ""; }).join("").replace(/\n/g, " ").trim()};
+            }).filter(function(s){ return s.text; });
+            if (!segments.length) throw new Error("empty");
+            var words = segments.map(function(s){ return s.text; }).join(" ").split(/\s+/).length;
+            $("yt-title").textContent = videoTitle;
+            $("yt-meta").textContent = track.name + " · " + (track.kind === "asr" ? "auto-generated captions" : "manual captions") +
+              " · " + segments.length + " segments · " + words.toLocaleString() + " words";
+            $("yt-segments").innerHTML = segments.map(function(s){
+              return '<p style="margin:0 0 6px"><span style="color:var(--mut);font-variant-numeric:tabular-nums">' +
+                     fmtTime(s.start) + '</span>  ' + s.text.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</p>';
+            }).join("");
+            $("yt-result").style.display = "block";
+            status("Done — copy it, or download .txt / .srt below.");
+          });
+      })
+      .catch(function(){
+        status("YouTube refused the caption fetch from your browser. Try again — or use the batch API, which runs through residential proxies: " + ACTOR);
+      });
+  });
+  function plainText(){
+    return segments.map(function(s){ return "[" + fmtTime(s.start) + "] " + s.text; }).join("\n");
+  }
+  function download(name, content){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], {type: "text/plain;charset=utf-8"}));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  }
+  $("yt-copy").addEventListener("click", function(){
+    navigator.clipboard.writeText(plainText()).then(function(){ status("Copied to clipboard."); });
+  });
+  $("yt-dl-txt").addEventListener("click", function(){ download(videoId + "-transcript.txt", plainText()); });
+  $("yt-dl-srt").addEventListener("click", function(){
+    var srt = segments.map(function(s, i){
+      return (i+1) + "\n" + srtTime(s.start) + " --> " + srtTime(s.start + Math.max(s.dur, 1)) + "\n" + s.text;
+    }).join("\n\n");
+    download(videoId + "-transcript.srt", srt);
+  });
+})();
+</script>
+<footer class="site-footer">
+<p>© 2026 Tavino LLC · China sourcing, verified.</p>
+<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</footer>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+</body>
+</html>

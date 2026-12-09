@@ -11,6 +11,7 @@ import markdown
 ROOT = os.path.expanduser('~/workspace/tavino-site')
 VA = os.path.expanduser('~/workspace/tavino-verify-agent')
 CE = os.path.expanduser('~/workspace/tavino-car-export')
+AF = os.path.expanduser('~/workspace/tavino-air-freshener')
 BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
@@ -24,9 +25,10 @@ CLARITY = f'''<script type="text/javascript">
 </script>'''
 
 os.makedirs(ROOT, exist_ok=True)
-for d in ['assets/img/a1', 'assets/img/a2', 'assets/img/a3', 'assets/brand', 'assets/img/reports',
+for d in ['assets/img/a1', 'assets/img/a2', 'assets/img/a3', 'assets/img/a4', 'assets/img/a5', 'assets/img/a6', 'assets/brand', 'assets/img/reports',
           'assets/downloads',
-          'verify-1688-supplier', 'us-import-data-buyers', 'chinese-suv-landed-cost',
+          'verify-1688-supplier', 'us-import-data-buyers', 'chinese-suv-landed-cost', 'custom-car-air-freshener-cost',
+          '1688-supplier-red-flags', 'aql-pre-shipment-inspection',
           'who-supplies-americas-plastics', 'who-supplies-americas-furniture',
           'who-supplies-americas-auto-parts', 'who-supplies-americas-lighting', 'thanks']:
     os.makedirs(os.path.join(ROOT, d), exist_ok=True)
@@ -206,6 +208,14 @@ ALTS = {
     'chart-almaty.png': 'Landed cost build-up in Almaty: FOB plus rail freight plus 15% EAEU duty and 16% VAT',
     'chart-almaty-stack.png': "Almaty's duty and tax stack — 15% duty, then 16% VAT on the duty-paid value",
     'chart-three-cities.png': 'Port-gate landed cost of the six models in Dubai, Lagos and Almaty, compared',
+    'chart-1000.png': 'Price per custom car air freshener card at 1,000 pieces across ten 1688 factories - from 0.10 to 0.88 yuan',
+    'chart-languages.png': 'The three prices on one 1688 listing: bulk tier price, single-piece dropship price and newcomer coupon price',
+    'chart-ladder.png': 'Bulk price ladder by order quantity for custom air freshener cards at ten 1688 factories',
+    'chart-sample.png': 'Sample fees for custom air freshener cards - the price no listing prints, and which factories refund it on a bulk order',
+    'chart-addons.png': 'Add-on costs that turn a 0.88-yuan card into a 3.08-yuan card: custom shapes, packaging and extra scents',
+    'chart-repeat.png': 'Repeat-order pricing across the ten air freshener factories',
+    'chart-retail.png': 'What the same air freshener cards sell for at retail outside China',
+    'checklist.png': 'Pre-order checklist for buying custom car air fresheners on 1688',
 }
 
 def md_article(md_path, img_src_dir, img_web_dir, img_fs_dir):
@@ -258,11 +268,48 @@ t3, l3, b3 = md_article(os.path.join(CE, 'article3/article.md'),
                         os.path.join(CE, 'article3'),
                         f'{BASE}/assets/img/a3', os.path.join(ROOT, 'assets/img/a3'))
 shutil.copy(os.path.join(CE, 'article3/cover.png'), os.path.join(ROOT, 'assets/img/a3/cover.png'))
+# A4
+t4, l4, b4 = md_article(os.path.join(AF, 'article4/article.md'),
+                        os.path.join(AF, 'article4'),
+                        f'{BASE}/assets/img/a4', os.path.join(ROOT, 'assets/img/a4'))
+shutil.copy(os.path.join(AF, 'article4/cover.png'), os.path.join(ROOT, 'assets/img/a4/cover.png'))
+# A5 (alts overridden first: chart-sample/chart-repeat/checklist filenames are shared with A4)
+ALTS.update({
+    'chart-shopyears.png': 'Years on the 1688 platform for the ten air freshener shops - from one year to nine',
+    'chart-sample.png': 'Sample fees across the ten 1688 shops: none of the ten publishes one, and five refund it on order',
+    'chart-blanks.png': 'What the ten 1688 listings leave blank - sample fee, price tiers and minimum order, shop by shop',
+    'chart-moq.png': 'Minimum order quantities across the ten shops - from one piece to five hundred',
+    'chart-leadtime.png': 'Promised lead times across the ten shops - from 48 hours to fifteen days',
+    'chart-repeat.png': 'Repeat-buyer rates across the ten shops - from 87.2 percent down to 32.1 percent',
+    'checklist.png': 'The five-question checklist to ask a 1688 supplier before paying',
+})
+t5, l5, b5 = md_article(os.path.join(VA, 'medium-article5-red-flags/article.md'),
+                        os.path.join(VA, 'medium-article5-red-flags'),
+                        f'{BASE}/assets/img/a5', os.path.join(ROOT, 'assets/img/a5'))
+shutil.copy(os.path.join(VA, 'medium-article5-red-flags/cover.png'), os.path.join(ROOT, 'assets/img/a5/cover.png'))
+# A6 (checklist.png filename shared with A4/A5: alt overridden first)
+ALTS.update({
+    'chart-sample-size.png': 'AQL sample sizes at General Inspection Level II - inspect 50 of 500, 200 of 5,000, 315 of 35,000',
+    'chart-defect-classes.png': 'The three AQL defect classes - critical 0, major 2.5, minor 4.0 - with examples',
+    'chart-accept-numbers.png': 'Accept and reject numbers by sample size at major AQL 2.5 and minor AQL 4.0',
+    'chart-random.png': 'Random sampling across cartons versus a factory pre-selected sample',
+    'chart-report.png': 'The six items an AQL inspection report must state, and the arithmetic checks to run on it',
+    'chart-blindspots.png': 'What sampling misses - rare scattered defects pass through a sample of 200 unseen',
+    'checklist.png': 'The five things to prepare before inspection day - specification, defect list, carton marks, PO clause, fail rule',
+    'chart-pass-meaning.png': 'What a passed AQL inspection does and does not promise about the shipment',
+})
+t6, l6, b6 = md_article(os.path.join(VA, 'medium6/article.md'),
+                        os.path.join(VA, 'medium6'),
+                        f'{BASE}/assets/img/a6', os.path.join(ROOT, 'assets/img/a6'))
+shutil.copy(os.path.join(VA, 'medium6/cover.png'), os.path.join(ROOT, 'assets/img/a6/cover.png'))
 
 # Site headlines (2026-11-26 retitle): conclusion-style titles on the site;
 # the markdown sources keep their original Medium headlines.
 t2 = 'The Top of the US Import Record Is Freight Forwarders, Not Buyers'
 t3 = 'A $8,900 Chery Costs $15,020 Landed in Lagos'
+t4 = 'A \u00a50.88 Air Freshener Costs \u00a53.08 Once the Add-Ons Land'
+t5 = 'The Nine-Year Factory Was Two Years Old'
+t6 = 'A Passed AQL Inspection Can Still Ship 5% Defects \u2014 By Design'
 
 # ---------- Article 1: extract body + images from the exact HTML ----------
 src = open(os.path.join(VA, 'medium-v2-img/article-exact.html')).read()
@@ -307,6 +354,12 @@ D7 = 'The #1 "Chinese supplier" of US lighting is a Thai auto-trim factory. Of t
 A1 = ('verify-1688-supplier', t1_title, D1, '2026-11-23')
 A2 = ('us-import-data-buyers', t2, D2, '2026-11-25')
 A3 = ('chinese-suv-landed-cost', t3, D3, '2026-11-25')
+D8 = 'Ten 1688 factories, nineteen locked fields, one scented paper card. At 1,000 pieces it costs \u00a50.10 to \u00a50.88 - and the number that decides the deal, the sample fee, is printed in none of the listings.'
+A4 = ('custom-car-air-freshener-cost', t4, D8, '2026-12-01')
+D9 = 'Ten 1688 air-freshener shops read in nineteen locked fields, plus one full supplier verification. Five red flags the listings quietly leave out - the registry age that does not match, the borrowed factory, and the sample fee nobody prints.'
+A5 = ('1688-supplier-red-flags', t5, D9, '2026-12-04')
+D10 = 'AQL 2.5 does not mean at most 2.5 percent of your goods are defective. On a 5,000-unit order the inspector opens 200 - and ten major defects still pass. The actual ISO 2859-1 tables, the three defect classes, and the one-sentence PO clause that makes inspection work.'
+A6 = ('aql-pre-shipment-inspection', t6, D10, '2026-12-09')
 R1 = ('who-supplies-americas-plastics', 'Eight of America\'s Top Plastic-Goods "Suppliers" Are Logistics Shells', D4, '2026-11-25')
 R2 = ('who-supplies-americas-furniture', 'The 2.6-Kilogram Furniture Company', D5, '2026-11-26')
 R3 = ('who-supplies-americas-auto-parts', 'The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself', D6, '2026-11-26')
@@ -315,15 +368,27 @@ R4 = ('who-supplies-americas-lighting', 'The #1 "Chinese Supplier" of US Lightin
 with open(os.path.join(ROOT, 'verify-1688-supplier/index.html'), 'w') as f:
     f.write(article_page(A1[0], t1_title, lede1, body1, D1, '2026-11-23',
                          'assets/img/a1/img-1.jpg',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A3[0], t3)]))
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
 with open(os.path.join(ROOT, 'us-import-data-buyers/index.html'), 'w') as f:
     f.write(article_page(A2[0], t2, l2, b2, D2, '2026-11-25',
                          'assets/img/a2/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A3[0], t3)]))
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
 with open(os.path.join(ROOT, 'chinese-suv-landed-cost/index.html'), 'w') as f:
     f.write(article_page(A3[0], t3, l3, b3, D3, '2026-11-25',
                          'assets/img/a3/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2)]))
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
+with open(os.path.join(ROOT, 'custom-car-air-freshener-cost/index.html'), 'w') as f:
+    f.write(article_page(A4[0], t4, l4, b4, D8, '2026-12-01',
+                         'assets/img/a4/cover.png',
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A5[0], t5), (A6[0], t6)]))
+with open(os.path.join(ROOT, '1688-supplier-red-flags/index.html'), 'w') as f:
+    f.write(article_page(A5[0], t5, l5, b5, D9, '2026-12-04',
+                         'assets/img/a5/cover.png',
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A6[0], t6)]))
+with open(os.path.join(ROOT, 'aql-pre-shipment-inspection/index.html'), 'w') as f:
+    f.write(article_page(A6[0], t6, l6, b6, D10, '2026-12-09',
+                         'assets/img/a6/cover.png',
+                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5)]))
 
 # ---------- Two-Sided Dossier reports (body extracted from the定版 samples) ----------
 def dossier_body(path):
@@ -385,22 +450,22 @@ PACK4 = 'The full data pack for this episode — the 8 identified shippers with 
 with open(os.path.join(ROOT, 'who-supplies-americas-plastics/index.html'), 'w') as f:
     f.write(report_page(R1[0], R1[1], R1_LEDE, r1_body, D4, '2026-11-25',
                         'assets/img/a2/cover.png',
-                        [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3)],
+                        [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
                         'tavino-dossier-ep1-plastics-data.zip', PACK1))
 with open(os.path.join(ROOT, 'who-supplies-americas-furniture/index.html'), 'w') as f:
     f.write(report_page(R2[0], R2[1], R2_LEDE, r2_body, D5, '2026-11-26',
                         'assets/img/reports/kg-test.png',
-                        [(R4[0], R4[1]), (R3[0], R3[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3)],
+                        [(R4[0], R4[1]), (R3[0], R3[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
                         'tavino-dossier-ep2-furniture-data.zip', PACK2))
 with open(os.path.join(ROOT, 'who-supplies-americas-auto-parts/index.html'), 'w') as f:
     f.write(report_page(R3[0], R3[1], R3_LEDE, r3_body, D6, '2026-11-26',
                         'assets/img/a2/cover.png',
-                        [(R4[0], R4[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3)],
+                        [(R4[0], R4[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
                         'tavino-dossier-ep3-autoparts-data.zip', PACK3))
 with open(os.path.join(ROOT, 'who-supplies-americas-lighting/index.html'), 'w') as f:
     f.write(report_page(R4[0], R4[1], R4_LEDE, r4_body, D7, '2026-11-26',
                         'assets/img/a2/cover.png',
-                        [(R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3)],
+                        [(R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
                         'tavino-dossier-ep4-lighting-data.zip', PACK4))
 
 # ---------- Verify landing page (Supplier Check product; in sitemap) ----------
@@ -528,6 +593,13 @@ dossier_cards += dossier_card(R1[0], R1[1], D4, 'Episode 1 · HS 3925/3926', '8 
                               'top shippers are logistics shells, not factories')
 
 guide_cards = ''
+guide_cards += guide_card('youtube-transcript', 'YouTube Transcript Generator \u2014 Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool', 'YT \u2192 text', 'full transcript with timestamps in seconds')
+guide_cards += guide_card(A6[0], t6, D10, 'Field note', '10 of 200',
+                          'major defects in the sample - and the lot still passes AQL 2.5, by design')
+guide_cards += guide_card(A5[0], t5, D9, 'Field note', '0 of 10',
+                          'shops publish a sample fee - the number that decides the deal is the one left blank')
+guide_cards += guide_card(A4[0], t4, D8, 'Field note', '\u00a53.08',
+                          'what a \u00a50.88 custom air freshener card really costs once sample fees and add-ons land')
 guide_cards += guide_card(A2[0], t2, D2, 'Field note', '12.2M',
                           'plastic-parts bills of lading in the record — the buyers are not who the ranking says')
 guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
@@ -563,9 +635,216 @@ home = home.replace('<script type="text/javascript" async src="https://subscribe
 with open(os.path.join(ROOT, 'index.html'), 'w') as f:
     f.write(home)
 
+
+# ---------- YouTube transcript free tool page ----------
+WORKER_URL = 'https://tavino-transcript.silversuperwolf.workers.dev'
+ACTOR_URL = 'https://apify.com/nathonney/youtube-transcript-scraper?utm_source=tavinosourcing&utm_medium=free-tool&utm_campaign=transcript'
+os.makedirs(os.path.join(ROOT, 'youtube-transcript'), exist_ok=True)
+FAQ = [
+    ('How do I get the transcript of a YouTube video?',
+     'Paste the video link above and click Extract transcript. The tool reads the caption track YouTube already has for the video — manual captions when they exist, otherwise the auto-generated ones — and gives you the full text with timestamps, ready to copy or download as .txt or .srt. No signup, no extension.'),
+    ('Is this YouTube transcript generator free?',
+     'Yes — one video at a time, unlimited languages, no account. The free tool runs in your browser. If you need transcripts in bulk, the batch API below does 1,000 videos for $2.'),
+    ('What if a video has no captions?',
+     'Then there is no transcript to extract: YouTube only serves caption tracks the creator uploaded or its speech recognition generated. The tool tells you plainly instead of inventing text. For videos without any track, you would need speech-to-text on the audio.'),
+    ('How accurate are auto-generated captions?',
+     'Good enough for search, summaries and rough quotes; not good enough to publish verbatim. Expect errors on names, numbers and accents. When a video has manual captions, this tool prefers them automatically, and labels which kind you got.'),
+    ('Which languages are supported?',
+     'Any language the video has a caption track in. Leave the language box empty for the best track (manual English first, then the original language), or type a code like es, zh, ja or de to pick a specific track. If that track does not exist, the tool lists what is available — it never silently substitutes a translation.'),
+    ('Can I get transcripts for many videos at once?',
+     'That is what the batch version is for: paste hundreds of links, get one row per video with timestamps, language selection and JSON/CSV export, at $2 per 1,000 videos. See the link under the tool.'),
+    ('Is there a YouTube transcript API?',
+     'Yes — the same engine runs as an API on Apify (link under the tool): send video URLs or IDs, receive structured rows with the full transcript, timestamped segments, language and manual/auto labeling. It runs through residential proxies, so it also succeeds on runs where a free browser request gets refused.'),
+]
+import json as _json
+faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q,
+                                      "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]})
+faq_html = '\n'.join(f'<h3>{html.escape(q)}</h3>\n<p>{html.escape(a)}</p>' for q, a in FAQ)
+transcript_head = head('YouTube Transcript Generator — Free, with Timestamps | Tavino',
+                       'Free YouTube transcript extractor: paste a link, get the full transcript with timestamps. Manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup.',
+                       '/youtube-transcript/', 'assets/img/a2/cover.png')
+transcript_head = transcript_head.replace('</head>', f'<script type="application/ld+json">{faq_ld}</script>\n</head>')
+transcript = f'''{transcript_head}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino free tool</p>
+<h1>YouTube Transcript Generator — Free, with Timestamps</h1>
+<p class="lede">Paste a YouTube link and get the full transcript in seconds: manual captions preferred, auto-generated supported, every line timestamped. No signup, nothing to install.</p>
+
+<section id="tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:22px 0;font-family:system-ui,sans-serif">
+<label for="yt-url" style="font-weight:700;color:var(--navy)">YouTube video link or ID</label>
+<input id="yt-url" type="text" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;padding:12px;margin:8px 0;font-size:16px;border:1px solid var(--line);border-radius:10px">
+<label for="yt-lang" style="font-weight:700;color:var(--navy)">Caption language <span style="color:var(--mut);font-weight:400">(optional — e.g. en, es, zh, ja)</span></label>
+<input id="yt-lang" type="text" placeholder="Auto (best track)" style="width:100%;padding:12px;margin:8px 0 14px;font-size:16px;border:1px solid var(--line);border-radius:10px">
+<button id="yt-go" style="background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer">Extract transcript</button>
+<p id="yt-status" style="color:var(--mut);font-size:14.5px;margin:12px 0 0"></p>
+<div id="yt-result" style="display:none;margin-top:16px">
+<h2 id="yt-title" style="font-size:20px;margin:0 0 4px"></h2>
+<p id="yt-meta" style="color:var(--mut);font-size:14px;margin:0 0 10px"></p>
+<div style="margin-bottom:10px">
+<button id="yt-copy" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Copy text</button>
+<button id="yt-dl-txt" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Download .txt</button>
+<button id="yt-dl-srt" style="border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Download .srt</button>
+</div>
+<div id="yt-segments" style="max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.7;background:var(--paper)"></div>
+</div>
+</section>
+
+<section style="background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;margin:22px 0;font-family:system-ui,sans-serif">
+<p style="margin:0 0 8px;font-size:18px;font-weight:700">Need transcripts for 10, 100, or 1,000 videos?</p>
+<p style="margin:0 0 12px;color:#c9d4e2">The batch API does it for <strong style="color:#fff">$2 per 1,000 videos</strong> — timestamps, language selection, JSON/CSV export, one row per video including honest error rows.</p>
+<a id="actor-cta" href="{ACTOR_URL}" target="_blank" rel="noopener" style="display:inline-block;background:var(--amber);color:#231a00;font-weight:700;border-radius:10px;padding:11px 22px;text-decoration:none">Get the batch transcript API</a>
+</section>
+
+<h2>How it works</h2>
+<p>1. <strong>Paste</strong> any YouTube link — watch, Shorts, live or youtu.be — or the 11-character video ID.<br>
+2. <strong>Extract</strong>: the tool asks YouTube for the video's caption tracks and prefers human-written captions over auto-generated ones.<br>
+3. <strong>Copy or download</strong> the timestamped transcript as plain text or an .srt subtitle file.</p>
+<p>Your browser fetches the caption text directly from YouTube; we never see or store the videos you look up. One video at a time is free — that is the deal that keeps it free.</p>
+
+<h2>Frequently asked questions</h2>
+{faq_html}
+
+<p style="font-family:system-ui,sans-serif;font-size:15px">More from Tavino: <a href="{BASE}/verify/">verify a Chinese supplier before you pay</a> · <a href="{BASE}/#research">the research archive</a></p>
+{SUBSCRIBE}
+</article>
+</main>
+<script>
+(function(){{
+  var WORKER = "{WORKER_URL}";
+  var ACTOR = "{ACTOR_URL}";
+  var $ = function(id){{ return document.getElementById(id); }};
+  var segments = [], videoTitle = "", videoId = "";
+  function clarityEvent(name){{ if (window.clarity) clarity("event", name); }}
+  $("actor-cta").addEventListener("click", function(){{ clarityEvent("actor_click"); }});
+  function status(msg){{ $("yt-status").textContent = msg; }}
+  function parseId(raw){{
+    var s = raw.trim();
+    if (/^[A-Za-z0-9_-]{{11}}$/.test(s)) return s;
+    var m = s.match(/(?:v=|youtu\\.be\\/|shorts\\/|live\\/|embed\\/|\\/v\\/)([A-Za-z0-9_-]{{11}})/);
+    return m ? m[1] : null;
+  }}
+  function fmtTime(sec){{
+    sec = Math.floor(sec);
+    var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    var mm = (h>0 && m<10 ? "0" : "") + m, ss = (s<10 ? "0" : "") + s;
+    return (h>0 ? h + ":" : "") + mm + ":" + ss;
+  }}
+  function srtTime(sec){{
+    var ms = Math.round((sec - Math.floor(sec)) * 1000);
+    var t = fmtTime(sec); if (t.split(":").length === 2) t = "0:" + t;
+    var parts = t.split(":");
+    return parts.map(function(p){{ return p.length<2 ? "0"+p : p; }}).join(":") + "," + ("00"+ms).slice(-3);
+  }}
+  function pickTrack(tracks, lang){{
+    if (!tracks.length) return null;
+    if (lang) {{
+      var inLang = tracks.filter(function(t){{ return t.languageCode.toLowerCase().indexOf(lang) === 0; }});
+      if (!inLang.length) return {{missing: lang}};
+      return inLang.filter(function(t){{ return t.kind !== "asr"; }})[0] || inLang[0];
+    }}
+    var manual = tracks.filter(function(t){{ return t.kind !== "asr"; }});
+    return manual.filter(function(t){{ return t.languageCode.indexOf("en") === 0; }})[0]
+        || manual[0] || tracks[0];
+  }}
+  $("yt-go").addEventListener("click", function(){{
+    clarityEvent("extract_click");
+    var raw = $("yt-url").value;
+    var ids = raw.split(/[\\s,]+/).filter(Boolean);
+    if (ids.length > 1) {{
+      status("One video at a time here — for " + ids.length + " videos, the batch API does 1,000 for $2: " + ACTOR);
+      return;
+    }}
+    videoId = parseId(raw);
+    if (!videoId) {{ status("That does not look like a YouTube link or video ID."); return; }}
+    var lang = $("yt-lang").value.trim().toLowerCase();
+    status("Asking YouTube for the caption tracks…");
+    $("yt-result").style.display = "none";
+    function askWorker(triesLeft){{
+      return fetch(WORKER, {{method: "POST", headers: {{"Content-Type": "application/json"}},
+                      body: JSON.stringify({{videoId: videoId}})}})
+        .then(function(r){{ return r.json().then(function(d){{ return {{ok: r.ok, status: r.status, d: d}}; }}); }})
+        .then(function(res){{
+          if (!res.ok && res.status === 502 && triesLeft > 0) {{
+            status("YouTube is being picky — retrying…");
+            return new Promise(function(resolve){{ setTimeout(resolve, 1500); }})
+              .then(function(){{ return askWorker(triesLeft - 1); }});
+          }}
+          return res;
+        }});
+    }}
+    askWorker(3)
+      .then(function(res){{
+        var d = res.d;
+        if (!res.ok) {{ status(d.message || "Something went wrong. Try again in a minute."); return; }}
+        if (!d.tracks || !d.tracks.length) {{
+          status("This video has no caption track on YouTube, so there is no transcript to extract.");
+          return;
+        }}
+        var track = pickTrack(d.tracks, lang);
+        if (track.missing) {{
+          status("No '" + lang + "' captions on this video. Available: " +
+                 d.tracks.map(function(t){{ return t.languageCode + (t.kind === "asr" ? " (auto)" : ""); }}).join(", "));
+          return;
+        }}
+        videoTitle = d.title || videoId;
+        status("Fetching the " + track.name + " captions…");
+        return fetch(track.baseUrl + "&fmt=json3")
+          .then(function(r){{ return r.text(); }})
+          .then(function(text){{
+            if (!text) throw new Error("empty");
+            var data = JSON.parse(text);
+            segments = (data.events || []).filter(function(e){{ return e.segs; }}).map(function(e){{
+              return {{start: (e.tStartMs||0)/1000, dur: (e.dDurationMs||0)/1000,
+                       text: e.segs.map(function(s){{ return s.utf8 || ""; }}).join("").replace(/\\n/g, " ").trim()}};
+            }}).filter(function(s){{ return s.text; }});
+            if (!segments.length) throw new Error("empty");
+            var words = segments.map(function(s){{ return s.text; }}).join(" ").split(/\\s+/).length;
+            $("yt-title").textContent = videoTitle;
+            $("yt-meta").textContent = track.name + " · " + (track.kind === "asr" ? "auto-generated captions" : "manual captions") +
+              " · " + segments.length + " segments · " + words.toLocaleString() + " words";
+            $("yt-segments").innerHTML = segments.map(function(s){{
+              return '<p style="margin:0 0 6px"><span style="color:var(--mut);font-variant-numeric:tabular-nums">' +
+                     fmtTime(s.start) + '</span>  ' + s.text.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</p>';
+            }}).join("");
+            $("yt-result").style.display = "block";
+            status("Done — copy it, or download .txt / .srt below.");
+          }});
+      }})
+      .catch(function(){{
+        status("YouTube refused the caption fetch from your browser. Try again — or use the batch API, which runs through residential proxies: " + ACTOR);
+      }});
+  }});
+  function plainText(){{
+    return segments.map(function(s){{ return "[" + fmtTime(s.start) + "] " + s.text; }}).join("\\n");
+  }}
+  function download(name, content){{
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], {{type: "text/plain;charset=utf-8"}}));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  }}
+  $("yt-copy").addEventListener("click", function(){{
+    navigator.clipboard.writeText(plainText()).then(function(){{ status("Copied to clipboard."); }});
+  }});
+  $("yt-dl-txt").addEventListener("click", function(){{ download(videoId + "-transcript.txt", plainText()); }});
+  $("yt-dl-srt").addEventListener("click", function(){{
+    var srt = segments.map(function(s, i){{
+      return (i+1) + "\\n" + srtTime(s.start) + " --> " + srtTime(s.start + Math.max(s.dur, 1)) + "\\n" + s.text;
+    }}).join("\\n\\n");
+    download(videoId + "-transcript.srt", srt);
+  }});
+}})();
+</script>
+{FOOTER}'''
+with open(os.path.join(ROOT, 'youtube-transcript/index.html'), 'w') as f:
+    f.write(transcript)
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/verify/']
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
