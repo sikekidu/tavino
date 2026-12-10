@@ -335,6 +335,75 @@ def make_worksheet(body_html):
     body_html = re.sub(r'<div class="table-wrap">.*?</table></div>', process, body_html, flags=re.S)
     return body_html + '\n' + WS_JS
 
+
+# ---------- IOR checklist: tickable checks + fillable shipment table (2026-12-10) ----------
+IOR_JS = """<script>
+(function(){
+  var boxes=document.querySelectorAll(".chk-box");
+  var count=document.getElementById("chk-count");
+  function upd(){
+    var done=0; boxes.forEach(function(b){ if(b.checked)done++; });
+    if(count)count.textContent=done+"/"+boxes.length+" done";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change",upd); }); upd();
+  var add=document.getElementById("ws-add-shipment");
+  var tbl=document.getElementById("ws-shipments");
+  if(add&&tbl)add.addEventListener("click",function(){
+    var rows=tbl.querySelectorAll("tbody tr");
+    var clone=rows[rows.length-1].cloneNode(true);
+    clone.querySelectorAll("input").forEach(function(i){ i.value=""; });
+    rows[rows.length-1].parentNode.appendChild(clone);
+  });
+})();
+</script>"""
+
+def make_ior_checklist(body_html):
+    # 15 markdown task items -> real checkboxes with a done counter.
+    n = [0]
+    def chk_repl(m):
+        n[0] += 1
+        return (f'<li class="chk-item"><label class="chk-label">'
+                f'<input type="checkbox" class="chk-box" aria-label="Checklist item {n[0]}">'
+                f'<span>{m.group(1)}</span></label></li>')
+    body_html = re.sub(r'<li>\[ \] (.*?)</li>', chk_repl, body_html, flags=re.S)
+    toolbar = ('<div class="ws-toolbar"><p><strong>Tick off each check</strong> '
+               f'— <span id="chk-count">0/{n[0]} done</span>. '
+               'Print or save as PDF to keep the record with your entry file.</p>'
+               '<button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>\n')
+    body_html = body_html.replace('<ul>\n<li class="chk-item">', toolbar + '<ul>\n<li class="chk-item">', 1)
+    # Blank shipment table -> fillable inputs (+ add-row button).
+    ship_ph = ['e.g. PO-1042 / B/L no.', 'supplier / PO no.', 'YYYY-MM-DD', 'YYYY-MM-DD',
+               'legal entity name', 'Foreign / U.S.', 'own / broker / no', 'legal entity name']
+    def cell_text(c):
+        return re.sub(r'<[^>]+>', '', c).strip()
+    def process(m):
+        wrap = m.group(0)
+        if '<th>Shipment</th>' not in wrap:
+            return wrap
+        heads = [cell_text(h) for h in re.findall(r'<th[^>]*>.*?</th>', wrap, flags=re.S)]
+        def row_repl(rm):
+            cells = re.findall(r'<td[^>]*>.*?</td>', rm.group(0), flags=re.S)
+            if not cells:
+                return rm.group(0)
+            out = []
+            for ci, c in enumerate(cells):
+                if cell_text(c):
+                    out.append(c)
+                else:
+                    ph = ship_ph[ci] if ci < len(ship_ph) else ''
+                    label = heads[ci] if ci < len(heads) else 'shipment field'
+                    out.append(f'<td class="ws-cell"><input class="ws-input" type="text" '
+                               f'placeholder="{ph}" aria-label="{html.escape(label)}"></td>')
+            return '<tr>' + ''.join(out) + '</tr>'
+        wrap = re.sub(r'<tr[^>]*>.*?</tr>', row_repl, wrap, flags=re.S)
+        wrap = wrap.replace('<div class="table-wrap">', '<div class="table-wrap ws-ship">', 1)
+        wrap = wrap.replace('<table>', '<table id="ws-shipments">', 1)
+        return (_ws_toolbar('Fill in your open shipments',
+                            '— one row per shipment, then print or save as PDF.') + wrap +
+                '<button type="button" class="ws-addrow" id="ws-add-shipment">+ Add shipment row</button>\n')
+    body_html = re.sub(r'<div class="table-wrap">.*?</table></div>', process, body_html, flags=re.S)
+    return body_html + '\n' + IOR_JS
+
 FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
@@ -555,8 +624,15 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .ws-calc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
 .ws-dash{text-align:right;color:var(--mut)}
 .ws-sku table{min-width:680px}
+.ws-ship table{min-width:880px}
+.ws-addrow{margin:10px 0 0;background:none;border:1.5px dashed #c9bfa8;color:var(--navy);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif}
+.ws-addrow:hover{border-color:var(--navy)}
+li.chk-item{list-style:none;margin-left:-1.35em}
+.chk-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk-box{flex:none;width:19px;height:19px;margin-top:4px;accent-color:var(--navy);cursor:pointer}
+.chk-label input:checked+span{color:var(--mut)}
 @media print{
-  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print{display:none!important}
+  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
   main{max-width:none;padding:0}
   article{max-width:none;font-size:12.5pt}
@@ -567,6 +643,7 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .ws-input{border:none;background:transparent;padding:2px 4px;min-width:0}
   .ws-input::placeholder{color:transparent}
   .ws-toolbar{margin:18px 0 -4px}
+  .chk-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   article a{color:#000;text-decoration:none}
 }
 '''
@@ -1261,6 +1338,8 @@ for src_name, slug, gdate in GUIDES:
     gbody = with_toc_and_cta(gbody)
     if slug == 'tariff-exposure-worksheet':
         gbody = make_worksheet(gbody)
+    if slug == 'us-importer-of-record-checklist':
+        gbody = make_ior_checklist(gbody)
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
     page = f"""{head(gtitle + ' — Tavino', glede[:300], f'/{slug}/', 'assets/img/reports/kg-test.png', {'headline': gtitle, 'date': gdate})}
 <body>
@@ -1355,6 +1434,9 @@ tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — 
 tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
     'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
     'Worksheet')
+tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record Checklist',
+    'Tick off the 15 IOR, bond, and liability checks and fill in your open shipments before the January 5, 2027 foreign-IOR rule bites — print or save as PDF for your entry file.',
+    'Checklist')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>

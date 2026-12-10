@@ -171,8 +171,15 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .ws-calc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
 .ws-dash{text-align:right;color:var(--mut)}
 .ws-sku table{min-width:680px}
+.ws-ship table{min-width:880px}
+.ws-addrow{margin:10px 0 0;background:none;border:1.5px dashed #c9bfa8;color:var(--navy);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif}
+.ws-addrow:hover{border-color:var(--navy)}
+li.chk-item{list-style:none;margin-left:-1.35em}
+.chk-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk-box{flex:none;width:19px;height:19px;margin-top:4px;accent-color:var(--navy);cursor:pointer}
+.chk-label input:checked+span{color:var(--mut)}
 @media print{
-  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print{display:none!important}
+  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
   main{max-width:none;padding:0}
   article{max-width:none;font-size:12.5pt}
@@ -183,5 +190,6 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .ws-input{border:none;background:transparent;padding:2px 4px;min-width:0}
   .ws-input::placeholder{color:transparent}
   .ws-toolbar{margin:18px 0 -4px}
+  .chk-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   article a{color:#000;text-decoration:none}
 }

@@ -85,22 +85,23 @@
 <h2 id="the-three-question-ior-self-check">The three-question IOR self-check</h2>
 <p>Answer these from documents, not from what a supplier or forwarder told you verbally. Pull a recent CBP Form 7501 (entry summary) or its electronic equivalent.</p>
 <h3>1. Who is the importer of record on the entry?</h3>
+<div class="ws-toolbar"><p><strong>Tick off each check</strong> — <span id="chk-count">0/15 done</span>. Print or save as PDF to keep the record with your entry file.</p><button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>
 <ul>
-<li>[ ] The IOR name and address on Form 7501 is a legal entity you can identify — not a trading name, not the freight forwarder's warehouse, not a company you have never heard of.</li>
-<li>[ ] You know whether that IOR qualifies as a U.S. IOR under 19 CFR 110.2 (citizenship/residency of the individual, or the 51% beneficial-ownership test / unencumbered real-property test for an entity), or is a foreign IOR.</li>
-<li>[ ] If the IOR is foreign, you know which of the two entry paths it uses: its own CTPAT validation, or a designated CTPAT-validated licensed broker.</li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 1"><span>The IOR name and address on Form 7501 is a legal entity you can identify — not a trading name, not the freight forwarder's warehouse, not a company you have never heard of.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 2"><span>You know whether that IOR qualifies as a U.S. IOR under 19 CFR 110.2 (citizenship/residency of the individual, or the 51% beneficial-ownership test / unencumbered real-property test for an entity), or is a foreign IOR.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 3"><span>If the IOR is foreign, you know which of the two entry paths it uses: its own CTPAT validation, or a designated CTPAT-validated licensed broker.</span></label></li>
 </ul>
 <h3>2. Whose name is the customs bond in?</h3>
 <ul>
-<li>[ ] The bond principal is the IOR named on the entry — the same legal entity, not an affiliate or the broker.</li>
-<li>[ ] You know whether it is a single-transaction or continuous bond, who the surety is, and whether the bond amount still covers your entry values.</li>
-<li>[ ] If a supplier arranged the bond, you have seen the bond number and principal name in writing. A bond in a stranger's name means CBP's claim for unpaid duties runs against that stranger first — and your goods can be held while everyone sorts out who pays.</li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 4"><span>The bond principal is the IOR named on the entry — the same legal entity, not an affiliate or the broker.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 5"><span>You know whether it is a single-transaction or continuous bond, who the surety is, and whether the bond amount still covers your entry values.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 6"><span>If a supplier arranged the bond, you have seen the bond number and principal name in writing. A bond in a stranger's name means CBP's claim for unpaid duties runs against that stranger first — and your goods can be held while everyone sorts out who pays.</span></label></li>
 </ul>
 <h3>3. Who carries duty and compliance liability if CBP comes back later?</h3>
 <ul>
-<li>[ ] You know who receives a CBP bill, a request for information (CBP Form 28), or a notice of action (CBP Form 29) for your entries — and that party actually forwards it to you.</li>
-<li>[ ] You know who holds the entry records and for how long, and you can obtain copies without the supplier's permission.</li>
-<li>[ ] Your purchase contract says, in writing, who bears additional duties, penalties, and storage/demurrage if an entry is rejected, reclassified, or reliquidated. Silence in the contract does not move liability away from the IOR of record; it only leaves you arguing about reimbursement afterwards.</li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 7"><span>You know who receives a CBP bill, a request for information (CBP Form 28), or a notice of action (CBP Form 29) for your entries — and that party actually forwards it to you.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 8"><span>You know who holds the entry records and for how long, and you can obtain copies without the supplier's permission.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 9"><span>Your purchase contract says, in writing, who bears additional duties, penalties, and storage/demurrage if an entry is rejected, reclassified, or reliquidated. Silence in the contract does not move liability away from the IOR of record; it only leaves you arguing about reimbursement afterwards.</span></label></li>
 </ul>
 <p>If you cannot answer any of the three from paper in your own files, treat that as the finding — not as a detail to fix later.</p>
 <h2 id="four-written-questions-to-send-your-forwarder-or-broker">Four written questions to send your forwarder or broker</h2>
@@ -134,7 +135,8 @@
 <p>Note the scale of the change: contemporary reporting on the rule put CTPAT-validated brokers at roughly one in five active brokers, so "our usual broker" may not be a compliant path for a foreign IOR. Check early, while switching is still a paperwork exercise rather than a port problem.</p>
 <h2 id="goods-already-on-the-water-work-backwards-from-the-entry-dat">Goods already on the water: work backwards from the entry date</h2>
 <p>The rule bites at <strong>entry</strong>, not at purchase order, production, or sailing. For every open shipment, list:</p>
-<div class="table-wrap"><table>
+<div class="ws-toolbar"><p><strong>Fill in your open shipments</strong> — one row per shipment, then print or save as PDF.</p><button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="table-wrap ws-ship"><table id="ws-shipments">
 <thead>
 <tr>
 <th>Shipment</th>
@@ -148,18 +150,10 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
+<tr><td class="ws-cell"><input class="ws-input" type="text" placeholder="e.g. PO-1042 / B/L no." aria-label="Shipment"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="supplier / PO no." aria-label="Supplier / PO"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="YYYY-MM-DD" aria-label="Estimated arrival"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="YYYY-MM-DD" aria-label="Expected entry date"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="legal entity name" aria-label="IOR of record"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="Foreign / U.S." aria-label="Foreign or U.S. IOR?"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="own / broker / no" aria-label="CTPAT path confirmed?"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="legal entity name" aria-label="Bond principal"></td></tr>
 </tbody>
-</table></div>
+</table></div><button type="button" class="ws-addrow" id="ws-add-shipment">+ Add shipment row</button>
+
 <p>Then apply three rules:</p>
 <ul>
 <li><strong>Entry on or after January 5, 2027</strong> with a foreign IOR: the CTPAT path (own validation or validated broker) must be in place before filing. Do not assume a shipment that sailed in December is grandfathered.</li>
@@ -171,16 +165,35 @@
 <p>Delivered Duty Paid (DDP) can be legitimate, but it concentrates every question in this guide into one line of a supplier quote. Under DDP the seller typically arranges import clearance — which often means the seller, its U.S. affiliate, or an unrelated third party is the IOR, on a bond you have never seen, declaring a value you did not set.</p>
 <p>Before accepting a DDP price, check:</p>
 <ul>
-<li>[ ] <strong>Named IOR.</strong> The quote or contract names the IOR legal entity. "DDP, we handle customs" with no named IOR is a red flag, not a service.</li>
-<li>[ ] <strong>Foreign-IOR path.</strong> If that IOR is foreign under 19 CFR 110.2, the seller states its CTPAT validation or its designated CTPAT-validated broker, verifiable as above.</li>
-<li>[ ] <strong>Declared value.</strong> You know what value will be declared to CBP and it matches the transaction value. Undervaluation by a DDP seller can leave the goods — and, depending on structure, you as ultimate consignee or owner — exposed to seizure, penalties, and back duties, even if you paid a "duty included" price in good faith.</li>
-<li>[ ] <strong>Duty-change allocation.</strong> The contract says who pays if duty rates change between order and entry, or if CBP reliquidates at a higher rate. A fixed DDP price with no duty-change clause usually means the argument happens after the bill arrives.</li>
-<li>[ ] <strong>Records access.</strong> You receive copies of the entry summary (Form 7501) for every shipment, so you can prove what was declared, under what classification, and by whom.</li>
-<li>[ ] <strong>No borrowed identity.</strong> Your company's name, EIN, or importer number is never used on an entry you did not authorize and do not control. If a supplier asks for your importer number "just for the paperwork" while promising to handle everything, stop and take advice.</li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 10"><span><strong>Named IOR.</strong> The quote or contract names the IOR legal entity. "DDP, we handle customs" with no named IOR is a red flag, not a service.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 11"><span><strong>Foreign-IOR path.</strong> If that IOR is foreign under 19 CFR 110.2, the seller states its CTPAT validation or its designated CTPAT-validated broker, verifiable as above.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 12"><span><strong>Declared value.</strong> You know what value will be declared to CBP and it matches the transaction value. Undervaluation by a DDP seller can leave the goods — and, depending on structure, you as ultimate consignee or owner — exposed to seizure, penalties, and back duties, even if you paid a "duty included" price in good faith.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 13"><span><strong>Duty-change allocation.</strong> The contract says who pays if duty rates change between order and entry, or if CBP reliquidates at a higher rate. A fixed DDP price with no duty-change clause usually means the argument happens after the bill arrives.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 14"><span><strong>Records access.</strong> You receive copies of the entry summary (Form 7501) for every shipment, so you can prove what was declared, under what classification, and by whom.</span></label></li>
+<li class="chk-item"><label class="chk-label"><input type="checkbox" class="chk-box" aria-label="Checklist item 15"><span><strong>No borrowed identity.</strong> Your company's name, EIN, or importer number is never used on an entry you did not authorize and do not control. If a supplier asks for your importer number "just for the paperwork" while promising to handle everything, stop and take advice.</span></label></li>
 </ul>
 <p>If the seller cannot name its IOR and bond, compare the DDP price against importing under your own IOR with your own broker. The difference is often smaller than the risk premium you are unknowingly accepting.</p>
 <h2 id="what-to-verify-before-you-pay">What to verify before you pay</h2>
 <p>Before you wire a deposit on a shipment that will clear under the new rule, verify the supplier behind the quote as well as the entry structure: that the factory or trading company is who it claims to be, that its export record matches the product, and that the party promising DDP delivery can actually perform it. A <a href="/verify/">Supplier Check</a> gives you an evidence-based report on the Chinese supplier — registration, operating status, and risk signals — before your money moves. Pair it with the four written questions above, and you will know both who you are paying and whose name is on the entry.</p>
+<script>
+(function(){
+  var boxes=document.querySelectorAll(".chk-box");
+  var count=document.getElementById("chk-count");
+  function upd(){
+    var done=0; boxes.forEach(function(b){ if(b.checked)done++; });
+    if(count)count.textContent=done+"/"+boxes.length+" done";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change",upd); }); upd();
+  var add=document.getElementById("ws-add-shipment");
+  var tbl=document.getElementById("ws-shipments");
+  if(add&&tbl)add.addEventListener("click",function(){
+    var rows=tbl.querySelectorAll("tbody tr");
+    var clone=rows[rows.length-1].cloneNode(true);
+    clone.querySelectorAll("input").forEach(function(i){ i.value=""; });
+    rows[rows.length-1].parentNode.appendChild(clone);
+  });
+})();
+</script>
 </article>
 <section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
