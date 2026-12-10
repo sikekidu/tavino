@@ -138,3 +138,21 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+
+/* --- 2026-12-10 tables: bordered, navy header, zebra, scroll wrap --- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0;border:1px solid #d8d2c6;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,46,95,.07)}
+.table-wrap table,article table,.dossier table{width:100%;border-collapse:separate;border-spacing:0;margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55}
+.table-wrap th,article th,.dossier th{background:var(--navy);color:#fff;text-align:left;font-weight:700;font-size:14px;letter-spacing:.2px;padding:11px 14px;border-right:1px solid rgba(255,255,255,.18);border-bottom:3px solid var(--amber);vertical-align:bottom}
+.table-wrap th:last-child,article th:last-child,.dossier th:last-child{border-right:none}
+.table-wrap td,article td,.dossier td{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+.table-wrap td:last-child,article td:last-child,.dossier td:last-child{border-right:none}
+.table-wrap tbody tr:nth-child(even) td{background:#f7f4ee}
+.table-wrap tbody tr:hover td{background:#fdf3df}
+.table-wrap tr:last-child td{border-bottom:none}
+.table-wrap td:empty{height:40px}
+.table-wrap .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){
+  .table-wrap table{min-width:540px;font-size:13.5px}
+  .table-wrap th{padding:9px 10px;font-size:13px}
+  .table-wrap td{padding:8px 10px}
+}

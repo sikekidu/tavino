@@ -164,6 +164,49 @@ VERIFY_CARD = f'''<section class="verify-card">
 
 CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="{BASE}/verify/">Get them verified first &rarr;</a></aside>'''
 
+def wrap_tables(body_html):
+    # Wrap every table in a scroll container; right-align numeric columns.
+    def cell_text(c):
+        return re.sub(r'<[^>]+>', '', c).strip()
+    def is_num(t):
+        return bool(re.fullmatch(r'[¥$€]?\s?-?[\d,]+(\.\d+)?\s?(%|x|×)?', t))
+    def process(m):
+        table = m.group(0)
+        rows = re.findall(r'<tr[^>]*>.*?</tr>', table, flags=re.S)
+        grid = []
+        for r in rows:
+            cells = re.findall(r'<t[hd][^>]*>.*?</t[hd]>', r, flags=re.S)
+            grid.append(cells)
+        if not grid:
+            return '<div class="table-wrap">' + table + '</div>'
+        ncols = max(len(g) for g in grid)
+        num_cols = set()
+        for ci in range(ncols):
+            vals = [cell_text(g[ci]) for g in grid if ci < len(g)
+                    and g[ci].startswith('<td')]
+            vals = [v for v in vals if v]
+            if len(vals) >= 2 and sum(is_num(v) for v in vals) >= 0.6 * len(vals):
+                num_cols.add(ci)
+        if num_cols:
+            out_rows = []
+            for cells in grid:
+                new_cells = []
+                for ci, c in enumerate(cells):
+                    if ci in num_cols and 'class=' not in c.split('>', 1)[0]:
+                        c = re.sub(r'^(<t[hd])', r'\1 class="num"', c, count=1)
+                    new_cells.append(c)
+                out_rows.append(new_cells)
+            # rebuild rows in place, preserving thead/tbody structure
+            idx = [0]
+            def row_repl(rm):
+                cells = out_rows[idx[0]]
+                idx[0] += 1
+                open_tag = re.match(r'<tr[^>]*>', rm.group(0)).group(0)
+                return open_tag + ''.join(cells) + '</tr>'
+            table = re.sub(r'<tr[^>]*>.*?</tr>', row_repl, table, flags=re.S)
+        return '<div class="table-wrap">' + table + '</div>'
+    return re.sub(r'<table[^>]*>.*?</table>', process, body_html, flags=re.S)
+
 def with_toc_and_cta(body_html):
     # add ids to h2s, build TOC, insert mid CTA strip
     heads=[]
@@ -190,7 +233,7 @@ def with_toc_and_cta(body_html):
     if len(positions)>=2:
         pos=positions[len(positions)//2]
         body=body[:pos]+CTA_STRIP+'\n'+body[pos:]
-    return toc+body
+    return toc+wrap_tables(body)
 
 FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
@@ -379,6 +422,24 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+
+/* --- 2026-12-10 tables: bordered, navy header, zebra, scroll wrap --- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0;border:1px solid #d8d2c6;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(10,46,95,.07)}
+.table-wrap table,article table,.dossier table{width:100%;border-collapse:separate;border-spacing:0;margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55}
+.table-wrap th,article th,.dossier th{background:var(--navy);color:#fff;text-align:left;font-weight:700;font-size:14px;letter-spacing:.2px;padding:11px 14px;border-right:1px solid rgba(255,255,255,.18);border-bottom:3px solid var(--amber);vertical-align:bottom}
+.table-wrap th:last-child,article th:last-child,.dossier th:last-child{border-right:none}
+.table-wrap td,article td,.dossier td{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+.table-wrap td:last-child,article td:last-child,.dossier td:last-child{border-right:none}
+.table-wrap tbody tr:nth-child(even) td{background:#f7f4ee}
+.table-wrap tbody tr:hover td{background:#fdf3df}
+.table-wrap tr:last-child td{border-bottom:none}
+.table-wrap td:empty{height:40px}
+.table-wrap .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){
+  .table-wrap table{min-width:540px;font-size:13.5px}
+  .table-wrap th{padding:9px 10px;font-size:13px}
+  .table-wrap td{padding:8px 10px}
+}
 '''
 with open(os.path.join(ROOT, 'style.css'), 'w') as f:
     f.write(CSS.strip() + '\n')
@@ -1095,7 +1156,7 @@ def section_html(name):
     if not os.path.exists(p):
         return ''
     md = re.sub(r'<!--.*?-->', '', open(p).read(), flags=re.S).strip()
-    return markdown.markdown(md, extensions=['extra'])
+    return wrap_tables(markdown.markdown(md, extensions=['extra']))
 
 def append_section(slug, sec_name):
     sec = section_html(sec_name)
