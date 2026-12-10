@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC Certification or SDoC? A Path Checklist for Importers — Tavino</title>
+<meta name="description" content="Most FCC mistakes we see in sourcing are not test failures. They are path failures: a Bluetooth product offered with only an SDoC report, a plain LED lamp sold with a borrowed FCC ID, or a private-label version that quietly changed the antenna. Decide the authorization path before you pay a deposit,">
+<link rel="canonical" href="https://tavinosourcing.com/fcc-certification-path-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FCC Certification or SDoC? A Path Checklist for Importers — Tavino">
+<meta property="og:description" content="Most FCC mistakes we see in sourcing are not test failures. They are path failures: a Bluetooth product offered with only an SDoC report, a plain LED lamp sold with a borrowed FCC ID, or a private-label version that quietly changed the antenna. Decide the authorization path before you pay a deposit,">
+<meta property="og:url" content="https://tavinosourcing.com/fcc-certification-path-checklist/">
+<meta property="og:image" content="https://tavinosourcing.com/assets/img/reports/kg-test.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FCC Certification or SDoC? A Path Checklist for Importers", "description": "Most FCC mistakes we see in sourcing are not test failures. They are path failures: a Bluetooth product offered with only an SDoC report, a plain LED lamp sold with a borrowed FCC ID, or a private-label version that quietly changed the antenna. Decide the authorization path before you pay a deposit,", "image": "https://tavinosourcing.com/assets/img/reports/kg-test.png", "datePublished": "2026-12-10", "author": {"@type": "Organization", "name": "Tavino LLC", "url": "https://tavinosourcing.com/"}}</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zjh5mut81j");
+</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino importer checklist · 2026-12-10</p>
+<h1>FCC Certification or SDoC? A Path Checklist for Importers</h1>
+<p class="lede">Most FCC mistakes we see in sourcing are not test failures. They are path failures: a Bluetooth product offered with only an SDoC report, a plain LED lamp sold with a borrowed FCC ID, or a private-label version that quietly changed the antenna. Decide the authorization path before you pay a deposit, because the path determines whose name is on the grant, what goes on the label, and what a marketplace or customs broker will ask for. Rules below were checked against FCC and eCFR sources on 10 December 2026; this is sourcing guidance, not legal advice.</p>
+<h2>Step 1: Is it an intentional radiator?</h2>
+<p>Ask one question first: does the product intentionally emit radio-frequency energy to communicate or sense? Wi-Fi, Bluetooth/BLE, Zigbee, LoRa, cellular, GPS transmitters, remote-control transmitters, wireless chargers that use RF power transfer, and radar sensors are intentional radiators. Under 47 CFR 15.201(b), intentional radiators generally require <strong>Certification</strong> — testing at an FCC-recognized accredited laboratory and a grant issued by a Telecommunication Certification Body (TCB), with an <strong>FCC ID</strong> on the device. The FCC's equipment authorization guide describes Certification and Supplier's Declaration of Conformity (SDoC) as the two approval procedures (FCC, Equipment Authorization, checked 10 December 2026).</p>
+<p>If the product only generates RF energy internally — digital circuitry, a switching power supply, an LED driver, a motor controller — and does not intentionally transmit, it is generally an <strong>unintentional radiator</strong> under Part 15 Subpart B (often called "Part 15B"). Most such devices follow <strong>SDoC</strong> under 47 CFR 15.101 and Part 2 Subpart J: the responsible party has the device tested, keeps the records, labels it, and supplies a compliance information statement. There is no FCC ID and nothing is filed with the FCC in the ordinary SDoC path. Two cautions: some unintentional radiators still require Certification (for example scanning receivers and radar detectors), and a product can need both paths at once — a smart lamp may need Certification for its BLE radio and SDoC for its digital/LED-driver circuitry.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>If yes</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it transmit (Wi-Fi/BLE/cellular/remote/RF sensing)?</td>
+<td>Intentional radiator, Part 15 Subpart C or another rule part</td>
+<td>Certification via TCB; FCC ID required before marketing/import</td>
+</tr>
+<tr>
+<td>No transmitter, but digital circuits or a power supply?</td>
+<td>Unintentional radiator, Part 15 Subpart B</td>
+<td>Usually SDoC; US responsible party; no FCC ID</td>
+</tr>
+<tr>
+<td>Both a radio and digital circuitry?</td>
+<td>Hybrid product</td>
+<td>Certification for the radio function plus SDoC for the unintentional-radiator part</td>
+</tr>
+<tr>
+<td>Supplier offers only a CE/RED report for a US wireless product?</td>
+<td>Wrong jurisdiction</td>
+<td>Do not accept as FCC evidence; ask for the FCC grant or SDoC file</td>
+</tr>
+</tbody>
+</table>
+<p>"Marketing" in FCC rules is broad: it includes importation, advertising, offering for sale, and shipment for sale (47 CFR 2.803). In practice, that means the authorization must exist before the container sails and before the listing goes live — not after the first marketplace compliance request arrives.</p>
+<h2>Step 2: Check the FCC ID in the FCC's own database</h2>
+<p>Never verify an FCC ID from a supplier PDF alone. Use the FCC ID Search at <a href="https://www.fcc.gov/oet/ea/fccid">fcc.gov/oet/ea/fccid</a>, the public face of the Equipment Authorization System (EAS).</p>
+<ol>
+<li>Copy the FCC ID exactly from the product label photo — not from the quotation or the box artwork.</li>
+<li>Split it into its two elements: the <strong>grantee code</strong> (three characters if it starts with a letter; five if it starts with a digit 2–9) and the remaining <strong>product code</strong>, per the FCC's own search instructions (checked 10 December 2026).</li>
+<li>Search, then open the grant detail. Confirm the grantee's legal name, the equipment class/rule part, frequency range, and output power match the product you are buying.</li>
+<li>Open the exhibits that are public — external photos, label exhibit, user manual, test report summary — and compare them with the supplier's sample: enclosure, antenna type and placement, ports, label wording, model number.</li>
+<li>Save a dated screenshot or PDF of the grant page in the product file. If the ID returns no record, treat the product as unauthorized until the supplier explains the discrepancy in writing.</li>
+</ol>
+<p>A real FCC ID for a different product is still a failed check. The most common version is a module grant used to cover a finished product whose antenna, enclosure, or host circuitry was never evaluated under the module's integration conditions.</p>
+<h2>Step 3: Private label and relabeling — whose grant is it?</h2>
+<p>Putting your brand on a certified product does not automatically transfer the grant. Three situations cover most private-label deals:</p>
+<ul>
+<li><strong>Same FCC ID, your brand on the box.</strong> Under 47 CFR 2.929(b), a grantee may authorize a second party to manufacture/market the equipment, but the device must bear the FCC Identifier in the grant, and the grantee remains responsible to the Commission. Get that authorization in writing from the grantee — not just from a trading company — and confirm the model and construction are identical to the grant.</li>
+<li><strong>Your own FCC ID.</strong> A change in the FCC Identifier requires a new certification application under 47 CFR 2.933 (a "change in identification"), even if the hardware is unchanged. This is the clean route when you want the grant in your name, but it needs the original grantee's cooperation and test data.</li>
+<li><strong>Model or trade-name change only.</strong> A change in model/type number or trade name handled under 47 CFR 2.924 is not a change in identification and does not by itself require a new authorization — but the device must remain electrically identical. A new antenna, RF layout change, higher-power firmware, or different enclosure material can turn a "relabel" into a modification that needs a permissive-change filing or a new grant.</li>
+</ul>
+<p>For SDoC products, private labeling is simpler but not automatic: the compliance information statement required by 47 CFR 2.1077 must identify the product and the <strong>responsible party located in the United States</strong> (name, address, and telephone or internet contact). If you import under your own brand, expect to be that responsible party unless another US party has agreed in writing to take the role.</p>
+<h2>Step 4: What to ask a lab before you pay for testing</h2>
+<p>Send the lab a fixed question set so quotations are comparable. We deliberately do not quote competitor fees here; prices move with scope, and a cheap quote that omits a rule part is the expensive one.</p>
+<ul>
+<li>[ ] Which rule parts apply (e.g., 15.247, 15.407, 15.209/15.107 for Subpart B), and is the path Certification, SDoC, or both?</li>
+<li>[ ] Is the test laboratory FCC-recognized and accredited for the scope quoted? (Required for Certification testing.)</li>
+<li>[ ] Which TCB will issue the grant, and who will be the grantee — us or the factory?</li>
+<li>[ ] Does the quote include RF exposure evaluation, antenna documentation, label and manual review, and the US agent-for-service-of-process designation where required?</li>
+<li>[ ] How many samples, in what configuration (worst-case antenna, firmware locked at maximum power), and who supplies production-representative units?</li>
+<li>[ ] What is excluded: retests after a failure, permissive changes, additional models/family grouping, marketplace document packages?</li>
+<li>[ ] What deliverables do we receive: grant, full test reports, SDoC compliance statement draft, label artwork check?</li>
+</ul>
+<h2>Common traps with China-based suppliers</h2>
+<ul>
+<li><strong>Invented or mistyped FCC IDs.</strong> The ID looks plausible but returns nothing in EAS, or belongs to an unrelated product. The database check in Step 2 catches this in minutes.</li>
+<li><strong>Borrowed certificates.</strong> A grant or test report in another company's name, for a similar-looking model, with no written authorization from the grantee. Ask who the grantee is and for the authorization letter.</li>
+<li><strong>Module-only evidence.</strong> A certified radio module inside an uncertified host, with a different antenna than the module grant allows. Ask for the module integration instructions and evidence the host follows them.</li>
+<li><strong>"FCC certificate" for an SDoC product.</strong> SDoC has no FCC-issued certificate and no FCC ID. A glossy "FCC certificate" for a non-wireless product usually means the supplier does not understand the path — ask for the test report and the 2.1077 compliance statement instead.</li>
+<li><strong>Sample drift.</strong> The tested sample differs from production (antenna, shielding, power supply). Lock the bill of materials and label in the purchase contract, and re-check the first production units against the grant photos.</li>
+</ul>
+<h2>Before you wire the deposit</h2>
+<ul>
+<li>[ ] Path decided in writing: Certification, SDoC, or both, with rule parts named</li>
+<li>[ ] FCC ID verified in EAS against label photos, or SDoC file (test report + US responsible party) in hand</li>
+<li>[ ] Grantee authorization letter if the grant is not in your name</li>
+<li>[ ] Label, manual statements, and model number match the grant/report</li>
+<li>[ ] Contract clause: no RF-affecting change (antenna, layout, firmware power, enclosure) without notice and re-authorization</li>
+</ul>
+<p>If a supplier's FCC paperwork does not survive the database check, do not negotiate around it — pause the order. A <a href="/verify/">Supplier Check</a> can verify the grantee, the authorization letter, and whether the factory you are paying is the factory behind the grant before money moves.</p>
+</article>
+<section class="subscribe-quiet">
+<p>If this was useful — one free China sourcing brief a week, with the new research:</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+</main>
+<footer class="site-footer">
+<p>© 2026 Tavino LLC · China sourcing, verified.</p>
+<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</footer>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+</body>
+</html>

@@ -842,9 +842,94 @@ transcript = f'''{transcript_head}
 with open(os.path.join(ROOT, 'youtube-transcript/index.html'), 'w') as f:
     f.write(transcript)
 
+
+# ---------- Importer checklists (2026-12-10, Boone YouTube landing pages) ----------
+GUIDES = [
+    ('ior-checklist', 'us-importer-of-record-checklist', '2026-12-10'),
+    ('tariff-exposure-worksheet', 'tariff-exposure-worksheet', '2026-12-10'),
+    ('toy-compliance-checklist', 'toy-import-compliance-checklist', '2026-12-10'),
+    ('fcc-path-checklist', 'fcc-certification-path-checklist', '2026-12-10'),
+    ('uflpa-cotton-documents', 'uflpa-cotton-document-checklist', '2026-12-10'),
+    ('food-contact-documents', 'food-contact-materials-document-checklist', '2026-12-10'),
+]
+def guide_src(name):
+    p = os.path.join(ROOT, 'guides-src', name + '.md')
+    if not os.path.exists(p):
+        return None
+    md = open(p).read()
+    md = re.sub(r'<!--.*?-->', '', md, flags=re.S)
+    lines = md.strip().split('\n')
+    title = lines[0].lstrip('# ').strip()
+    rest = '\n'.join(lines[1:]).strip()
+    paras = rest.split('\n\n', 1)
+    lede = paras[0].replace('\n', ' ').strip()
+    body_md = paras[1] if len(paras) > 1 else ''
+    body_html = markdown.markdown(body_md, extensions=['extra'])
+    return title, lede, body_html
+
+guide_urls = []
+guide_cards_new = ''
+for src_name, slug, gdate in GUIDES:
+    g = guide_src(src_name)
+    if not g:
+        continue
+    gtitle, glede, gbody = g
+    os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
+    page = f"""{head(gtitle + ' — Tavino', glede[:300], f'/{slug}/', 'assets/img/reports/kg-test.png', {'headline': gtitle, 'date': gdate})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino importer checklist · {gdate}</p>
+<h1>{html.escape(gtitle)}</h1>
+<p class="lede">{html.escape(glede)}</p>
+{gbody}
+</article>
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+    with open(os.path.join(ROOT, slug, 'index.html'), 'w') as f:
+        f.write(page)
+    guide_urls.append(f'/{slug}/')
+    guide_cards_new += guide_card(slug, gtitle, glede, 'Importer checklist', 'Checklist', glede[:90])
+
+# sections appended to existing pages (2026-12-10)
+def section_html(name):
+    p = os.path.join(ROOT, 'guides-src', name + '.md')
+    if not os.path.exists(p):
+        return ''
+    md = re.sub(r'<!--.*?-->', '', open(p).read(), flags=re.S).strip()
+    return markdown.markdown(md, extensions=['extra'])
+
+def append_section(slug, sec_name):
+    sec = section_html(sec_name)
+    if not sec:
+        return
+    p = os.path.join(ROOT, slug, 'index.html')
+    page = open(p).read()
+    if sec[:60] in page:
+        return
+    page = page.replace('</article>', sec + '\n</article>', 1)
+    with open(p, 'w') as f:
+        f.write(page)
+
+
+if guide_cards_new:
+    hp = os.path.join(ROOT, 'index.html')
+    home_html = open(hp).read()
+    sec = '<div class="sec-head"><h2>Importer Checklists</h2></div>\n<div class="cards">\n' + guide_cards_new + '</div>\n'
+    if 'Importer Checklists' not in home_html:
+        home_html = home_html.replace('<section class="about">', sec + '<section class="about">', 1)
+        open(hp, 'w').write(home_html)
+
+append_section('who-supplies-americas-furniture', 'section-furniture-tsca')
+append_section('who-supplies-americas-lighting', 'section-lighting-ul')
+append_section('1688-supplier-red-flags', 'section-redflags-payment-sop')
+append_section('who-supplies-americas-auto-parts', 'section-autoparts-fmvss')
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/']
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/'] + guide_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
