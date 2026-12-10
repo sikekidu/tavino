@@ -70,7 +70,15 @@ def head(title, desc, path, og_img, article=None):
 
 HEADER = f'''<header class="site-header">
 <a class="brand" href="{BASE}/"><img src="{BASE}/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="{BASE}/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="{BASE}/#research">Research</a>
+<a href="{BASE}/guides/">Guides</a>
+<a href="{BASE}/tools/">Tools</a>
+<a href="{BASE}/#about">About</a>
+<a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>'''
 
 SUBSCRIBE = f'''<section class="subscribe-quiet">
@@ -109,11 +117,123 @@ def clarity_track_script(ep):
 }})();
 </script>'''
 
+SEARCH_JS = '''
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\\\b"+t+"\\\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>'''
+
+VERIFY_CARD = f'''<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
+</section>'''
+
+CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="{BASE}/verify/">Get them verified first &rarr;</a></aside>'''
+
+def with_toc_and_cta(body_html):
+    # add ids to h2s, build TOC, insert mid CTA strip
+    heads=[]
+    def slugify(t):
+        t=re.sub(r'<[^>]+>','',t).lower()
+        t=re.sub(r'[^a-z0-9]+','-',t).strip('-')
+        return t[:60] or 'section'
+    seen={}
+    def repl(m):
+        inner=m.group(1); slug=slugify(inner)
+        if slug in seen:
+            seen[slug]+=1; slug=slug+'-'+str(seen[slug])
+        else:
+            seen[slug]=1
+        heads.append((slug,re.sub(r'<[^>]+>','',inner).strip()))
+        return f'<h2 id="{slug}">{inner}</h2>'
+    body=re.sub(r'<h2>(.*?)</h2>',repl,body_html,flags=re.S)
+    toc=''
+    if len(heads)>=3:
+        items=''.join(f'<li><a href="#{slug}">{html.escape(t)}</a></li>' for slug,t in heads)
+        toc=f'<nav class="toc"><p class="toc-title">On this page</p><ol>{items}</ol></nav>\n'
+    # mid CTA: insert before the h2 closest to the middle
+    positions=[m.start() for m in re.finditer(r'<h2 id=',body)]
+    if len(positions)>=2:
+        pos=positions[len(positions)//2]
+        body=body[:pos]+CTA_STRIP+'\n'+body[pos:]
+    return toc+body
+
 FOOTER = f'''<footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="{BASE}/#research">The Two-Sided Dossier</a></li>
+<li><a href="{BASE}/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="{BASE}/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="{BASE}/guides/">All guides &amp; checklists</a></li>
+<li><a href="{BASE}/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="{BASE}/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
+<li><a href="{BASE}/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+{SEARCH_JS}
 </body>
 </html>'''
 
@@ -131,7 +251,7 @@ main{max-width:1060px;margin:0 auto;padding:0 20px 40px}
 .hero p.lede{font-size:19px;color:var(--mut);max-width:640px;margin:0 auto 8px}
 .subscribe-quiet{max-width:520px;margin:36px auto 0;border-top:1px solid var(--line);padding-top:16px;font-family:system-ui,sans-serif}
 .subscribe-quiet p{color:var(--mut);font-size:14px;margin:0 0 6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:34px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;margin:34px 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
 .card img{width:100%;height:170px;object-fit:cover;display:block}
 .card div{padding:16px 18px}
@@ -189,6 +309,75 @@ article.report{max-width:880px}
 .dossier .muted{color:var(--mut)}
 .dossier .small{font-size:13.5px}
 @media (max-width:640px){.dossier table{font-size:13px}.dossier td,.dossier th{padding:7px 6px}.dossier .headline .big{font-size:18px}}
+
+/* --- 2026-12-10 redesign phase 1: nav, search, CTA, footer --- */
+.site-header{max-width:1180px;gap:16px;position:relative;flex-wrap:wrap}
+.site-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.site-nav>a{margin-left:14px;font-weight:550}
+.site-nav>a:hover{color:#0d4a94;text-decoration:underline;text-underline-offset:4px}
+.nav-verify{background:var(--amber);color:#231a00!important;font-weight:700;padding:8px 16px;border-radius:999px;margin-left:18px!important}
+.nav-verify:hover{background:#ffb93e;text-decoration:none!important}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
+.search-wrap{position:relative;margin-left:16px}
+#site-search{width:210px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink);outline:none}
+#site-search:focus{border-color:var(--navy);width:250px;transition:width .2s}
+.search-results{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,90vw);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(10,46,95,.18);z-index:60;overflow:hidden;text-align:left}
+.sr-item{display:block;padding:11px 16px;text-decoration:none;border-bottom:1px solid var(--line)}
+.sr-item:last-child{border-bottom:none}
+.sr-item strong{display:block;color:var(--navy);font-size:14.5px;line-height:1.35}
+.sr-item small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-item:hover{background:#f4f0e8}
+.sr-none{display:block;padding:12px 16px;color:var(--mut);font-size:13.5px}
+.hero{padding:56px 10px 18px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#0d4a94}
+.btn-amber{background:var(--amber);color:#231a00}
+.btn-amber:hover{background:#ffb93e}
+.cta-strip{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;padding:16px 20px;margin:30px 0;font-family:system-ui,sans-serif;font-size:15.5px}
+.cta-strip a{font-weight:700;white-space:nowrap}
+.verify-card{max-width:720px;margin:36px auto 0;background:var(--navy);color:#e8eef6;border-radius:16px;padding:30px 32px;font-family:system-ui,sans-serif}
+.verify-card h2{color:#fff;margin:0 0 10px;font-size:23px;line-height:1.3}
+.verify-card p{margin:0 0 14px;font-size:15.5px;line-height:1.6}
+.verify-card .btn{margin-top:4px}
+.summary-box{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:0 12px 12px 0;padding:18px 22px;margin:0 0 24px}
+article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin:0 0 28px;font-family:system-ui,sans-serif}
+.toc-title{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);color:#9a6a00}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc a{color:var(--navy);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.site-footer{text-align:left;padding:44px 20px 26px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1060px;margin:0 auto}
+.footer-brand{font-weight:800;font-size:20px;color:var(--navy);margin:0 0 8px}
+.footer-head{font-weight:700;color:var(--navy);margin:0 0 10px;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
+.footer-col ul{list-style:none;margin:0;padding:0}
+.footer-col li{margin:7px 0}
+.footer-col p{margin:0 0 8px;line-height:1.55}
+.footer-subscribe{max-width:560px;margin:36px auto 0;border-top:1px solid var(--line);padding-top:20px;text-align:center}
+.footer-subscribe p{margin:0 0 8px;color:var(--ink)}
+.footer-base{text-align:center;margin:28px 0 0}
+.hub-list{max-width:820px;margin:0 auto}
+.hub-list h2{color:var(--navy);margin:38px 0 6px}
+.hub-item{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0;text-decoration:none;color:var(--ink)}
+.hub-item:hover{border-color:var(--navy)}
+.hub-item h3{margin:0 0 6px;color:var(--navy);font-size:18px;line-height:1.35}
+.hub-item p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
+.hub-tag{display:inline-block;background:var(--amber);color:#231a00;font-size:11px;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:8px;letter-spacing:.4px;text-transform:uppercase}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .site-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0 6px;border-top:1px solid var(--line)}
+  .site-nav.open{display:flex}
+  .site-nav>a{margin:0;padding:11px 4px;font-size:16px}
+  .nav-verify{margin:8px 0!important;text-align:center}
+  .search-wrap{margin:8px 0 4px}
+  #site-search,#site-search:focus{width:100%}
+  .search-results{left:0;right:auto;width:100%}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}.hero{padding-top:36px}}
 '''
 with open(os.path.join(ROOT, 'style.css'), 'w') as f:
     f.write(CSS.strip() + '\n')
@@ -251,8 +440,9 @@ def article_page(slug, title, lede, body_html, desc, date, cover_web, others):
 <h1>{html.escape(title)}</h1>
 <p class="lede">{html.escape(lede)}</p>
 <img class="cover" src="{BASE}/{cover_web}" alt="{html.escape(title)} — cover image">
-{body_html}
+{with_toc_and_cta(body_html)}
 </article>
+{VERIFY_CARD}
 <section class="more"><h2>More Tavino research</h2><ul>{more}</ul></section>
 {SUBSCRIBE}
 </main>
@@ -418,9 +608,10 @@ def report_page(slug, title, lede, body_html, desc, date, og_img, others, pack_f
 <h1>{html.escape(title)}</h1>
 <p class="lede">{html.escape(lede)}</p>
 <div class="dossier">
-{body_html}
+{with_toc_and_cta(body_html)}
 </div>
 </article>
+{VERIFY_CARD}
 <section class="more"><h2>More Tavino research</h2><ul>{more}</ul></section>
 {datapack_block(pack_file, pack_desc)}
 {clarity_track_script(ep)}
@@ -614,6 +805,7 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <section class="hero">
 <h1>China sourcing, verified.</h1>
 <p class="lede">We check suppliers, track 1688 prices and read the import record — then publish what the data actually shows.</p>
+<p class="hero-btns"><a class="btn btn-navy" href="{BASE}/#research">Read the research</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
 </section>
 <section id="research">
 {featured}
@@ -624,7 +816,7 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <div class="cards">
 {guide_cards}</div>
 </section>
-<section class="about">
+<section class="about" id="about">
 <h2>What Tavino does</h2>
 <p>Tavino is a China sourcing research desk for importers and online sellers. We verify suppliers before money moves, keep dated price snapshots of 1688 and Alibaba listings, and mine public import records to find who is really buying what. The research is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
 <p>Ordering from a Chinese supplier you have never paid before? <a href="{BASE}/verify/">Get them checked first</a> — a desk verification with a clear verdict, before any deposit moves.</p>
@@ -869,6 +1061,7 @@ def guide_src(name):
 
 guide_urls = []
 guide_cards_new = ''
+guide_meta = []
 for src_name, slug, gdate in GUIDES:
     g = guide_src(src_name)
     if not g:
@@ -882,15 +1075,17 @@ for src_name, slug, gdate in GUIDES:
 <article>
 <p class="meta">Tavino importer checklist · {gdate}</p>
 <h1>{html.escape(gtitle)}</h1>
-<p class="lede">{html.escape(glede)}</p>
-{gbody}
+<p class="lede summary-box">{html.escape(glede)}</p>
+{with_toc_and_cta(gbody)}
 </article>
+{VERIFY_CARD}
 {SUBSCRIBE}
 </main>
 {FOOTER}"""
     with open(os.path.join(ROOT, slug, 'index.html'), 'w') as f:
         f.write(page)
     guide_urls.append(f'/{slug}/')
+    guide_meta.append((slug, gtitle, glede))
     guide_cards_new += guide_card(slug, gtitle, glede, 'Importer checklist', 'Checklist', glede[:90])
 
 # sections appended to existing pages (2026-12-10)
@@ -919,7 +1114,7 @@ if guide_cards_new:
     home_html = open(hp).read()
     sec = '<div class="sec-head"><h2>Importer Checklists</h2></div>\n<div class="cards">\n' + guide_cards_new + '</div>\n'
     if 'Importer Checklists' not in home_html:
-        home_html = home_html.replace('<section class="about">', sec + '<section class="about">', 1)
+        home_html = home_html.replace('<section class="about" id="about">', sec + '<section class="about" id="about">', 1)
         open(hp, 'w').write(home_html)
 
 append_section('who-supplies-americas-furniture', 'section-furniture-tsca')
@@ -927,9 +1122,63 @@ append_section('who-supplies-americas-lighting', 'section-lighting-ul')
 append_section('1688-supplier-red-flags', 'section-redflags-payment-sop')
 append_section('who-supplies-americas-auto-parts', 'section-autoparts-fmvss')
 
+
+# ---------- Guides & Tools index pages (2026-12-10 redesign phase 1) ----------
+def hub_item(slug, title, desc, tag):
+    return (f'<a class="hub-item" href="{BASE}/{slug}/"><span class="hub-tag">{html.escape(tag)}</span>'
+            f'<h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></a>\n')
+
+checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist') for slug, t, d in guide_meta)
+field_items = ''
+field_items += hub_item(A1[0], t1_title, D1, 'Guide A1')
+field_items += hub_item(A2[0], t2, D2, 'Field note')
+field_items += hub_item(A3[0], t3, D3, 'Field note')
+field_items += hub_item(A4[0], t4, D8, 'Field note')
+field_items += hub_item(A5[0], t5, D9, 'Guide A5')
+field_items += hub_item(A6[0], t6, D10, 'Guide A6')
+os.makedirs(os.path.join(ROOT, 'guides'), exist_ok=True)
+guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer checklists and field notes from Tavino: Importer of Record rules, tariff exposure, toy, FCC, UFLPA and food-contact compliance, 1688 supplier checks and AQL inspection.', '/guides/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<section class="hero"><h1>Guides &amp; checklists</h1>
+<p class="lede">Find the checklist for the problem in front of you — compliance files, tariff exposure, supplier checks — each one built to be worked through before money moves.</p></section>
+<div class="hub-list">
+<h2>Importer checklists</h2>
+{checklist_items}
+<h2>Guides &amp; field notes</h2>
+{field_items}
+</div>
+{VERIFY_CARD}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
+    f.write(guides_page)
+
+os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
+tools_items = ''
+tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')
+for slug, t, d in guide_meta:
+    if slug == 'tariff-exposure-worksheet':
+        tools_items += hub_item(slug, t, d, 'Worksheet')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
+tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<section class="hero"><h1>Tools</h1>
+<p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p></section>
+<div class="hub-list">
+{tools_items}
+</div>
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'tools/index.html'), 'w') as f:
+    f.write(tools_page)
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/'] + guide_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/'] + guide_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
@@ -939,6 +1188,27 @@ with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
 with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
 open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
+
+
+# ---------- search index (2026-12-10 redesign phase 1; static, no backend) ----------
+import json as _sjson
+def _strip_tags(x):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
+search_entries = []
+for u in urls:
+    fp = os.path.join(ROOT, u.strip('/'), 'index.html') if u != '/' else os.path.join(ROOT, 'index.html')
+    if not os.path.exists(fp):
+        continue
+    doc = open(fp).read()
+    mt = re.search(r'<title>(.*?)</title>', doc, re.S)
+    md_ = re.search(r'<meta name="description" content="(.*?)"', doc, re.S)
+    title = _strip_tags(mt.group(1)).replace(' — Tavino', '') if mt else u
+    desc = _strip_tags(md_.group(1))[:220] if md_ else ''
+    heads = ' '.join(_strip_tags(h) for h in re.findall(r'<h[123][^>]*>(.*?)</h[123]>', doc, re.S))
+    search_entries.append({'title': title, 'url': BASE + u, 'desc': desc, 'keywords': heads[:600]})
+with open(os.path.join(ROOT, 'search-index.json'), 'w') as f:
+    _sjson.dump(search_entries, f, ensure_ascii=False)
+print('search index entries:', len(search_entries))
 
 print('BUILD OK')
 for dirpath, _, files in os.walk(ROOT):

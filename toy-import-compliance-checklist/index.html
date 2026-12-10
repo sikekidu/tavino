@@ -26,15 +26,24 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
 <p class="meta">Tavino importer checklist · 2026-12-10</p>
 <h1>Importing Toys from China: The Compliance Checklist Behind the CPC</h1>
-<p class="lede">A supplier&#x27;s test report is not your Children&#x27;s Product Certificate — since July 8, 2026 the certificate data must be eFiled in ACE at entry, so every item below has to be right before the container ships.</p>
+<p class="lede summary-box">A supplier&#x27;s test report is not your Children&#x27;s Product Certificate — since July 8, 2026 the certificate data must be eFiled in ACE at entry, so every item below has to be right before the container ships.</p>
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#the-rules-that-apply-to-almost-every-toy">The rules that apply to almost every toy</a></li><li><a href="#third-party-testing-whose-lab-testing-what">Third-party testing: whose lab, testing what</a></li><li><a href="#the-children-s-product-certificate-seven-elements-issued-by-">The Children&#x27;s Product Certificate: seven elements, issued by you</a></li><li><a href="#tracking-labels-permanent-marks-on-product-and-packaging">Tracking labels: permanent marks, on product and packaging</a></li><li><a href="#efiling-in-ace-certificate-data-at-entry-since-july-8-2026">eFiling in ACE: certificate data at entry, since July 8, 2026</a></li><li><a href="#sourcing-structure-chenghai-and-the-moq-question">Sourcing structure: Chenghai and the MOQ question</a></li><li><a href="#pre-shipment-checklist">Pre-shipment checklist</a></li><li><a href="#what-to-verify-before-you-pay">What to verify before you pay</a></li></ol></nav>
 <p><em>Last updated December 10, 2026. This guide is general information, not legal advice. Confirm requirements for your specific product with a CPSC-accepted laboratory and your customs broker.</em></p>
-<h2>The rules that apply to almost every toy</h2>
+<h2 id="the-rules-that-apply-to-almost-every-toy">The rules that apply to almost every toy</h2>
 <p>Toys for children 12 and under are children's products under the Consumer Product Safety Improvement Act of 2008 (CPSIA). Four requirements catch most first-time importers:</p>
 <table>
 <thead>
@@ -75,7 +84,7 @@
 <li><strong>Age grading drives other rules.</strong> Small-parts restrictions, sharp-point/edge requirements, and warning labels all turn on the intended age. If the supplier's age grade and your marketing disagree, the stricter reading is the one that will be applied to you. Settle the age grade before testing, because the test plan follows it.</li>
 </ul>
 <p>Product-specific rules can add to this table — for example, certain toy types have their own federal requirements beyond F963. Your laboratory's test plan for the exact product, not a generic "toy test package," is the document to review.</p>
-<h2>Third-party testing: whose lab, testing what</h2>
+<h2 id="third-party-testing-whose-lab-testing-what">Third-party testing: whose lab, testing what</h2>
 <p>Children's products must be tested by a <strong>CPSC-accepted third-party laboratory</strong> for the applicable children's product safety rules, unless a specific testing exclusion applies to a material or component. Before you pay for production:</p>
 <ul>
 <li>[ ] The laboratory is CPSC-accepted for the specific rules being tested (acceptance is rule-by-rule, not blanket). Verify the lab in CPSC's accepted-laboratory listings.</li>
@@ -83,7 +92,7 @@
 <li>[ ] The report cites the current standards: ASTM F963-23, lead substrate and paint limits, and the eight-phthalate rule where applicable, with results per component where the rule is per-component.</li>
 <li>[ ] Any material or supplier change after testing (resin, paint, plasticizer, factory) triggers a re-test decision in writing. Certification rests on the tested product; silent substitution breaks that chain.</li>
 </ul>
-<h2>The Children's Product Certificate: seven elements, issued by you</h2>
+<h2 id="the-children-s-product-certificate-seven-elements-issued-by-">The Children's Product Certificate: seven elements, issued by you</h2>
 <p>For an imported children's product, <strong>the U.S. importer issues the CPC</strong> — not the factory, not the laboratory. The lab report supports it; the certificate is your attestation. CPSC lists seven required elements:</p>
 <ol>
 <li><strong>Identification of the product</strong> covered, in enough detail to match the certificate to each product it covers and no others.</li>
@@ -95,7 +104,7 @@
 <li><strong>Identification of the CPSC-accepted third-party laboratory</strong> relied upon: name, full mailing address, and telephone number.</li>
 </ol>
 <p>Red flags: a "CPC" issued by the Chinese factory in its own name; a certificate with no rule citations or a single generic citation; a certificate dated before the test report it relies on; one certificate stretched across unrelated products. Each is a sign the document was produced as sales collateral, not as certification.</p>
-<h2>Tracking labels: permanent marks, on product and packaging</h2>
+<h2 id="tracking-labels-permanent-marks-on-product-and-packaging">Tracking labels: permanent marks, on product and packaging</h2>
 <p>Children's products must bear <strong>distinguishing, permanent tracking marks</strong> on the product and its packaging, sufficient for a consumer to ascertain:</p>
 <ul>
 <li>the identity of the manufacturer or private labeler;</li>
@@ -104,7 +113,8 @@
 <li>the specific source of the product, such as the manufacturing plant.</li>
 </ul>
 <p>Build the tracking-label artwork into the packaging approval, not as a sticker added at the warehouse. If the product is too small for full marks, the packaging marks and the reasoning need to be deliberate and documented — ask your lab or counsel how CPSC guidance applies to your product rather than assuming an exemption.</p>
-<h2>eFiling in ACE: certificate data at entry, since July 8, 2026</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="efiling-in-ace-certificate-data-at-entry-since-july-8-2026">eFiling in ACE: certificate data at entry, since July 8, 2026</h2>
 <p>CPSC's eFiling rule (final rule published January 8, 2025, at 90 FR 1800, revising 16 CFR Part 1110) changed <em>how</em> certificate data reaches the government. Certification itself has been required since 2008; what is new is proactive electronic filing at entry.</p>
 <table>
 <thead>
@@ -135,7 +145,7 @@
 <li>If you import through an FTZ, calendar January 8, 2027 separately; FTZ inventory methods may need adjustment so certificate data matches the specific goods withdrawn.</li>
 </ul>
 <p>Do not treat warning messages or a quiet first entry as proof of compliance. The obligation is to eFile accurate data at entry; enforcement posture can change without the rule changing.</p>
-<h2>Sourcing structure: Chenghai and the MOQ question</h2>
+<h2 id="sourcing-structure-chenghai-and-the-moq-question">Sourcing structure: Chenghai and the MOQ question</h2>
 <p>Chenghai, in Shantou, Guangdong, is one of China's best-known toy manufacturing clusters, and many export toys are sourced there through factories and trading companies. The structural point for a small importer is not a single "Chenghai MOQ" — minimums are set factory by factory and product by product. What is commonly structured, and worth pinning down in writing, is:</p>
 <ul>
 <li><strong>MOQ per SKU and per color/design</strong>, not just per order. A low headline MOQ can conceal a per-variant minimum that multiplies your commitment.</li>
@@ -145,7 +155,7 @@
 <li><strong>Who holds the test report and CPC data</strong> if you buy through a trading company rather than the factory: you need the laboratory report for your exact product and the manufacture date/place and batch information for the CPC and tracking label, whoever your counterparty is.</li>
 </ul>
 <p>Treat any specific MOQ or price figure as a quote to verify with the named factory for your specification — cluster-level numbers quoted without a product, packaging spec, and date are marketing, not sourcing data.</p>
-<h2>Pre-shipment checklist</h2>
+<h2 id="pre-shipment-checklist">Pre-shipment checklist</h2>
 <ul>
 <li>[ ] Age grade fixed; test plan matches it.</li>
 <li>[ ] CPSC-accepted lab confirmed for each rule; report cites ASTM F963-23 and the lead/phthalate limits above, per component where required.</li>
@@ -155,18 +165,97 @@
 <li>[ ] Broker has the certificate data for ACE eFiling before arrival; FTZ date calendared if applicable.</li>
 <li>[ ] MOQ structure (per SKU/color, packaging, reorder) in writing with the named counterparty.</li>
 </ul>
-<h2>What to verify before you pay</h2>
+<h2 id="what-to-verify-before-you-pay">What to verify before you pay</h2>
 <p>Compliance documents tell you about the product; they do not tell you whether the company taking your deposit is the factory it claims to be, is operating normally, or has a track record with export orders like yours. Before you pay, run a <a href="/verify/">Supplier Check</a> on the Chinese supplier — registration, operating status, and risk signals in one evidence-based report — and match the legal name on that report to the name on your contract, the test report's manufacturer details, and the CPC's place-of-manufacture information. If those names do not line up, resolve it before the wire, not at the port.</p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="subscribe-quiet">
 <p>If this was useful — one free China sourcing brief a week, with the new research:</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

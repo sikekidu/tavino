@@ -26,15 +26,24 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
 <p class="meta">Tavino importer checklist · 2026-12-10</p>
 <h1>From January 5, 2027, a Foreign Importer of Record Needs CTPAT Validation — or a CTPAT-Validated Broker: The IOR Checklist</h1>
-<p class="lede">If someone else&#x27;s name is on your U.S. customs entry, you may not control the bond, the duty bill, or the compliance record — run these three checks before your next shipment clears.</p>
+<p class="lede summary-box">If someone else&#x27;s name is on your U.S. customs entry, you may not control the bond, the duty bill, or the compliance record — run these three checks before your next shipment clears.</p>
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#what-changed-and-when">What changed, and when</a></li><li><a href="#the-three-question-ior-self-check">The three-question IOR self-check</a></li><li><a href="#four-written-questions-to-send-your-forwarder-or-broker">Four written questions to send your forwarder or broker</a></li><li><a href="#how-to-verify-a-broker-s-ctpat-validation">How to verify a broker&#x27;s CTPAT validation</a></li><li><a href="#goods-already-on-the-water-work-backwards-from-the-entry-dat">Goods already on the water: work backwards from the entry date</a></li><li><a href="#ddp-quotes-the-ior-clause-is-where-the-risk-hides">DDP quotes: the IOR clause is where the risk hides</a></li><li><a href="#what-to-verify-before-you-pay">What to verify before you pay</a></li></ol></nav>
 <p><em>Last updated December 10, 2026. This guide is general information, not legal advice. Confirm your entry structure with your licensed customs broker or trade counsel.</em></p>
-<h2>What changed, and when</h2>
+<h2 id="what-changed-and-when">What changed, and when</h2>
 <p>U.S. Customs and Border Protection (CBP) published an interim final rule, "Heightened Requirements for Foreign Importers of Record," at 91 FR 69977 on November 6, 2026, implementing Executive Order 14411, "Strengthening Customs Enforcement." CBP states the rule <strong>takes effect January 5, 2027</strong>, and that public comments are due the same day through regulations.gov under docket USCBP-2026-1387 (CBP, "CBP announces heightened requirements for Foreign Importers of Record," November 2026).</p>
 <p>Two changes matter for a small importer buying from China or elsewhere:</p>
 <ol>
@@ -73,7 +82,7 @@
 </tr>
 </tbody>
 </table>
-<h2>The three-question IOR self-check</h2>
+<h2 id="the-three-question-ior-self-check">The three-question IOR self-check</h2>
 <p>Answer these from documents, not from what a supplier or forwarder told you verbally. Pull a recent CBP Form 7501 (entry summary) or its electronic equivalent.</p>
 <h3>1. Who is the importer of record on the entry?</h3>
 <ul>
@@ -94,7 +103,7 @@
 <li>[ ] Your purchase contract says, in writing, who bears additional duties, penalties, and storage/demurrage if an entry is rejected, reclassified, or reliquidated. Silence in the contract does not move liability away from the IOR of record; it only leaves you arguing about reimbursement afterwards.</li>
 </ul>
 <p>If you cannot answer any of the three from paper in your own files, treat that as the finding — not as a detail to fix later.</p>
-<h2>Four written questions to send your forwarder or broker</h2>
+<h2 id="four-written-questions-to-send-your-forwarder-or-broker">Four written questions to send your forwarder or broker</h2>
 <p>Copy, paste, and require written answers. Verbal assurance is not verification.</p>
 <blockquote>
 <ol>
@@ -113,7 +122,8 @@
 </ol>
 </blockquote>
 <p>A forwarder who will not answer question 1 in writing is telling you something. Price that in.</p>
-<h2>How to verify a broker's CTPAT validation</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="how-to-verify-a-broker-s-ctpat-validation">How to verify a broker's CTPAT validation</h2>
 <p>A CTPAT logo on a website or email signature proves nothing. Verify the filing entity, not the brand:</p>
 <ol>
 <li><strong>Get the filer code.</strong> On a recent Form 7501, the first three characters of the entry number are the broker's filer code. Ask the broker to confirm that the same legal entity and filer code will file your entries after January 5, 2027 — groups often file through a subsidiary whose status differs from the parent's marketing claim.</li>
@@ -122,7 +132,7 @@
 <li><strong>Re-check periodically.</strong> Validation is maintained through revalidation and can be suspended. Re-verify before a peak-season program or a change of broker entity, and keep a dated screenshot or printout with your power of attorney.</li>
 </ol>
 <p>Note the scale of the change: contemporary reporting on the rule put CTPAT-validated brokers at roughly one in five active brokers, so "our usual broker" may not be a compliant path for a foreign IOR. Check early, while switching is still a paperwork exercise rather than a port problem.</p>
-<h2>Goods already on the water: work backwards from the entry date</h2>
+<h2 id="goods-already-on-the-water-work-backwards-from-the-entry-dat">Goods already on the water: work backwards from the entry date</h2>
 <p>The rule bites at <strong>entry</strong>, not at purchase order, production, or sailing. For every open shipment, list:</p>
 <table>
 <thead>
@@ -157,7 +167,7 @@
 <li><strong>Delayed broker compliance (to May 6, 2027)</strong> covers the broker's client-verification paperwork. It is not a general grace period for foreign-IOR entries. If your broker cites the May date, ask which specific duty they have delayed and get the answer in writing.</li>
 </ul>
 <p>Build buffer into January arrivals: a first entry under a new broker or a corrected IOR structure is exactly the entry that gets a document request.</p>
-<h2>DDP quotes: the IOR clause is where the risk hides</h2>
+<h2 id="ddp-quotes-the-ior-clause-is-where-the-risk-hides">DDP quotes: the IOR clause is where the risk hides</h2>
 <p>Delivered Duty Paid (DDP) can be legitimate, but it concentrates every question in this guide into one line of a supplier quote. Under DDP the seller typically arranges import clearance — which often means the seller, its U.S. affiliate, or an unrelated third party is the IOR, on a bond you have never seen, declaring a value you did not set.</p>
 <p>Before accepting a DDP price, check:</p>
 <ul>
@@ -169,18 +179,97 @@
 <li>[ ] <strong>No borrowed identity.</strong> Your company's name, EIN, or importer number is never used on an entry you did not authorize and do not control. If a supplier asks for your importer number "just for the paperwork" while promising to handle everything, stop and take advice.</li>
 </ul>
 <p>If the seller cannot name its IOR and bond, compare the DDP price against importing under your own IOR with your own broker. The difference is often smaller than the risk premium you are unknowingly accepting.</p>
-<h2>What to verify before you pay</h2>
+<h2 id="what-to-verify-before-you-pay">What to verify before you pay</h2>
 <p>Before you wire a deposit on a shipment that will clear under the new rule, verify the supplier behind the quote as well as the entry structure: that the factory or trading company is who it claims to be, that its export record matches the product, and that the party promising DDP delivery can actually perform it. A <a href="/verify/">Supplier Check</a> gives you an evidence-based report on the Chinese supplier — registration, operating status, and risk signals — before your money moves. Pair it with the four written questions above, and you will know both who you are paying and whose name is on the entry.</p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="subscribe-quiet">
 <p>If this was useful — one free China sourcing brief a week, with the new research:</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

@@ -26,15 +26,24 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
 <p class="meta">Tavino importer checklist · 2026-12-10</p>
 <h1>Which Annex Is Your HS Code In? A Tariff-Exposure Worksheet for the Proposed Section 301 Excess-Capacity Duties</h1>
-<p class="lede">Comments close January 5, 2027 and hearings begin January 25, 2027 — this worksheet turns your HS code and a supplier quote into two landed-cost scenarios you can price against today.</p>
+<p class="lede summary-box">Comments close January 5, 2027 and hearings begin January 25, 2027 — this worksheet turns your HS code and a supplier quote into two landed-cost scenarios you can price against today.</p>
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#what-ustr-actually-proposed">What USTR actually proposed</a></li><li><a href="#step-by-step-find-your-tier-by-hs-code">Step by step: find your tier by HS code</a></li><li><a href="#the-two-scenario-landed-cost-worksheet">The two-scenario landed-cost worksheet</a></li><li><a href="#comment-and-hearing-timeline">Comment and hearing timeline</a></li><li><a href="#after-the-final-action-update-block">After the final action: update block</a></li><li><a href="#what-to-verify-before-you-pay">What to verify before you pay</a></li></ol></nav>
 <p><em>Last updated December 10, 2026. The duties described here are proposed, not in effect. No effective date had been set as of this update.</em></p>
-<h2>What USTR actually proposed</h2>
+<h2 id="what-ustr-actually-proposed">What USTR actually proposed</h2>
 <p>On November 25, 2026, the Office of the United States Trade Representative (USTR) announced affirmative determinations in Section 301 investigations into structural excess capacity and production in manufacturing sectors for 14 economies, including China and the European Union, and proposed responsive tariff action for public comment. The investigations were initiated March 11, 2026 (91 FR 12886, March 17, 2026).</p>
 <p>For <strong>China</strong>, the draft Federal Register notice (docket numbers USTR-2026-0741 and USTR-2026-0278) proposes three tiers, sorted by product annex:</p>
 <table>
@@ -70,7 +79,7 @@
 <li><strong>Other duties still stack as they do today.</strong> The proposal addresses its relationship to the forced-labor action. Existing China Section 301 (IP-related) duties, antidumping/countervailing duties, Section 232 duties, and the ordinary column-1 rate are separate lines in your landed cost. Your broker's current duty breakdown is the starting point, not a headline.</li>
 </ul>
 <p>For the other 13 economies, proposed rates and product exemptions differ by economy and are in economy-specific draft notices. If you source from Vietnam, the EU, or elsewhere on the list, run the same worksheet against that economy's notice — do not reuse the China tiers.</p>
-<h2>Step by step: find your tier by HS code</h2>
+<h2 id="step-by-step-find-your-tier-by-hs-code">Step by step: find your tier by HS code</h2>
 <ol>
 <li><strong>Fix the classification first.</strong> Use the 10-digit HTSUS code your broker actually files, from a recent entry summary — not the 6-digit HS code on a supplier invoice, which may differ in the last digits and may simply be wrong. If you have never imported the product, get a classification opinion before you price the order; the annexes are written in HTSUS provisions.</li>
 <li><strong>Open the China draft notice.</strong> The annexes are attached to USTR's China notice (USTR-2026-0278 / USTR-2026-0741), linked from USTR's Section 301 pages and the comments portal at comments.ustr.gov. Download the PDF so you can search it.</li>
@@ -117,7 +126,7 @@
 </tr>
 </tbody>
 </table>
-<h2>The two-scenario landed-cost worksheet</h2>
+<h2 id="the-two-scenario-landed-cost-worksheet">The two-scenario landed-cost worksheet</h2>
 <p>Build both scenarios on the same customs value. Duties are generally assessed on customs (transaction) value, not on freight — confirm the dutiable basis for your entry type with your broker, and keep freight as its own line so the duty math stays clean.</p>
 <p><strong>Scenario 1 — Current law:</strong> duties as they stand today.
 <strong>Scenario 2 — Proposed action at the headline tier:</strong> current duties, with the forced-labor line replaced by the proposed combined ceiling where the "net of" structure applies (or the Annex A rate added as proposed), per your broker's reading. Add a third column for the 40% alternative if the product would be unviable there — that is useful information before you commit, not after.</p>
@@ -219,7 +228,8 @@
 <li>Does your customer pricing allow a tariff surcharge clause, and is it in writing before the order, not after the final rule?</li>
 <li>Would pulling shipment forward, or pushing it back, change which duty regime the entry falls under? That depends on the final action's effective date and any in-transit provision — neither exists yet, so do not pay expedite fees on a guess.</li>
 </ul>
-<h2>Comment and hearing timeline</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="comment-and-hearing-timeline">Comment and hearing timeline</h2>
 <p>USTR's China notice sets the following dates. Note the portal: USTR takes submissions through <strong>comments.ustr.gov</strong>, not regulations.gov, for this action.</p>
 <table>
 <thead>
@@ -249,7 +259,7 @@
 </table>
 <p>USTR specifically invites comment on which products should be retained or removed, the rate to apply, whether the Annex A 10% rate is appropriate, and whether Annex B ("30-for-30") products should be excluded. If your product's annex placement is the problem, a comment that identifies the HTSUS provision, explains domestic unavailability or supply dislocation, and quantifies the impact is the form USTR asks for. Trade associations and brokers file these routinely; a small importer can also file directly — no account is required on the portal. Mark any business-confidential pages as the notice instructs and include a public version.</p>
 <p>Filing a comment is not a substitute for pricing the exposure. Do both: comment by January 5 if you have a case, and quote customers on Scenario 2 until the final action says otherwise.</p>
-<h2>After the final action: update block</h2>
+<h2 id="after-the-final-action-update-block">After the final action: update block</h2>
 <p><em>This section will be updated when USTR publishes its final determination. Until then, treat everything above as proposal-stage.</em></p>
 <ul>
 <li>Final rates and annex changes: <strong>[to be updated]</strong></li>
@@ -258,18 +268,97 @@
 <li>What changed versus the November 2026 proposal, product by product: <strong>[to be updated]</strong></li>
 </ul>
 <p>When the final notice lands, re-run the annex search (Step 3) even if you checked the proposal — final annexes are where products move — and re-issue customer pricing from the updated worksheet, not from memory.</p>
-<h2>What to verify before you pay</h2>
+<h2 id="what-to-verify-before-you-pay">What to verify before you pay</h2>
 <p>A tariff worksheet is only as good as the quote and classification underneath it. Before you pay a deposit priced on Scenario 1, verify the supplier: that the company exists as claimed, actually makes or trades the product at the quoted specification, and has the export history to perform. A <a href="/verify/">Supplier Check</a> reports on the Chinese supplier's registration, operating status, and risk signals, so the landed cost you calculated is attached to a real counterparty. Price the duty risk with the worksheet; price the supplier risk before the wire.</p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="subscribe-quiet">
 <p>If this was useful — one free China sourcing brief a week, with the new research:</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

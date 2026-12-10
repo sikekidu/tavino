@@ -26,7 +26,15 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
@@ -34,19 +42,20 @@
 <h1>Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check</h1>
 <p class="lede">The shop said nine years. The company behind it was two. What a five-step desk check found on a real Dongguan watch-parts supplier — before any money moved.</p>
 <img class="cover" src="https://tavinosourcing.com/assets/img/a1/img-1.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — cover image">
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#can-you-trust-a-1688-storefront-at-face-value">Can you trust a 1688 storefront at face value?</a></li><li><a href="#what-does-the-business-registry-actually-say">What does the business registry actually say?</a></li><li><a href="#which-platform-signals-are-worth-reading">Which platform signals are worth reading?</a></li><li><a href="#is-the-price-inside-the-market-band">Is the price inside the market band?</a></li><li><a href="#what-could-i-not-verify">What could I not verify?</a></li><li><a href="#what-should-you-do-with-a-partially-verified-supplier">What should you do with a &quot;partially verified&quot; supplier?</a></li><li><a href="#the-five-checks-in-order">The five checks, in order</a></li></ol></nav>
 
 <p>Last week I checked a watch-parts supplier in Dongguan for a buyer who was about to order GA-2100 mod kits — the metal case-and-strap sets that turn a Casio G-Shock into something that looks ten times its price. The parts themselves were fine. The listings looked professional, the prices sat right in the middle of the market, and the shop carried platform badges most buyers never question.</p>
 <p>Within an hour, the check had surfaced two findings that changed the order: the company legally behind the shop had been registered barely two years earlier — not the nine years the storefront implied — and the factory, production lines and patents shown in the shop's photos belonged to a sister company, not to the seller of record.</p>
 <p>Neither fact makes the supplier a scammer. Both facts change what a careful buyer does next: smaller first order, sample first, payment terms that assume less history than advertised. That is the whole point of verification. This article walks through the five checks I run on any 1688 supplier before money moves, using that real case — names removed, numbers intact — to show what each check can and cannot prove.</p>
 <p></p>
 
-<h2>Can you trust a 1688 storefront at face value?</h2>
+<h2 id="can-you-trust-a-1688-storefront-at-face-value">Can you trust a 1688 storefront at face value?</h2>
 
 <p>Short answer: no — and not because most sellers are dishonest. A 1688 storefront is a marketing surface. The "years in business" counter measures how long the shop account has existed, not the legal entity you would actually contract with. Badges are issued by the platform, but they certify the entity that passed verification — which may be a sister company, a predecessor, or a trading arm. Photos of factories and production lines are uploaded by the seller.</p>
 <p>In the Dongguan case, the storefront said nine years. The business registry said the contracting company was incorporated on 8 November 2023. The factory shown in the photos — 2,200 m² in Dalang town, with audited production lines — belonged to an affiliated technology company under the same brand and address. Every individual claim was arguably true. The composite impression was not.</p>
 <p>So the working rule is simple: treat the storefront as a set of claims, and verify each claim against a source the seller does not control.</p>
 
-<h2>What does the business registry actually say?</h2>
+<h2 id="what-does-the-business-registry-actually-say">What does the business registry actually say?</h2>
 
 <p>This is the highest-value check and the one most overseas buyers skip, because Chinese registry data sits behind Chinese-language interfaces. What you are looking for is boring and decisive: the company's full legal name, its incorporation date, its registered business scope, and whether it is still active.</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-2.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: What does the business registry actually say?" loading="lazy"></p>
@@ -54,7 +63,7 @@
 <p>Two more registry details are worth the extra minutes. First, business scope: if the registered scope does not include manufacturing, you are probably dealing with a trader regardless of what the storefront says — again, not fatal, but it changes who actually controls quality. Second, address consistency: the registry address, the platform address and the address on any proforma invoice should tell the same story. In the Dongguan case they did — one of several points in the supplier's favour.</p>
 <p>What the registry cannot tell you: whether the company ships good product, or ships at all. It establishes who you are contracting with. Performance is a separate check.</p>
 
-<h2>Which platform signals are worth reading?</h2>
+<h2 id="which-platform-signals-are-worth-reading">Which platform signals are worth reading?</h2>
 
 <p>1688 publishes more performance data than most buyers realise — it is just scattered across the shop page in Chinese. The signals I weight most, with this supplier's actual numbers:</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-3.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: Which platform signals are worth reading?" loading="lazy"></p>
@@ -65,7 +74,8 @@
 <p>Read together, the platform data said: real operation, real product, average service. That is a workable profile — as long as the price is right, which is its own check.</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-4.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: Which platform signals are worth reading?" loading="lazy"></p>
 
-<h2>Is the price inside the market band?</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="is-the-price-inside-the-market-band">Is the price inside the market band?</h2>
 
 <p>A supplier can be real and still be the wrong place to buy. So for every check I pull a category snapshot: the same product, priced across multiple shops, on the same day.</p>
 <p>For GA-2100 full mod kits, my snapshot covered 6 shops and 32 listings. Complete kits ranged from ¥69 to ¥380, with a median of ¥150. Two-thirds of listings accepted single-piece orders — useful leverage, because it means samples are cheap and nobody has to commit to 500 units blind. One Shenzhen shop alone carried 16 of the 32 listings, which tells you where this category actually concentrates.</p>
@@ -74,7 +84,7 @@
 <p>The snapshot also caught a movement that matters more than any single price: five days earlier, the same steel kit had been ¥210. A ¥30 drop on a ¥180 item is 14%. On a 500-kit order, ordering on the wrong week costs ¥15,000. Prices on 1688 move like this constantly, and a quote is a photograph, not a promise — which is why any serious order re-checks the price on the day the deposit is paid, not the day the supplier was found.</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-6.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: Is the price inside the market band?" loading="lazy"></p>
 
-<h2>What could I not verify?</h2>
+<h2 id="what-could-i-not-verify">What could I not verify?</h2>
 
 <p>An honest report has a section like this one, and it is the section that separates verification from marketing.</p>
 <p>Three things stayed unverified on the Dongguan supplier. First, direct contact details: the phone and messaging contact published on the shop could not be confirmed against a second independent source, so the report flags them as shop-published only. Second, the factory relationship: the production lines and patents belong to a sister company. Same brand, same town, same address cluster — plausible and common in Chinese manufacturing groups — but the legal link between the two companies could not be documented from public sources. Third, export experience: nothing in the public record showed whether this entity had ever shipped overseas, which matters for packing standards and paperwork.</p>
@@ -82,7 +92,7 @@
 <p>There was also one small oddity worth a line: the shop's main category is registered as digital/computer products, for a watch-parts seller. Probably an account-setup artefact. Harmless — but a report should note the oddities it cannot explain, rather than quietly dropping them.</p>
 <p>If a verification report you receive — from anyone — contains no "could not verify" section, you are reading an advertisement.</p>
 
-<h2>What should you do with a "partially verified" supplier?</h2>
+<h2 id="what-should-you-do-with-a-partially-verified-supplier">What should you do with a "partially verified" supplier?</h2>
 
 <p>The verdict on the Dongguan supplier was <strong>Partially Verified</strong> — and that is the most common outcome of a real check, so it is worth knowing how to act on it.</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-8.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: What should you do with a &quot;partially verified&quot; supplier?" loading="lazy"></p>
@@ -94,7 +104,7 @@
 <p>None of this requires being in China, speaking Chinese, or flying to a factory. It requires an hour of desk work against sources the seller does not control — done before the deposit, not after the dispute.</p>
 <p><img src="https://tavinosourcing.com/assets/img/a1/img-9.jpg" alt="Verify a 1688 Supplier Before You Pay: A Five-Step Desk Check — chart: What should you do with a &quot;partially verified&quot; supplier?" loading="lazy"></p>
 
-<h2>The five checks, in order</h2>
+<h2 id="the-five-checks-in-order">The five checks, in order</h2>
 
 <p>To compress this article into a checklist:</p>
 <p>1. <strong>Registry first.</strong> Legal name, incorporation date, business scope, status. This tells you who you are actually contracting with.</p>
@@ -106,6 +116,11 @@
 <p><em>I run this exact check as a fixed-price service — registry, platform signals, price band and a written could-not-verify section, delivered as a short report: </em><a href="https://www.upwork.com/services/product/admin-customer-support-a-verified-china-supplier-check-factory-or-trader-red-flags-prices-2123986764283394426">Supplier Check on Upwork</a><em>. If you would rather do it yourself, the checklist above is the whole method — the only ingredient it really needs is the hour.</em></p>
 
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="more"><h2>More Tavino research</h2><ul><li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">The #1 "Chinese Supplier" of US Lighting Is a Thai Auto-Parts Factory</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-auto-parts/">The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">The 2.6-Kilogram Furniture Company</a></li>
@@ -121,9 +136,83 @@
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

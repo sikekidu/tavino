@@ -26,7 +26,15 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
@@ -34,46 +42,48 @@
 <h1>A ¥0.88 Air Freshener Costs ¥3.08 Once the Add-Ons Land</h1>
 <p class="lede">The cheapest listing says ¥0.10. The dearest says ¥6.36 — for the same kind of card. And the number that decides the deal is printed in neither listing.</p>
 <img class="cover" src="https://tavinosourcing.com/assets/img/a4/cover.png" alt="A ¥0.88 Air Freshener Costs ¥3.08 Once the Add-Ons Land — cover image">
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#what-did-we-actually-price">What did we actually price?</a></li><li><a href="#why-does-the-same-card-cost-0-10-in-one-listing-and-6-36-in-">Why does the same card cost ¥0.10 in one listing and ¥6.36 in another?</a></li><li><a href="#what-do-you-pay-at-1-000-10-000-and-100-000-pieces">What do you pay at 1,000, 10,000 and 100,000 pieces?</a></li><li><a href="#what-is-the-sample-fee-and-why-won-t-anyone-print-it">What is the sample fee — and why won&#x27;t anyone print it?</a></li><li><a href="#where-does-the-money-hide-after-the-unit-price">Where does the money hide after the unit price?</a></li><li><a href="#can-you-tell-a-good-factory-from-the-listing-alone">Can you tell a good factory from the listing alone?</a></li><li><a href="#what-can-t-this-table-tell-you">What can&#x27;t this table tell you?</a></li><li><a href="#so-what-do-you-do-with-this">So what do you do with this?</a></li></ol></nav>
 <p>A car air freshener is one of the smallest products an importer can buy from China, and one of the most misleading to price. On 27 November 2026 we read ten factories selling the same thing — a scented paper card that hangs from a rear-view mirror — and recorded every price they publish, in the same nineteen fields, from their public 1688 listings. No quotes were requested, no numbers were invented, and where a listing hides a figure, this article says so instead of filling the gap.</p>
 <p>The spread is the story. At 1,000 pieces, the cheapest card costs ¥0.10 and the dearest ¥0.88 — an 8.8x gap for a product that is, in most cases, a piece of scented paper with a printed design. But the headline prices are the least reliable numbers in the whole exercise. The real cost of an order is decided by three things the listings treat very differently: which of the three prices on the page you are actually looking at, the sample fee nobody prints, and the add-ons that turn a ¥0.88 card into a ¥3.08 card. This article works through all three, with the numbers.</p>
-<h2>What did we actually price?</h2>
+<h2 id="what-did-we-actually-price">What did we actually price?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-1000.png" alt="Price per custom car air freshener card at 1,000 pieces across ten 1688 factories - from 0.10 to 0.88 yuan" loading="lazy"></p>
 <p>Ten shops, all selling car fragrance cards on 1688, China's largest wholesale marketplace. Every shop was read twice: once as a guest, and once logged in, because the full price ladder is only visible to a signed-in buyer. The fields are locked — tier prices, minimum order, sample fee, size, material, fragrance, packaging, customisation, lead time, ship-from city, defect policy, years on the platform — so the shops are compared on the same terms.</p>
 <p>The ten: Qilixiang of Nanchang, Senyu of Dongguan, Zhanpeng of Shanghai, Hongxing of Cangnan, Xiangchi of Guangzhou, Yijia of Guangzhou, Yicheng of Shenzhen, Mingxuan of Guangzhou, Honghan of Shenzhen, and Hangfei of Yiwu. Between them they cover the whole market: one-year-old shops and nine-year-old ones, paper cards and wooden ones, plain stock designs and full custom jobs. All prices below are the listing prices as shown on 27 November 2026, in yuan; dollar equivalents use ¥7.1 to the dollar, the rate of that week.</p>
 <p>At 1,000 pieces the ranking is: Xiangchi ¥0.10, Hangfei ¥0.29, Qilixiang ¥0.33, Mingxuan ¥0.33, Senyu ¥0.40, Yijia ¥0.40, Zhanpeng ¥0.55, Hongxing ¥0.65, Honghan ¥0.87, Yicheng ¥0.88. Read it as a range, not a league table: the cheapest and the dearest are not selling the same thing, and the next sections explain why. But one fact is already visible. Six of the ten charge ¥0.40 or less at 1,000 pieces. The product, at factory level, is a few cents of paper, scent and print. Everything above that is a choice — material, customisation, or the channel the listing is written for.</p>
-<h2>Why does the same card cost ¥0.10 in one listing and ¥6.36 in another?</h2>
+<h2 id="why-does-the-same-card-cost-0-10-in-one-listing-and-6-36-in-">Why does the same card cost ¥0.10 in one listing and ¥6.36 in another?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-languages.png" alt="The three prices on one 1688 listing: bulk tier price, single-piece dropship price and newcomer coupon price" loading="lazy"></p>
 <p>Because a 1688 listing shows three different prices at once, and only one of them is the bulk price. The first is the bulk tier price — the price per card when you buy hundreds or thousands. The second is the dropship single-piece price, shown to buyers who want one card shipped alone. The third is a coupon or newcomer price, good for two pieces and then gone.</p>
 <p>Honghan makes the point cleanest. Its single scent cards are ¥0.87. Its ten-piece value pack is ¥6.36. A first-time buyer sees ¥5.36. The ¥0.38 that appears in the listing is not a card at all — it is a ribbon accessory. Read quickly, the same shop looks like it sells cards at ¥0.38, ¥0.87 and ¥6.36. It does, in a sense, but the three numbers are three different products.</p>
 <p>The dropship price is the one that traps new importers. Yicheng sells its bulk card at ¥0.88 and its single piece, shipped alone, at ¥3.88. Mingxuan is ¥0.33 in bulk and ¥3.33 for one piece. Hangfei is ¥0.30 in bulk and ¥2.80 for one. Honghan's ten-pack is 7.3 times its single-card price. The multiple between the single-piece price and the bulk price runs from 4.4x to 10.1x across the four shops that publish both. That is not a margin. It is a different channel: the single-piece price exists to catch retail buyers and small test orders, and it is priced to make a single card worth shipping.</p>
 <p>The coupon price is the other trap. Hangfei's listing leads with ¥0.15 — but that is a limited-time coupon price, limited to two pieces, on a card whose real bulk price is ¥0.30. Zhanpeng's ¥0.88 newcomer price at 50 pieces is real, but it is a one-time discount on a ¥0.90 tier, not a price level. The rule is simple: if a price looks too good to be the bulk price, read the quantity it applies to before you believe it.</p>
-<h2>What do you pay at 1,000, 10,000 and 100,000 pieces?</h2>
+<h2 id="what-do-you-pay-at-1-000-10-000-and-100-000-pieces">What do you pay at 1,000, 10,000 and 100,000 pieces?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-ladder.png" alt="Bulk price ladder by order quantity for custom air freshener cards at ten 1688 factories" loading="lazy"></p>
 <p>Only four of the ten shops publish a real volume ladder — a price that falls as the quantity rises. The other six are flat, or priced by variant rather than by volume. And even the four ladders are flatter than a buyer would expect.</p>
 <p>Hongxing is the steepest: ¥0.65 at 200 pieces, ¥0.50 at 10,000, ¥0.28 at 100,000. That is a genuine 57% fall from the first tier to the last. Zhanpeng falls 39%: ¥0.90 at 50 pieces, ¥0.75 at 100, ¥0.55 at 800 — and then stops, flat all the way up. Hangfei barely moves: ¥0.30 at 2 pieces, ¥0.29 at 1,000, ¥0.28 at 5,000. Qilixiang, the most transparent ladder in the set, goes ¥0.35 at 5 pieces to ¥0.33 at 1,000, and does not publish anything above 10,000.</p>
 <p>Two conclusions follow. First, the volume discount is mostly captured by 10,000 pieces. Hongxing's drop from 10,000 to 100,000 is the only big step left in the whole set, and it is a tenfold quantity increase for a 44% price cut. Second, at 10,000 pieces the spread between shops is still 3.2x — ¥0.28 at Hongxing and Hangfei against ¥0.88 at Yicheng — which means the factory you pick matters far more than the quantity you order. A buyer who negotiates quantity before choosing a factory is negotiating the wrong variable.</p>
 <p>The flat shops are not necessarily expensive. Senyu charges ¥0.40 at any quantity, and its custom variants start at 1,000 pieces. Xiangchi charges ¥0.10 at any quantity, but only for fully custom orders with a 500-piece minimum and a 15-day lead time. Flat pricing usually means the shop has priced the card at its floor and makes its money elsewhere — which is the next section's subject.</p>
-<h2>What is the sample fee — and why won't anyone print it?</h2>
+<h2 id="what-is-the-sample-fee-and-why-won-t-anyone-print-it">What is the sample fee — and why won't anyone print it?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-sample.png" alt="Sample fees for custom air freshener cards - the price no listing prints, and which factories refund it on a bulk order" loading="lazy"></p>
 <p>Here is the most useful finding in the whole exercise: not one of the ten shops publishes a sample fee. Zero out of ten. Every other number — the tier prices, the minimum orders, the lead times, the defect policies — is on the page. The sample fee is not.</p>
 <p>Half of them say something instead. Five of the ten — Senyu, Zhanpeng, Yicheng, Honghan and Hangfei — state on the listing that the sample fee is refunded when you place an order: "下单返拿样费". The other five say nothing at all. So the market splits into two clear groups: factories that treat the sample as a deposit against an order, and factories that treat it as a subject for private conversation.</p>
 <p>That is why the sample fee is the number that decides the deal. A buyer who asks about unit prices first and the sample fee second has the negotiation backwards. The sample is where a factory's real attitude to a new buyer shows: a refund-on-order policy is a factory saying it expects the order to happen. Silence is a factory keeping its options open. And the fee itself, when it is finally quoted, is often large relative to the order — a single custom sample run, with its own die-cutting and print setup, is priced as a job of its own, not as a few cards at the bulk rate.</p>
 <p>Ask about the sample before you ask about the unit price. Ask whether it is refunded on order, what it covers, and how many pieces it buys. The answer tells you more about the factory than the tier table does.</p>
-<h2>Where does the money hide after the unit price?</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="where-does-the-money-hide-after-the-unit-price">Where does the money hide after the unit price?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-addons.png" alt="Add-on costs that turn a 0.88-yuan card into a 3.08-yuan card: custom shapes, packaging and extra scents" loading="lazy"></p>
 <p>It hides in the add-ons, the lead time, and the scent claim. Start with the add-ons, because Yicheng publishes the fullest menu in the set. Its base card is ¥0.88. A custom envelope or box adds ¥1.00. A printed back card adds ¥0.30. A custom header adds ¥0.20. Foil stamping adds ¥0.30. Embossing adds ¥0.40. All of them start at 1,000 pieces. A buyer who ticks every box pays ¥3.08 per card — three and a half times the headline price — and every line item is individually reasonable. This is the normal way a ¥0.88 card becomes a ¥3 card: not by negotiation failing, but by the specification growing.</p>
 <p>Lead time is the second hidden cost. Three shops promise shipment within 48 hours. Senyu needs seven days after payment. Hongxing needs ten. Xiangchi needs fifteen. The split is not random: the 48-hour shops are selling stock designs with light customisation, and the 7–15 day shops are making the card from scratch. A buyer who needs custom work in three days is not going to get it from the cheapest listing, however good the price looks.</p>
 <p>The scent claim is the third. Yicheng claims its cards last 61–90 days. Honghan's listing copy claims 60 days, while its own parameter sheet says 1–15 days. Mingxuan's buyers report in reviews that the scent fades in two or three days. None of these claims is verified, and none can be verified from the listing — but the contradiction inside Honghan's own page is a useful warning. When a listing's copy and its parameter sheet disagree, believe the parameter sheet, and treat the copy as marketing. Scent duration is the one specification in this market that is routinely exaggerated, and it is the one that matters most to the end customer.</p>
-<h2>Can you tell a good factory from the listing alone?</h2>
+<h2 id="can-you-tell-a-good-factory-from-the-listing-alone">Can you tell a good factory from the listing alone?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-repeat.png" alt="Repeat-order pricing across the ten air freshener factories" loading="lazy"></p>
 <p>Partly, yes — and the best signal on the page is not the price. It is the repeat-buyer rate, the share of buyers who come back. Qilixiang's is 87.2%. Senyu's is 86.8%. Mingxuan's is 74.8%. Zhanpeng's is 72.5%. Hangfei's is 71.1%. Yicheng's is 71.0%. Hongxing's is 68.8%. Honghan's is 59.1%. Yijia's is 52.3%. Xiangchi's is 32.1% — the lowest in the set, by a wide margin.</p>
 <p>Xiangchi is the instructive case. It has the cheapest headline price in the market, ¥0.10, and the weakest repeat rate, 32.1%. It is one year old, fully custom, no stock, fifteen days to ship. None of that makes it a bad factory. It makes it a factory whose offer is aimed at a buyer who knows exactly what it wants and can wait. A first-time buyer who picks it for the price alone is buying the hardest version of this product.</p>
 <p>The second signal is age. Hongxing and Yijia have been on the platform nine years. Yicheng and Honghan five. Mingxuan and Hangfei four. Qilixiang three. Zhanpeng two. Senyu and Xiangchi one. Age does not guarantee quality, but in this market the two oldest shops are also the ones with the deepest ladders and the largest stocks — Hongxing lists over six million cards in stock, Yijia nearly nine million. The third signal is the review count: Qilixiang has more than 9,600 reviews, Mingxuan more than 1,500, Honghan more than 1,200, Hangfei more than 500. Yijia has four. Four reviews in nine years is a shop that does its business elsewhere, and its listing is not where its reputation lives.</p>
 <p>No single signal is decisive. The method is to stack them: repeat rate, age, review depth, and whether the price ladder is real. The shops that score on three or more are Qilixiang, Senyu, Zhanpeng and Hongxing. The shops that score on one or none are Xiangchi and Yijia. That is a screening result, not a verdict — but it is a much better starting point than sorting by price.</p>
-<h2>What can't this table tell you?</h2>
+<h2 id="what-can-t-this-table-tell-you">What can't this table tell you?</h2>
 <p>Five gaps stay open, and they are the reason this table is a screening tool, not a quote. The sample fees are unpublished, so the true cost of a first order is unknown until you ask. Qilixiang's tiers above 10,000 pieces are not published, and Yijia's tiers are not published at all — both are quote-only. Hangfei's material is not stated on the listing. Scent duration is claimed, not measured, and the claims contradict each other. And the prices are a single day's snapshot — 27 November 2026 — in a market where coupon prices and newcomer discounts move weekly.</p>
 <p>One more gap is worth naming because it is easy to misread. This table prices the card. It does not price the order. Freight, the sample fee, the add-ons, and the payment terms all sit outside it, and on a first order of 1,000 cards they can easily exceed the cost of the cards themselves. A buyer who budgets ¥400 for the cards and forgets the rest has not budgeted for the order.</p>
-<h2>So what do you do with this?</h2>
+<h2 id="so-what-do-you-do-with-this">So what do you do with this?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a4/chart-retail.png" alt="What the same air freshener cards sell for at retail outside China" loading="lazy"></p>
 <p>Use the table to screen, then verify five things before paying anything. First, which price you are looking at: bulk, single-piece, or coupon. Second, the sample fee, and whether it is refunded on order — ask this before the unit price. Third, the add-ons: price the card as you will actually receive it, envelope and foil included, not as the headline. Fourth, the lead time against your real deadline: 48 hours means a stock design, fifteen days means a custom job. Fifth, the factory's repeat rate and age, not just its price.</p>
 <p>And keep the retail end in mind. The same kind of card sells on TikTok Shop for $3.99 to $8.00 — captured 26 November 2026 — against a factory price of roughly ¥0.40, about six cents. That is the whole business in one ratio: the factory price is a few percent of the retail price, and everything between the two is freight, compliance, branding and margin. It is also a warning: at these prices, the cost of choosing the wrong factory — a sample fee lost, a shipment delayed, a scent that fades in three days — is larger than the cost of choosing the dearest one.</p>
@@ -82,6 +92,11 @@
 <p><a href="https://www.upwork.com/services/product/admin-customer-support-a-verified-china-supplier-check-factory-or-trader-red-flags-prices-2123986764283394426">Supplier Check on Upwork</a></p>
 <p><img src="https://tavinosourcing.com/assets/img/a4/checklist.png" alt="Pre-order checklist for buying custom car air fresheners on 1688" loading="lazy"></p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="more"><h2>More Tavino research</h2><ul><li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">The #1 "Chinese Supplier" of US Lighting Is a Thai Auto-Parts Factory</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-auto-parts/">The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">The 2.6-Kilogram Furniture Company</a></li>
@@ -97,9 +112,83 @@
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

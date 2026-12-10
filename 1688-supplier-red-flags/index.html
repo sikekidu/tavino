@@ -26,7 +26,15 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article>
@@ -34,43 +42,45 @@
 <h1>The Nine-Year Factory Was Two Years Old</h1>
 <p class="lede">The shop that looked the most established — nine years on the platform, a factory tour in its photos — was the one whose paperwork did not match. We checked ten car air-freshener factories on 1688 on 27 November 2026, in the same nineteen fields, and we ran one supplier all the way through a full verification. The bad news is not in the prices. It is in five things the listings quietly leave out.</p>
 <img class="cover" src="https://tavinosourcing.com/assets/img/a5/cover.png" alt="The Nine-Year Factory Was Two Years Old — cover image">
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#what-did-we-actually-check">What did we actually check?</a></li><li><a href="#is-nine-years-in-business-real">Is &quot;nine years in business&quot; real?</a></li><li><a href="#is-that-factory-actually-theirs">Is that factory actually theirs?</a></li><li><a href="#why-won-t-anyone-print-a-sample-fee">Why won&#x27;t anyone print a sample fee?</a></li><li><a href="#what-does-an-incomplete-price-ladder-tell-you">What does an incomplete price ladder tell you?</a></li><li><a href="#when-the-listing-looks-perfect-what-still-separates-the-shop">When the listing looks perfect, what still separates the shops?</a></li><li><a href="#what-do-you-do-when-you-find-a-flag">What do you do when you find a flag?</a></li></ol></nav>
 <p>A 1688 listing is a marketing surface, and it is a very good one. The prices are real, the photos are real, the badges are real — and none of them answer the question that decides whether your money is safe: is the company behind this shop the company it claims to be? Most importers answer that question by reading the listing harder. That does not work, because the listing is written by the seller. The flags that matter are the ones the seller did not think to hide — the age that does not match the registry, the factory that belongs to someone else, the fee that is never printed, the price ladder that stops halfway. This article shows all five, with the numbers from ten real shops and one real check.</p>
-<h2>What did we actually check?</h2>
+<h2 id="what-did-we-actually-check">What did we actually check?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-shopyears.png" alt="Years on the 1688 platform for the ten air freshener shops - from one year to nine" loading="lazy"></p>
 <p>Ten shops, all selling the same thing — scented paper cards that hang from a rear-view mirror — read on 27 November 2026 in nineteen locked fields: tier prices, minimum order, sample fee, size, material, fragrance, packaging, customisation, lead time, ship-from city, defect policy, years on the platform, and more. Every shop was read twice, once as a guest and once logged in, because the full price ladder is only visible to a signed-in buyer. Nothing was requested from any seller and no number was invented; where a listing hides a figure, this article says so.</p>
 <p>Then, separately, one supplier was run through a full verification — the kind a buyer pays for before wiring money: the company behind the shop checked against China's official company registry, the factory address checked against the shop's photos and patents, the published contact details checked against a second independent source, and the export record checked in public sources. The supplier is a watch factory in Dongguan; it is not named here, and its name does not matter, because the pattern it shows is the normal shape of a bad supplier — not a cartoon scam, just paperwork that does not match the story.</p>
 <p>The ten shops in the sample are Qilixiang of Nanchang, Senyu of Dongguan, Zhanpeng of Shanghai, Hongxing of Cangnan, Xiangchi of Guangzhou, Yijia of Guangzhou, Yicheng of Shenzhen, Mingxuan of Guangzhou, Honghan of Shenzhen, and Hangfei of Yiwu. Their time on the platform runs from one year to nine: Hongxing and Yijia nine years, Yicheng and Honghan five, Mingxuan and Hangfei four, Qilixiang three, Zhanpeng two, Senyu and Xiangchi one. Age is the first number every buyer reads, and it is the subject of the first flag.</p>
-<h2>Is "nine years in business" real?</h2>
+<h2 id="is-nine-years-in-business-real">Is "nine years in business" real?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-sample.png" alt="Sample fees across the ten 1688 shops: none of the ten publishes one, and five refund it on order" loading="lazy"></p>
 <p>The "years in business" counter on a 1688 shop measures how long the shop account has existed. It does not measure the legal entity you would actually contract with. Those are two different things, and the listing never tells you when they diverge.</p>
 <p>The Dongguan check is the cleanest example we have. The shop presents itself as a nine-year factory. The company legally behind it had been registered barely two years earlier. The factory, the production lines and the patents shown in the shop's photos belonged to a sister company — same brand, same town, same address cluster, but a different legal entity, and the legal link between the two companies could not be documented from public sources. The shop is not a shell. It is a real trading arm of a real manufacturing group. But the entity you would pay is two years old, has no documented claim to the factory in the photos, and has no public record of ever shipping overseas.</p>
 <p>That is the shape to look for: not a fake shop, but a real shop whose story is one company removed from the truth. The check that catches it is simple and costs nothing — look up the company behind the shop in the official registry and compare the registration date with the shop's age, then ask, in writing, which entity issues the invoice and which entity manufactures. The answer, and whether it matches the registry, tells you more about the supplier than any badge. A supplier that answers directly has nothing to hide; a supplier that changes the subject has told you what you need to know.</p>
 <p>In our ten-shop sample, the two nine-year shops illustrate the spread. Hongxing, nine years on the platform, publishes the steepest volume ladder in the set and holds over six million cards in stock. Yijia, also nine years, publishes almost nothing — no price tiers, no minimum order, four reviews in nine years. Same age, opposite shops. Age alone is not a signal. Age that matches the registry is.</p>
-<h2>Is that factory actually theirs?</h2>
+<h2 id="is-that-factory-actually-theirs">Is that factory actually theirs?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-blanks.png" alt="What the ten 1688 listings leave blank - sample fee, price tiers and minimum order, shop by shop" loading="lazy"></p>
 <p>Every 1688 factory listing shows a factory. Production lines, workers in uniform, stacks of raw material, a wall of patents. The photos are usually genuine. The question is whose factory they show.</p>
 <p>In the Dongguan check, the production lines and the patents belonged to the sister company, not the seller of record. This is common in Chinese manufacturing groups: one company holds the plant, another holds the sales channel, and the listing shows the plant as if it were the seller's. It is not necessarily dishonest — the group may well be able to make your order — but it changes the risk. The entity you pay cannot be sued for the factory's output, and if the group restructures, the factory you inspected is not the factory you contracted with.</p>
 <p>Three things stayed unverified on that supplier, and the pattern is worth memorising because it recurs. First, the factory relationship: real factory, undocumented legal link. Second, the contact details: the phone and messaging contact published on the shop could not be confirmed against a second independent source, so the report flags them as shop-published only — if the shop disappears, so does your only way to reach them. Third, export experience: nothing in the public record showed whether this entity had ever shipped overseas, which matters for packing standards, paperwork, and whether your first order will be the first order they have ever exported.</p>
 <p>The test is cheap. Ask for the business licence and read the registered address and the business scope against the listing. Ask which entity's name appears on the export paperwork. And ask for a video call from the factory floor — not a recorded tour, a live one, with the company name on the wall. A factory that is theirs will show it. A factory that is borrowed will find a reason not to.</p>
-<h2>Why won't anyone print a sample fee?</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="why-won-t-anyone-print-a-sample-fee">Why won't anyone print a sample fee?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-moq.png" alt="Minimum order quantities across the ten shops - from one piece to five hundred" loading="lazy"></p>
 <p>Here is the most useful finding in the whole exercise, and it comes from the ten-shop sample, not from the single check: not one of the ten shops publishes a sample fee. Zero out of ten. Every other number — the tier prices, the minimum orders, the lead times, the defect policies — is on the page. The sample fee is not.</p>
 <p>Half of them say something instead. Five of the ten — Senyu, Zhanpeng, Yicheng, Honghan and Hangfei — state on the listing that the sample fee is refunded when you place an order. The other five say nothing at all. So the market splits into two clear groups: factories that treat the sample as a deposit against an order, and factories that treat it as a subject for private conversation.</p>
 <p>That split is the flag. A sample is where a factory's real attitude to a new buyer shows. A refund-on-order policy is a factory saying it expects the order to happen. Silence is a factory keeping its options open — and the fee itself, when it is finally quoted, is often large relative to the order. A single custom sample run, with its own die-cutting and print setup, is priced as a job of its own, not as a few cards at the bulk rate. On a first order of 1,000 cards at roughly ¥0.40 each, the sample fee can easily exceed the cost of the cards.</p>
 <p>Ask about the sample before you ask about the unit price. Ask whether it is refunded on order, what it covers, and how many pieces it buys. The answer tells you more about the factory than the tier table does — and a factory that will not answer it in writing is a factory to sample from with your eyes open, or not at all.</p>
-<h2>What does an incomplete price ladder tell you?</h2>
+<h2 id="what-does-an-incomplete-price-ladder-tell-you">What does an incomplete price ladder tell you?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-leadtime.png" alt="Promised lead times across the ten shops - from 48 hours to fifteen days" loading="lazy"></p>
 <p>Eight of the ten shops publish a complete price ladder — a price that falls, or at least stays put, as the quantity rises. Two do not, and the two gaps are the flag.</p>
 <p>Qilixiang publishes the most transparent ladder in the set — ¥0.35 at five pieces, ¥0.33 at 1,000 — and then stops. Nothing above 10,000 pieces is published at all. Yijia publishes no tiers and no minimum order; its listing is quote-only, and with four reviews in nine years it is a shop that does its business elsewhere. The listing is not where its reputation lives.</p>
 <p>The minimum orders tell the same story from the other side. Nine of the ten publish one: one piece at Senyu and Honghan, two at Mingxuan and Hangfei, three at Hongxing, five at Qilixiang, ten at Yicheng, fifty at Zhanpeng, five hundred at Xiangchi. One shop, Yijia, publishes none. A missing minimum order is not a detail. It is a shop that has not decided what kind of buyer it wants, or has decided that the answer depends on who is asking.</p>
 <p>An incomplete ladder is a useful flag precisely because it is boring. It does not mean the factory is bad — Qilixiang is, on every other measure, one of the strongest shops in the set, with the highest repeat-buyer rate at 87.2% and more than 9,600 reviews. It means the price you see is not the whole price, and the rest of it is negotiated in private. For a first order, that is fine, as long as you know it. The buyer who treats a partial ladder as a complete one is the buyer who gets surprised by the quote.</p>
-<h2>When the listing looks perfect, what still separates the shops?</h2>
+<h2 id="when-the-listing-looks-perfect-what-still-separates-the-shop">When the listing looks perfect, what still separates the shops?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/chart-repeat.png" alt="Repeat-buyer rates across the ten shops - from 87.2 percent down to 32.1 percent" loading="lazy"></p>
 <p>If the first four flags come back clean, look at the numbers the listing cannot fake easily — and notice the ones it fakes for everyone. The defect policies are the clearest example of the second kind: all ten shops promise roughly the same protection. Seven-day no-reason returns, thirty-day quality refunds, late-shipment compensation, refunded freight — the policies are generous everywhere, which means they discriminate nowhere. A policy that every shop offers is not a signal. It is table stakes.</p>
 <p>The lead time is a real signal, and it splits the set. Six shops promise dispatch within 48 hours — Qilixiang, Zhanpeng, Mingxuan and Hangfei on a 48-hour promise, plus next-day pickup at Yijia and Yicheng. Honghan promises delivery in three days. Senyu needs seven days. Hongxing promises ten. Xiangchi promises fifteen. The spread is not a quality ranking: 48 hours means a stock design, fifteen days means a custom job with its own tooling. But it is a deadline test. A buyer who needs stock in a week and picks the fifteen-day shop has not been cheated; they have not read the listing.</p>
 <p>The strongest soft signal on the page is the repeat-buyer rate — the share of buyers who come back. Qilixiang's is 87.2%. Senyu's is 86.8%. Mingxuan's is 74.8%. Zhanpeng's is 72.5%. Hangfei's is 71.1%. Yicheng's is 71.0%. Hongxing's is 68.8%. Honghan's is 59.1%. Yijia's is 52.3%. Xiangchi's is 32.1% — the lowest in the set, by a wide margin.</p>
 <p>Xiangchi is the instructive case, and it is the reason this article does not end with a blacklist. It has the cheapest headline price in the market, ¥0.10 a card, and the weakest repeat rate, 32.1%. It is one year old, fully custom, no stock, fifteen days to ship. None of that makes it a bad factory. It makes it a factory whose offer is aimed at a buyer who knows exactly what it wants and can wait. A first-time buyer who picks it for the price alone is buying the hardest version of this product. The flags do not tell you who is good and who is bad. They tell you what kind of deal you are actually being offered — and whether you are the buyer it was written for.</p>
-<h2>What do you do when you find a flag?</h2>
+<h2 id="what-do-you-do-when-you-find-a-flag">What do you do when you find a flag?</h2>
 <p><img src="https://tavinosourcing.com/assets/img/a5/checklist.png" alt="The five-question checklist to ask a 1688 supplier before paying" loading="lazy"></p>
 <p>A flag is not a verdict. It is a question to ask before money moves, and the questions are cheap. First, the registry: is the company behind the shop as old as the shop claims, and is it the company that will invoice you? Second, the factory: does the seller of record own the production lines in the photos, or a sister company — and will they show it to you live? Third, the sample: what does it cost, is it refunded on order, and what does it buy? Fourth, the ladder: is the price you are looking at the bulk price, and what is missing from it? Fifth, the track record: who comes back to this shop, and how many buyers have reviewed it?</p>
 <p>Ask all five in writing, before you pay anything. A good supplier answers all five directly, because a good supplier has already answered them for a hundred buyers before you. A supplier that dodges one has told you where the risk sits — and the correct response is not to walk away, but to price the risk in: sample first, pay in stages, and never prepay in full for a first order.</p>
@@ -98,6 +108,11 @@
 </ul>
 <p>Write this SOP into your purchasing routine while nothing is wrong. In the first hour of an incident, nobody invents a good procedure — they follow the one that already exists.</p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="more"><h2>More Tavino research</h2><ul><li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">The #1 "Chinese Supplier" of US Lighting Is a Thai Auto-Parts Factory</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-auto-parts/">The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">The 2.6-Kilogram Furniture Company</a></li>
@@ -113,9 +128,83 @@
 </section>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>

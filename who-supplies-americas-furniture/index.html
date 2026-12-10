@@ -26,7 +26,15 @@
 <body>
 <header class="site-header">
 <a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<nav><a href="https://tavinosourcing.com/#research">Research</a></nav>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a href="https://tavinosourcing.com/#research">Research</a>
+<a href="https://tavinosourcing.com/guides/">Guides</a>
+<a href="https://tavinosourcing.com/tools/">Tools</a>
+<a href="https://tavinosourcing.com/#about">About</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
+<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+</nav>
 </header>
 <main>
 <article class="report">
@@ -34,15 +42,16 @@
 <h1>The 2.6-Kilogram Furniture Company</h1>
 <p class="lede">US import records (demand side) × China-side identity check (supply side) — HS 9401 (seats) &amp; HS 9403 (other furniture). Episode 2 of the Two-Sided Dossier series.</p>
 <div class="dossier">
+<nav class="toc"><p class="toc-title">On this page</p><ol><li><a href="#1-the-us-side-real-retailers-one-ghost">1 · The US side: real retailers, one ghost</a></li><li><a href="#2-the-china-side-the-suppliers-identified">2 · The China side: the “suppliers,” identified</a></li><li><a href="#3-three-spotlights">3 · Three spotlights</a></li><li><a href="#4-the-method-updated-add-the-kilogram-test">4 · The method, updated: add the kilogram test</a></li><li><a href="#5-the-price-layer-anji-chair-cluster-anchor">5 · The price layer (Anji chair cluster anchor)</a></li><li><a href="#6-what-episode-2-confirms-and-its-limits">6 · What episode 2 confirms — and its limits</a></li></ol></nav>
 <div class="headline">
   <div class="big">Furniture is worse than plastics. Of the <b>8 biggest China/HK “suppliers”</b>, <b>four are parcel consolidators holding ~86% of the bill volume</b>, two are trading arms, and only <b>two are real factories</b>. The #1 name alone outweighs the other seven combined.</div>
   <div style="margin-top:8px;opacity:.85">The demand side reads clean — IKEA, Rooms To Go, Costco. The supply side is where the shells live.</div>
 </div>
 
-<h2>1 · The US side: real retailers, one ghost</h2>
+<h2 id="1-the-us-side-real-retailers-one-ghost">1 · The US side: real retailers, one ghost</h2>
 <p>HS 9401 totals <b>5,150,814</b> lifetime sea shipments, <b>60.5% from China</b>; HS 9403 totals <b>11,348,146</b>, <b>52.5% from China</b> (ImportYeti, database updated 18 Nov 2026). The importer lists are dominated by genuine retailers — IKEA Supply AG, RTG Furniture (Rooms To Go), American Furniture Warehouse, Costco — the opposite of the plastics chapters. Yet even here, the #1 “importer” of subheading 9401.80 is <b>CrimsonLogic US Inc</b>, a trade-compliance software firm that appears as consignee on other people's filings. And in that same subheading, the top four “suppliers” are all parcel consolidators — <b>48% of the entire subheading's bills</b>.</p>
 
-<h2>2 · The China side: the “suppliers,” identified</h2>
+<h2 id="2-the-china-side-the-suppliers-identified">2 · The China side: the “suppliers,” identified</h2>
 <p>Top China/HK shipper names across both headings, identified from public sources. Bill counts: ImportDoor window, Jun 2018 – Oct 2026, aggregated over the largest subheadings (method note in the underlying pull file; bases never mixed).</p>
 
 <table>
@@ -58,7 +67,7 @@
 </table>
 <p class="small muted">Every verdict above is backed by the underlying pull and identity files in our research archive.</p>
 
-<h2>3 · Three spotlights</h2>
+<h2 id="3-three-spotlights">3 · Three spotlights</h2>
 
 <div class="card">
 <h3>The kilogram test <span class="tag">Case A</span></h3>
@@ -75,7 +84,8 @@
 <p>Zoy Home Furnishing is Zhongyuan Home (SSE: 603709), founded 2001 in Anji — China's chair county — with three plants over 450,000 m² and ~1,500 containers/month of capacity. Its record is textbook: 22,132 US shipments since 2015, <b>100% FCL</b>, ≈7.4 t per shipment, customers including Costco and American Furniture Warehouse. A genuine listed manufacturer — and it still ranks only #5 among China/HK shippers, behind three parcel shells and a trading desk. That ordering is the market's information problem in one line.</p>
 </div>
 
-<h2>4 · The method, updated: add the kilogram test</h2>
+<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="https://tavinosourcing.com/verify/">Get them verified first &rarr;</a></aside>
+<h2 id="4-the-method-updated-add-the-kilogram-test">4 · The method, updated: add the kilogram test</h2>
 <div class="method">
 <p style="margin-top:0">Episode 1's five signals (parcel signature, product concentration, consignee shape, own SCAC/house bills, registered name) all held. Furniture adds the decisive sixth:</p>
 <ul>
@@ -84,7 +94,7 @@
 </ul>
 </div>
 
-<h2>5 · The price layer (Anji chair cluster anchor)</h2>
+<h2 id="5-the-price-layer-anji-chair-cluster-anchor">5 · The price layer (Anji chair cluster anchor)</h2>
 <p>The verified-factory end of this episode sits in Anji, Zhejiang — the world's chair cluster. Current export listings from Anji makers cluster at:</p>
 <table>
 <tr><th>Product</th><th>Export-listing band</th><th>Note</th></tr>
@@ -94,7 +104,7 @@
 </table>
 <p class="small muted">Reference band from Alibaba.com / Global Sources export listings, Nov 2026 — orientation only. Domestic 1688 bands are sampled separately before client-facing use.</p>
 
-<h2>6 · What episode 2 confirms — and its limits</h2>
+<h2 id="6-what-episode-2-confirms-and-its-limits">6 · What episode 2 confirms — and its limits</h2>
 <p><b>Confirms:</b> the pattern is not a plastics quirk. In the largest China-advantage category of all, bill-count rankings are dominated by parcel logistics, and the fixes are mechanical: weight per bill, consignee concentration, FCL/LCL split. The two-sided dossier format replicates with the same free sources and the same identity work.</p>
 <p><b>Limits:</b> ImportYeti's ranking tables are JavaScript-rendered, so top-10 lists here are aggregated from ImportDoor's five largest subheadings per heading (~93–95% coverage, Jun 2018 – Oct 2026 window) — a different base from Episode 1's, kept separate throughout. Two consolidators' registered Chinese names could not be confirmed from public English sources; their verdicts rest on shipment physics, which is unambiguous. Rankings remain lifetime/window bill counts, not annual value.</p>
 
@@ -202,6 +212,11 @@
 <h3>What to verify before you pay</h3>
 <p>Panel compliance is one layer; the counterparty is another. Before you pay a deposit on a furniture order, verify the Chinese supplier itself — registration, operating status, and risk signals — with a <a href="/verify/">Supplier Check</a>, and reconcile the legal name on the report with the factory named in your contract and the panel-producer chain behind the TPC certificate. Emission limits protect your customers; supplier verification protects your deposit.</p>
 </article>
+<section class="verify-card">
+<h2>Ordering from a supplier you have never paid?</h2>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="https://tavinosourcing.com/verify/">Verify a supplier</a></p>
+</section>
 <section class="more"><h2>More Tavino research</h2><ul><li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">The #1 "Chinese Supplier" of US Lighting Is a Thai Auto-Parts Factory</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-auto-parts/">The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself</a></li>
 <li><a href="https://tavinosourcing.com/who-supplies-americas-plastics/">Eight of America's Top Plastic-Goods "Suppliers" Are Logistics Shells</a></li>
@@ -235,9 +250,83 @@
 </script>
 </main>
 <footer class="site-footer">
-<p>© 2026 Tavino LLC · China sourcing, verified.</p>
-<p><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688 without getting burned</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Research</p>
+<ul>
+<li><a href="https://tavinosourcing.com/#research">The Two-Sided Dossier</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
+<li><a href="https://tavinosourcing.com/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
+<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Guides &amp; tools</p>
+<ul>
+<li><a href="https://tavinosourcing.com/guides/">All guides &amp; checklists</a></li>
+<li><a href="https://tavinosourcing.com/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
+<li><a href="https://tavinosourcing.com/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="https://tavinosourcing.com/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">Verify</p>
+<ul>
+<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
+<li><a href="https://tavinosourcing.com/verify-1688-supplier/">Five-step 1688 desk check</a></li>
+<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+</ul>
+</div>
+</div>
+<section class="footer-subscribe" id="subscribe">
+<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="555f4204-f902-49b1-97fd-2a1af6e33046"></script>
+</section>
+<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+
+<script>
+(function(){
+  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
+  if(!input||!box)return;
+  var index=null,loading=false;
+  function load(){
+    if(index||loading)return;loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
+  }
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<2){box.hidden=true;box.innerHTML="";return}
+    if(!index){load();return}
+    var terms=q.split(/\s+/);
+    var hits=index.map(function(it){
+      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+      terms.forEach(function(t){
+        if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
+        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
+        else if(hay.indexOf(t)>-1)score+=1;
+      });
+      return {it:it,score:score};
+    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
+    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
+    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
+    box.hidden=false;
+  }
+  input.addEventListener("input",render);
+  input.addEventListener("focus",function(){load();render()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
+    if(e.key==="Escape")box.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>
