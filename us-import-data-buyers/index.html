@@ -182,6 +182,7 @@
         if(new RegExp("\\b"+t+"\\b").test(it.title.toLowerCase()))score+=5;
         else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
         else if(hay.indexOf(t)>-1)score+=1;
+        if(it.url.indexOf('/verify/')>-1&&(t==='supplier'||t==='verify'))score+=2;
       });
       return {it:it,score:score};
     }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
