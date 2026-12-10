@@ -88,12 +88,7 @@ Filing a comment is not a substitute for pricing the exposure. Do both: comment 
 
 ## After the final action: update block
 
-*This section will be updated when USTR publishes its final determination. Until then, treat everything above as proposal-stage.*
-
-- Final rates and annex changes: **[to be updated]**
-- Effective date and any in-transit / on-the-water provision: **[to be updated]**
-- Chapter 99 subheadings and CBP implementation guidance: **[to be updated]**
-- What changed versus the November 2026 proposal, product by product: **[to be updated]**
+**Status as of December 10, 2026: proposal stage.** USTR issued its determination and proposed action on November 25, 2026, and published the proposed rates in the Federal Register on December 3, 2026 (China: up to 20% net of the forced-labor Section 301 duty for goods in neither annex, up to 10% for Annex A goods, Annex B goods exempt, with an alternative of up to 40%). Written comments close **January 5, 2027** and public hearings begin **January 25, 2027**; no effective date has been set. Until USTR publishes its final action, treat everything above as proposal-stage. When the final action lands, this section will be updated with the final rates and annex changes, the effective date and any in-transit / on-the-water provision, the Chapter 99 subheadings and CBP implementation guidance, and what changed versus the November 2026 proposal, product by product.
 
 When the final notice lands, re-run the annex search (Step 3) even if you checked the proposal — final annexes are where products move — and re-issue customer pricing from the updated worksheet, not from memory.
 
