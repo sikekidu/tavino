@@ -409,7 +409,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
 <p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
-<p><a href="mailto:tavino@muse.ai">tavino@muse.ai</a></p>
+<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
 </div>
 <div class="footer-col">
 <p class="footer-head">Research</p>
@@ -972,7 +972,7 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <h2>How it works</h2>
 <ul>
 <li>1. Order above — checkout is handled by Payhip.</li>
-<li>2. Email your supplier's company name and/or 1688 shop link, plus the product you plan to buy, to <strong>tavino@muse.ai</strong>.</li>
+<li>2. Email your supplier's company name and/or 1688 shop link, plus the product you plan to buy, to <strong>tavinosourcing@proton.me</strong>.</li>
 <li>3. Your report lands in your inbox within 24–48 hours of us receiving the details.</li>
 </ul>
 <p class="small">Scope, stated plainly: this is a remote desk verification based on platform records, public registries and the supplier's public materials. It is not an on-site factory audit and does not replace one — it is the check you run before an audit (or a deposit) is worth paying for.</p>
