@@ -88,7 +88,8 @@
 <li><strong>Check every SKU, not the flagship.</strong> Annex placement is product-by-product. A range that looks uniform commercially can split across all three tiers.</li>
 <li><strong>Record the result with a date.</strong> Note the tier, the notice version you checked, and the date. Proposed annexes can change in the final action; your worksheet should show which version your price was built on.</li>
 </ol>
-<div class="table-wrap"><table>
+<div class="ws-toolbar"><p><strong>Fill in your SKUs</strong> — one row per product, then print or save as PDF.</p><button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="table-wrap ws-sku"><table>
 <thead>
 <tr>
 <th>SKU</th>
@@ -100,37 +101,17 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
+<tr><td class="ws-cell"><input class="ws-input" type="text" placeholder="e.g. SKU-001" aria-label="SKU"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="10-digit code" aria-label="HTSUS (10-digit, as filed)"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="A / B / neither" aria-label="Annex A / B / neither"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="Ex / none" aria-label="Scope limitation?"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="20% / 10% / exempt" aria-label="Proposed tier"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="date / notice" aria-label="Checked (date / notice)"></td></tr>
+<tr><td class="ws-cell"><input class="ws-input" type="text" placeholder="e.g. SKU-001" aria-label="SKU"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="10-digit code" aria-label="HTSUS (10-digit, as filed)"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="A / B / neither" aria-label="Annex A / B / neither"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="Ex / none" aria-label="Scope limitation?"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="20% / 10% / exempt" aria-label="Proposed tier"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="date / notice" aria-label="Checked (date / notice)"></td></tr>
+<tr><td class="ws-cell"><input class="ws-input" type="text" placeholder="e.g. SKU-001" aria-label="SKU"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="10-digit code" aria-label="HTSUS (10-digit, as filed)"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="A / B / neither" aria-label="Annex A / B / neither"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="Ex / none" aria-label="Scope limitation?"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="20% / 10% / exempt" aria-label="Proposed tier"></td><td class="ws-cell"><input class="ws-input" type="text" placeholder="date / notice" aria-label="Checked (date / notice)"></td></tr>
 </tbody>
 </table></div>
 <h2 id="the-two-scenario-landed-cost-worksheet">The two-scenario landed-cost worksheet</h2>
 <p>Build both scenarios on the same customs value. Duties are generally assessed on customs (transaction) value, not on freight — confirm the dutiable basis for your entry type with your broker, and keep freight as its own line so the duty math stays clean.</p>
 <p><strong>Scenario 1 — Current law:</strong> duties as they stand today.
 <strong>Scenario 2 — Proposed action at the headline tier:</strong> current duties, with the forced-labor line replaced by the proposed combined ceiling where the "net of" structure applies (or the Annex A rate added as proposed), per your broker's reading. Add a third column for the 40% alternative if the product would be unviable there — that is useful information before you commit, not after.</p>
-<div class="table-wrap"><table>
+<div class="ws-toolbar"><p><strong>Fill in your numbers</strong> — landed cost and gross margin calculate as you type (customs value is the duty basis, not added into landed cost). Print or save as PDF when done.</p><button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="table-wrap"><table id="ws-cost">
 <thead>
 <tr>
 <th>Line</th>
@@ -140,84 +121,19 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>FOB / ex-works price per unit</td>
-<td></td>
-<td></td>
-<td>Supplier quote, dated</td>
-</tr>
-<tr>
-<td>International freight + insurance per unit</td>
-<td></td>
-<td></td>
-<td>Forwarder quote, dated</td>
-</tr>
-<tr>
-<td>Customs value per unit (dutiable basis)</td>
-<td></td>
-<td></td>
-<td>Confirm basis with broker</td>
-</tr>
-<tr>
-<td>Column-1 duty rate × customs value</td>
-<td></td>
-<td></td>
-<td>HTSUS</td>
-</tr>
-<tr>
-<td>Existing Section 301 (IP-related) duty</td>
-<td></td>
-<td></td>
-<td>Broker duty breakdown</td>
-</tr>
-<tr>
-<td>Section 301 forced-labor duty (current)</td>
-<td></td>
-<td></td>
-<td>91 FR 47318 action</td>
-</tr>
-<tr>
-<td>Proposed excess-capacity duty (incremental, net of forced-labor line)</td>
-<td>—</td>
-<td></td>
-<td>Annex tier from table above</td>
-</tr>
-<tr>
-<td>Section 232 / AD / CVD, if any</td>
-<td></td>
-<td></td>
-<td>Broker duty breakdown</td>
-</tr>
-<tr>
-<td>Merchandise Processing Fee / Harbor Maintenance Fee, if applicable</td>
-<td></td>
-<td></td>
-<td>Per entry, allocated per unit</td>
-</tr>
-<tr>
-<td>Brokerage, bond, and entry costs per unit</td>
-<td></td>
-<td></td>
-<td>Allocated</td>
-</tr>
-<tr>
-<td><strong>Landed cost per unit</strong></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Your selling price per unit</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><strong>Gross margin per unit / %</strong></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
+<tr><td>FOB / ex-works price per unit</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="FOB / ex-works price per unit, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="FOB / ex-works price per unit, scenario 2"></td><td>Supplier quote, dated</td></tr>
+<tr><td>International freight + insurance per unit</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="International freight + insurance per unit, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="International freight + insurance per unit, scenario 2"></td><td>Forwarder quote, dated</td></tr>
+<tr><td>Customs value per unit (dutiable basis)</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="basis" data-col="1" aria-label="Customs value per unit (dutiable basis), scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="basis" data-col="2" aria-label="Customs value per unit (dutiable basis), scenario 2"></td><td>Confirm basis with broker</td></tr>
+<tr><td>Column-1 duty rate × customs value</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Column-1 duty rate × customs value, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Column-1 duty rate × customs value, scenario 2"></td><td>HTSUS</td></tr>
+<tr><td>Existing Section 301 (IP-related) duty</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Existing Section 301 (IP-related) duty, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Existing Section 301 (IP-related) duty, scenario 2"></td><td>Broker duty breakdown</td></tr>
+<tr><td>Section 301 forced-labor duty (current)</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Section 301 forced-labor duty (current), scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Section 301 forced-labor duty (current), scenario 2"></td><td>91 FR 47318 action</td></tr>
+<tr><td>Proposed excess-capacity duty (incremental, net of forced-labor line)</td><td class="ws-dash">—</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Proposed excess-capacity duty (incremental, net of forced-labor line), scenario 2"></td><td>Annex tier from table above</td></tr>
+<tr><td>Section 232 / AD / CVD, if any</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Section 232 / AD / CVD, if any, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Section 232 / AD / CVD, if any, scenario 2"></td><td>Broker duty breakdown</td></tr>
+<tr><td>Merchandise Processing Fee / Harbor Maintenance Fee, if applicable</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Merchandise Processing Fee / Harbor Maintenance Fee, if applicable, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Merchandise Processing Fee / Harbor Maintenance Fee, if applicable, scenario 2"></td><td>Per entry, allocated per unit</td></tr>
+<tr><td>Brokerage, bond, and entry costs per unit</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="1" aria-label="Brokerage, bond, and entry costs per unit, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="cost" data-col="2" aria-label="Brokerage, bond, and entry costs per unit, scenario 2"></td><td>Allocated</td></tr>
+<tr><td><strong>Landed cost per unit</strong></td><td class="ws-calc" data-out="landed" data-col="1">—</td><td class="ws-calc" data-out="landed" data-col="2">—</td><td></td></tr>
+<tr><td>Your selling price per unit</td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="price" data-col="1" aria-label="Your selling price per unit, scenario 1"></td><td class="ws-cell"><input class="ws-input ws-num" type="text" inputmode="decimal" placeholder="0.00" data-row="price" data-col="2" aria-label="Your selling price per unit, scenario 2"></td><td></td></tr>
+<tr><td><strong>Gross margin per unit / %</strong></td><td class="ws-calc" data-out="margin" data-col="1">—</td><td class="ws-calc" data-out="margin" data-col="2">—</td><td></td></tr>
 </tbody>
 </table></div>
 <p>Worked logic, without invented numbers: if your good is in neither annex and already pays a forced-labor Section 301 duty, Scenario 2's incremental line is <em>up to 20% minus that existing forced-labor rate</em>, applied to customs value — because the 20% is a combined ceiling net of that duty. If your good is in Annex A, the proposed line is up to 10% as specified in the notice; confirm with your broker how it interacts with duties you already pay before you finalize a price. If your good is in Annex B, Scenario 2 equals Scenario 1 for this action — but only for this action.</p>
@@ -270,6 +186,30 @@
 <p>When the final notice lands, re-run the annex search (Step 3) even if you checked the proposal — final annexes are where products move — and re-issue customer pricing from the updated worksheet, not from memory.</p>
 <h2 id="what-to-verify-before-you-pay">What to verify before you pay</h2>
 <p>A tariff worksheet is only as good as the quote and classification underneath it. Before you pay a deposit priced on Scenario 1, verify the supplier: that the company exists as claimed, actually makes or trades the product at the quoted specification, and has the export history to perform. A <a href="/verify/">Supplier Check</a> reports on the Chinese supplier's registration, operating status, and risk signals, so the landed cost you calculated is attached to a real counterparty. Price the duty risk with the worksheet; price the supplier risk before the wire.</p>
+<script>
+(function(){
+  var tbl=document.getElementById("ws-cost"); if(!tbl)return;
+  function num(v){ if(!v)return 0; var n=parseFloat(String(v).replace(/[$,\s%]/g,"")); return isNaN(n)?0:n; }
+  function fmt(n){ return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calc(){
+    [1,2].forEach(function(col){
+      var sum=0, any=false;
+      tbl.querySelectorAll('input[data-row="cost"][data-col="'+col+'"]').forEach(function(i){
+        if(i.value.trim()!=="")any=true; sum+=num(i.value);
+      });
+      var landed=tbl.querySelector('[data-out="landed"][data-col="'+col+'"]');
+      var priceIn=tbl.querySelector('input[data-row="price"][data-col="'+col+'"]');
+      var margin=tbl.querySelector('[data-out="margin"][data-col="'+col+'"]');
+      var price=priceIn?num(priceIn.value):0;
+      if(priceIn&&priceIn.value.trim()!=="")any=true;
+      landed.textContent=any?fmt(sum):"\u2014";
+      if(any&&price>0){ var m=price-sum; margin.textContent=fmt(m)+" ("+(m/price*100).toFixed(1)+"%)"; }
+      else margin.textContent="\u2014";
+    });
+  }
+  tbl.addEventListener("input",calc); calc();
+})();
+</script>
 </article>
 <section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>

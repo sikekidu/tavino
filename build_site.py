@@ -235,6 +235,106 @@ def with_toc_and_cta(body_html):
         body=body[:pos]+CTA_STRIP+'\n'+body[pos:]
     return toc+wrap_tables(body)
 
+# ---------- Tariff worksheet: fillable tables (2026-12-10) ----------
+WS_JS = '''<script>
+(function(){
+  var tbl=document.getElementById("ws-cost"); if(!tbl)return;
+  function num(v){ if(!v)return 0; var n=parseFloat(String(v).replace(/[$,\\s%]/g,"")); return isNaN(n)?0:n; }
+  function fmt(n){ return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calc(){
+    [1,2].forEach(function(col){
+      var sum=0, any=false;
+      tbl.querySelectorAll('input[data-row="cost"][data-col="'+col+'"]').forEach(function(i){
+        if(i.value.trim()!=="")any=true; sum+=num(i.value);
+      });
+      var landed=tbl.querySelector('[data-out="landed"][data-col="'+col+'"]');
+      var priceIn=tbl.querySelector('input[data-row="price"][data-col="'+col+'"]');
+      var margin=tbl.querySelector('[data-out="margin"][data-col="'+col+'"]');
+      var price=priceIn?num(priceIn.value):0;
+      if(priceIn&&priceIn.value.trim()!=="")any=true;
+      landed.textContent=any?fmt(sum):"\\u2014";
+      if(any&&price>0){ var m=price-sum; margin.textContent=fmt(m)+" ("+(m/price*100).toFixed(1)+"%)"; }
+      else margin.textContent="\\u2014";
+    });
+  }
+  tbl.addEventListener("input",calc); calc();
+})();
+</script>'''
+
+def _ws_toolbar(lead, rest):
+    return (f'<div class="ws-toolbar"><p><strong>{lead}</strong> {rest}</p>'
+            '<button type="button" class="ws-print" onclick="window.print()">Print / Save as PDF</button></div>\n')
+
+def make_worksheet(body_html):
+    # Turn the tariff page's two blank tables into fillable inputs.
+    # Landed cost = FOB + freight + duty/fee lines (customs value is the
+    # duty basis, not an additive line, so it is excluded from the sum).
+    sku_ph = ['e.g. SKU-001', '10-digit code', 'A / B / neither',
+              'Ex / none', '20% / 10% / exempt', 'date / notice']
+    def cell_text(c):
+        return re.sub(r'<[^>]+>', '', c).strip()
+    def process(m):
+        wrap = m.group(0)
+        if '<th>SKU</th>' in wrap:
+            heads = [cell_text(h) for h in re.findall(r'<th[^>]*>.*?</th>', wrap, flags=re.S)]
+            def row_repl(rm):
+                cells = re.findall(r'<td[^>]*>.*?</td>', rm.group(0), flags=re.S)
+                if not cells:
+                    return rm.group(0)
+                out = []
+                for ci, c in enumerate(cells):
+                    if cell_text(c):
+                        out.append(c)
+                    else:
+                        ph = sku_ph[ci] if ci < len(sku_ph) else ''
+                        label = heads[ci] if ci < len(heads) else 'worksheet field'
+                        out.append(f'<td class="ws-cell"><input class="ws-input" type="text" '
+                                   f'placeholder="{ph}" aria-label="{html.escape(label)}"></td>')
+                return '<tr>' + ''.join(out) + '</tr>'
+            wrap = re.sub(r'<tr[^>]*>.*?</tr>', row_repl, wrap, flags=re.S)
+            wrap = wrap.replace('<div class="table-wrap">', '<div class="table-wrap ws-sku">', 1)
+            return _ws_toolbar('Fill in your SKUs',
+                               '— one row per product, then print or save as PDF.') + wrap
+        if 'Scenario 1: Current' in wrap:
+            def row_repl(rm):
+                row = rm.group(0)
+                cells = re.findall(r'<td[^>]*>.*?</td>', row, flags=re.S)
+                if len(cells) < 4:
+                    return row
+                label = cell_text(cells[0]).lower()
+                if 'landed cost' in label:
+                    kind = 'landed'
+                elif 'gross margin' in label:
+                    kind = 'margin'
+                elif 'selling price' in label:
+                    kind = 'price'
+                elif label.startswith('customs value'):
+                    kind = 'basis'
+                else:
+                    kind = 'cost'
+                out = [cells[0]]
+                for ci in (1, 2):
+                    c = cells[ci]
+                    if cell_text(c) in ('—', '-'):
+                        out.append('<td class="ws-dash">—</td>')
+                    elif kind in ('landed', 'margin'):
+                        out.append(f'<td class="ws-calc" data-out="{kind}" data-col="{ci}">—</td>')
+                    else:
+                        out.append(f'<td class="ws-cell"><input class="ws-input ws-num" type="text" '
+                                   f'inputmode="decimal" placeholder="0.00" data-row="{kind}" '
+                                   f'data-col="{ci}" aria-label="{html.escape(cell_text(cells[0]))}, scenario {ci}"></td>')
+                out.append(cells[3])
+                return '<tr>' + ''.join(out) + '</tr>'
+            wrap = re.sub(r'<tr[^>]*>.*?</tr>', row_repl, wrap, flags=re.S)
+            wrap = wrap.replace('<table>', '<table id="ws-cost">', 1)
+            return _ws_toolbar('Fill in your numbers',
+                               '— landed cost and gross margin calculate as you type '
+                               '(customs value is the duty basis, not added into landed cost). '
+                               'Print or save as PDF when done.') + wrap
+        return wrap
+    body_html = re.sub(r'<div class="table-wrap">.*?</table></div>', process, body_html, flags=re.S)
+    return body_html + '\n' + WS_JS
+
 FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
@@ -439,6 +539,35 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .table-wrap table{min-width:540px;font-size:13.5px}
   .table-wrap th{padding:9px 10px;font-size:13px}
   .table-wrap td{padding:8px 10px}
+}
+
+/* --- 2026-12-10 worksheet: fillable tables + print --- */
+.ws-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 -8px;font-family:system-ui,sans-serif}
+.ws-toolbar p{margin:0;font-size:15px;color:var(--mut);max-width:520px}
+.ws-toolbar p strong{color:var(--navy)}
+.ws-print{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif;white-space:nowrap}
+.ws-print:hover{background:#0d4a94}
+.table-wrap td.ws-cell{padding:6px 8px}
+.ws-input{width:100%;min-width:78px;border:1px solid #d8d2c6;border-radius:7px;background:#fffdf6;padding:7px 9px;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+.ws-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(245,166,35,.35);background:#fff}
+.ws-input::placeholder{color:#b6ab97}
+.ws-num{text-align:right;font-variant-numeric:tabular-nums}
+.ws-calc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
+.ws-dash{text-align:right;color:var(--mut)}
+.ws-sku table{min-width:680px}
+@media print{
+  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print{display:none!important}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  article{max-width:none;font-size:12.5pt}
+  .table-wrap{overflow:visible;box-shadow:none;border:1px solid #999;border-radius:0;break-inside:avoid}
+  .table-wrap table{min-width:0!important;font-size:10.5pt}
+  .table-wrap th{background:var(--navy)!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .table-wrap td{border-bottom:1px solid #bbb;border-right:1px solid #bbb}
+  .ws-input{border:none;background:transparent;padding:2px 4px;min-width:0}
+  .ws-input::placeholder{color:transparent}
+  .ws-toolbar{margin:18px 0 -4px}
+  article a{color:#000;text-decoration:none}
 }
 '''
 with open(os.path.join(ROOT, 'style.css'), 'w') as f:
@@ -1129,6 +1258,9 @@ for src_name, slug, gdate in GUIDES:
     if not g:
         continue
     gtitle, glede, gbody = g
+    gbody = with_toc_and_cta(gbody)
+    if slug == 'tariff-exposure-worksheet':
+        gbody = make_worksheet(gbody)
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
     page = f"""{head(gtitle + ' — Tavino', glede[:300], f'/{slug}/', 'assets/img/reports/kg-test.png', {'headline': gtitle, 'date': gdate})}
 <body>
@@ -1138,7 +1270,7 @@ for src_name, slug, gdate in GUIDES:
 <p class="meta">Tavino importer checklist · {gdate}</p>
 <h1>{html.escape(gtitle)}</h1>
 <p class="lede summary-box">{html.escape(glede)}</p>
-{with_toc_and_cta(gbody)}
+{gbody}
 </article>
 {VERIFY_CARD}
 {SUBSCRIBE}
@@ -1220,9 +1352,9 @@ with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 tools_items = ''
 tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')
-for slug, t, d in guide_meta:
-    if slug == 'tariff-exposure-worksheet':
-        tools_items += hub_item(slug, t, d, 'Worksheet')
+tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
+    'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
+    'Worksheet')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>

@@ -156,3 +156,32 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .table-wrap th{padding:9px 10px;font-size:13px}
   .table-wrap td{padding:8px 10px}
 }
+
+/* --- 2026-12-10 worksheet: fillable tables + print --- */
+.ws-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 -8px;font-family:system-ui,sans-serif}
+.ws-toolbar p{margin:0;font-size:15px;color:var(--mut);max-width:520px}
+.ws-toolbar p strong{color:var(--navy)}
+.ws-print{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif;white-space:nowrap}
+.ws-print:hover{background:#0d4a94}
+.table-wrap td.ws-cell{padding:6px 8px}
+.ws-input{width:100%;min-width:78px;border:1px solid #d8d2c6;border-radius:7px;background:#fffdf6;padding:7px 9px;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+.ws-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(245,166,35,.35);background:#fff}
+.ws-input::placeholder{color:#b6ab97}
+.ws-num{text-align:right;font-variant-numeric:tabular-nums}
+.ws-calc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);white-space:nowrap}
+.ws-dash{text-align:right;color:var(--mut)}
+.ws-sku table{min-width:680px}
+@media print{
+  .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print{display:none!important}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  article{max-width:none;font-size:12.5pt}
+  .table-wrap{overflow:visible;box-shadow:none;border:1px solid #999;border-radius:0;break-inside:avoid}
+  .table-wrap table{min-width:0!important;font-size:10.5pt}
+  .table-wrap th{background:var(--navy)!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .table-wrap td{border-bottom:1px solid #bbb;border-right:1px solid #bbb}
+  .ws-input{border:none;background:transparent;padding:2px 4px;min-width:0}
+  .ws-input::placeholder{color:transparent}
+  .ws-toolbar{margin:18px 0 -4px}
+  article a{color:#000;text-decoration:none}
+}
