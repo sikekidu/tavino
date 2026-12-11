@@ -414,11 +414,12 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-col">
 <p class="footer-head">Topics</p>
 <ul>
-<li><a href="{BASE}/topics/#china-trends">What&rsquo;s Trending in China?</a></li>
+<li><a href="{BASE}/topics/china-trends/">What&rsquo;s Trending in China?</a></li>
 <li><a href="{BASE}/topics/prices-products/">What Does It Cost in China?</a></li>
 <li><a href="{BASE}/topics/suppliers-sourcing/">Is This Supplier Real?</a></li>
 <li><a href="{BASE}/topics/trade-policy/">What Rules Apply?</a></li>
 <li><a href="{BASE}/topics/data-tools/">Data &amp; Tools</a></li>
+<li><a href="{BASE}/topics/buying-going-china/">Can I Buy It Myself?</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -1092,13 +1093,14 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <p class="hero-btns"><a class="btn btn-navy" href="{BASE}/topics/">Browse by topic</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
 </section>
 <section id="topics">
-<div class="sec-head"><h2>Start with a topic</h2><span class="sec-note">Five shelves, one information desk</span></div>
+<div class="sec-head"><h2>Start with a topic</h2><span class="sec-note">Six shelves, one information desk</span></div>
 <div class="topic-grid">
-<a class="topic-card" href="{BASE}/topics/#china-trends"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, read for what it means outside China.</p><span class="topic-meta">Daily on X · archive coming to the site</span></a>
+<a class="topic-card" href="{BASE}/topics/china-trends/"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, archived weekly and read for what it means outside China.</p><span class="topic-meta">Daily on X · weekly archive on site</span></a>
 <a class="topic-card" href="{BASE}/topics/prices-products/"><h3>What Does It Cost in China?</h3><p>Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — what a product really costs, line by line.</p><span class="topic-meta">2 price studies</span></a>
 <a class="topic-card" href="{BASE}/topics/suppliers-sourcing/"><h3>Is This Supplier Real?</h3><p>Who really makes what: factory-or-trader checks, red flags, inspection math, and the Two-Sided Dossier on America's supply chains.</p><span class="topic-meta">9 reports &amp; guides</span></a>
-<a class="topic-card" href="{BASE}/topics/trade-policy/"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists &amp; worksheets</span></a>
+<a class="topic-card" href="{BASE}/topics/trade-policy/"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists, worksheets &amp; the export-controls tracker</span></a>
 <a class="topic-card" href="{BASE}/topics/data-tools/"><h3>Data &amp; Tools</h3><p>Public records read properly, plus free tools built from the same desk — import data methods and utilities with no signup.</p><span class="topic-meta">Methods &amp; free tools</span></a>
+<a class="topic-card" href="{BASE}/topics/buying-going-china/"><h3>Can I Buy It Myself?</h3><p>Order from 1688 from abroad, work the Canton Fair, visit factories, and set up visa-free entry, Alipay and connectivity before you fly.</p><span class="topic-meta">Buying &amp; going to China guides</span></a>
 </div>
 </section>
 <section id="research">
@@ -1338,6 +1340,13 @@ GUIDES = [
     ('fcc-path-checklist', 'fcc-certification-path-checklist', '2026-12-10'),
     ('uflpa-cotton-documents', 'uflpa-cotton-document-checklist', '2026-12-10'),
     ('food-contact-documents', 'food-contact-materials-document-checklist', '2026-12-10'),
+    # 2026-12-11 accelerated demand-gap pages (silva: build now, weekly later)
+    ('how-to-buy-from-1688', 'how-to-buy-from-1688-outside-china', '2026-12-11', 'Tavino guide'),
+    ('china-export-controls-tracker', 'china-export-controls-tracker', '2026-12-11', 'Tavino tracker'),
+    ('china-trends-archive', 'china-trends', '2026-12-11', 'China Trends Weekly'),
+    ('china-trends-week-2026-12-05', 'china-trends/week-of-2026-12-05', '2026-12-11', 'China Trends Weekly'),
+    ('canton-fair-buyer-guide', 'canton-fair-buyer-guide', '2026-12-11', 'Tavino guide'),
+    ('china-trip-digital-setup', 'china-trip-digital-setup', '2026-12-11', 'Tavino guide'),
 ]
 def guide_src(name):
     p = os.path.join(ROOT, 'guides-src', name + '.md')
@@ -1357,7 +1366,7 @@ def guide_src(name):
 guide_urls = []
 guide_cards_new = ''
 guide_meta = []
-for src_name, slug, gdate in GUIDES:
+for src_name, slug, gdate, *glabel in GUIDES:
     g = guide_src(src_name)
     if not g:
         continue
@@ -1373,7 +1382,7 @@ for src_name, slug, gdate in GUIDES:
 {HEADER}
 <main>
 <article>
-<p class="meta">Tavino importer checklist · {gdate}</p>
+<p class="meta">{glabel[0] if glabel else 'Tavino importer checklist'} · {gdate}</p>
 <h1>{html.escape(gtitle)}</h1>
 <p class="lede summary-box">{html.escape(glede)}</p>
 {gbody}
@@ -1386,7 +1395,8 @@ for src_name, slug, gdate in GUIDES:
         f.write(page)
     guide_urls.append(f'/{slug}/')
     guide_meta.append((slug, gtitle, glede))
-    guide_cards_new += guide_card(slug, gtitle, glede, 'Importer checklist', 'Checklist', glede[:90])
+    if not glabel:
+        guide_cards_new += guide_card(slug, gtitle, glede, 'Importer checklist', 'Checklist', glede[:90])
 
 # sections appended to existing pages (2026-12-10)
 def section_html(name):
@@ -1428,7 +1438,8 @@ def hub_item(slug, title, desc, tag):
     return (f'<a class="hub-item" href="{BASE}/{slug}/"><span class="hub-tag">{html.escape(tag)}</span>'
             f'<h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></a>\n')
 
-checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist') for slug, t, d in guide_meta)
+_orig_guides = {g[1] for g in GUIDES if len(g) == 3}
+checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist') for slug, t, d in guide_meta if slug in _orig_guides)
 field_items = ''
 field_items += hub_item(A1[0], t1_title, D1, 'Guide A1')
 field_items += hub_item(A2[0], t2, D2, 'Field note')
@@ -1436,6 +1447,9 @@ field_items += hub_item(A3[0], t3, D3, 'Field note')
 field_items += hub_item(A4[0], t4, D8, 'Field note')
 field_items += hub_item(A5[0], t5, D9, 'Guide A5')
 field_items += hub_item(A6[0], t6, D10, 'Guide A6')
+for _s, _t, _d in guide_meta:
+    if _s not in _orig_guides:
+        field_items += hub_item(_s, _t, _d, 'New guide')
 os.makedirs(os.path.join(ROOT, 'guides'), exist_ok=True)
 guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer checklists and field notes from Tavino: Importer of Record rules, tariff exposure, toy, FCC, UFLPA and food-contact compliance, 1688 supplier checks and AQL inspection.', '/guides/', 'assets/img/reports/kg-test.png')}
 <body>
@@ -1538,6 +1552,13 @@ _pay_page = f"""{head('How to Pay a Chinese Supplier Safely — Tavino', 'Before
 with open(os.path.join(ROOT, 'pay-chinese-supplier-safely/index.html'), 'w') as f:
     f.write(_pay_page)
 TOPICS = [
+    ('china-trends', 'What\u2019s Trending in China?',
+     'China trends — I want to know what is happening in China',
+     'What China is talking about, buying and searching for, ranked from hourly snapshots of what is trending in China and archived weekly — read for what it means outside China: products about to travel, prices about to move, policy about to land.',
+     [('china-trends', 'China Trends Weekly: What China Is Talking About',
+       'The permanent archive: weekly editions ranked from hourly trending snapshots (161,523 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+      ('china-trends/week-of-2026-12-05', 'China Trends, Week of 5\u201311 December 2026',
+       'An attack in New York dominates China\u2019s conversation, Beijing sets the 2027 policy tone, memory prices squeeze phone makers, car exports pass ten million. From 24,463 snapshots.', 'Week of 5 Dec 2026')]),
     ('prices-products', 'What Does It Cost in China?',
      'Prices & products — I want to know what it costs',
      'Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — FOB, freight, duty and tax, line by line. Prices here carry dates, because a price without a date is a rumor.',
@@ -1560,13 +1581,24 @@ TOPICS = [
     ('trade-policy', 'What Rules Apply?',
      'Tariffs, trade policy & compliance — I want to keep up with the rules',
      'Tariffs, importer-of-record rules and compliance files, tracked to their effective dates. Each page is a working checklist or worksheet, built to be finished before money moves — not commentary about policy.',
-     [(s, _gm[s][0], _gm[s][1], 'Checklist') for s, _, _ in GUIDES if s in _gm]),
+     [('china-export-controls-tracker', 'China Export Controls Tracker: Rare Earths, Gallium, Germanium, Antimony',
+       'Two suspension clocks — October 2025 expansion to 10 Jan 2027, US-specific clause to 27 Jan 2027 — while April 2025 rare-earth licensing never paused. Status table against MOFCOM announcements.', 'Tracker')]
+     + [(s, _gm[s][0], _gm[s][1], 'Checklist') for s, _, *_ in GUIDES if s in _gm and s in _orig_guides]),
     ('data-tools', 'Data & Tools',
      'I want the data, or a tool that does it for me',
      'Public records read properly — how to dig real buyers out of US import data — plus free tools from the same desk. No signup, no invented numbers: if the data cannot support a claim, the page says so.',
      [(A2[0], t2, D2, 'Data method'),
       ('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps',
        'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')]),
+    ('buying-going-china', 'Can I Buy It Myself?',
+     'Buying & going to China — I want to order it myself, or go see it',
+     'The do-it-yourself shelf: order from 1688 from outside China, work the Canton Fair and visit factories in the changeover gaps, and land with visa-free entry, Alipay, WeChat Pay and connectivity already working.',
+     [('how-to-buy-from-1688-outside-china', 'How to Buy from 1688 Outside China',
+       'Three routes across the language, payment and delivery gaps — agent, own account plus consolidation warehouse, direct export order — with real fee structures and the inspection-window trap.', '1688 guide'),
+      ('canton-fair-buyer-guide', 'Canton Fair Buyer Guide: Dates, Phases, Badge, Factory Visits',
+       '141st session, spring 2027: which phase fits your category, the free buyer badge, and using changeover gaps for Pearl River Delta factory visits.', 'Fair guide'),
+      ('china-trip-digital-setup', 'China Business Trip: Visa-Free Entry, Alipay, WeChat Pay, eSIM',
+       'The two visa-free doors (30-day and 240-hour transit), foreign-card QR payments and the \u00a5200 fee rule, and connectivity that keeps your apps working. Checked 11 Dec 2026.', 'Trip setup')]),
 ]
 topic_urls = ['/topics/']
 os.makedirs(os.path.join(ROOT, 'topics'), exist_ok=True)
@@ -1587,7 +1619,6 @@ for tslug, tname, intent, tlede, items in TOPICS:
 <h2>Not what you came for?</h2>
 <ul>
 {others_html}
-<li><a href="{BASE}/topics/#china-trends">What&rsquo;s Trending in China?</a> — i want to know what is happening in china</li>
 </ul>
 <p>Still not it? <a href="mailto:tavinosourcing@proton.me">Tell us what information you need</a> — if it can be found on the ground in China, that is the job. Or get the free weekly China brief below and the new pages land in your inbox.</p>
 </div>
@@ -1599,7 +1630,6 @@ for tslug, tname, intent, tlede, items in TOPICS:
     topic_urls.append(f'/topics/{tslug}/')
 
 _topic_cards = ''
-_topic_cards += f'''<a class="topic-card" href="#china-trends"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for, read for what it means outside China.</p><span class="topic-meta">I want to know what is happening in China</span></a>\n'''
 for tslug, tname, intent, tlede, items in TOPICS:
     _topic_cards += (f'<a class="topic-card" href="{BASE}/topics/{tslug}/"><h3>{html.escape(tname)}</h3>'
                      f'<p>{html.escape(tlede)}</p><span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></a>\n')
@@ -1612,10 +1642,8 @@ topics_page = f"""{head('Topics — Tavino', 'Tavino by topic: What is trending 
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
-<h2 id="china-trends">China Trends</h2>
-<p>Every day we publish hourly snapshots of what is trending in China — what people there are searching, buying and arguing about — and read them for the signal that matters outside China: products about to travel, prices about to move, stories that will cross the border in a few weeks.</p>
-<p>The daily snapshots run on <a href="https://x.com/Nathonni">X (@Nathonni)</a> for now; the on-site archive is being built. The fastest way not to miss the ones that matter is the free weekly China brief in the footer of this page — one email a week, trends, prices, policy and new research.</p>
-<p>Looking for something more specific? Start with <a href="{BASE}/topics/prices-products/">What Does It Cost in China?</a> for what things cost, <a href="{BASE}/topics/suppliers-sourcing/">Is This Supplier Real?</a> for who makes them, or <a href="{BASE}/topics/trade-policy/">What Rules Apply?</a> for the rules changing around both.</p>
+<h2>Daily snapshots, weekly archive</h2>
+<p>Every day we publish hourly snapshots of what is trending in China on <a href="https://x.com/Nathonni">X (@Nathonni)</a>; the <a href="{BASE}/china-trends/">weekly archive</a> on this site is the permanent record, ranked from the same snapshots with the method stated. The free weekly China brief in the footer carries trends, prices, policy and new research in one email.</p>
 </div>
 {VERIFY_CARD}
 </main>
