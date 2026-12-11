@@ -72,7 +72,7 @@ HEADER = f'''<header class="site-header">
 <a class="brand" href="{BASE}/"><img src="{BASE}/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
 <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
 <nav id="site-nav" class="site-nav">
-<a href="{BASE}/#research">Research</a>
+<a href="{BASE}/topics/">Topics</a>
 <a href="{BASE}/guides/">Guides</a>
 <a href="{BASE}/tools/">Tools</a>
 <a href="{BASE}/#about">About</a>
@@ -82,7 +82,7 @@ HEADER = f'''<header class="site-header">
 </header>'''
 
 SUBSCRIBE = f'''<section class="subscribe-quiet">
-<p>If this was useful — one free China sourcing brief a week, with the new research:</p>
+<p>If this was useful — one free China brief a week: trends, prices, policy and the new research:</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
 </section>'''
 
@@ -408,8 +408,18 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>China sourcing research for importers and online sellers — supplier verification, dated 1688 price snapshots, and the public import record, published as we find it.</p>
+<p>First-hand information from China — daily trends, dated price snapshots, supplier checks, trade policy and the public import record, published as we find it. If you need to know something about China, start here.</p>
 <p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Topics</p>
+<ul>
+<li><a href="{BASE}/topics/#china-trends">What&rsquo;s Trending in China?</a></li>
+<li><a href="{BASE}/topics/prices-products/">What Does It Cost in China?</a></li>
+<li><a href="{BASE}/topics/suppliers-sourcing/">Is This Supplier Real?</a></li>
+<li><a href="{BASE}/topics/trade-policy/">What Rules Apply?</a></li>
+<li><a href="{BASE}/topics/data-tools/">Data &amp; Tools</a></li>
+</ul>
 </div>
 <div class="footer-col">
 <p class="footer-head">Research</p>
@@ -440,7 +450,7 @@ FOOTER = f'''<footer class="site-footer">
 </div>
 </div>
 <section class="footer-subscribe" id="subscribe">
-<p><strong>One free China sourcing brief a week</strong> — the new research, in your inbox.</p>
+<p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
 </section>
 <p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
@@ -563,7 +573,13 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .toc a{color:var(--navy);text-decoration:none}
 .toc a:hover{text-decoration:underline}
 .site-footer{text-align:left;padding:44px 20px 26px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1060px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px;max-width:1060px;margin:0 auto}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0}
+.topic-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:20px 22px;text-decoration:none;color:var(--ink);display:block}
+.topic-card:hover{border-color:var(--navy);border-left-color:var(--amber)}
+.topic-card h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+.topic-card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
+.topic-card .topic-meta{display:block;margin-top:10px;font-size:13px;font-weight:700;color:#9a6a00}
 .footer-brand{font-weight:800;font-size:20px;color:var(--navy);margin:0 0 8px}
 .footer-head{font-weight:700;color:var(--navy);margin:0 0 10px;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
 .footer-col ul{list-style:none;margin:0;padding:0}
@@ -1065,15 +1081,25 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'Tavino researches China sourcing with real data: supplier verification, 1688 price snapshots and US import records. Get the free weekly brief.'
+home_desc = 'Tavino publishes first-hand information from China: daily trends, dated price snapshots, supplier verification, trade policy and US import records. Get the free weekly China brief.'
 home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
 <main>
 <section class="hero">
-<h1>China sourcing, verified.</h1>
-<p class="lede">We check suppliers, track 1688 prices and read the import record — then publish what the data actually shows.</p>
-<p class="hero-btns"><a class="btn btn-navy" href="{BASE}/#research">Read the research</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
+<h1>China, first-hand.</h1>
+<p class="lede">Whatever you need to know about China — what is trending, what things cost, who really makes them, and which rules are changing — we track it on the ground and publish what the data actually shows.</p>
+<p class="hero-btns"><a class="btn btn-navy" href="{BASE}/topics/">Browse by topic</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
+</section>
+<section id="topics">
+<div class="sec-head"><h2>Start with a topic</h2><span class="sec-note">Five shelves, one information desk</span></div>
+<div class="topic-grid">
+<a class="topic-card" href="{BASE}/topics/#china-trends"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, read for what it means outside China.</p><span class="topic-meta">Daily on X · archive coming to the site</span></a>
+<a class="topic-card" href="{BASE}/topics/prices-products/"><h3>What Does It Cost in China?</h3><p>Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — what a product really costs, line by line.</p><span class="topic-meta">2 price studies</span></a>
+<a class="topic-card" href="{BASE}/topics/suppliers-sourcing/"><h3>Is This Supplier Real?</h3><p>Who really makes what: factory-or-trader checks, red flags, inspection math, and the Two-Sided Dossier on America's supply chains.</p><span class="topic-meta">9 reports &amp; guides</span></a>
+<a class="topic-card" href="{BASE}/topics/trade-policy/"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists &amp; worksheets</span></a>
+<a class="topic-card" href="{BASE}/topics/data-tools/"><h3>Data &amp; Tools</h3><p>Public records read properly, plus free tools built from the same desk — import data methods and utilities with no signup.</p><span class="topic-meta">Methods &amp; free tools</span></a>
+</div>
 </section>
 <section id="research">
 {featured}
@@ -1086,7 +1112,8 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 </section>
 <section class="about" id="about">
 <h2>What Tavino does</h2>
-<p>Tavino is a China sourcing research desk for importers and online sellers. We verify suppliers before money moves, keep dated price snapshots of 1688 and Alibaba listings, and mine public import records to find who is really buying what. The research is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
+<p>Tavino is an information desk on China. We follow what is trending in China every day, keep dated price snapshots of 1688 and exporter listings, verify suppliers before money moves, track the trade rules that change what importing costs, and mine public import records to find who is really buying what. Sourcing is where we started; it is no longer the whole shelf. Everything is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
+<p>Need a specific piece of information about China that is not on the site yet? <a href="mailto:tavinosourcing@proton.me">Ask us</a> — if it can be found on the ground, that is the job.</p>
 <p>Ordering from a Chinese supplier you have never paid before? <a href="{BASE}/verify/">Get them checked first</a> — a desk verification with a clear verdict, before any deposit moves.</p>
 </section>
 </main>
@@ -1452,9 +1479,171 @@ tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube 
 with open(os.path.join(ROOT, 'tools/index.html'), 'w') as f:
     f.write(tools_page)
 
+# ---------- Topic taxonomy (2026-12-11, all-information positioning) ----------
+# Intent-routed shelves: each topic answers one visitor intent and lands on
+# a hub; every content page is assigned to exactly one primary topic.
+# China Trends has no on-site archive yet, so it lives as a section on the
+# topics overview (daily snapshots on X + email brief), not an empty hub.
+_gm = {s: (t, d) for s, t, d in guide_meta}
+# Demand-gap page (2026-12-11 demand mining): "how to pay a Chinese supplier
+# safely" is a top visitor question; process checklist, no invented figures.
+os.makedirs(os.path.join(ROOT, 'pay-chinese-supplier-safely'), exist_ok=True)
+_pay_body = '''
+<p class="lede summary-box">Most money lost paying Chinese suppliers is not lost to bad products — it is wired to the wrong account. The payment method matters less than three things: who the account belongs to, when each part is released, and what was written down before the money moved. Run this checklist before the first deposit, and again any time bank details change.</p>
+<h2>1. Confirm who you are actually paying</h2>
+<ul>
+<li><strong>Get the business licence</strong> and read the registered company name in Chinese, plus the 18-character Unified Social Credit Code. Everything else is reconciled against those two.</li>
+<li><strong>The beneficiary name must match the registered name</strong> — not a similar name, not the trading name, not the owner's name. A mismatch is the single largest category of loss in China trade payments.</li>
+<li><strong>Check the company is active</strong> on China's public enterprise credit register (gsxt.gov.cn) under that credit code, or have someone in China check it for you.</li>
+<li><strong>Personal account = stop.</strong> A request to pay a finance manager's personal account "for tax reasons" is a near-universal fraud signal. A real supplier can receive money into a company account.</li>
+<li><strong>Hong Kong or third-party accounts</strong> are not automatically a red flag — legitimate exporters often collect through a Hong Kong entity — but the relationship must be explained in writing and the contracted seller must still be identifiable.</li>
+</ul>
+<h2>2. Defeat the bank-account switch</h2>
+<p>The classic scam is business email compromise: someone inside a mailbox — the supplier's or yours — reads a live order thread and, on payment day, sends a polite "we changed our bank, please pay the new account" message. Two defenses work:</p>
+<ul>
+<li><strong>Replying to the email is not verification.</strong> If the mailbox is compromised, the attacker answers. Verify through a channel you held before the request: call or video-call a number already on file, never a number supplied in the message asking for the change.</li>
+<li><strong>A small test transfer is not verification either.</strong> If a criminal controls the new account, the test payment arrives fine and proves nothing about the real supplier.</li>
+<li><strong>Lock the bank details at the first order</strong> and treat any later change as a new supplier onboarding: licence, registry check, callback, chopped notice on letterhead.</li>
+</ul>
+<h2>3. Structure the payment</h2>
+<ul>
+<li><strong>T/T (bank transfer)</strong> is the default for real production orders. The common structure is a 30% deposit to start production and the 70% balance after the goods pass inspection — asking for 100% before production starts is not normal.</li>
+<li><strong>Hold the balance until inspection passes.</strong> Paying the balance before anyone has checked the goods removes the only leverage you have left. See <a href="''' + BASE + '''/aql-pre-shipment-inspection/">what a passed AQL inspection actually means</a> before you set the release condition.</li>
+<li><strong>Alibaba Trade Assurance</strong> adds a dispute route for first orders placed and paid on-platform — but it only covers terms written into the platform order, not terms agreed in chat.</li>
+<li><strong>Letters of credit</strong> suit large orders (roughly $50,000+): the bank pays against compliant documents, but documents must match exactly and the process is slow.</li>
+<li>Budget for wire fees on every transfer and consolidate payments where you can; a credited wire in China is effectively outside recall, which is why all protection happens before you release it.</li>
+</ul>
+<h2>4. Before the deposit moves</h2>
+<ul>
+<li>Licence name = contract name = proforma invoice name = beneficiary name, character for character.</li>
+<li>Registry status checked and dated; credit code written into the contract.</li>
+<li>Deposit/balance split and the inspection release condition written down.</li>
+<li>Bank details confirmed by callback on a pre-existing number.</li>
+</ul>
+<p>Not sure the company behind the account is who it claims to be? That is exactly what a <a href="''' + BASE + '''/verify/">supplier verification</a> checks — registry, factory-or-trader determination and red flags, before any deposit moves. Start with the free <a href="''' + BASE + '''/verify-1688-supplier/">five-step desk check</a> and the <a href="''' + BASE + '''/1688-supplier-red-flags/">red flags guide</a>.</p>
+'''
+_pay_page = f"""{head('How to Pay a Chinese Supplier Safely — Tavino', 'Before you wire a deposit to China: beneficiary-name matching, the bank-account switch scam, 30/70 structure, Trade Assurance limits, and the pre-deposit checklist.', '/pay-chinese-supplier-safely/', 'assets/img/reports/kg-test.png', {'headline': 'How to Pay a Chinese Supplier Safely', 'date': '2026-12-11'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino guide · 2026-12-11</p>
+<h1>How to Pay a Chinese Supplier Safely</h1>
+{with_toc_and_cta(_pay_body)}
+</article>
+{VERIFY_CARD}
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'pay-chinese-supplier-safely/index.html'), 'w') as f:
+    f.write(_pay_page)
+TOPICS = [
+    ('prices-products', 'What Does It Cost in China?',
+     'Prices & products — I want to know what it costs',
+     'Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — FOB, freight, duty and tax, line by line. Prices here carry dates, because a price without a date is a rumor.',
+     [(A4[0], t4, D8, 'Price snapshot'),
+      (A3[0], t3, D3, 'Landed cost')]),
+    ('suppliers-sourcing', 'Is This Supplier Real?',
+     'Suppliers & sourcing — I want to find, check and pay a supplier safely',
+     'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
+     [('verify', 'Verify a Chinese Supplier Before You Pay',
+       'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check'),
+      (A1[0], t1_title, D1, 'Guide A1'),
+      (A5[0], t5, D9, 'Guide A5'),
+      (A6[0], t6, D10, 'Guide A6'),
+      ('pay-chinese-supplier-safely', 'How to Pay a Chinese Supplier Safely',
+       'Most money lost paying Chinese suppliers is wired to the wrong account. Beneficiary-name matching, the bank-account switch scam, 30/70 structure and the pre-deposit checklist.', 'Payment safety'),
+      (R4[0], R4[1], D7, 'Dossier Ep.4'),
+      (R3[0], R3[1], D6, 'Dossier Ep.3'),
+      (R2[0], R2[1], D5, 'Dossier Ep.2'),
+      (R1[0], R1[1], D4, 'Dossier Ep.1')]),
+    ('trade-policy', 'What Rules Apply?',
+     'Tariffs, trade policy & compliance — I want to keep up with the rules',
+     'Tariffs, importer-of-record rules and compliance files, tracked to their effective dates. Each page is a working checklist or worksheet, built to be finished before money moves — not commentary about policy.',
+     [(s, _gm[s][0], _gm[s][1], 'Checklist') for s, _, _ in GUIDES if s in _gm]),
+    ('data-tools', 'Data & Tools',
+     'I want the data, or a tool that does it for me',
+     'Public records read properly — how to dig real buyers out of US import data — plus free tools from the same desk. No signup, no invented numbers: if the data cannot support a claim, the page says so.',
+     [(A2[0], t2, D2, 'Data method'),
+      ('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps',
+       'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')]),
+]
+topic_urls = ['/topics/']
+os.makedirs(os.path.join(ROOT, 'topics'), exist_ok=True)
+for tslug, tname, intent, tlede, items in TOPICS:
+    os.makedirs(os.path.join(ROOT, 'topics', tslug), exist_ok=True)
+    items_html = ''.join(hub_item(s, t, d, tag) for s, t, d, tag in items)
+    others_html = ''.join(
+        f'<li><a href="{BASE}/topics/{o[0]}/">{o[1]}</a> — {o[2].lower()}</li>'
+        for o in TOPICS if o[0] != tslug)
+    page = f"""{head(tname + ' — Tavino', tlede[:300], f'/topics/{tslug}/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<section class="hero"><h1>{html.escape(tname)}</h1>
+<p class="lede">{html.escape(tlede)}</p></section>
+<div class="hub-list">
+{items_html}
+<h2>Not what you came for?</h2>
+<ul>
+{others_html}
+<li><a href="{BASE}/topics/#china-trends">What&rsquo;s Trending in China?</a> — i want to know what is happening in china</li>
+</ul>
+<p>Still not it? <a href="mailto:tavinosourcing@proton.me">Tell us what information you need</a> — if it can be found on the ground in China, that is the job. Or get the free weekly China brief below and the new pages land in your inbox.</p>
+</div>
+{VERIFY_CARD}
+</main>
+{FOOTER}"""
+    with open(os.path.join(ROOT, 'topics', tslug, 'index.html'), 'w') as f:
+        f.write(page)
+    topic_urls.append(f'/topics/{tslug}/')
+
+_topic_cards = ''
+_topic_cards += f'''<a class="topic-card" href="#china-trends"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for, read for what it means outside China.</p><span class="topic-meta">I want to know what is happening in China</span></a>\n'''
+for tslug, tname, intent, tlede, items in TOPICS:
+    _topic_cards += (f'<a class="topic-card" href="{BASE}/topics/{tslug}/"><h3>{html.escape(tname)}</h3>'
+                     f'<p>{html.escape(tlede)}</p><span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></a>\n')
+topics_page = f"""{head('Topics — Tavino', 'Tavino by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<section class="hero"><h1>What do you need to know about China?</h1>
+<p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p></section>
+<div class="topic-grid">
+{_topic_cards}</div>
+<div class="hub-list">
+<h2 id="china-trends">China Trends</h2>
+<p>Every day we publish hourly snapshots of what is trending in China — what people there are searching, buying and arguing about — and read them for the signal that matters outside China: products about to travel, prices about to move, stories that will cross the border in a few weeks.</p>
+<p>The daily snapshots run on <a href="https://x.com/Nathonni">X (@Nathonni)</a> for now; the on-site archive is being built. The fastest way not to miss the ones that matter is the free weekly China brief in the footer of this page — one email a week, trends, prices, policy and new research.</p>
+<p>Looking for something more specific? Start with <a href="{BASE}/topics/prices-products/">What Does It Cost in China?</a> for what things cost, <a href="{BASE}/topics/suppliers-sourcing/">Is This Supplier Real?</a> for who makes them, or <a href="{BASE}/topics/trade-policy/">What Rules Apply?</a> for the rules changing around both.</p>
+</div>
+{VERIFY_CARD}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'topics/index.html'), 'w') as f:
+    f.write(topics_page)
+
+# Next-step routing on every content page: topic backlink + subscribe/verify
+# already present via VERIFY_CARD/SUBSCRIBE/FOOTER; add the topic trail so no
+# page is a dead end. Idempotent via marker comment.
+for tslug, tname, intent, tlede, items in TOPICS:
+    for s, t, d, tag in items:
+        p = os.path.join(ROOT, s, 'index.html')
+        if not os.path.exists(p):
+            continue
+        doc = open(p).read()
+        if '<!-- topic-trail -->' in doc:
+            continue
+        trail = (f'<!-- topic-trail --><p class="meta">Filed under '
+                 f'<a href="{BASE}/topics/{tslug}/">{html.escape(tname)}</a> · '
+                 f'<a href="{BASE}/topics/">All topics</a></p>\n')
+        if '</article>' in doc:
+            doc = doc.replace('</article>', trail + '</article>', 1)
+            open(p, 'w').write(doc)
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/'] + guide_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/'] + guide_urls + topic_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
