@@ -1347,6 +1347,7 @@ GUIDES = [
     ('china-trends-week-2026-12-05', 'china-trends/week-of-2026-12-05', '2026-12-11', 'China Trends Weekly'),
     ('canton-fair-buyer-guide', 'canton-fair-buyer-guide', '2026-12-11', 'Tavino guide'),
     ('china-trip-digital-setup', 'china-trip-digital-setup', '2026-12-11', 'Tavino guide'),
+    ('alibaba-supplier-badges', 'alibaba-supplier-badges-explained', '2026-12-11', 'Tavino guide'),
 ]
 def guide_src(name):
     p = os.path.join(ROOT, 'guides-src', name + '.md')
@@ -1359,6 +1360,8 @@ def guide_src(name):
     rest = '\n'.join(lines[1:]).strip()
     paras = rest.split('\n\n', 1)
     lede = paras[0].replace('\n', ' ').strip()
+    lede = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', lede)  # plain-text lede: strip md links
+    lede = lede.replace('**', '').replace('__', '')  # strip md bold markers
     body_md = paras[1] if len(paras) > 1 else ''
     body_html = markdown.markdown(body_md, extensions=['extra'])
     return title, lede, body_html
@@ -1572,6 +1575,9 @@ TOPICS = [
       (A1[0], t1_title, D1, 'Guide A1'),
       (A5[0], t5, D9, 'Guide A5'),
       (A6[0], t6, D10, 'Guide A6'),
+      ('alibaba-supplier-badges-explained', 'Alibaba Supplier Badges Explained: Gold, Verified, Trade Assurance',
+       'What each badge actually checked — Gold is a paid membership, Verified is a third-party assessment report worth reading line by line, Trade Assurance only protects orders paid through the platform. Plus the four-minute profile routine.',
+       'Badge decoder'),
       ('pay-chinese-supplier-safely', 'How to Pay a Chinese Supplier Safely',
        'Most money lost paying Chinese suppliers is wired to the wrong account. Beneficiary-name matching, the bank-account switch scam, 30/70 structure and the pre-deposit checklist.', 'Payment safety'),
       (R4[0], R4[1], D7, 'Dossier Ep.4'),
