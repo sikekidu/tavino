@@ -184,6 +184,23 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .chk-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .chk-box{flex:none;width:19px;height:19px;margin-top:4px;accent-color:var(--navy);cursor:pointer}
 .chk-label input:checked+span{color:var(--mut)}
+/* --- 2026-12-13 landed cost calculator --- */
+.calc-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:24px 0;font-family:system-ui,sans-serif}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.calc-grid label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.calc-grid .hint{font-weight:400;color:var(--mut);font-size:12.5px}
+.calc-input{width:100%;border:1px solid #d8d2c6;border-radius:8px;background:#fffdf6;padding:9px 11px;font:inherit;font-size:15.5px;color:var(--ink);outline:none;text-align:right;font-variant-numeric:tabular-nums}
+.calc-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(245,166,35,.35);background:#fff}
+.calc-result{background:var(--navy);color:#e8eef6;border-radius:12px;padding:18px 22px;margin:20px 0 4px;display:flex;gap:28px;flex-wrap:wrap}
+.calc-result .cr-num{font-size:32px;font-weight:800;color:#fff;line-height:1.15}
+.calc-result .cr-lab{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);font-weight:700}
+.calc-result .cr-sub{font-size:13.5px;color:#c9d4e2}
+.calc-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.calc-bar div{min-width:0}
+.calc-legend{font-size:13px;color:var(--mut);font-family:system-ui,sans-serif}
+.calc-legend span{display:inline-block;margin:2px 12px 2px 0}
+.calc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+@media (max-width:640px){.calc-grid{grid-template-columns:1fr}.calc-result .cr-num{font-size:26px}}
 @media print{
   .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}

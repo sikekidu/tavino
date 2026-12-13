@@ -437,6 +437,7 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/guides/">All guides &amp; checklists</a></li>
 <li><a href="{BASE}/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
 <li><a href="{BASE}/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
 <li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
 </ul>
 </div>
@@ -648,6 +649,23 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .chk-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .chk-box{flex:none;width:19px;height:19px;margin-top:4px;accent-color:var(--navy);cursor:pointer}
 .chk-label input:checked+span{color:var(--mut)}
+/* --- 2026-12-13 landed cost calculator --- */
+.calc-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:24px 0;font-family:system-ui,sans-serif}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.calc-grid label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.calc-grid .hint{font-weight:400;color:var(--mut);font-size:12.5px}
+.calc-input{width:100%;border:1px solid #d8d2c6;border-radius:8px;background:#fffdf6;padding:9px 11px;font:inherit;font-size:15.5px;color:var(--ink);outline:none;text-align:right;font-variant-numeric:tabular-nums}
+.calc-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(245,166,35,.35);background:#fff}
+.calc-result{background:var(--navy);color:#e8eef6;border-radius:12px;padding:18px 22px;margin:20px 0 4px;display:flex;gap:28px;flex-wrap:wrap}
+.calc-result .cr-num{font-size:32px;font-weight:800;color:#fff;line-height:1.15}
+.calc-result .cr-lab{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);font-weight:700}
+.calc-result .cr-sub{font-size:13.5px;color:#c9d4e2}
+.calc-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.calc-bar div{min-width:0}
+.calc-legend{font-size:13px;color:var(--mut);font-family:system-ui,sans-serif}
+.calc-legend span{display:inline-block;margin:2px 12px 2px 0}
+.calc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+@media (max-width:640px){.calc-grid{grid-template-columns:1fr}.calc-result .cr-num{font-size:26px}}
 @media print{
   .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
@@ -1481,6 +1499,9 @@ tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet'
 tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record Checklist',
     'Tick off the 15 IOR, bond, and liability checks and fill in your open shipments before the January 5, 2027 foreign-IOR rule bites — print or save as PDF for your entry file.',
     'Checklist')
+tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
+    'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
+    'Free tool')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
@@ -1554,6 +1575,111 @@ _pay_page = f"""{head('How to Pay a Chinese Supplier Safely — Tavino', 'Before
 {FOOTER}"""
 with open(os.path.join(ROOT, 'pay-chinese-supplier-safely/index.html'), 'w') as f:
     f.write(_pay_page)
+# ---------- Landed cost calculator (2026-12-13, free interactive tool) ----------
+os.makedirs(os.path.join(ROOT, 'landed-cost-calculator'), exist_ok=True)
+_calc_body = '''
+<p class="lede summary-box">The FOB price is never the price. Freight, insurance, duty, port and brokerage fees and the domestic leg typically add 10-40% before the goods reach your warehouse — on the worked example below, a $1.85 FOB unit lands at $2.18, and that 33 cents is where importer margins quietly die. Enter your own numbers: the landed cost per unit, the shipment total and the cost breakdown update as you type. Free, no signup, nothing leaves your browser.</p>
+<div class="calc-box" id="lc-calc">
+<div class="calc-grid">
+<div><label for="lc-fob">FOB unit price (USD)</label><input class="calc-input" id="lc-fob" type="text" inputmode="decimal" value="1.85"></div>
+<div><label for="lc-qty">Quantity (units)</label><input class="calc-input" id="lc-qty" type="text" inputmode="decimal" value="5000"></div>
+<div><label for="lc-freight">International freight, total (USD) <span class="hint">sea / air / rail, whole shipment</span></label><input class="calc-input" id="lc-freight" type="text" inputmode="decimal" value="550"></div>
+<div><label for="lc-insurance">Cargo insurance, total (USD)</label><input class="calc-input" id="lc-insurance" type="text" inputmode="decimal" value="50"></div>
+<div><label for="lc-duty">Duty rate (%) <span class="hint">on customs value, approx. FOB value</span></label><input class="calc-input" id="lc-duty" type="text" inputmode="decimal" value="8"></div>
+<div><label for="lc-clearance">Clearance &amp; port fees, total (USD) <span class="hint">broker, MPF/HMF, terminal handling</span></label><input class="calc-input" id="lc-clearance" type="text" inputmode="decimal" value="200"></div>
+<div><label for="lc-domestic">Domestic freight to warehouse, total (USD)</label><input class="calc-input" id="lc-domestic" type="text" inputmode="decimal" value="100"></div>
+<div><label for="lc-price">Your selling price per unit (USD, optional)</label><input class="calc-input" id="lc-price" type="text" inputmode="decimal" value="" placeholder="e.g. 4.99"></div>
+</div>
+<div class="calc-result">
+<div><div class="cr-lab">Landed cost / unit</div><div class="cr-num" id="lc-out-unit">—</div><div class="cr-sub" id="lc-out-markup"></div></div>
+<div><div class="cr-lab">Total shipment cost</div><div class="cr-num" id="lc-out-total">—</div><div class="cr-sub" id="lc-out-goods"></div></div>
+<div id="lc-margin-wrap" hidden><div class="cr-lab">Gross margin / unit</div><div class="cr-num" id="lc-out-margin">—</div><div class="cr-sub">before ads, platform fees, returns</div></div>
+</div>
+<div class="calc-bar" id="lc-bar"></div>
+<p class="calc-legend" id="lc-legend"></p>
+<div class="table-wrap"><table id="lc-table">
+<thead><tr><th>Cost line</th><th class="num">Per unit</th><th class="num">Shipment total</th><th class="num">Share</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p style="font-size:13.5px;color:var(--mut);margin:10px 0 0">Worked example pre-loaded: $1.85 FOB x 5,000 units, $550 freight, $50 insurance, 8% duty, $200 clearance, $100 domestic leg = $2.18 landed. Replace every number with your quote and your freight forwarder's figures.</p>
+</div>
+<h2>How landed cost is built</h2>
+<p><strong>Landed cost = FOB price + international freight + insurance + duty + clearance and port fees + domestic freight</strong>, divided by the number of units. Each line behaves differently, which is why a single "add 30%" rule misleads:</p>
+<ul>
+<li><strong>Duty is charged on customs value</strong> — for US imports that is essentially the FOB transaction value, not the freight-inclusive total. A duty-rate change therefore moves only the duty line, and the <a href="''' + BASE + '''/tariff-exposure-worksheet/">tariff-exposure worksheet</a> prices that scenario SKU by SKU.</li>
+<li><strong>Freight and clearance are mostly fixed per shipment.</strong> The same $550 freight bill is 11 cents a unit at 5,000 pieces and 55 cents at 1,000 — quantity is the strongest lever on landed cost after the FOB price itself.</li>
+<li><strong>Insurance is cheap and routinely skipped.</strong> It is priced as a small percentage of cargo value; one lost or soaked container without it ends the product line, not just the order.</li>
+<li><strong>The domestic leg is the forgotten line.</strong> Port to warehouse trucking, plus any warehousing and prep fees, belongs in the unit cost before you set a selling price — not discovered after.</li>
+</ul>
+<h2>What this calculator does not do</h2>
+<p>It does not look up your HS code or duty rate — that depends on the product, its classification and the current tariff schedule, and getting it wrong is expensive. It does not include VAT/GST where that applies, platform referral fees, advertising, or returns; add those on top of landed cost before you call anything margin. And it cannot tell you whether the supplier behind the $1.85 quote is real — a landed cost built on a fictional factory is fiction at any precision.</p>
+<p>For the spreadsheet version that tracks several suppliers side by side — scorecard, tracker, landed-cost sheet and red-flag list in one workbook — see the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a>. And before the deposit moves, <a href="''' + BASE + '''/verify/">get the supplier verified</a>: registry cross-check, factory-or-trader determination and a clear verdict within 24-48 hours.</p>
+<script>
+(function(){
+  var ids=["fob","qty","freight","insurance","duty","clearance","domestic","price"];
+  var els={}; ids.forEach(function(k){els[k]=document.getElementById("lc-"+k)});
+  function num(el){var n=parseFloat(String(el.value).replace(/[$,\\s%]/g,""));return isNaN(n)?0:n}
+  function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+  var colors=["#0A2E5F","#F5A623","#7fb069","#b3402a","#5b8e7d","#8e6cc8"];
+  function calc(){
+    var fob=num(els.fob),qty=num(els.qty),freight=num(els.freight),ins=num(els.insurance),
+        dutyRate=num(els.duty)/100,clear=num(els.clearance),dom=num(els.domestic),price=num(els.price);
+    var goods=fob*qty, duty=goods*dutyRate;
+    var lines=[["Goods (FOB)",goods],["International freight",freight],["Cargo insurance",ins],
+               ["Duty ("+fmt(dutyRate*100,1)+"% of customs value)",duty],
+               ["Clearance & port fees",clear],["Domestic freight",dom]];
+    var total=lines.reduce(function(s,l){return s+l[1]},0);
+    var unit=qty>0?total/qty:0;
+    document.getElementById("lc-out-unit").textContent=qty>0?"$"+fmt(unit,2):"—";
+    document.getElementById("lc-out-total").textContent="$"+fmt(total,2);
+    document.getElementById("lc-out-goods").textContent="goods value $"+fmt(goods,2);
+    document.getElementById("lc-out-markup").textContent=(qty>0&&fob>0)?("+"+fmt((unit/fob-1)*100,1)+"% over FOB"):"";
+    var mw=document.getElementById("lc-margin-wrap");
+    if(price>0&&qty>0){mw.hidden=false;
+      document.getElementById("lc-out-margin").textContent="$"+fmt(price-unit,2)+" ("+fmt((price-unit)/price*100,1)+"%)";
+    }else{mw.hidden=true}
+    var bar=document.getElementById("lc-bar"),legend=document.getElementById("lc-legend");
+    bar.innerHTML="";legend.innerHTML="";
+    lines.forEach(function(l,i){
+      if(total>0&&l[1]>0){
+        var seg=document.createElement("div");
+        seg.style.width=(l[1]/total*100)+"%";seg.style.background=colors[i];
+        seg.title=l[0]+" "+fmt(l[1]/total*100,1)+"%";bar.appendChild(seg);
+        var s=document.createElement("span");
+        s.innerHTML="<i style='background:"+colors[i]+"'></i>"+l[0]+" "+fmt(l[1]/total*100,1)+"%";
+        legend.appendChild(s);
+      }
+    });
+    var tb=document.querySelector("#lc-table tbody");tb.innerHTML="";
+    lines.forEach(function(l){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+l[0]+"</td><td class='num'>"+(qty>0?fmt(l[1]/qty,4):"—")+"</td><td class='num'>"+fmt(l[1],2)+"</td><td class='num'>"+(total>0?fmt(l[1]/total*100,1)+"%":"—")+"</td>";
+      tb.appendChild(tr);
+    });
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><strong>Landed cost</strong></td><td class='num'><strong>"+(qty>0?fmt(unit,4):"—")+"</strong></td><td class='num'><strong>"+fmt(total,2)+"</strong></td><td class='num'><strong>100%</strong></td>";
+    tb.appendChild(tr);
+  }
+  ids.forEach(function(k){els[k].addEventListener("input",calc)});
+  calc();
+})();
+</script>
+'''
+_calc_page = f"""{head('Landed Cost Calculator — FOB to Warehouse Door | Tavino', 'Free landed cost calculator: enter FOB price, quantity, freight, insurance, duty rate and clearance fees to get the true cost per unit, shipment total and line-by-line breakdown. Worked example: $1.85 FOB lands at $2.18.', '/landed-cost-calculator/', 'assets/img/reports/kg-test.png', {'headline': 'Landed Cost Calculator', 'date': '2026-12-13'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino free tool · 2026-12-13</p>
+<h1>Landed Cost Calculator</h1>
+{with_toc_and_cta(_calc_body)}
+</article>
+{VERIFY_CARD}
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'landed-cost-calculator/index.html'), 'w') as f:
+    f.write(_calc_page)
 TOPICS = [
     ('china-trends', 'What\u2019s Trending in China?',
      'China trends — I want to know what is happening in China',
@@ -1566,7 +1692,9 @@ TOPICS = [
      'Prices & products — I want to know what it costs',
      'Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — FOB, freight, duty and tax, line by line. Prices here carry dates, because a price without a date is a rumor.',
      [(A4[0], t4, D8, 'Price snapshot'),
-      (A3[0], t3, D3, 'Landed cost')]),
+      (A3[0], t3, D3, 'Landed cost'),
+      ('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
+       'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Worked example: $1.85 FOB lands at $2.18. Free, no signup.', 'Free tool')]),
     ('suppliers-sourcing', 'Is This Supplier Real?',
      'Suppliers & sourcing — I want to find, check and pay a supplier safely',
      'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
@@ -1595,7 +1723,9 @@ TOPICS = [
      'Public records read properly — how to dig real buyers out of US import data — plus free tools from the same desk. No signup, no invented numbers: if the data cannot support a claim, the page says so.',
      [(A2[0], t2, D2, 'Data method'),
       ('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps',
-       'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')]),
+       'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool'),
+      ('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
+       'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Free, no signup.', 'Free tool')]),
     ('buying-going-china', 'Can I Buy It Myself?',
      'Buying & going to China — I want to order it myself, or go see it',
      'The do-it-yourself shelf: order from 1688 from outside China, work the Canton Fair and visit factories in the changeover gaps, and land with visa-free entry, Alipay, WeChat Pay and connectivity already working.',
@@ -1677,7 +1807,7 @@ for tslug, tname, intent, tlede, items in TOPICS:
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/'] + guide_urls + topic_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
