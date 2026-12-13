@@ -75,6 +75,7 @@ HEADER = f'''<header class="site-header">
 <a href="{BASE}/topics/">Topics</a>
 <a href="{BASE}/guides/">Guides</a>
 <a href="{BASE}/tools/">Tools</a>
+<a href="{BASE}/podcast/">Podcast</a>
 <a href="{BASE}/#about">About</a>
 <a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
 <span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
@@ -439,6 +440,7 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
 <li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
+<li><a href="{BASE}/podcast/">Podcast: China Market Signal</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -1680,6 +1682,47 @@ _calc_page = f"""{head('Landed Cost Calculator — FOB to Warehouse Door | Tavin
 {FOOTER}"""
 with open(os.path.join(ROOT, 'landed-cost-calculator/index.html'), 'w') as f:
     f.write(_calc_page)
+# ---------- Podcast landing page (2026-12-13, China Market Signal) ----------
+os.makedirs(os.path.join(ROOT, 'podcast'), exist_ok=True)
+_pod_body = '''
+<p class="lede summary-box">China Market Signal is a weekly five-minute brief on China's market — for sellers, founders, investors, and anyone outside China who needs to understand it. One concrete fact per episode: a tariff date, a platform shift, a consumer trend, a cost breakdown — with the numbers, the source, and what it means. No hype, no guru talk.</p>
+<p><img src="''' + BASE + '''/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" width="240" height="240" style="border-radius:14px"></p>
+<h2>Subscribe</h2>
+<ul>
+<li><a href="https://redcircle.com/shows/china-market-signal">Listen on RedCircle</a> — every episode, free, no account needed</li>
+<li><a href="https://feeds.redcircle.com/5256b055-5c89-4c6a-acbc-9c5943afa33a">RSS feed</a> — paste into any podcast app</li>
+<li>Spotify and Apple Podcasts: distribution submitted, listing coming soon</li>
+</ul>
+<h2>Episodes</h2>
+<h3>1. The January 9 Trap: Your Exclusion Expires at Customs, Not at the Factory</h3>
+<p>6 min · 13 December 2026. Section 301 exclusions expire for goods entered after 9 January 2027 — the date that counts is the customs entry date, not the ship date or the factory completion date. What to check on every open purchase order now. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Run your numbers: <a href="''' + BASE + '''/landed-cost-calculator/">landed cost calculator</a></p>
+<h3>2. $1.85 Becomes $2.18: The 18 Percent Nobody Quotes You</h3>
+<p>5 min 49 s · 13 December 2026. A $1.85 FOB quote becomes $2.18 at your warehouse door. The full cost stack — freight, insurance, duty, clearance, domestic trucking — worked line by line, and why comparing suppliers on FOB alone misleads you. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Run your numbers: <a href="''' + BASE + '''/landed-cost-calculator/">landed cost calculator</a></p>
+<h3>3. Five Supplier Red Flags You Can Check From Your Desk</h3>
+<p>5 min 17 s · 13 December 2026. Five supplier red flags you can check before wiring a deposit: license age mismatch, borrowed factory photos, sample-fee chaos, a too-perfect price ladder, and changing payment details. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Want the checks done for you: <a href="''' + BASE + '''/verify/">supplier verification</a></p>
+<h2>Tell us what to cover</h2>
+<p>The show is built from questions outsiders actually ask about China's market. Send yours — a topic you want explained, a number you cannot verify, a supplier story you want checked against the data. Topic requests go into the episode queue, and business enquiries get a reply first.</p>
+<ul>
+<li>Email: <a href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20—%20question">tavinosourcing@proton.me</a></li>
+<li>X: <a href="https://x.com/Nathonni">@Nathonni</a></li>
+</ul>
+<p>New episode every week. The written record behind the show — trends, prices, policy, tools — lives on this site, starting with the <a href="''' + BASE + '''/topics/">topics index</a>.</p>
+'''
+_pod_page = f"""{head("China Market Signal Podcast — China's Market in Five Minutes a Week | Tavino", "China Market Signal: a weekly five-minute podcast on China's market for sellers, founders and investors. One concrete fact per episode — tariff dates, platform shifts, consumer trends, cost breakdowns — with numbers and sources. Listen free, send your questions.", '/podcast/', 'assets/img/podcast/cover.jpg')}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino podcast · weekly · 5 minutes</p>
+<h1>China Market Signal</h1>
+{with_toc_and_cta(_pod_body)}
+</article>
+{VERIFY_CARD}
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'podcast/index.html'), 'w') as f:
+    f.write(_pod_page)
 TOPICS = [
     ('china-trends', 'What\u2019s Trending in China?',
      'China trends — I want to know what is happening in China',
@@ -1807,7 +1850,7 @@ for tslug, tname, intent, tlede, items in TOPICS:
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/'] + guide_urls + topic_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
