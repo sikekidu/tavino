@@ -628,6 +628,8 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .hub-item:hover{border-color:var(--navy)}
 .hub-item h3{margin:0 0 6px;color:var(--navy);font-size:18px;line-height:1.35}
 .hub-item p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
+.cat-hero{margin:18px 0 8px}.cat-hero img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.hub-item.has-img{display:flex;gap:18px;align-items:center}.hub-item.has-img img{width:168px;height:112px;object-fit:cover;border-radius:10px;flex:0 0 auto}@media (max-width:620px){.hub-item.has-img{flex-direction:column;align-items:stretch}.hub-item.has-img img{width:100%;height:auto}}
 .hub-tag{display:inline-block;background:var(--amber);color:#231a00;font-size:11px;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:8px;letter-spacing:.4px;text-transform:uppercase}
 @media (max-width:860px){
   .nav-toggle{display:block}
@@ -1492,7 +1494,10 @@ append_section('who-supplies-americas-auto-parts', 'section-autoparts-fmvss')
 
 
 # ---------- Guides & Tools index pages (2026-12-10 redesign phase 1) ----------
-def hub_item(slug, title, desc, tag):
+def hub_item(slug, title, desc, tag, img=None, alt=''):
+    if img:
+        return (f'<a class="hub-item has-img" href="{BASE}/{slug}/"><img src="{BASE}/{img}" alt="{html.escape(alt)}" loading="lazy" width="168" height="112">'
+                f'<span><span class="hub-tag">{html.escape(tag)}</span><h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></span></a>\n')
     return (f'<a class="hub-item" href="{BASE}/{slug}/"><span class="hub-tag">{html.escape(tag)}</span>'
             f'<h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></a>\n')
 
@@ -2003,6 +2008,7 @@ def _cat_page(c, idx):
                               'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
     faq_html = ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in faqs)
     body = f'''
+<figure class="cat-hero"><img src="{BASE}/assets/categories/{slug}.webp" alt="{html.escape(name)} imported from China — wholesale product photo" width="1200" height="800" fetchpriority="high"></figure>
 <p class="lede summary-box">Sampled December 2026 price bands for {name.lower()}: <strong>{b1688}</strong> on 1688, <strong>{bali}</strong> on Alibaba, against <strong>{bretail}</strong> US retail. Typical MOQ {moq}. The gap between the 1688 band and your landed cost is where this category is won or lost — freight, duty, packaging and breakage, not the factory price. {source} Every number still needs a dated, specification-level quote behind it before money moves.</p>
 <h2>Price bands: 1688 vs Alibaba vs US retail</h2>
 <table>
@@ -2040,7 +2046,7 @@ def _cat_page(c, idx):
 <p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> · <a href="{BASE}/tools/">free tools</a> · <a href="{BASE}/guides/">guides &amp; checklists</a></p>
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
 '''
-    page = f"""{head(title + ' | Tavino', desc[:300], f'/importing-{slug}-from-china/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-14'})}
+    page = f"""{head(title + ' | Tavino', desc[:300], f'/importing-{slug}-from-china/', f'assets/categories/{slug}.webp', {'headline': title, 'date': '2026-12-14'})}
 <body>
 {HEADER}
 <main>
@@ -2065,7 +2071,8 @@ category_urls = [_cat_page(c, i) for i, c in enumerate(CATEGORIES)]
 os.makedirs(os.path.join(ROOT, 'import-cost-guides'), exist_ok=True)
 _cat_items = ''.join(hub_item(f'importing-{c[0]}-from-china', f'Importing {c[1]} from China',
                               f'1688 {c[2]} vs Alibaba {c[3]} vs US retail {c[4]}. MOQ {c[5]}, compliance notes and a landed-cost example.',
-                              'Import-cost guide') for c in CATEGORIES)
+                              'Import-cost guide', img=f'assets/categories/{c[0]}.webp',
+                              alt=f'{c[1]} imported from China — wholesale product photo') for c in CATEGORIES)
 _cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', f'Free import-cost guides for {len(CATEGORIES)} product categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
