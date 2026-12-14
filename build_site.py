@@ -78,7 +78,7 @@ HEADER = f'''<header class="site-header">
 <a href="{BASE}/podcast/">Podcast</a>
 <a href="{BASE}/#about">About</a>
 <a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
-<span class="search-wrap"><input id="site-search" type="search" placeholder="Search guides, checklists..." aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+<span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search 60 categories, tools, guides…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
 </header>'''
 
@@ -118,44 +118,70 @@ def clarity_track_script(ep):
 }})();
 </script>'''
 
-SEARCH_JS = '''
+
+SEARCH_JS = """
 <script>
 (function(){
-  var input=document.getElementById("site-search"),box=document.getElementById("search-results");
-  if(!input||!box)return;
-  var index=null,loading=false;
-  function load(){
-    if(index||loading)return;loading=true;
-    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;render()}).catch(function(){loading=false});
-  }
-  function render(){
-    var q=input.value.trim().toLowerCase();
-    if(q.length<2){box.hidden=true;box.innerHTML="";return}
-    if(!index){load();return}
-    var terms=q.split(/\\s+/);
-    var hits=index.map(function(it){
-      var hay=(it.title+" "+it.desc+" "+it.keywords).toLowerCase(),score=0;
+  var ALIAS={"香片":"car air freshener","车载香薰":"car air freshener","灯带":"led strip","手机壳":"phone case","宠物":"pet","厨房":"kitchen","瑜伽":"yoga","水杯":"water bottle","背包":"backpack","太阳镜":"sunglasses","墨镜":"sunglasses","手表":"watch","马克杯":"ceramic mug","硅胶":"silicone","发饰":"hair","美甲":"nail","玩具":"toy","渔具":"fishing","露营":"camping","汽配":"car accessories","美容":"beauty","家居":"home decor","蜡烛":"candle","帆布包":"tote bag","充电":"charger power bank","母婴":"baby","圣诞":"christmas","派对":"party","文具":"stationery office","园艺":"gardening","刀具":"knife","厨刀":"knife","炊具":"cookware","床品":"bedding","毛巾":"towel","地毯":"rug","台灯":"lamp","行李箱":"luggage suitcase","钱包":"wallet","帽子":"hat cap","袜子":"socks","运动服":"activewear leggings","瑜伽裤":"leggings","运动鞋":"sneakers shoes","首饰":"jewelry necklace","项链":"necklace jewelry","贴纸":"stickers","包装盒":"packaging boxes mailer","办公":"office","美术":"art paint","自行车":"bicycle","咖啡":"coffee","桌游":"board game","毛绒":"plush","电脑":"computer keyboard mouse","键盘":"keyboard computer","电竞":"gaming controller","手柄":"controller gaming","智能家居":"smart home plug","太阳能":"solar","充电宝":"power bank","耳机":"earbuds","音箱":"speaker bluetooth","按摩":"massage gun","健身":"fitness resistance bands","化妆刷":"makeup brushes","宠物玩具":"pet toys","关税":"tariff duty","验货":"inspection aql","供应商":"supplier verify","计算器":"calculator landed cost"};
+  var index=null,loading=false,cbs=[];
+  function load(cb){ if(index){cb&&cb();return} if(cb)cbs.push(cb); if(loading)return; loading=true;
+    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;loading=false;cbs.forEach(function(f){f()});cbs=[]}).catch(function(){loading=false}); }
+  function expand(q){ var out=q; Object.keys(ALIAS).forEach(function(k){ if(q.indexOf(k)>-1) out+=" "+ALIAS[k]; }); return out; }
+  function subseq(needle,hay){ var i=0; for(var j=0;j<hay.length&&i<needle.length;j++){ if(hay[j]===needle[i])i++; } return i===needle.length; }
+  function search(q){
+    q=q.trim().toLowerCase(); if(q.length<1||!index)return[];
+    var terms=expand(q).split(/\s+/).filter(Boolean);
+    return index.map(function(it){
+      var title=it.title.toLowerCase(), hay=(it.title+" "+it.desc+" "+it.keywords+" "+(it.tag||"")+" "+(it.aliases||"")).toLowerCase(), score=0;
+      if(title.indexOf(q)>-1)score+=20;
+      if((it.aliases||"").toLowerCase().indexOf(q)>-1)score+=18;
       terms.forEach(function(t){
-        if(new RegExp("\\\\b"+t+"\\\\b").test(it.title.toLowerCase()))score+=5;
-        else if(it.title.toLowerCase().indexOf(t)>-1)score+=3;
-        else if(hay.indexOf(t)>-1)score+=1;
-        if(it.url.indexOf('/verify/')>-1&&(t==='supplier'||t==='verify'))score+=2;
+        if(title.indexOf(t)>-1)score+=6;
+        else if((it.aliases||"").toLowerCase().indexOf(t)>-1)score+=5;
+        else if(hay.indexOf(t)>-1)score+=2;
+        else if(t.length>=3&&subseq(t,title))score+=1;
       });
+      if(it.tag==="Category")score+=1;
       return {it:it,score:score};
-    }).filter(function(h){return h.score>0}).sort(function(a,b){return b.score-a.score}).slice(0,8);
-    if(!hits.length){box.innerHTML='<span class="sr-none">No matches — try FCC, IOR, tariff, supplier</span>';box.hidden=false;return}
-    box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><strong>'+h.it.title+'</strong><small>'+h.it.desc+'</small></a>'}).join("");
-    box.hidden=false;
+    }).filter(function(h){return h.score>2}).sort(function(a,b){return b.score-a.score});
   }
-  input.addEventListener("input",render);
-  input.addEventListener("focus",function(){load();render()});
-  document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))box.hidden=true});
-  input.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){var first=box.querySelector(".sr-item");if(first)window.location.href=first.href}
-    if(e.key==="Escape")box.hidden=true;
+  function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  document.querySelectorAll(".search-wrap").forEach(function(wrap){
+    var input=wrap.querySelector("input"), box=wrap.querySelector(".search-results");
+    if(!input||!box)return;
+    function render(){
+      var q=input.value.trim();
+      if(q.length<1){box.hidden=true;box.innerHTML="";return}
+      if(!index){load(render);return}
+      var hits=search(q).slice(0,8);
+      if(!hits.length){box.innerHTML='<a class="sr-item" href="https://tavinosourcing.com/search/?q='+encodeURIComponent(q)+'"><strong>No direct match — see all results</strong><small>Try a category like yoga, earbuds, pet toys, 香片</small></a>';box.hidden=false;return}
+      box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><span class="sr-tag">'+esc(h.it.tag||"Page")+'</span><strong>'+esc(h.it.title)+'</strong><small>'+esc(h.it.desc)+'</small></a>'}).join("");
+      box.hidden=false;
+    }
+    input.addEventListener("input",render);
+    input.addEventListener("focus",function(){load(render)});
+    input.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault();
+        var go=function(){ var hits=search(input.value); if(hits.length)window.location.href=hits[0].it.url; else window.location.href="https://tavinosourcing.com/search/?q="+encodeURIComponent(input.value.trim()); };
+        if(index)go(); else load(go);
+      }
+      if(e.key==="Escape")box.hidden=true;
+    });
   });
+  document.addEventListener("click",function(e){ if(!e.target.closest(".search-wrap")) document.querySelectorAll(".search-results").forEach(function(b){b.hidden=true}); });
+  var resultsEl=document.getElementById("search-page-results");
+  if(resultsEl){
+    var q=new URLSearchParams(location.search).get("q")||"";
+    var big=document.getElementById("search-page-input"); if(big)big.value=q;
+    load(function(){
+      var hits=q?search(q):index.map(function(it){return{it:it,score:0}});
+      resultsEl.innerHTML=(q?'<p class="meta">'+hits.length+' result(s) for "'+esc(q)+'"</p>':"")+hits.map(function(h){return '<a class="hub-item" href="'+h.it.url+'"><span class="hub-tag">'+esc(h.it.tag||"Page")+'</span><h3>'+esc(h.it.title)+'</h3><p>'+esc(h.it.desc)+'</p></a>'}).join("");
+      if(big)big.addEventListener("input",function(){ var h2=search(big.value); resultsEl.innerHTML=h2.map(function(h){return '<a class="hub-item" href="'+h.it.url+'"><span class="hub-tag">'+esc(h.it.tag||"Page")+'</span><h3>'+esc(h.it.title)+'</h3><p>'+esc(h.it.desc)+'</p></a>'}).join("")||'<p>No matches.</p>'; });
+    });
+  }
 })();
-</script>'''
+</script>"""
+
 
 VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
@@ -554,6 +580,10 @@ article.report{max-width:880px}
 .sr-item strong{display:block;color:var(--navy);font-size:14.5px;line-height:1.35}
 .sr-item small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sr-item:hover{background:#f4f0e8}
+.sr-tag{display:inline-block;background:var(--amber);color:#231a00;font-size:10px;font-weight:700;border-radius:20px;padding:1px 8px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.big-search{max-width:720px;margin:18px auto 6px}
+.big-search input{width:100%;padding:16px 22px;font-size:18px;border:2px solid var(--navy);border-radius:999px;outline:none;background:#fff;color:var(--ink)}
+.big-search .search-results{width:100%;left:0;right:auto}
 .sr-none{display:block;padding:12px 16px;color:var(--mut);font-size:13.5px}
 .hero{padding:56px 10px 18px}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
@@ -1882,10 +1912,47 @@ CATEGORIES = [
  ('tote-bags','Tote Bags (Canvas)','$0.60–2.00','$1.10–3.50','$12.99–29.99','500–2,000 pcs','HS 4202 / 6305','Fibre-content and origin labelling; cotton sourcing documentation matters under UFLPA — see our cotton document checklist. Print quality (screen vs heat transfer) is the visible difference.','Cotton origin nobody can document. Under UFLPA the shipment, not the supplier, carries the burden of proof.',1.10,3000),
  ('phone-accessories','Phone Accessories (Chargers & Cables)','$0.50–3.50','$1.00–6.00','$9.99–29.99','500–2,000 pcs','HS 8504 / 8544','Chargers need UL/ETL or at minimum FCC + safety testing for US retail; lithium power banks face strict air-freight rules and marketplace gating. Cables fail at the connector — cycle-test claims matter.','Wattage printed on the shell that the board cannot deliver. Test output with a meter before the production run, not after reviews.',1.60,3000),
  ('baby-products','Baby Products (Non-Food)','$1.00–5.00','$2.00–9.00','$14.99–39.99','500–1,000 pcs','HS varies (6111 clothing, 3924 feeding, 9403 furniture)','CPSIA across the board: lead, phthalates, small parts, tracking labels, Children\'s Product Certificates. Sleep products have additional federal rules. This category punishes shortcuts hardest.','Any supplier casual about certificates. In baby products the certificate file is the product; the goods are secondary.',2.50,2000),
+('christmas-decorations', 'Christmas Decorations', '$0.01–0.69 per ornament (decorative types $0.35–0.69)', '$0.40–1.90 per ornament', 'Walmart: 24-pack $5.97, 50-pack $19.88', '100–720 pcs factory; 2–50 ready stock', 'HS 9505 (festive articles)', "If marketed to children 12 and under it is a children's product: CPSIA total lead ≤100ppm, coating lead ≤90ppm, phthalates ≤0.1%, third-party testing by a CPSC-accepted lab and a Children's Product Certificate. Adult decor is not automatically covered, but US retailers often test to the children's limits anyway.", 'Season timing: production slots for Christmas close months early, and a late vessel turns ornaments into January dead stock. Order against the shipping calendar, not the sales calendar.', 0.8, 5000, 'Price bands sampled Dec 2026 from ~45 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('party-supplies', 'Party Supplies', '$0.63–1.45 per balloon pack; foil balloons $0.03–0.17 each', '$1.80–3.68 per party set', 'Walmart balloon/banner sets $8.91–18.73', '10–100 sets', 'HS 9505 / 3926 depending on item', 'California Business & Professions Code 22942 requires conductive foil balloons to carry permanent high-voltage warning and manufacturer marks, weights when sold helium-filled, no conductive ribbon, with phased IEEE 2845 testing. Latex balloons for children need choking-hazard warnings.', 'Character/licensed party themes copied from Disney/Marvel listings: marketplaces remove them and customs can seize them. Generic themes only unless licensed.', 2.5, 2000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('stationery', 'Stationery (Notebooks & Pens)', 'gel pens $0.05–0.25 each', '$0.50–3.55 per notebook; pen+notebook sets $1.40–3.91', 'Walmart notebook+pen sets $7.69–13.99', '50–100 pcs; custom 300–5,000', 'HS 4820 (notebooks) / 9608 (pens)', "Stationery marketed to children 12 and under is a children's product: CPSIA lead/phthalate limits, CPSC-accepted lab testing, CPC and tracking labels; metal spirals, PVC covers and inks are test points. Adult office stationery does not automatically trigger CPC.", 'Paper weight quietly downgraded between sample and production. Specify gsm and page count in the contract and weigh the pre-shipment sample.', 1.8, 3000, 'Price bands sampled Dec 2026 from ~30 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('gardening-tools', 'Gardening Tools', 'pruning shears $0.41–1.25', '$0.52–2.80 per hand tool; pruning shears $1.30–3.99', 'Home Depot pruning shears $14.54–29.90', '100–1,000 pcs factory', 'HS 8201 (hand tools for agriculture/horticulture)', 'Processed wooden handles generally enter fine, but wooden packaging (pallets/crates) must be ISPM 15 heat-treated/fumigated with the IPPC mark or the whole shipment can be refused (APHIS).', '"Stainless" blades that rust in a season: specify steel grade (e.g. SK5 vs generic carbon) and test the sample outdoors before scaling.', 1.5, 2000, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('kitchen-knives', 'Kitchen Knives', 'single cleaver $0.66–1.31; sets $0.54–0.96', 'chef knife $2.73–3.80; 5–7pc sets $3.68–9.89', 'Walmart 6–15pc sets $10.01–31.99', '100–1,000 sets', 'HS 8211 (knives)', 'Imported knives need permanent country-of-origin marking under 19 CFR 134 (etched/stamped on the blade; a sticker is not enough). The US has no federal age limit on kitchen knives, but some marketplaces and other countries (UK) impose 18+ delivery checks.', 'Steel grade claims (VG10, German steel) with no mill certificate. The grade name in the listing is marketing until the material cert matches the batch.', 5.0, 1500, 'Price bands sampled Dec 2026 from ~50 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('cookware', 'Cookware (Nonstick Pans)', '$1.48–5.92 per wok/pan', '$3.05–9.99 per pan', 'Walmart nonstick fry pans $17.89–29.88', '100–1,000 pcs factory', 'HS 7615 (aluminium) / 7323 (steel)', 'PTFE nonstick remains an FDA-authorized food-contact use federally (21 CFR 177.1550) with no federal PFAS cookware ban, but California AB 1200 requires disclosure of listed chemicals and restricts "free-of" claims, and Minnesota banned intentionally-added PFAS cookware from 2025-01-01. "PFOA-free" is not PFAS-free.', 'Set prices that are secretly per-piece bait. Confirm whether the quote is per set or per pan, with sizes and coating layers written out.', 6.0, 1000, 'Price bands sampled Dec 2026 from ~50 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('bedding-sets', 'Bedding Sets', 'starting prices only sampled ($0.99–3.91, not comparable full sets)', '$5–25 per set (microfiber $3.90–8.50, cotton/hotel $15–30)', 'not sampled', '100–500 sets custom', 'HS 6302 (bed linen)', 'FTC Textile Fiber Products Identification Act (16 CFR Part 303): labels must state fibre percentages, country of origin, and manufacturer/dealer name or RN number.', 'Thread-count inflation: "1000TC" microfiber priced like cotton. Specify fibre, weave and GSM, and wash-test the sample for pilling and shrinkage.', 12.0, 800, 'Price bands sampled Dec 2026 from ~80 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('towels', 'Towels', '¥4.5–25 ($0.63–3.52)', '$1–3 per bath/beach towel', 'not sampled', '500–2,000 pcs custom logo', 'HS 6302 (terry towelling)', 'FTC textile labelling (fibre, origin, RN); towels are flat goods and customs also expects fabric-origin marking.', 'GSM quietly cut from 550 to 400 between sample and bulk. Weigh a production towel against the approved sample — weight is the spec.', 2.0, 3000, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('rugs', 'Rugs', 'mats $0.79–2.80 each', '$1.80–6.50 per sqm machine-made; finished rugs $11–30 each', 'not sampled', '100–500 sqm wholesale', 'HS 5703 / 5702 depending on construction', 'CPSC surface flammability: large rugs (one side over 6 ft and area over 24 sq ft) fall under 16 CFR 1630 and cannot be sold if they fail; small rugs under 16 CFR 1631 can be sold with a permanent FLAMMABLE label. Importers issue a GCC.', 'Price quoted per sqm vs per piece mixed in the same chat. Pin the unit, pile height and backing material before comparing quotes.', 18.0, 500, 'Price bands sampled Dec 2026 from ~70 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('table-lamps', 'Table Lamps', '$1.13–4.23 study/bedside lamps', '$3–25 (LED study $2.40–7, decorative $10–30)', 'not sampled', '50–100 pcs wholesale', 'HS 9405 (luminaires)', 'Lamps with LED drivers/dimmers/USB must meet FCC Part 15 EMC rules. UL/ETL (NRTL) safety listing is not a federal mandate but US retailers, insurers and electrical codes effectively require it — unlisted lamps rarely enter mainstream channels.', 'A CE/RoHS-only lamp sold as US-ready. Ask which NRTL listed the exact model, and check the listing number.', 8.0, 1000, 'Price bands sampled Dec 2026 from ~45 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('luggage-suitcases', 'Luggage & Suitcases', 'PP cases $5.35–13.94', '$10–35 per case; 3pc sets $28–37', 'not sampled', '100–600 pcs/sets wholesale', 'HS 4202 (suitcases)', 'Smart luggage lithium batteries: FAA rules require lithium-battery bags to travel in the cabin, or the battery removed before checking; the checked exception is only up to 2.7Wh (49 CFR 175.10(a)(26)). Non-removable-battery smart cases get refused by major airlines.', 'Wheel and handle durability is where cheap cases die. Specify wheel type and handle material, and drop-test the sample loaded.', 18.0, 600, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('wallets', 'Wallets', 'PU $0.30–2.23; full-grain leather $4.06–10.58', '$1–7 (PU $0.48–3.50, leather/RFID $3.43–13.70)', 'not sampled', '100–500 pcs custom logo', 'HS 4202 (wallets/purses)', 'FTC Leather Guides (16 CFR Part 24): imitation leather must be labelled as simulated, never passed off as genuine. California Prop 65 makes wallets a lead-exposure focus category; over-limit products need warnings.', '"Genuine leather" that is PU-coated split or bonded leather. The FTC label you must print decides what you can claim — get the material breakdown in writing.', 3.0, 2000, 'Price bands sampled Dec 2026 from ~65 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('hats-caps', 'Hats & Caps', '$0.23–1.66 custom/promo caps', '$0.85–3.88 (blank $0.48–1.99, embroidered $1.40–4.50)', 'not sampled', '50–100 pcs custom logo', 'HS 6505 (headgear)', 'The US Textile Act generally does not cover hats/caps, but wool hats fall under the Wool Act; country-of-origin marking still applies, and team/brand logos need a licence.', 'Embroidery stitch count cut to hit the price. Approve a physical embroidered sample, not a render, before bulk.', 1.8, 3000, 'Price bands sampled Dec 2026 from ~65 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('socks', 'Socks', '$0.09–0.42 per pair cotton', '$0.30–1.50 per pair', 'branded sock packs cited $8–15 in supplier analysis (not a sampled retail listing)', '500–5,000 pairs bulk; custom 250+', 'HS 6115 (hosiery)', 'Socks need fibre content, manufacturer name or RN, and country of origin; certain sock subheadings require origin on the front of the package near the size.', 'Cotton percentage inflated on the label. Fibre content is a customs and FTC issue, not just marketing — test if you print a number.', 0.6, 10000, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('activewear-leggings', 'Activewear & Leggings', '$1.09–3.15 per legging (wiki sample)', '$3.00–5.90 per legging; 2pc sets $6.00–13.41', 'not sampled', '50–200 pcs private label', 'HS 6104 / 6114 depending on construction', 'Textile labelling: generic fibre names with weight percentages, manufacturer name or RN, country of origin, plus FTC Care Labeling instructions.', 'Squat-proof claims on thin fabric. Specify GSM and elastane percentage, and stretch-test the sample under light before printing claims.', 4.5, 2000, 'Price bands sampled Dec 2026 from ~50 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('sneakers-shoes', 'Sneakers & Shoes', 'unbranded $1.80–5.07 per pair (counterfeit brand listings excluded)', '$4.50–14.99 unbranded factory; private label $14.80–38.80', 'not sampled', '10–100 pairs factory custom', 'HS 6402 / 6404 depending on upper', 'Imported shoes must carry clear, permanent, conspicuous origin marking under 19 U.S.C. 1304; unmarked shoes can draw a 10% ad valorem marking duty. Counterfeit brand shoes face CBP IP seizure.', 'Putian-style replica listings mixed into search results. If the price only works as a replica, it is not a supply source, it is a seizure risk.', 9.0, 1500, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('stainless-steel-jewelry', 'Stainless Steel Jewelry', '$0.16–0.85 per necklace', '$0.99–1.99 per 18K PVD necklace', 'not sampled', '10–100 pcs', 'HS 7117 (imitation jewellery)', "California Health & Safety Code 25214.2 limits lead in adult plated metal jewellery (under 500ppm among other material limits); children's jewellery is stricter (component lead ≤100ppm, coating ≤90ppm, plus cadmium limits).", '"18K gold" that is thin PVD over steel with no plating thickness stated. Specify microns and salt-spray test hours if you claim tarnish resistance.', 1.4, 3000, 'Price bands sampled Dec 2026 from ~45 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('stickers', 'Stickers', '50pc packs $0.19–0.36 per pack', '$0.01–0.10 per die-cut vinyl sticker; packs $0.18–0.85', 'not sampled', '50–500 pcs custom; bulk 1,000–3,000', 'HS 3919 / 4821 depending on material', "Unlicensed anime/team/brand artwork is copyright/trademark infringement; stickers for children 12 and under must meet CPSIA lead/phthalate limits with a Children's Product Certificate.", 'Unit confusion: per-sticker vs per-pack pricing in the same quote. Pin size, material and unit before comparing.', 0.05, 20000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('packaging-boxes', 'Packaging Boxes (Mailer Boxes)', '$0.04–0.14 mainstream; large $0.22–0.36', '$0.10–0.60 per mailer box', 'not sampled', '100–1,000 pcs (commonly 500)', 'HS 4819 (cartons/boxes)', 'FSC or recycled claims need FSC Chain-of-Custody certification behind them, checked per batch with transaction records — a factory saying "eco" is not evidence.', 'Board grade downgraded (flute/ply) so boxes crush in transit. Specify board spec and crush-test a packed sample through the mail.', 0.3, 5000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('office-supplies', 'Office Supplies', 'ballpoint pens $0.08–0.23', '$0.50–1.35 spiral notebooks; pen+notebook sets $2.20–6.90', 'not sampled', '50–500 pcs', 'HS 4820 / 9608 / 3926 by item', "Supplies for children 12 and under are children's products: CPSC-accepted lab testing (coating lead ≤90ppm, accessible parts total lead ≤100ppm) and a CPC issued by the US importer.", 'Category breadth hides unit traps: per-pen vs per-box-of-50 pricing. Every quote line needs its unit written next to it.', 2.5, 3000, 'Price bands sampled Dec 2026 from ~40 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('art-supplies', 'Art Supplies (Acrylic Paint Sets)', '$1.06–2.20 per set', '$1.20–4.20 per acrylic set', 'not sampled', '48–500 sets', 'HS 3213 (artists colours)', 'All US art materials fall under LHAMA (16 CFR 1500.14(b)(8)): formulations need toxicologist chronic-hazard review at least every 5 years and "Conforms to ASTM D-4236" labelling; children\'s sets add CPC and lead limits.', '"Non-toxic" printed with no ASTM D-4236 review behind it. Ask for the toxicologist statement, not just EN71 paperwork.', 2.8, 2000, 'Price bands sampled Dec 2026 from ~50 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('bicycle-accessories', 'Bicycle Accessories', 'front lights $0.50–2.94', 'light sets $2.89–7.56; high-lumen front lights $8.50–12.59', 'not sampled', 'stock 2–100; OEM 500+', 'HS 8714 (bicycle parts/accessories)', 'Built-in lithium batteries need UN 38.3 test summary plus SDS for transport; equipment containing batteries ships as UN3481 and carriers/forwarder routinely demand the documents.', 'Lumen claims multiplied by ten. Measure output or buy on LED model and battery capacity, not the printed lumen number.', 4.5, 2000, 'Price bands sampled Dec 2026 from ~50 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('coffee-accessories', 'Coffee Accessories', 'hand grinders $2.04–3.59; pour-over gift sets $5.74–8.23', 'hand grinders $12–25.45 steel-core; ceramic drippers $2.20–5.50; sets $15–25.90', 'not sampled', '50–300 sets', 'HS 8210 / 6912 / 7323 by item', 'Parts contacting coffee/water are FDA food-contact materials under 21 CFR 174–179 authorizations or food-contact notifications; get material test reports. Electric models add lithium UN 38.3 transport rules.', 'Burr material swapped from steel to ceramic/plastic at the same listing photo. Name the burr material and core type in the order.', 15.0, 800, 'Price bands sampled Dec 2026 from ~45 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('board-games', 'Board Games', 'ready-made games $0.67–2.61 (not custom)', 'custom boxed games $0.99–4.59; guide quotes $3.95–4.60 at 5,000 sets', 'not sampled', 'listing 100–1,000; real custom runs 3,000–5,000 sets', 'HS 9504 (board games)', "Children's board games need ASTM F963 testing and a CPC from a CPSC-accepted lab. Monopoly/Uno/Pokemon-style listings are other companies' trademarks — lookalikes cannot be private-labelled legally.", 'Listing MOQ 100 vs real print-run MOQ 3,000+: paper components are printed in sheets, so small custom runs carry setup costs the listing price hides.', 3.5, 3000, 'Price bands sampled Dec 2026 from ~45 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('plush-toys', 'Plush Toys', '$0.30–1.36 small plush', '$0.35–4.43 (small $0.35–0.99, custom $0.99–3.75)', 'not sampled', 'stock 5–100; custom 100–1,000', 'HS 9503 (toys)', "Children's plush must meet ASTM F963-23 (16 CFR 1250); products for 12 and under need third-party testing by a CPSC-accepted lab and a Children's Product Certificate from the importer.", 'Character plush copied from anime/game IP. The factory will sew anything; the infringement liability lands on the importer.', 1.5, 3000, 'Price bands sampled Dec 2026 from ~70 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('computer-accessories', 'Computer Accessories (Keyboard & Mouse)', 'wireless sets $2.08–5.78', '$2.77–10.00 per keyboard+mouse set', 'not sampled', 'stock 1–100; OEM 500–3,000', 'HS 8471 (computer units/accessories)', 'Bluetooth/2.4GHz keyboards and mice are FCC Part 15 intentional radiators and need FCC ID certification before US sale; wired models use Part 15 Subpart B SDoC.', 'FCC ID belonging to a different model reused in the listing. Verify the ID in the FCC database against the exact model and photos.', 5.0, 2000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('gaming-accessories', 'Gaming Accessories (Controllers)', '$1.40–8.20', 'generic controllers $1.55–9.90; Xbox-compatible wireless $12.88–20.00', 'not sampled', '1–10 stock; factory 50–200', 'HS 9504 (video game controllers)', 'Wireless controllers need FCC ID certification. Microsoft can restrict unauthorized Xbox accessories at the console level, and listings must not use Xbox/PlayStation trademarks or imply official licensing — compatibility wording must be truthful.', '"For Xbox" controllers that stop working after a console update. Compatibility is a moving target; warranty terms matter more than unit price.', 8.0, 1500, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('smart-home-devices', 'Smart Home Devices (Smart Plugs)', '$2.26–2.98 true smart plugs', '$1.89–6.89 WiFi smart plugs', 'not sampled', 'stock 1–50; OEM 500–1,000', 'HS 8536 / 8517 depending on construction', 'WiFi smart plugs need FCC ID certification. UL/ETL NRTL listing is not federally mandated but Amazon and US retailers effectively require it for mains-powered products, and the report model must match the sold model.', 'A plug with a US shape but 220V-only internals, or relay ratings below the printed amps. Test load rating before listing it for heaters.', 3.8, 2000, 'Price bands sampled Dec 2026 from ~35 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('solar-lights', 'Solar Lights', '$0.65–2.04 garden lights', 'garden/wall lights $0.34–5.35; flood/street $5.31–22.00', 'not sampled', '2–100 stock; custom 200–300', 'HS 9405 (luminaires)', 'Non-wireless solar lights use FCC Part 15B SDoC; Bluetooth/WiFi/remote models need FCC ID. Lithium batteries need UN38.3 test summary and MSDS or carriers can refuse the shipment.', 'Battery capacity and panel wattage inflated together, so runtime claims fail in winter. Specify mAh and panel watts, then discharge-test the sample.', 2.5, 3000, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('power-banks', 'Power Banks', '10,000mAh finished $3.13–8.40 (kit prices excluded)', '$0.99–6.99; 10,000mAh core $3.30–5.86', 'not sampled', 'stock 1–100; custom logo 100–1,000', 'HS 8507 (lithium accumulators)', 'Power banks ship as UN3480 standalone lithium batteries and need model-specific UN38.3 test summaries; North American finished-product safety standard is UL 2056. 100Wh (~27,000mAh at 3.7V) is the airline carry-on no-approval limit, 160Wh the hard cap.', 'Capacity printed at cell level vs usable output, and kit (shell+PCBA) prices quoted as finished goods. Confirm finished, tested, labelled units.', 4.5, 2000, 'Price bands sampled Dec 2026 from ~70 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('wireless-earbuds', 'Wireless Earbuds', 'mainstream $0.87–1.41; higher-spec $2.77–3.94', 'budget TWS $0.66–1.99; ANC/brand-style $4.50–11.18', 'not sampled', 'stock 1–10; OEM 50–100+', 'HS 8518 (earphones)', 'Bluetooth earbuds are FCC intentional radiators: US sale/import requires FCC Certification with an FCC ID under 47 CFR Part 15; verify the supplier FCC ID matches the model in the FCC database.', 'AirPods-lookalike shells and packaging. Design/trademark seizure risk plus marketplace removal — original shell designs only.', 2.5, 3000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('bluetooth-speakers', 'Bluetooth Speakers', 'mini/desktop $0.83–3.52', 'mini $0.69–4.38; portable/party $4.23–10.92', 'not sampled', 'mini 10–100; factory 100–1,000', 'HS 8518 (loudspeakers)', 'Bluetooth speakers need FCC ID Certification; only non-wireless wired speakers use the SDoC path.', 'Wattage quoted as peak marketing watts. Buy on driver size, battery mAh and measured output, not the box number.', 6.0, 1500, 'Price bands sampled Dec 2026 from ~70 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('massage-tools', 'Massage Tools (Massage Guns)', '$2.26–11.03', 'mini $1.80–5.70; standard $5.80–15.99', 'not sampled', 'stock 1–20; OEM 100–1,000', 'HS 9019 (massage apparatus)', 'A massage gun claiming relief of muscle soreness is an FDA Class I therapeutic massager (21 CFR 890.5660, product code ISA): 510(k)-exempt but still needs FDA establishment registration, device listing and compliant labelling. Pure relaxation/fitness claims can use the general-wellness path — claim wording decides the regime.', 'Medical claims copied from the supplier listing into your store, turning a wellness gadget into an unregistered device. Rewrite claims deliberately.', 8.0, 1500, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('fitness-equipment', 'Fitness Equipment (Resistance Bands)', 'TPE loop bands $0.06–0.45', 'single loop bands $0.12–1.51; 5pc/fabric sets $1.09–5.39; tube sets $4.62–8.50', 'not sampled (one secondary source cites $8–12 TikTok shop prices)', 'stock 1–100; custom logo 100–500 sets', 'HS 9506 (exercise equipment)', 'Latex resistance bands are a California Prop 65 enforcement hotspot for NDEA (nitrosamine); settlements set latex-band NDEA at or below 10ppb or require Prop 65 warnings.', 'Latex content and resistance levels untested: bands snap or under-deliver. Specify material (latex vs TPE vs fabric) and test pull strength per level.', 2.5, 3000, 'Price bands sampled Dec 2026 from ~60 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('makeup-brushes', 'Makeup Brushes', 'sets $0.27–2.00', '5–15pc sets $1.14–6.16 mainstream', 'not sampled', 'stock 1–30 sets; private label 100–1,000', 'HS 9603 (brushes)', 'A bare makeup brush is a tool, not a cosmetic, so MoCRA facility registration/product listing is not triggered; pre-loaded brushes or antibacterial/anti-acne claims change the regime, and vegan/cruelty-free claims need substantiation under FTC rules.', '"Vegan" brushes with animal-hair blends, or shedding fibres in week one. Specify fibre type and ferrule glue process, wash-test the sample.', 3.0, 2000, 'Price bands sampled Dec 2026 from ~55 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.'),
+('pet-toys', 'Pet Toys', '$0.17–1.52 dog plush/chew', 'chew/plush/rope $0.32–1.99 mainstream; sets $2.24–6.60', 'not sampled', 'stock 1–20; custom 100–1,000', 'HS 9503 / 4201 by type', "Pet toys are not CPSIA children's products in the US — no CPC or mandatory third-party testing. The real exposure is California Prop 65 (phthalates in soft PVC/TPR, lead in coatings); edible chews fall under FDA animal-food rules.", 'Squeaker and stuffing safety for aggressive chewers: returns and vet-bill reviews follow weak seams. Specify stitching and materials for the dog size you target.', 1.0, 5000, 'Price bands sampled Dec 2026 from ~70 public Alibaba/1688 listings (index snapshots, not live quotes; 1688 RMB at ~7.1). US retail shown only where sampled from a named US retailer.')
 ]
 
 def _cat_page(c, idx):
-    slug, name, b1688, bali, bretail, moq, hs, compliance, redflag, fob, qty = c
+    slug, name, b1688, bali, bretail, moq, hs, compliance, redflag, fob, qty = c[:11]
+    source = c[11] if len(c)>11 else 'Price bands are indicative December 2026 estimates for orientation, not quotes; sampled real-listing data for this category is queued for the next data pass.'
     title = f'Importing {name} from China: Supplier Prices, MOQ & Landed Cost'
     desc = (f'What {name.lower()} really cost from China: indicative 1688 vs Alibaba price bands ({b1688} vs {bali}), '
             f'typical MOQ {moq}, HS code and compliance notes, red flags, and a landed-cost worked example.')
@@ -1911,7 +1978,7 @@ def _cat_page(c, idx):
                               'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
     faq_html = ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in faqs)
     body = f'''
-<p class="lede summary-box">Indicative December 2026 bands for {name.lower()}: <strong>{b1688}</strong> on 1688, <strong>{bali}</strong> on Alibaba, against <strong>{bretail}</strong> US retail. Typical MOQ {moq}. The gap between the 1688 band and your landed cost is where this category is won or lost — freight, duty, packaging and breakage, not the factory price. Bands below are orientation estimates, not quotes; every number needs a dated quote behind it before money moves.</p>
+<p class="lede summary-box">Indicative December 2026 bands for {name.lower()}: <strong>{b1688}</strong> on 1688, <strong>{bali}</strong> on Alibaba, against <strong>{bretail}</strong> US retail. Typical MOQ {moq}. The gap between the 1688 band and your landed cost is where this category is won or lost — freight, duty, packaging and breakage, not the factory price. {source} Every number still needs a dated, specification-level quote behind it before money moves.</p>
 <h2>Price bands: 1688 vs Alibaba vs US retail</h2>
 <table>
 <thead><tr><th>Channel</th><th>Indicative band</th><th>What it usually includes</th></tr></thead>
@@ -1953,7 +2020,7 @@ def _cat_page(c, idx):
 {HEADER}
 <main>
 <article>
-<p class="meta">Tavino import-cost guide · updated 2026-12-14 · price bands are indicative estimates, not quotes</p>
+<p class="meta">Tavino import-cost guide · updated 2026-12-14 · price bands: see source note in the summary</p>
 <h1>{html.escape(title)}</h1>
 {with_toc_and_cta(body)}
 </article>
@@ -1974,11 +2041,12 @@ os.makedirs(os.path.join(ROOT, 'import-cost-guides'), exist_ok=True)
 _cat_items = ''.join(hub_item(f'importing-{c[0]}-from-china', f'Importing {c[1]} from China',
                               f'1688 {c[2]} vs Alibaba {c[3]} vs US retail {c[4]}. MOQ {c[5]}, compliance notes and a landed-cost example.',
                               'Import-cost guide') for c in CATEGORIES)
-_cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', 'Free import-cost guides for 24 product categories: indicative 1688 vs Alibaba price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
+_cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', f'Free import-cost guides for {len(CATEGORIES)} product categories: indicative 1688 vs Alibaba price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
 <section class="hero"><h1>Import-cost guides by category</h1>
+<span class="search-wrap big-search" style="display:block"><input class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, 香片…" aria-label="Search categories" autocomplete="off"><span class="search-results" hidden></span></span>
 <p class="lede">What it really costs to import each category from China: 1688 vs Alibaba price bands, MOQ, duty and compliance notes, and the red flags that matter for that product. Free, dated, and honest about which numbers are estimates.</p></section>
 <div class="hub-list">
 {_cat_items}
@@ -2020,10 +2088,18 @@ for u in urls:
     title = _strip_tags(mt.group(1)).replace(' — Tavino', '') if mt else u
     desc = _strip_tags(md_.group(1))[:220] if md_ else ''
     heads = ' '.join(_strip_tags(h) for h in re.findall(r'<h[123][^>]*>(.*?)</h[123]>', doc, re.S))
-    search_entries.append({'title': title, 'url': BASE + u, 'desc': desc, 'keywords': heads[:600]})
+    _tag = 'Category' if u.startswith('/importing-') else ('Tool' if u in ('/tools/','/landed-cost-calculator/','/tariff-exposure-worksheet/','/youtube-transcript/') else ('Guide' if any(k in u for k in ('checklist','guide','red-flags','inspection','badges','safely','1688','tariff','fcc','uflpa','food-contact','toy-import')) else 'Page'))
+    _alias = ''
+    if u.startswith('/importing-'):
+        _slug = u[len('/importing-'):-len('-from-china/')]
+        _alias = _slug.replace('-',' ') + ' import cost china supplier price moq'
+    search_entries.append({'title': title, 'url': BASE + u, 'desc': desc, 'keywords': heads[:600], 'tag': _tag, 'aliases': _alias})
 with open(os.path.join(ROOT, 'search-index.json'), 'w') as f:
     _sjson.dump(search_entries, f, ensure_ascii=False)
 print('search index entries:', len(search_entries))
+os.makedirs(os.path.join(ROOT,'search'),exist_ok=True)
+_search_page = head('Search Tavino — categories, tools, guides | Tavino','Search all Tavino import-cost category guides, free tools and checklists.','/search/','assets/img/reports/kg-test.png') + '<body>' + HEADER + '<main><section class="hero"><h1>Search Tavino</h1><span class="search-wrap big-search" style="display:block"><input id="search-page-input" class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, \u9999\u7247\u2026" aria-label="Search Tavino" autocomplete="off"><span class="search-results" hidden></span></span></section><div class="hub-list" id="search-page-results"></div></main>' + FOOTER
+open(os.path.join(ROOT,'search/index.html'),'w').write(_search_page)
 
 print('BUILD OK')
 for dirpath, _, files in os.walk(ROOT):
