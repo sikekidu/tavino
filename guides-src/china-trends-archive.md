@@ -1,11 +1,12 @@
 # China Trends Weekly: What China Is Talking About
 
-Every week we archive what China actually spent its attention on — ranked from hourly snapshots of what is trending in China, not from what foreign coverage assumes. The archive behind this page holds 161,523 snapshots since 25 October 2026, taken every hour; each weekly edition reads that week's snapshots and ranks topics by how long they held the top of the charts, then says plainly what each one signals for readers outside China: products about to travel, prices about to move, policy about to land.
+Every week we archive what China actually spent its attention on — ranked from hourly snapshots of what is trending in China, not from what foreign coverage assumes. The archive behind this page holds 171,473 snapshots since 25 October 2026, taken every hour; each weekly edition reads that week's snapshots and ranks topics by how long they held the top of the charts, then says plainly what each one signals for readers outside China: products about to travel, prices about to move, policy about to land.
 
 Daily snapshots run on [X (@Nathonni)](https://x.com/Nathonni). This page is the permanent, searchable record — the weekly editions below stay up, dated, with their method stated, so a trend can be checked months later against what actually happened.
 
 ## Weekly editions
 
+- **[Week of 7–13 December 2026](https://tavinosourcing.com/china-trends/week-of-2026-12-07/)** — the first full Monday-to-Sunday week: New York attacks and the 2027 policy tone still lead, joined by the Nanjing memorial day, a year-end meme blind box, an apple-candy brand backlash, and tighter power-bank flight rules. Based on 25,345 snapshots.
 - **[Week of 5–11 December 2026](https://tavinosourcing.com/china-trends/week-of-2026-12-05/)** — an attack on Asian-Americans in New York dominates China's conversation; Beijing sets the 2027 policy tone on births, pensions, stocks, and housing; AI argues with mathematics all week; memory-chip prices squeeze phone makers; China's car exports pass ten million. Based on 24,463 snapshots (11 December is a partial day, to 17:07 Beijing time).
 
 ## How to read these rankings

@@ -1398,6 +1398,11 @@ GUIDES = [
     ('canton-fair-buyer-guide', 'canton-fair-buyer-guide', '2026-12-11', 'Tavino guide'),
     ('china-trip-digital-setup', 'china-trip-digital-setup', '2026-12-11', 'Tavino guide'),
     ('alibaba-supplier-badges', 'alibaba-supplier-badges-explained', '2026-12-11', 'Tavino guide'),
+    # 2026-12-14 weekly iteration: trend edition 2 + three demand-gap pages
+    ('china-trends-week-2026-12-07', 'china-trends/week-of-2026-12-07', '2026-12-14', 'China Trends Weekly'),
+    ('chinese-new-year-2027', 'chinese-new-year-2027-factory-shutdown', '2026-12-14', 'Tavino guide'),
+    ('factory-audit-vs-inspection', 'factory-audit-vs-inspection-china', '2026-12-14', 'Tavino guide'),
+    ('cost-to-import-from-china', 'how-much-does-it-cost-to-import-from-china', '2026-12-14', 'Tavino guide'),
 ]
 def guide_src(name):
     p = os.path.join(ROOT, 'guides-src', name + '.md')
@@ -1762,7 +1767,9 @@ TOPICS = [
      'China trends — I want to know what is happening in China',
      'What China is talking about, buying and searching for, ranked from hourly snapshots of what is trending in China and archived weekly — read for what it means outside China: products about to travel, prices about to move, policy about to land.',
      [('china-trends', 'China Trends Weekly: What China Is Talking About',
-       'The permanent archive: weekly editions ranked from hourly trending snapshots (161,523 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+       'The permanent archive: weekly editions ranked from hourly trending snapshots (171,473 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+      ('china-trends/week-of-2026-12-07', 'China Trends, Week of 7\u201313 December 2026',
+       'First full Monday-to-Sunday week: New York attacks and the 2027 policy tone lead, joined by the Nanjing memorial day, a meme blind box, an apple-candy backlash and tighter power-bank flight rules. From 25,345 snapshots.', 'Week of 7 Dec 2026'),
       ('china-trends/week-of-2026-12-05', 'China Trends, Week of 5\u201311 December 2026',
        'An attack in New York dominates China\u2019s conversation, Beijing sets the 2027 policy tone, memory prices squeeze phone makers, car exports pass ten million. From 24,463 snapshots.', 'Week of 5 Dec 2026')]),
     ('prices-products', 'What Does It Cost in China?',
@@ -1771,7 +1778,11 @@ TOPICS = [
      [(A4[0], t4, D8, 'Price snapshot'),
       (A3[0], t3, D3, 'Landed cost'),
       ('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
-       'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Worked example: $1.85 FOB lands at $2.18. Free, no signup.', 'Free tool')]),
+       'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Worked example: $1.85 FOB lands at $2.18. Free, no signup.', 'Free tool'),
+      ('how-much-does-it-cost-to-import-from-china', 'How Much Does It Cost to Import from China?',
+       'The first-order budget frame: landed cost runs 1.3–2.2× the factory invoice by shipping method, plus samples, inspection, duty and the fees nobody quotes. With 60 category guides.', 'Cost guide'),
+      ('import-cost-guides', 'Import-Cost Guides by Category',
+       '60 categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples.', 'Category guides')]),
     ('suppliers-sourcing', 'Is This Supplier Real?',
      'Suppliers & sourcing — I want to find, check and pay a supplier safely',
      'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
@@ -1785,6 +1796,8 @@ TOPICS = [
        'Badge decoder'),
       ('pay-chinese-supplier-safely', 'How to Pay a Chinese Supplier Safely',
        'Most money lost paying Chinese suppliers is wired to the wrong account. Beneficiary-name matching, the bank-account switch scam, 30/70 structure and the pre-deposit checklist.', 'Payment safety'),
+      ('factory-audit-vs-inspection-china', 'Factory Audit vs Pre-Shipment Inspection: Which to Buy',
+       'Audit answers can this supplier produce, inspection answers does this batch match spec. Public price ranges, a decision rule by order size, and how to buy either well.', 'Audit guide'),
       (R4[0], R4[1], D7, 'Dossier Ep.4'),
       (R3[0], R3[1], D6, 'Dossier Ep.3'),
       (R2[0], R2[1], D5, 'Dossier Ep.2'),
@@ -1793,7 +1806,9 @@ TOPICS = [
      'Tariffs, trade policy & compliance — I want to keep up with the rules',
      'Tariffs, importer-of-record rules and compliance files, tracked to their effective dates. Each page is a working checklist or worksheet, built to be finished before money moves — not commentary about policy.',
      [('china-export-controls-tracker', 'China Export Controls Tracker: Rare Earths, Gallium, Germanium, Antimony',
-       'Two suspension clocks — October 2025 expansion to 10 Jan 2027, US-specific clause to 27 Jan 2027 — while April 2025 rare-earth licensing never paused. Status table against MOFCOM announcements.', 'Tracker')]
+       'Two suspension clocks — October 2025 expansion to 10 Jan 2027, US-specific clause to 27 Jan 2027 — while April 2025 rare-earth licensing never paused. Status table against MOFCOM announcements.', 'Tracker'),
+      ('chinese-new-year-2027-factory-shutdown', 'Chinese New Year 2027: Factory Shutdown and Order Deadlines',
+       'Official holiday 5–13 Feb 2027, real factory shutdown three to four weeks. Order-release deadlines by lead time, and what to do if you already missed the window.', 'Calendar')]
      + [(s, _gm[s][0], _gm[s][1], 'Checklist') for s, _, *_ in GUIDES if s in _gm and s in _orig_guides]),
     ('data-tools', 'Data & Tools',
      'I want the data, or a tool that does it for me',
