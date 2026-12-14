@@ -720,6 +720,34 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .guide-hero img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
 .card,.hub-item,.topic-card{transition:border-color .15s,box-shadow .15s}
 .card:hover,.hub-item:hover{box-shadow:0 6px 20px rgba(10,46,95,.10)}
+/* --- 2026-12-14 homepage mobile polish --- */
+@media (max-width:640px){
+  main{padding:0 16px 36px}
+  .hero{padding:30px 0 4px}
+  .hero h1{font-size:31px}
+  .hero p.lede{font-size:16.5px;line-height:1.55}
+  .hero-btns{gap:10px;margin-top:20px;flex-wrap:nowrap}
+  .hero-btns .btn{flex:1;padding:12px 6px;font-size:15px;text-align:center;white-space:nowrap}
+  .hero-collage{grid-template-columns:repeat(2,1fr);gap:8px;margin:24px auto 2px}
+  .hero-collage img{height:112px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:2px;margin:34px 0 2px}
+  .sec-head h2{font-size:21px}
+  .sec-head .sec-note{font-size:12.5px;white-space:normal}
+  .topic-grid{gap:14px;margin:18px 0}
+  .topic-card{border-left:1px solid var(--line);border-radius:14px}
+  .topic-card img{height:112px}
+  .topic-card .tc-body{padding:14px 16px 16px}
+  .topic-card h3{font-size:17px}
+  .cat-strip{grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+  .cat-card img{height:88px}
+  .cat-card div{padding:10px 12px 12px}
+  .cat-card h3{font-size:14.5px;line-height:1.3}
+  .cat-card p{font-size:12.5px;line-height:1.45}
+  .cards{gap:16px;margin:22px 0}
+  .card img{height:148px}
+  .verify-card{padding:22px 20px}
+  .about{font-size:15px}
+}
 @media print{
   .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
