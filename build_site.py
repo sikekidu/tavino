@@ -700,6 +700,26 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .calc-legend span{display:inline-block;margin:2px 12px 2px 0}
 .calc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 @media (max-width:640px){.calc-grid{grid-template-columns:1fr}.calc-result .cr-num{font-size:26px}}
+/* --- 2026-12-14 homepage & guides visual layer --- */
+.hero-collage{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:34px auto 6px;max-width:1020px}
+.hero-collage a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.hero-collage img{width:100%;height:118px;object-fit:cover;display:block;transition:transform .25s}
+.hero-collage a:hover img{transform:scale(1.06)}
+@media (max-width:760px){.hero-collage{grid-template-columns:repeat(3,1fr)}.hero-collage img{height:96px}}
+.topic-card{padding:0;overflow:hidden}
+.topic-card img{width:100%;height:132px;object-fit:cover;display:block}
+.topic-card .tc-body{padding:18px 22px 20px}
+.cat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:26px 0}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.cat-card:hover{border-color:var(--navy)}
+.cat-card img{width:100%;height:150px;object-fit:cover;display:block}
+.cat-card div{padding:13px 16px 15px}
+.cat-card h3{margin:0 0 4px;color:var(--navy);font-size:16.5px}
+.cat-card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.guide-hero{margin:16px 0 20px}
+.guide-hero img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
+.card,.hub-item,.topic-card{transition:border-color .15s,box-shadow .15s}
+.card:hover,.hub-item:hover{box-shadow:0 6px 20px rgba(10,46,95,.10)}
 @media print{
   .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
@@ -1143,16 +1163,37 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <h1>China, first-hand.</h1>
 <p class="lede">Whatever you need to know about China — what is trending, what things cost, who really makes them, and which rules are changing — we track it on the ground and publish what the data actually shows.</p>
 <p class="hero-btns"><a class="btn btn-navy" href="{BASE}/topics/">Browse by topic</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
+<div class="hero-collage">
+<a href="{BASE}/importing-pet-supplies-from-china/"><img src="{BASE}/assets/categories/pet-supplies.webp" alt="Pet supplies imported from China" width="1200" height="800"></a>
+<a href="{BASE}/importing-solar-lights-from-china/"><img src="{BASE}/assets/categories/solar-lights.webp" alt="Solar lights imported from China" width="1200" height="800"></a>
+<a href="{BASE}/importing-coffee-accessories-from-china/"><img src="{BASE}/assets/categories/coffee-accessories.webp" alt="Coffee accessories imported from China" width="1200" height="800"></a>
+<a href="{BASE}/importing-wireless-earbuds-from-china/"><img src="{BASE}/assets/categories/wireless-earbuds.webp" alt="Wireless earbuds imported from China" width="1200" height="800"></a>
+<a href="{BASE}/importing-ceramic-mugs-from-china/"><img src="{BASE}/assets/categories/ceramic-mugs.webp" alt="Ceramic mugs imported from China" width="1200" height="800"></a>
+<a href="{BASE}/importing-backpacks-from-china/"><img src="{BASE}/assets/categories/backpacks.webp" alt="Backpacks imported from China" width="1200" height="800"></a>
+</div>
 </section>
 <section id="topics">
 <div class="sec-head"><h2>Start with a topic</h2><span class="sec-note">Six shelves, one information desk</span></div>
 <div class="topic-grid">
-<a class="topic-card" href="{BASE}/topics/china-trends/"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, archived weekly and read for what it means outside China.</p><span class="topic-meta">Daily on X · weekly archive on site</span></a>
-<a class="topic-card" href="{BASE}/topics/prices-products/"><h3>What Does It Cost in China?</h3><p>Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — what a product really costs, line by line.</p><span class="topic-meta">2 price studies</span></a>
-<a class="topic-card" href="{BASE}/topics/suppliers-sourcing/"><h3>Is This Supplier Real?</h3><p>Who really makes what: factory-or-trader checks, red flags, inspection math, and the Two-Sided Dossier on America's supply chains.</p><span class="topic-meta">9 reports &amp; guides</span></a>
-<a class="topic-card" href="{BASE}/topics/trade-policy/"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists, worksheets &amp; the export-controls tracker</span></a>
-<a class="topic-card" href="{BASE}/topics/data-tools/"><h3>Data &amp; Tools</h3><p>Public records read properly, plus free tools built from the same desk — import data methods and utilities with no signup.</p><span class="topic-meta">Methods &amp; free tools</span></a>
-<a class="topic-card" href="{BASE}/topics/buying-going-china/"><h3>Can I Buy It Myself?</h3><p>Order from 1688 from abroad, work the Canton Fair, visit factories, and set up visa-free entry, Alipay and connectivity before you fly.</p><span class="topic-meta">Buying &amp; going to China guides</span></a>
+<a class="topic-card" href="{BASE}/topics/china-trends/"><img src="{BASE}/assets/categories/home-decor.webp" alt="Home decor products trending in China" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, archived weekly and read for what it means outside China.</p><span class="topic-meta">Daily on X · weekly archive on site</span></div></a>
+<a class="topic-card" href="{BASE}/topics/prices-products/"><img src="{BASE}/assets/categories/car-air-fresheners.webp" alt="Car air fresheners priced from Chinese factories" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What Does It Cost in China?</h3><p>Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — what a product really costs, line by line.</p><span class="topic-meta">2 price studies</span></div></a>
+<a class="topic-card" href="{BASE}/topics/suppliers-sourcing/"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights from a Chinese supplier" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Is This Supplier Real?</h3><p>Who really makes what: factory-or-trader checks, red flags, inspection math, and the Two-Sided Dossier on America's supply chains.</p><span class="topic-meta">9 reports &amp; guides</span></div></a>
+<a class="topic-card" href="{BASE}/topics/trade-policy/"><img src="{BASE}/assets/categories/packaging-boxes.webp" alt="Packaging boxes for imported goods" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists, worksheets &amp; the export-controls tracker</span></div></a>
+<a class="topic-card" href="{BASE}/topics/data-tools/"><img src="{BASE}/assets/categories/computer-accessories.webp" alt="Computer accessories and import data tools" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Data &amp; Tools</h3><p>Public records read properly, plus free tools built from the same desk — import data methods and utilities with no signup.</p><span class="topic-meta">Methods &amp; free tools</span></div></a>
+<a class="topic-card" href="{BASE}/topics/buying-going-china/"><img src="{BASE}/assets/categories/luggage-suitcases.webp" alt="Luggage for a buying trip to China" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Can I Buy It Myself?</h3><p>Order from 1688 from abroad, work the Canton Fair, visit factories, and set up visa-free entry, Alipay and connectivity before you fly.</p><span class="topic-meta">Buying &amp; going to China guides</span></div></a>
+</div>
+</section>
+<section id="categories">
+<div class="sec-head"><h2>Import-cost guides by category</h2><span class="sec-note">60 categories · sampled 1688 vs Alibaba vs US retail</span></div>
+<div class="cat-strip">
+<a class="cat-card" href="{BASE}/importing-pet-supplies-from-china/"><img src="{BASE}/assets/categories/pet-supplies.webp" alt="Pet supplies imported from China" loading="lazy" width="1200" height="800"><div><h3>Pet Supplies</h3><p>Price bands, MOQ and the chew-toy claims to check.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-led-strip-lights-from-china/"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights imported from China" loading="lazy" width="1200" height="800"><div><h3>LED Strip Lights</h3><p>Why the certified adapter decides the real price.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-yoga-mats-from-china/"><img src="{BASE}/assets/categories/yoga-mats.webp" alt="Yoga mats imported from China" loading="lazy" width="1200" height="800"><div><h3>Yoga Mats</h3><p>Material, thickness and freight-volume traps.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-kitchen-gadgets-from-china/"><img src="{BASE}/assets/categories/kitchen-gadgets.webp" alt="Kitchen gadgets imported from China" loading="lazy" width="1200" height="800"><div><h3>Kitchen Gadgets</h3><p>Food-contact rules behind the low unit price.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-sunglasses-from-china/"><img src="{BASE}/assets/categories/sunglasses.webp" alt="Sunglasses imported from China" loading="lazy" width="1200" height="800"><div><h3>Sunglasses</h3><p>UV claims, FDA registration and brand risk.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-camping-gear-from-china/"><img src="{BASE}/assets/categories/camping-gear.webp" alt="Camping gear imported from China" loading="lazy" width="1200" height="800"><div><h3>Camping Gear</h3><p>Seasonal timing and bulky-freight math.</p></div></a>
+<a class="cat-card" href="{BASE}/importing-watches-from-china/"><img src="{BASE}/assets/categories/watches.webp" alt="Watches imported from China" loading="lazy" width="1200" height="800"><div><h3>Watches</h3><p>Quartz vs smartwatch price bands, kept separate.</p></div></a>
+<a class="cat-card" href="{BASE}/import-cost-guides/"><img src="{BASE}/assets/categories/toys.webp" alt="Toys and 60 import-cost category guides" loading="lazy" width="1200" height="800"><div><h3>All 60 categories →</h3><p>Searchable index with sampled price bands.</p></div></a>
 </div>
 </section>
 <section id="research">
@@ -1423,6 +1464,35 @@ def guide_src(name):
     body_html = markdown.markdown(body_md, extensions=['extra'])
     return title, lede, body_html
 
+GUIDE_IMG = {
+ 'us-importer-of-record-checklist': 'packaging-boxes',
+ 'tariff-exposure-worksheet': 'luggage-suitcases',
+ 'toy-import-compliance-checklist': 'toys',
+ 'fcc-certification-path-checklist': 'wireless-earbuds',
+ 'uflpa-cotton-document-checklist': 'tote-bags',
+ 'food-contact-materials-document-checklist': 'kitchen-gadgets',
+ 'how-to-buy-from-1688-outside-china': 'phone-cases',
+ 'china-export-controls-tracker': 'computer-accessories',
+ 'china-trends': 'home-decor',
+ 'china-trends/week-of-2026-12-05': 'christmas-decorations',
+ 'china-trends/week-of-2026-12-07': 'candles',
+ 'canton-fair-buyer-guide': 'backpacks',
+ 'china-trip-digital-setup': 'phone-accessories',
+ 'alibaba-supplier-badges-explained': 'stationery',
+ 'chinese-new-year-2027-factory-shutdown': 'party-supplies',
+ 'factory-audit-vs-inspection-china': 'led-strip-lights',
+ 'how-much-does-it-cost-to-import-from-china': 'car-air-fresheners',
+ 'pay-chinese-supplier-safely': 'wallets',
+ 'verify-1688-supplier': 'car-air-fresheners',
+ 'us-import-data-buyers': 'packaging-boxes',
+ 'chinese-suv-landed-cost': 'car-accessories',
+ 'custom-car-air-freshener-cost': 'car-air-fresheners',
+ '1688-supplier-red-flags': 'solar-lights',
+ 'aql-pre-shipment-inspection': 'ceramic-mugs',
+}
+def guide_img(slug):
+    img = GUIDE_IMG.get(slug)
+    return f'assets/categories/{img}.webp' if img else 'assets/img/reports/kg-test.png'
 guide_urls = []
 guide_cards_new = ''
 guide_meta = []
@@ -1437,13 +1507,14 @@ for src_name, slug, gdate, *glabel in GUIDES:
     if slug == 'us-importer-of-record-checklist':
         gbody = make_ior_checklist(gbody)
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
-    page = f"""{head(gtitle + ' — Tavino', glede[:300], f'/{slug}/', 'assets/img/reports/kg-test.png', {'headline': gtitle, 'date': gdate})}
+    page = f"""{head(gtitle + ' — Tavino', glede[:300], f'/{slug}/', guide_img(slug), {'headline': gtitle, 'date': gdate})}
 <body>
 {HEADER}
 <main>
 <article>
 <p class="meta">{glabel[0] if glabel else 'Tavino importer checklist'} · {gdate}</p>
 <h1>{html.escape(gtitle)}</h1>
+<figure class="guide-hero"><img src="{BASE}/{guide_img(slug)}" alt="{html.escape(gtitle)}" width="1200" height="800"></figure>
 <p class="lede summary-box">{html.escape(glede)}</p>
 {gbody}
 </article>
@@ -1502,17 +1573,17 @@ def hub_item(slug, title, desc, tag, img=None, alt=''):
             f'<h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></a>\n')
 
 _orig_guides = {g[1] for g in GUIDES if len(g) == 3}
-checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist') for slug, t, d in guide_meta if slug in _orig_guides)
+checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist', img=guide_img(slug), alt=t) for slug, t, d in guide_meta if slug in _orig_guides)
 field_items = ''
-field_items += hub_item(A1[0], t1_title, D1, 'Guide A1')
-field_items += hub_item(A2[0], t2, D2, 'Field note')
-field_items += hub_item(A3[0], t3, D3, 'Field note')
-field_items += hub_item(A4[0], t4, D8, 'Field note')
-field_items += hub_item(A5[0], t5, D9, 'Guide A5')
-field_items += hub_item(A6[0], t6, D10, 'Guide A6')
+field_items += hub_item(A1[0], t1_title, D1, 'Guide A1', img=guide_img(A1[0]), alt=t1_title)
+field_items += hub_item(A2[0], t2, D2, 'Field note', img=guide_img(A2[0]), alt=t2)
+field_items += hub_item(A3[0], t3, D3, 'Field note', img=guide_img(A3[0]), alt=t3)
+field_items += hub_item(A4[0], t4, D8, 'Field note', img=guide_img(A4[0]), alt=t4)
+field_items += hub_item(A5[0], t5, D9, 'Guide A5', img=guide_img(A5[0]), alt=t5)
+field_items += hub_item(A6[0], t6, D10, 'Guide A6', img=guide_img(A6[0]), alt=t6)
 for _s, _t, _d in guide_meta:
     if _s not in _orig_guides:
-        field_items += hub_item(_s, _t, _d, 'New guide')
+        field_items += hub_item(_s, _t, _d, 'New guide', img=guide_img(_s), alt=_t)
 os.makedirs(os.path.join(ROOT, 'guides'), exist_ok=True)
 guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer checklists and field notes from Tavino: Importer of Record rules, tariff exposure, toy, FCC, UFLPA and food-contact compliance, 1688 supplier checks and AQL inspection.', '/guides/', 'assets/img/reports/kg-test.png')}
 <body>
@@ -1534,20 +1605,20 @@ with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
 
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 tools_items = ''
-tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool')
+tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
 tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
     'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
-    'Worksheet')
+    'Worksheet', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
 tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record Checklist',
     'Tick off the 15 IOR, bond, and liability checks and fill in your open shipments before the January 5, 2027 foreign-IOR rule bites — print or save as PDF for your entry file.',
-    'Checklist')
+    'Checklist', img=guide_img('us-importer-of-record-checklist'), alt='Importer of Record checklist')
 tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
-    'Free tool')
+    'Free tool', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     '24 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
-    'Free guides')
-tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
+    'Free guides', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -1612,6 +1683,7 @@ _pay_page = f"""{head('How to Pay a Chinese Supplier Safely — Tavino', 'Before
 <article>
 <p class="meta">Tavino guide · 2026-12-11</p>
 <h1>How to Pay a Chinese Supplier Safely</h1>
+<figure class="guide-hero"><img src="{BASE}/assets/categories/wallets.webp" alt="How to Pay a Chinese Supplier Safely" width="1200" height="800"></figure>
 {with_toc_and_cta(_pay_body)}
 </article>
 {VERIFY_CARD}
