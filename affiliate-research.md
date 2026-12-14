@@ -30,3 +30,17 @@
 - 24 个品类页 + /import-cost-guides/ 索引已上线，每页含「Next steps: quote, inspection, verification」导流区块（mailto tavinosourcing@proton.me + /verify + $29 Toolkit），为联盟链接预留替换位。
 - 注册顺序建议：QIMA → Helium 10 → Jungle Scout → Wise/Airwallex/Payoneer（拿到书面佣金与资格确认再决定主推）。
 - 拿到 tracking link 后，把品类页导流区块的 inspection/freight 入口替换为联盟链接，并按 FTC 要求加 affiliate disclosure。
+
+## 广告网络（2026-12-14 调研，变现优先级第一位）
+
+页面已预留 ad-slot 占位（品类页正文内 + 文末注释位），无付费墙、无逼注册；自有 $79/$29 只作次要落点。
+
+| 网络 | 流量门槛 | 其他条件 | LLC/居住地 |
+|---|---|---|---|
+| **Google AdSense** | **无公开最低流量** | 原创高质量内容、18+、能改 HTML、隐私政策；EEA/UK/CH 个性化广告需 Google 认证 CMP；USD 付款门槛 $100；2026-06 起可能要求政府证件验身份 | 付款国家在注册时选定、PIN 寄到该地址；以 LLC 名义开户与中国居住经营者的组合官网未明示，注册时如实填、需 silva 本人操作 |
+| **Journey by Mediavine** | 5,000 sessions/月（仅 US/UK/CA/AU/DE/FR/NL 计） | 域名 ≥4 个月、原创内容、分成 70%、Net65 | 未核实 |
+| **Mediavine Official** | 年广告收入 ≥$5,000（非流量门槛） | AdSense/AdExchange 良好状态、分成 75% 起 | 未核实 |
+| **Raptive (ex-AdThrive)** | 25,000 pageviews/月 | 25k–100k 档需 ≥50% 流量来自 US/UK/CA/NZ/AU；域名 ≥6 个月 | 未核实 |
+| **Ezoic** | 新站 250,000 月活用户（2026-02 起） | 小站只能走 Incubator（每月收 20 个） | 未核实 |
+
+路径：现在就能申请 AdSense（无流量门槛，内容量已够：63 页）；流量到 5,000 tier-1 sessions/月再升 Journey；年广告收入过 $5,000 再谈 Mediavine Official。Ezoic 门槛已不适合小站。

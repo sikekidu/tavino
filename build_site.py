@@ -1942,6 +1942,7 @@ def _cat_page(c, idx):
 <p>Three moves before a deposit: (1) get a dated, specification-level quote and run the <a href="{calc_url}">landed cost</a>; (2) line up a pre-shipment inspection so the balance releases against checked goods; (3) verify the supplier's registry identity and factory-or-trader status. For freight and inspection quotes, or to have the supplier checked first, write to <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20—%20quote%20%2F%20inspection%20%2F%20verification">tavinosourcing@proton.me</a> with the product link and quantity — or start with the <a href="{BASE}/verify/">supplier verification</a> and the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a> scorecard.</p>
 <h2>Frequently asked questions</h2>
 {faq_html}
+<!-- ad-slot: in-article (AdSense/Journey placeholder, activate after approval) -->
 <h2>Related import-cost guides</h2>
 <ul>{rel_html}</ul>
 <p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> · <a href="{BASE}/tools/">free tools</a> · <a href="{BASE}/guides/">guides &amp; checklists</a></p>
@@ -1956,7 +1957,7 @@ def _cat_page(c, idx):
 <h1>{html.escape(title)}</h1>
 {with_toc_and_cta(body)}
 </article>
-{VERIFY_CARD}
+<!-- ad-slot: below-article (placeholder) -->
 {SUBSCRIBE}
 </main>
 {FOOTER}"""
