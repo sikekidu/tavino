@@ -82,6 +82,7 @@
 <script>
 (function(){
   var ids=["fob","qty","freight","insurance","duty","clearance","domestic","price"];
+  var q=new URLSearchParams(location.search); ids.forEach(function(k){var v=q.get(k); if(v!==null){var el=document.getElementById("lc-"+k); if(el) el.value=v;}});
   var els={}; ids.forEach(function(k){els[k]=document.getElementById("lc-"+k)});
   function num(el){var n=parseFloat(String(el.value).replace(/[$,\s%]/g,""));return isNaN(n)?0:n}
   function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}

@@ -1504,6 +1504,9 @@ tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record C
 tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
     'Free tool')
+tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
+    '24 free category guides: indicative 1688 vs Alibaba price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
+    'Free guides')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
@@ -1619,6 +1622,7 @@ _calc_body = '''
 <script>
 (function(){
   var ids=["fob","qty","freight","insurance","duty","clearance","domestic","price"];
+  var q=new URLSearchParams(location.search); ids.forEach(function(k){var v=q.get(k); if(v!==null){var el=document.getElementById("lc-"+k); if(el) el.value=v;}});
   var els={}; ids.forEach(function(k){els[k]=document.getElementById("lc-"+k)});
   function num(el){var n=parseFloat(String(el.value).replace(/[$,\\s%]/g,""));return isNaN(n)?0:n}
   function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
@@ -1848,9 +1852,147 @@ for tslug, tname, intent, tlede, items in TOPICS:
             doc = doc.replace('</article>', trail + '</article>', 1)
             open(p, 'w').write(doc)
 
+# ---------- Programmatic category import-cost pages (2026-12-14) ----------
+# Free-content / search-traffic play: one template, many category pages.
+# Price bands are indicative Dec 2026 estimates for orientation only,
+# labelled as such on every page; no factory-specific price is invented.
+CATEGORIES = [
+ # slug, name, 1688 band, Alibaba band, US retail band, typical MOQ, HS hint, compliance, category red flag, example FOB, example qty
+ ('car-air-fresheners','Car Air Fresheners','$0.15–0.60','$0.30–1.20','$4.99–9.99','500–1,000 pcs per scent/design','HS 3307 (preparations for perfuming/deodorizing rooms)','Fragrance safety data (SDS) for freight; liquid/gel types face carrier restrictions — paper/card types ship easiest. California Prop 65 warnings may apply to some fragrance chemicals.','Scent longevity claims with no test basis, and liquid products quoted as if they were dry goods — the freight quote collapses when the carrier asks for the SDS.',0.35,5000),
+ ('led-strip-lights','LED Strip Lights','$1.50–4.50 per 5m kit','$2.50–7.00 per 5m kit','$12.99–29.99','300–1,000 kits','HS 9405 / 8543 depending on construction','US sales need UL/ETL-listed power supplies for most retail channels; FCC rules apply to controllers with wireless (Wi-Fi/Bluetooth/IR remotes differ). Cheap unlisted adapters are the usual failure point.','A strip quoted with a no-name power adapter: the listing gets rejected or the adapter overheats. Price the certified adapter, not the strip.',2.80,2000),
+ ('phone-cases','Phone Cases','$0.40–1.50','$0.80–2.50','$9.99–24.99','100–500 pcs per model/design','HS 3926 / 4202 depending on material','Trademark risk is the category: no brand logos, no MagSafe wording without licence. Model fit changes every phone cycle — dead stock is the real cost.','A supplier who will print any logo you send. That willingness is the red flag, and marketplaces remove listings for it.',0.80,3000),
+ ('pet-supplies','Pet Supplies','$0.50–3.00','$1.00–5.00','$8.99–24.99','300–1,000 pcs','HS varies by item (4201 collars/leashes, 3926 plastic goods, 6307 textile)','Pet food/treats are FDA-regulated — this page covers hard goods only. Chew toys need non-toxic material claims you can document; California Prop 65 applies to some vinyl/PVC items.','Unsubstantiated "non-toxic / food-grade" claims on chew products with no test report behind them.',1.20,3000),
+ ('kitchen-gadgets','Kitchen Gadgets','$0.60–3.50','$1.20–6.00','$9.99–29.99','500–2,000 pcs','HS 8215 / 3924 / 7323 depending on material','Anything touching food needs FDA food-contact compliance for the material (see our food-contact document checklist). Sharp/bladed items face carrier and marketplace restrictions.','"Food-grade silicone" at a price that only works for industrial-grade material. Ask for the FDA/LFGB test report tied to the batch.',1.50,3000),
+ ('yoga-mats','Yoga Mats','$2.50–6.00','$4.00–10.00','$19.99–49.99','300–1,000 pcs','HS 3918 / 4016 depending on material (PVC/TPE/cork)','Bulky and light: freight is charged on volume, so landed cost is freight-led. PVC mats attract Prop 65 scrutiny in California; TPE/cork cost more and dodge most of it.','A great FOB price on a mat whose rolled volume eats the margin. Always quote freight on the packed carton dimensions first.',4.00,1000),
+ ('water-bottles','Water Bottles (Stainless Steel)','$2.00–5.00','$3.50–8.00','$14.99–34.99','500–1,000 pcs','HS 7323 (stainless) / 3924 (plastic)','Food-contact compliance for coatings and straws/lids; lead/cadmium limits on exterior coatings. Section 301 duties have historically hit Chinese steel drinkware — check the current rate for your exact code.','Vacuum-insulation claims (24h cold) with no test, and coating prices that imply no food-contact testing was done.',3.20,2000),
+ ('backpacks','Backpacks','$3.00–9.00','$5.00–15.00','$24.99–59.99','300–1,000 pcs','HS 4202','Textile labelling (fibre content, country of origin) and, for children\'s sizes, CPSIA lead/phthalate limits. Zips and stitching are where cheap bags fail — specify YKK or equivalent if you claim durability.','Sample made with good zips, production run with unbranded ones. Put component brands in the contract, not the chat.',5.50,1500),
+ ('sunglasses','Sunglasses','$0.80–3.00','$1.50–5.00','$12.99–39.99','300–1,200 pcs per style','HS 9004','US FDA impact-resistance requirements for lenses (drop-ball test) and UV claims must be true. Brand-lookalike frames are an IP seizure risk at the border.','"UV400" printed on lenses that were never tested. Ask for the lens test report before you print it on the listing.',1.60,3000),
+ ('watches','Watches (Fashion / Quartz)','$2.00–8.00','$3.50–15.00','$19.99–79.99','300–1,000 pcs per style','HS 9102','Movement origin and water-resistance claims must be documented; battery shipping rules apply to lithium cells. Lookalike dials of famous brands are seized, not warned.','A "Japanese movement" price that is actually a no-name movement. The movement calibre should be named in the quote.',4.50,1500),
+ ('ceramic-mugs','Ceramic Mugs','$0.80–2.50','$1.50–4.50','$12.99–24.99','500–2,000 pcs','HS 6912','FDA lead/cadmium leaching limits for food-contact ceramics; Prop 65 in California. Breakage in transit is a cost line — packaging spec matters more than unit price.','Decal designs that wash off: ask whether the print is in-glaze or on-glaze and dishwasher-test the sample yourself.',1.40,3000),
+ ('silicone-products','Silicone Products','$0.50–3.00','$1.00–5.50','$9.99–29.99','500–2,000 pcs','HS 3926 / 4016','Food-contact grades need FDA (US) or LFGB (EU) reports. "Platinum silicone" is a process claim — cheap product is usually peroxide-cured with fillers.','Filler-loaded silicone sold as food-grade. The burn test and the test report tell you; the listing photo does not.',1.20,3000),
+ ('hair-accessories','Hair Accessories','$0.10–0.80','$0.25–1.50','$6.99–16.99','1,000–5,000 pcs','HS 9615','Mostly low-regulation; children\'s items fall under CPSIA. Tiny unit prices mean packaging and pick/pack dominate your real cost.','Margin math done on unit price alone. At $0.30 FOB, the retail box and freight per unit decide whether you make money.',0.35,10000),
+ ('nail-supplies','Nail Supplies','$0.30–2.00','$0.60–4.00','$8.99–24.99','500–2,000 pcs','HS 3304 / 8214 depending on item','Gel polishes and liquids: SDS for freight, ingredient labelling, and FDA cosmetic rules. UV lamps are electrical goods — adapter certification again.','Unlabelled chemical liquids quoted as general cargo. One SDS request from the carrier stops the shipment.',0.90,5000),
+ ('toys','Toys','$0.80–4.00','$1.50–7.00','$12.99–39.99','500–2,000 pcs','HS 9503','The most regulated category on this list: CPSIA, ASTM F963, Children\'s Product Certificate, tracking labels, age grading. Read our toy import compliance checklist before quoting.','A supplier who says certificates are "no problem" but cannot show a test report from a CPSC-accepted lab for this exact product.',2.00,3000),
+ ('fishing-tackle','Fishing Tackle','$0.30–2.50','$0.60–5.00','$9.99–29.99','500–3,000 pcs','HS 9507','Lead sinkers/weights are restricted in several states — tungsten/steel alternatives cost more and travel better. Hooks are sharp goods for carriers and marketplaces.','Lead content nobody mentions until a state regulator or marketplace asks. Specify material in the order.',1.00,5000),
+ ('camping-gear','Camping Gear','$2.00–12.00','$4.00–20.00','$24.99–79.99','300–1,000 pcs','HS varies (6306 tents, 7321 stoves, 9405 lanterns)','Flammability standards for tents (CPAI-84 in several states); gas stoves/canisters face strict transport rules — canisters usually cannot fly or sail as general cargo.','A stove quoted with fuel canisters included in the same carton. That shipment does not move as quoted.',6.00,1000),
+ ('car-accessories','Car Accessories','$0.80–5.00','$1.50–9.00','$12.99–39.99','300–1,000 pcs','HS 8708 / 3926 depending on item','Anything electrical (chargers, lights) needs FCC/adapter compliance; anything safety-related (seat, steering, lighting) invites liability and standards questions. Cosmetic/organizer items are the safe end.','Vehicle-fitment claims copied from a listing. "Universal fit" returns are paid by you, not the factory.',2.20,3000),
+ ('beauty-tools','Beauty Tools','$0.80–4.00','$1.50–7.00','$12.99–39.99','500–2,000 pcs','HS 8510 / 8214 / 3304 depending on item','Electrical tools (brushes, trimmers, LED masks) need adapter/FCC compliance; skin-contact claims ("anti-aging", "medical grade") can turn a cosmetic into a regulated device.','Medical claims in the supplier\'s English listing copy. You inherit them the moment you paste them into your store.',1.80,3000),
+ ('home-decor','Home Decor','$1.00–6.00','$2.00–11.00','$16.99–49.99','300–1,000 pcs','HS varies by material (4420 wood, 6913 ceramic, 9405 lighting)','Wood products: Lacey Act declaration and fumigation/ISPM-15 for solid wood packaging. Lighting needs UL/ETL for retail. Fragile + bulky = freight and breakage decide the margin.','A beautiful FOB price on a fragile, voluminous item with retail-box packaging. Price the packed, insured, breakage-adjusted unit.',3.00,1500),
+ ('candles','Scented Candles','$0.80–3.00','$1.50–5.50','$14.99–34.99','500–1,000 pcs','HS 3406','Fragrance SDS for freight; wick material (lead-core wicks are banned in the US); Prop 65 warnings for some fragrance/soot exposures in California. Glass jars break — packaging spec again.','"Soy wax" that is mostly paraffin. Wax blend percentages belong in the quote if your label claims them.',1.60,3000),
+ ('tote-bags','Tote Bags (Canvas)','$0.60–2.00','$1.10–3.50','$12.99–29.99','500–2,000 pcs','HS 4202 / 6305','Fibre-content and origin labelling; cotton sourcing documentation matters under UFLPA — see our cotton document checklist. Print quality (screen vs heat transfer) is the visible difference.','Cotton origin nobody can document. Under UFLPA the shipment, not the supplier, carries the burden of proof.',1.10,3000),
+ ('phone-accessories','Phone Accessories (Chargers & Cables)','$0.50–3.50','$1.00–6.00','$9.99–29.99','500–2,000 pcs','HS 8504 / 8544','Chargers need UL/ETL or at minimum FCC + safety testing for US retail; lithium power banks face strict air-freight rules and marketplace gating. Cables fail at the connector — cycle-test claims matter.','Wattage printed on the shell that the board cannot deliver. Test output with a meter before the production run, not after reviews.',1.60,3000),
+ ('baby-products','Baby Products (Non-Food)','$1.00–5.00','$2.00–9.00','$14.99–39.99','500–1,000 pcs','HS varies (6111 clothing, 3924 feeding, 9403 furniture)','CPSIA across the board: lead, phthalates, small parts, tracking labels, Children\'s Product Certificates. Sleep products have additional federal rules. This category punishes shortcuts hardest.','Any supplier casual about certificates. In baby products the certificate file is the product; the goods are secondary.',2.50,2000),
+]
+
+def _cat_page(c, idx):
+    slug, name, b1688, bali, bretail, moq, hs, compliance, redflag, fob, qty = c
+    title = f'Importing {name} from China: Supplier Prices, MOQ & Landed Cost'
+    desc = (f'What {name.lower()} really cost from China: indicative 1688 vs Alibaba price bands ({b1688} vs {bali}), '
+            f'typical MOQ {moq}, HS code and compliance notes, red flags, and a landed-cost worked example.')
+    others = [x for x in CATEGORIES if x[0] != slug]
+    related = others[idx % len(others):idx % len(others)+4]
+    if len(related) < 4:
+        related += others[:4-len(related)]
+    rel_html = ''.join(f'<li><a href="{BASE}/importing-{r[0]}-from-china/">Importing {r[1]} from China</a></li>' for r in related)
+    calc_url = f'{BASE}/landed-cost-calculator/?fob={fob}&qty={qty}'
+    faqs = [
+        (f'How much do {name.lower()} cost from a Chinese supplier?',
+         f'Indicative bands as of December 2026: {b1688} on 1688 (domestic wholesale, usually before export packaging and agent fees) and {bali} on Alibaba for export-ready orders. US retail for comparable items runs {bretail}. These are orientation ranges, not quotes — your specification, packaging and order size move the real number, so get dated quotes and verify the supplier behind them.'),
+        (f'What is the minimum order quantity for {name.lower()}?',
+         f'Typical factory MOQ is {moq}. Smaller trial orders are often possible at a higher unit price or through a trading company; the MOQ in the listing is a starting position, not a law.'),
+        (f'What duty applies to {name.lower()} imported from China?',
+         f'Classification hint: {hs}. The duty rate depends on the exact HS code and the current Section 301 list status, which changes — confirm the rate with your customs broker or the HTS before you price the product, then run it through the landed cost calculator.'),
+        ('How do I check the supplier is real before paying?',
+         'Match the business licence name to the bank beneficiary name, check the company on China\'s public enterprise register, and treat any request to pay a personal account as a stop sign. Our supplier verification does the registry cross-check and factory-or-trader determination for you within 24-48 hours.'),
+    ]
+    import json as _json
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
+              'mainEntity': [{'@type': 'Question', 'name': q,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
+    faq_html = ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in faqs)
+    body = f'''
+<p class="lede summary-box">Indicative December 2026 bands for {name.lower()}: <strong>{b1688}</strong> on 1688, <strong>{bali}</strong> on Alibaba, against <strong>{bretail}</strong> US retail. Typical MOQ {moq}. The gap between the 1688 band and your landed cost is where this category is won or lost — freight, duty, packaging and breakage, not the factory price. Bands below are orientation estimates, not quotes; every number needs a dated quote behind it before money moves.</p>
+<h2>Price bands: 1688 vs Alibaba vs US retail</h2>
+<table>
+<thead><tr><th>Channel</th><th>Indicative band</th><th>What it usually includes</th></tr></thead>
+<tbody>
+<tr><td>1688 (domestic wholesale)</td><td>{b1688}</td><td>Domestic packaging, RMB pricing, delivery inside China; export carton, agent and inspection extra</td></tr>
+<tr><td>Alibaba (export)</td><td>{bali}</td><td>Export packaging, English communication, FOB or EXW terms; Trade Assurance on-platform</td></tr>
+<tr><td>US retail</td><td>{bretail}</td><td>Comparable items at US retail — your margin pool before ads, platform fees and returns</td></tr>
+</tbody>
+</table>
+<p>Why 1688 looks cheaper: it is the domestic price list. The same factory often sells to both channels; the Alibaba band adds export packaging, smaller-MOQ flexibility and the trader/factory margin for dealing with foreign buyers. Buying on 1688 from outside China is possible — see <a href="{BASE}/how-to-buy-from-1688-outside-china/">the three routes and their real fees</a> — but the saving only survives if freight and inspection are handled properly.</p>
+<h2>MOQ, freight and duty</h2>
+<ul>
+<li><strong>MOQ:</strong> {moq} is typical. Below that, expect a unit-price premium or a trading company in the middle.</li>
+<li><strong>Classification:</strong> {hs}. Confirm the exact code and current Section 301 status before pricing — duty is charged on customs value and moves with policy; our <a href="{BASE}/tariff-exposure-worksheet/">tariff-exposure worksheet</a> prices the scenarios.</li>
+<li><strong>Freight:</strong> get the packed carton dimensions and weight before you fall in love with the FOB price; volumetric weight decides air and express quotes, and sea freight rewards consolidated volume.</li>
+</ul>
+<p>Worked example pre-loaded: <a href="{calc_url}">run {name.lower()} at ${fob:.2f} FOB x {qty:,} units through the landed cost calculator</a> and replace freight, duty and fees with your forwarder's figures.</p>
+<h2>Compliance notes for {name.lower()}</h2>
+<p>{compliance}</p>
+<h2>Red flags specific to this category</h2>
+<ul>
+<li>{redflag}</li>
+<li>Beneficiary name on the invoice does not match the business licence name, or payment is requested to a personal account — stop, whatever the price. See <a href="{BASE}/pay-chinese-supplier-safely/">how to pay a Chinese supplier safely</a>.</li>
+<li>Badges treated as proof: Gold Supplier is a paid membership. Read <a href="{BASE}/alibaba-supplier-badges-explained/">what Alibaba badges actually checked</a> and the <a href="{BASE}/1688-supplier-red-flags/">1688 red-flag list</a>.</li>
+<li>No pre-shipment inspection planned. Balance payment before anyone has seen the goods removes your only leverage — <a href="{BASE}/aql-pre-shipment-inspection/">what a passed AQL inspection means</a>.</li>
+</ul>
+<h2>Next steps: quote, inspection, verification</h2>
+<p>Three moves before a deposit: (1) get a dated, specification-level quote and run the <a href="{calc_url}">landed cost</a>; (2) line up a pre-shipment inspection so the balance releases against checked goods; (3) verify the supplier's registry identity and factory-or-trader status. For freight and inspection quotes, or to have the supplier checked first, write to <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20—%20quote%20%2F%20inspection%20%2F%20verification">tavinosourcing@proton.me</a> with the product link and quantity — or start with the <a href="{BASE}/verify/">supplier verification</a> and the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a> scorecard.</p>
+<h2>Frequently asked questions</h2>
+{faq_html}
+<h2>Related import-cost guides</h2>
+<ul>{rel_html}</ul>
+<p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> · <a href="{BASE}/tools/">free tools</a> · <a href="{BASE}/guides/">guides &amp; checklists</a></p>
+<script type="application/ld+json">{_json.dumps(faq_ld)}</script>
+'''
+    page = f"""{head(title + ' | Tavino', desc[:300], f'/importing-{slug}-from-china/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-14'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino import-cost guide · updated 2026-12-14 · price bands are indicative estimates, not quotes</p>
+<h1>{html.escape(title)}</h1>
+{with_toc_and_cta(body)}
+</article>
+{VERIFY_CARD}
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+    d = os.path.join(ROOT, f'importing-{slug}-from-china')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w') as f:
+        f.write(page)
+    return f'/importing-{slug}-from-china/'
+
+category_urls = [_cat_page(c, i) for i, c in enumerate(CATEGORIES)]
+
+# Category hub
+os.makedirs(os.path.join(ROOT, 'import-cost-guides'), exist_ok=True)
+_cat_items = ''.join(hub_item(f'importing-{c[0]}-from-china', f'Importing {c[1]} from China',
+                              f'1688 {c[2]} vs Alibaba {c[3]} vs US retail {c[4]}. MOQ {c[5]}, compliance notes and a landed-cost example.',
+                              'Import-cost guide') for c in CATEGORIES)
+_cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', 'Free import-cost guides for 24 product categories: indicative 1688 vs Alibaba price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<section class="hero"><h1>Import-cost guides by category</h1>
+<p class="lede">What it really costs to import each category from China: 1688 vs Alibaba price bands, MOQ, duty and compliance notes, and the red flags that matter for that product. Free, dated, and honest about which numbers are estimates.</p></section>
+<div class="hub-list">
+{_cat_items}
+</div>
+{VERIFY_CARD}
+</main>
+{FOOTER}"""
+with open(os.path.join(ROOT, 'import-cost-guides/index.html'), 'w') as f:
+    f.write(_cat_hub)
+category_urls.append('/import-cost-guides/')
+
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/'] + guide_urls + topic_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
