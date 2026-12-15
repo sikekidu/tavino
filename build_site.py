@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215a">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215b">
 {ld}
 {CLARITY}
 </head>'''
@@ -720,6 +720,16 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .guide-hero{margin:16px 0 20px}
 .guide-hero img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
 .card,.hub-item,.topic-card{transition:border-color .15s,box-shadow .15s,transform .15s}
+/* --- 2026-12-15 homepage studio section (LinkedIn alignment) --- */
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0;align-items:stretch}
+.studio-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;height:100%;box-sizing:border-box;box-shadow:0 1px 3px rgba(10,46,95,.05);transition:border-color .15s,box-shadow .15s,transform .15s}
+.studio-card:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(10,46,95,.12);transform:translateY(-2px)}
+.studio-card h3{margin:0 0 6px;color:var(--navy);font-size:19px;line-height:1.3}
+.studio-card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
+.studio-card .topic-meta{display:block;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#9a6a00}
+.studio-cta{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.6}
+.studio-cta a{color:var(--navy);font-weight:700}
+@media (max-width:860px){.studio-grid{gap:14px;margin:18px 0}.studio-card{padding:16px 18px}}
 .card:hover,.hub-item:hover{box-shadow:0 6px 20px rgba(10,46,95,.10)}
 /* --- 2026-12-14 homepage mobile polish (breakpoint 860: covers fold/tablet-narrow; cache-busted css) --- */
 @media (max-width:860px){
@@ -1229,6 +1239,15 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <a class="cat-card" href="{BASE}/importing-watches-from-china/"><img src="{BASE}/assets/categories/watches.webp" alt="Watches imported from China" loading="lazy" width="1200" height="800"><div><h3>Watches</h3><p>Quartz vs smartwatch price bands, kept separate.</p></div></a>
 <a class="cat-card" href="{BASE}/import-cost-guides/"><img src="{BASE}/assets/categories/toys.webp" alt="Toys and 60 import-cost category guides" loading="lazy" width="1200" height="800"><div><h3>All 60 categories →</h3><p>Searchable index with sampled price bands.</p></div></a>
 </div>
+</section>
+<section id="studio">
+<div class="sec-head"><h2>Digital product studio</h2><span class="sec-note">368 HTML5 games shipped</span></div>
+<div class="studio-grid">
+<a class="studio-card" href="https://www.linkedin.com/company/tavinosourcing/"><h3>Playable ads &amp; interactive demos</h3><p>Single-file HTML5 playable ads and product demos visitors can try in the first 10 seconds — lightweight, no external requests, ready in days.</p><span class="topic-meta">For mobile game &amp; product teams →</span></a>
+<a class="studio-card" href="{BASE}/landed-cost-calculator/"><h3>ROI calculators &amp; landing pages</h3><p>Interactive calculators and conversion pages that show the numbers instead of claiming them — like our free landed-cost calculator.</p><span class="topic-meta">See a live example →</span></a>
+<a class="studio-card" href="https://www.linkedin.com/company/tavinosourcing/"><h3>AI automation for enquiries &amp; lead follow-up</h3><p>Chat enquiry handling, lead follow-up and support agents for teams that need capacity fast, without hiring a full in-house unit.</p><span class="topic-meta">Sample first, small pilot →</span></a>
+</div>
+<p class="studio-cta">Launching or scaling and need a demo that sells? <a href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a> or email <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a>.</p>
 </section>
 <section id="research">
 {featured}
