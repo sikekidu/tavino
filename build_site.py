@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215d">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215e">
 {ld}
 {CLARITY}
 </head>'''
@@ -452,7 +452,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-col">
 <p class="footer-head">Research</p>
 <ul>
-<li><a href="{BASE}/#research">The Two-Sided Dossier</a></li>
+<li><a href="{BASE}/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
 <li><a href="{BASE}/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
 <li><a href="{BASE}/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
 <li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
@@ -462,6 +462,7 @@ FOOTER = f'''<footer class="site-footer">
 <p class="footer-head">Guides &amp; tools</p>
 <ul>
 <li><a href="{BASE}/guides/">All guides &amp; checklists</a></li>
+<li><a href="{BASE}/import-cost-guides/">60 import-cost category guides</a></li>
 <li><a href="{BASE}/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
 <li><a href="{BASE}/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
@@ -1297,34 +1298,6 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <a class="pillar" href="{BASE}/podcast/"><div class="p-media"><img src="{BASE}/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" loading="lazy"><div class="p-shade"></div><span class="p-num">04 · SIGNAL</span></div><div class="p-body"><h3>China Market Signal</h3><p>A weekly podcast and brief on what foreigners actually ask about China — trends, prices, policy and the moves that matter outside China.</p><div class="p-links"><span>Podcast</span><span>China trends</span><span>Weekly brief</span></div><span class="p-go">Enter the signal →</span></div></a>
 </div>
 </section>
-<section id="categories">
-<div class="sec-head"><h2>Import-cost guides by category</h2><span class="sec-note">60 categories · sampled 1688 vs Alibaba vs US retail</span></div>
-<div class="cat-strip">
-<a class="cat-card" href="{BASE}/importing-pet-supplies-from-china/"><img src="{BASE}/assets/categories/pet-supplies.webp" alt="Pet supplies imported from China" loading="lazy" width="1200" height="800"><div><h3>Pet Supplies</h3><p>Price bands, MOQ and the chew-toy claims to check.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-led-strip-lights-from-china/"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights imported from China" loading="lazy" width="1200" height="800"><div><h3>LED Strip Lights</h3><p>Why the certified adapter decides the real price.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-yoga-mats-from-china/"><img src="{BASE}/assets/categories/yoga-mats.webp" alt="Yoga mats imported from China" loading="lazy" width="1200" height="800"><div><h3>Yoga Mats</h3><p>Material, thickness and freight-volume traps.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-kitchen-gadgets-from-china/"><img src="{BASE}/assets/categories/kitchen-gadgets.webp" alt="Kitchen gadgets imported from China" loading="lazy" width="1200" height="800"><div><h3>Kitchen Gadgets</h3><p>Food-contact rules behind the low unit price.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-sunglasses-from-china/"><img src="{BASE}/assets/categories/sunglasses.webp" alt="Sunglasses imported from China" loading="lazy" width="1200" height="800"><div><h3>Sunglasses</h3><p>UV claims, FDA registration and brand risk.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-camping-gear-from-china/"><img src="{BASE}/assets/categories/camping-gear.webp" alt="Camping gear imported from China" loading="lazy" width="1200" height="800"><div><h3>Camping Gear</h3><p>Seasonal timing and bulky-freight math.</p></div></a>
-<a class="cat-card" href="{BASE}/importing-watches-from-china/"><img src="{BASE}/assets/categories/watches.webp" alt="Watches imported from China" loading="lazy" width="1200" height="800"><div><h3>Watches</h3><p>Quartz vs smartwatch price bands, kept separate.</p></div></a>
-<a class="cat-card" href="{BASE}/import-cost-guides/"><img src="{BASE}/assets/categories/toys.webp" alt="Toys and 60 import-cost category guides" loading="lazy" width="1200" height="800"><div><h3>All 60 categories →</h3><p>Searchable index with sampled price bands.</p></div></a>
-</div>
-</section>
-<section id="research">
-{featured}
-<div class="sec-head"><h2>The Two-Sided Dossier</h2><span class="sec-note">Episode 4 is featured above</span></div>
-<div class="cards">
-{dossier_cards}</div>
-<div class="sec-head"><h2>Guides &amp; Field Notes</h2></div>
-<div class="cards">
-{guide_cards}</div>
-</section>
-<section class="about" id="about">
-<h2>What Tavino does</h2>
-<p>Tavino is an information desk on China and a digital product studio. We follow what is trending in China every day, keep dated price snapshots of 1688 and exporter listings, verify suppliers before money moves, track the trade rules that change what importing costs, and mine public import records to find who is really buying what. Sourcing is where we started; it is no longer the whole shelf. Everything is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
-<p>Need a specific piece of information about China that is not on the site yet? <a href="mailto:tavinosourcing@proton.me">Ask us</a> — if it can be found on the ground, that is the job.</p>
-<p>Ordering from a Chinese supplier you have never paid before? <a href="{BASE}/verify/">Get them checked first</a> — a desk verification with a clear verdict, before any deposit moves.</p>
-</section>
 </main>
 {FOOTER}'''
 home = home.replace('<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>', '')
@@ -1664,13 +1637,7 @@ def append_section(slug, sec_name):
         f.write(page)
 
 
-if guide_cards_new:
-    hp = os.path.join(ROOT, 'index.html')
-    home_html = open(hp).read()
-    sec = '<div class="sec-head"><h2>Importer Checklists</h2></div>\n<div class="cards">\n' + guide_cards_new + '</div>\n'
-    if 'Importer Checklists' not in home_html:
-        home_html = home_html.replace('<section class="about" id="about">', sec + '<section class="about" id="about">', 1)
-        open(hp, 'w').write(home_html)
+# 2026-12-15 simple homepage: checklists live on /guides/ only, no homepage injection
 
 append_section('who-supplies-americas-furniture', 'section-furniture-tsca')
 append_section('who-supplies-americas-lighting', 'section-lighting-ul')
