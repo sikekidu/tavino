@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261214c">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215a">
 {ld}
 {CLARITY}
 </head>'''
@@ -608,12 +608,12 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .toc a:hover{text-decoration:underline}
 .site-footer{text-align:left;padding:44px 20px 26px}
 .footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px;max-width:1060px;margin:0 auto}
-.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0}
-.topic-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:20px 22px;text-decoration:none;color:var(--ink);display:block}
-.topic-card:hover{border-color:var(--navy);border-left-color:var(--amber)}
-.topic-card h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0;align-items:stretch}
+.topic-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;height:100%;box-sizing:border-box;box-shadow:0 1px 3px rgba(10,46,95,.05)}
+.topic-card:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(10,46,95,.12);transform:translateY(-2px)}
+.topic-card h3{margin:0 0 6px;color:var(--navy);font-size:19px;line-height:1.3}
 .topic-card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.55}
-.topic-card .topic-meta{display:block;margin-top:10px;font-size:13px;font-weight:700;color:#9a6a00}
+.topic-card .topic-meta{display:block;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#9a6a00}
 .footer-brand{font-weight:800;font-size:20px;color:var(--navy);margin:0 0 8px}
 .footer-head{font-weight:700;color:var(--navy);margin:0 0 10px;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
 .footer-col ul{list-style:none;margin:0;padding:0}
@@ -707,8 +707,9 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .hero-collage a:hover img{transform:scale(1.06)}
 @media (max-width:760px){.hero-collage{grid-template-columns:repeat(3,1fr)}.hero-collage img{height:96px}}
 .topic-card{padding:0;overflow:hidden}
-.topic-card img{width:100%;height:132px;object-fit:cover;display:block}
-.topic-card .tc-body{padding:18px 22px 20px}
+.topic-card img{width:100%;height:150px;object-fit:cover;display:block}
+.topic-card .tc-body{padding:18px 22px 20px;display:flex;flex-direction:column;flex:1}
+.topic-card .tc-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:26px 0}
 .cat-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
 .cat-card:hover{border-color:var(--navy)}
@@ -718,7 +719,7 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .cat-card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
 .guide-hero{margin:16px 0 20px}
 .guide-hero img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
-.card,.hub-item,.topic-card{transition:border-color .15s,box-shadow .15s}
+.card,.hub-item,.topic-card{transition:border-color .15s,box-shadow .15s,transform .15s}
 .card:hover,.hub-item:hover{box-shadow:0 6px 20px rgba(10,46,95,.10)}
 /* --- 2026-12-14 homepage mobile polish (breakpoint 860: covers fold/tablet-narrow; cache-busted css) --- */
 @media (max-width:860px){
@@ -1967,10 +1968,28 @@ for tslug, tname, intent, tlede, items in TOPICS:
         f.write(page)
     topic_urls.append(f'/topics/{tslug}/')
 
+_TOPIC_VISUAL = {
+    'china-trends': ('home-decor', 'Home decor products trending in China',
+                     'What China is talking about, buying and searching for — hourly snapshots, archived weekly.'),
+    'prices-products': ('car-air-fresheners', 'Car air fresheners priced from Chinese factories',
+                        'Dated 1688 and exporter price snapshots, with the full landed-cost stack line by line.'),
+    'suppliers-sourcing': ('led-strip-lights', 'LED strip lights from a Chinese supplier',
+                           'Factory-or-trader checks, registry cross-checks, red flags and inspection math.'),
+    'trade-policy': ('packaging-boxes', 'Packaging boxes for imported goods',
+                     'Tariffs, importer rules and compliance files, tracked to their effective dates.'),
+    'data-tools': ('computer-accessories', 'Computer accessories and import data tools',
+                   'Public records read properly, plus free tools from the same desk. No signup.'),
+    'buying-going-china': ('luggage-suitcases', 'Luggage for a buying trip to China',
+                           'Order from 1688 from abroad, work the Canton Fair, land payment-ready.'),
+}
 _topic_cards = ''
 for tslug, tname, intent, tlede, items in TOPICS:
-    _topic_cards += (f'<a class="topic-card" href="{BASE}/topics/{tslug}/"><h3>{html.escape(tname)}</h3>'
-                     f'<p>{html.escape(tlede)}</p><span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></a>\n')
+    _img, _alt, _hook = _TOPIC_VISUAL[tslug]
+    _topic_cards += (f'<a class="topic-card" href="{BASE}/topics/{tslug}/">'
+                     f'<img src="{BASE}/assets/categories/{_img}.webp" alt="{_alt}" loading="lazy" width="1200" height="800">'
+                     f'<div class="tc-body"><h3>{html.escape(tname)}</h3>'
+                     f'<p>{html.escape(_hook)}</p>'
+                     f'<span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></div></a>\n')
 topics_page = f"""{head('Topics — Tavino', 'Tavino by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
