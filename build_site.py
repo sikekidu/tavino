@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215f">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215g">
 {ld}
 {CLARITY}
 </head>'''
@@ -491,6 +491,26 @@ FOOTER = f'''<footer class="site-footer">
 </body>
 </html>'''
 
+
+def cross_doors(current):
+    doors = [
+        ('sourcing', '01 \u00b7 SOURCING', 'China sourcing intelligence',
+         'What things cost, who really makes them \u2014 checked before deposits move.', '/topics/'),
+        ('studio', '02 \u00b7 PLAYABLE', 'Playable ads &amp; interactive demos',
+         'Playables and demos visitors try in the first 10 seconds. 368 games shipped.', '/studio/'),
+        ('automation', '03 \u00b7 AUTOMATION', 'AI automation',
+         'Enquiry bots and lead follow-up that answer while you sleep.', '/automation/'),
+        ('signal', '04 \u00b7 SIGNAL', 'China Market Signal',
+         'A weekly podcast on what foreigners actually ask about China.', '/podcast/'),
+    ]
+    cards = ''.join(
+        f'<a class="cdoor cdoor-{k}" href="{BASE}{u}"><span class="cd-num">{num}</span>'
+        f'<h3>{t}</h3><p>{d}</p><span class="cd-go">Enter <span class="cd-arrow">\u2192</span></span></a>'
+        for k, num, t, d, u in doors if k != current)
+    return ('<section class="bsec cross-sec"><h2>The other three doors</h2>'
+            '<p class="bsub">Four desks, one team. If you came in through the wrong door, start again here.</p>'
+            f'<div class="crossdoors">{cards}</div></section>')
+
 CSS = '''
 :root{--navy:#0A2E5F;--amber:#F5A623;--ink:#1c2733;--paper:#FAF8F5;--mut:#5b6a78;--line:#e5e0d8}
 *{box-sizing:border-box}
@@ -853,6 +873,68 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 @media (max-width:860px){.fhero{padding:44px 8px 28px}.fdoors{grid-template-columns:1fr;gap:16px}.fdoor{min-height:0;padding:28px 26px 24px}.fdoor h3{font-size:26px}.fshape{opacity:.45}.fshape.s1{width:44px;height:44px}.fshape.s4{width:36px;height:36px}.fstats{gap:24px}}
 @media (prefers-reduced-motion:reduce){.fshape,.feyebrow,.fhero h1,.fhero .flede,.fhero-btns,.fstats,.fdoor{animation:none}.fdoor,.fdoor:after,.fdoor .fd-arrow,.fbtn{transition:none}}
 
+
+/* --- branch pages fill 2026-12-15: light Figma language, four-colour accents --- */
+.bhero{padding:54px 8px 10px}
+.bhero .beyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;padding:7px 14px;border-radius:999px;background:#fdf0d5;color:#8a5c00}
+.bhero-green .beyebrow{background:#dff0ec;color:#0f4f45}
+.bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:20px 0 16px;font-weight:800}
+.bhero h1 .grad{background:linear-gradient(92deg,#F5A623,#B5502F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bhero .blede{font-size:19px;line-height:1.6;color:var(--mut);max-width:720px;margin:0}
+.bbtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.bbtn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.bbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,46,95,.18)}
+.bbtn-navy{background:var(--navy);color:#fff}
+.bbtn-light{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.proofstrip{display:flex;gap:44px;flex-wrap:wrap;margin:36px 0 4px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.proofstrip div b{display:block;font-size:28px;color:var(--navy);letter-spacing:-.5px}
+.proofstrip div span{font-size:13.5px;color:var(--mut)}
+.bsec{margin:46px 0 0}
+.bsec h2{font-size:30px;color:var(--navy);letter-spacing:-.6px;margin:0 0 8px}
+.bsec .bsub{color:var(--mut);font-size:16.5px;margin:0 0 22px;max-width:720px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bcard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:20px;padding:26px 28px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.bcard:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(10,46,95,.14)}
+.bcard.acc-amber{border-top-color:#F5A623}.bcard.acc-green{border-top-color:#14665A}.bcard.acc-brick{border-top-color:#B5502F}.bcard.acc-navy{border-top-color:#0A2E5F}
+.bcard h3{margin:0 0 10px;color:var(--navy);font-size:21px;line-height:1.3}
+.bcard p{margin:0 0 10px;color:var(--mut);font-size:15.5px;line-height:1.65}
+.bcard ul{margin:0;padding-left:19px;color:var(--mut);font-size:15px;line-height:1.7}
+.bcard a{color:var(--navy);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .snum{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fdf0d5;color:#8a5c00;font-weight:800;font-size:17px;margin-bottom:12px}
+.steps-green .step .snum{background:#dff0ec;color:#0f4f45}
+.step h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+.step p{margin:0;color:var(--mut);font-size:15px;line-height:1.65}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.who h3{margin:0 0 8px;color:var(--navy);font-size:17.5px}
+.who p{margin:0;color:var(--mut);font-size:15px;line-height:1.65}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;color:var(--navy);cursor:pointer;font-size:16.5px}
+.faq details p{margin:10px 0 2px;color:var(--mut);font-size:15.5px;line-height:1.7}
+.faq details a{color:var(--navy);font-weight:700}
+.ctaband{margin:46px 0 0;background:linear-gradient(140deg,#fdf0d5,#fbe3c2);border-radius:26px;padding:36px 38px}
+.ctaband-green{background:linear-gradient(140deg,#dff0ec,#cfe8e1)}
+.ctaband h2{margin:0 0 10px;color:var(--navy);font-size:28px;letter-spacing:-.5px}
+.ctaband p{margin:0;color:#4a4234;font-size:16.5px;line-height:1.65;max-width:700px}
+.crossdoors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cdoor{position:relative;overflow:hidden;border-radius:24px;padding:26px 26px 22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cdoor:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(10,46,95,.26)}
+.cdoor-sourcing{background:linear-gradient(150deg,#0d3f7d,#0A2E5F)}
+.cdoor-studio{background:linear-gradient(150deg,#ffb63e,#F5A623);color:#2b1d00}
+.cdoor-automation{background:linear-gradient(150deg,#1a7a6a,#14665A)}
+.cdoor-signal{background:linear-gradient(150deg,#c65f3a,#B5502F)}
+.cdoor .cd-num{font-size:12.5px;font-weight:800;letter-spacing:2px;opacity:.78}
+.cdoor h3{margin:10px 0 8px;font-size:22px;line-height:1.25}
+.cdoor p{margin:0;font-size:15px;line-height:1.55;opacity:.9}
+.cdoor .cd-go{margin-top:auto;padding-top:20px;font-weight:800;display:flex;align-items:center;gap:9px}
+.cdoor .cd-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);transition:transform .25s}
+.cdoor-studio .cd-arrow{background:rgba(43,29,0,.14)}
+.cdoor:hover .cd-arrow{transform:translateX(6px)}
+@media (max-width:860px){.bhero{padding:36px 4px 6px}.bgrid{grid-template-columns:1fr}.crossdoors{grid-template-columns:1fr}.proofstrip{gap:24px;padding:18px 20px}.ctaband{padding:28px 24px}}
+@media (prefers-reduced-motion:reduce){.bcard,.cdoor,.bbtn,.cdoor .cd-arrow{transition:none}}
 /* --- podcast page 2026-12-15 --- */
 .pod-hero{display:flex;gap:34px;align-items:center;margin:26px 0 8px}
 .pod-hero img{width:260px;height:260px;border-radius:18px;box-shadow:0 14px 34px rgba(10,46,95,.22);flex:0 0 auto}
@@ -1977,6 +2059,7 @@ _pod_page = f"""{head("China Market Signal Podcast \u2014 China's Market in Five
 </div>
 <p class="pod-note">The written record behind the show \u2014 trends, prices, policy, tools \u2014 lives on this site, starting with the <a href="{BASE}/topics/">topics index</a>.</p>
 </section>
+{cross_doors('signal')}
 {VERIFY_CARD}
 {SUBSCRIBE}
 </main>
@@ -2112,6 +2195,7 @@ topics_page = f"""{head('Topics — Tavino', 'Tavino by topic: What is trending 
 <h2>Daily snapshots, weekly archive</h2>
 <p>Every day we publish hourly snapshots of what is trending in China on <a href="https://x.com/Nathonni">X (@Nathonni)</a>; the <a href="{BASE}/china-trends/">weekly archive</a> on this site is the permanent record, ranked from the same snapshots with the method stated. The free weekly China brief in the footer carries trends, prices, policy and new research in one email.</p>
 </div>
+{cross_doors('sourcing')}
 {VERIFY_CARD}
 </main>
 {FOOTER}"""
@@ -2329,39 +2413,117 @@ category_urls.append('/import-cost-guides/')
 # ---------- branch pages: studio + automation (2026-12-15 four pillars) ----------
 os.makedirs(os.path.join(ROOT,'studio'),exist_ok=True)
 os.makedirs(os.path.join(ROOT,'automation'),exist_ok=True)
-_studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file HTML5 playable ads, interactive product demos and ROI calculators for mobile game teams and funded startups. 368 HTML5 games shipped; sample first, small fixed-price pilot.','/studio/','assets/img/games/tide-blocks.jpg') + f"""<body>
+_studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file HTML5 playable ads, interactive product demos, ROI calculators and landing pages for mobile game teams and funded startups. 368 HTML5 games shipped; sample first, small fixed-price pilot.','/studio/','assets/img/games/tide-blocks.jpg') + f"""<body>
 {HEADER}
 <main>
-<section class="xhero branch-hero">
-<span class="xeyebrow">02 · Playable &amp; demos</span>
+<section class="bhero">
+<span class="beyebrow">02 · PLAYABLE &amp; DEMOS</span>
 <h1>Demo experiences<br><span class="grad">visitors can actually try.</span></h1>
-<p class="xlede">Playable ads, interactive product demos and ROI calculators — single-file, lightweight, no external requests, ready in days. Our production proof: a library of 368 HTML5 mini games, each a complete experience with its own art, logic and tests.</p>
-<p class="xhero-btns"><a class="xbtn xbtn-amber" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a><a class="xbtn xbtn-ghost" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
-</section>
-<div class="branch-grid">
-<div class="branch-card"><h3>Playable ads</h3><p>30-second playables built from your real gameplay — instant hook, real interaction, an end card that converts. Packaged for major ad networks, variants included for creative testing.</p><span class="p-go">Sample first, then a small pilot</span></div>
-<div class="branch-card"><h3>Interactive demos &amp; ROI tools</h3><p>Demo sandboxes and calculators your visitors can play with in the first 10 seconds, before booking a call — like our own <a href="{BASE}/landed-cost-calculator/">landed-cost calculator</a>.</p><span class="p-go">Shipped in days, not quarters</span></div>
-<div class="branch-card"><h3>Landing pages</h3><p>Conversion-focused pages for launches and new markets — mobile-first, localized, and built by the same pipeline that shipped 368 games.</p><span class="p-go">Fixed-price pilot, no long contract</span></div>
+<p class="blede">Playable ads, interactive product demos, ROI calculators and landing pages — single-file, lightweight, no external requests, ready in days. Built for teams that need marketing engineering fast, and would rather show than tell.</p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<div class="proofstrip">
+<div><b>368</b><span>HTML5 mini games shipped</span></div>
+<div><b>1 file</b><span>complete experience, no external requests</span></div>
+<div><b>48 h</b><span>pilot main version, variants after</span></div>
+<div><b>10 s</b><span>to first interaction, no signup wall</span></div>
 </div>
-<section class="about"><h2>How we work</h2><p>Sample first — we show, not tell. Then a small fixed-price pilot, then a weekly cadence if the pilot earns it. No inflated claims, no invented client logos: shipped work you can click. Write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> or <a href="https://www.linkedin.com/company/tavinosourcing/">message the LinkedIn page</a>.</p></section>
+</section>
+
+<section class="bsec"><h2>What we build</h2>
+<p class="bsub">Four formats, one pipeline: the same production line that shipped a library of 368 HTML5 mini games, each a complete single-file experience with its own art, logic and tests.</p>
+<div class="bgrid">
+<div class="bcard acc-amber"><h3>Playable ads</h3><p>Short playables built from your real gameplay — an instant hook, real interaction, and an end card that earns the install tap. Creative fatigue is the tax every scaling game pays; a weekly cadence of fresh playables is how you stop paying it.</p><ul><li>Built from your game&rsquo;s own mechanic and art direction</li><li>Single HTML file, packaged to ad-network specs</li><li>Variants included, so creative testing starts immediately</li></ul></div>
+<div class="bcard acc-navy"><h3>Interactive product demos</h3><p>A demo sandbox visitors can play with in the first 10 seconds, before booking a call. Instead of a brochure page describing the product, they touch a working slice of it — the difference between reading about value and feeling it.</p><ul><li>Guided first-run experience of your core workflow</li><li>Embeds in your existing site or stands alone</li><li>No account, no install, no waiting for a sales reply</li></ul></div>
+<div class="bcard acc-green"><h3>ROI calculators &amp; tools</h3><p>Calculators that turn your pricing logic into a number the visitor produces themselves. Our own <a href="{BASE}/landed-cost-calculator/">landed-cost calculator</a> is a live example: enter the inputs, get the full cost stack, line by line.</p><ul><li>Your formula, your assumptions, shown transparently</li><li>Result page designed to start a conversation, not end one</li><li>Works as a lead magnet without a paywall</li></ul></div>
+<div class="bcard acc-brick"><h3>Landing pages</h3><p>Conversion-focused pages for launches, new markets and campaign traffic — mobile-first, fast, and written around one action. The page a funded team needs this week, not after a redesign project.</p><ul><li>One message, one call to action, no template bloat</li><li>Localized variants for new-market tests</li><li>Pairs with a playable or demo as the hero</li></ul></div>
+</div></section>
+
+<section class="bsec"><h2>How a pilot works</h2>
+<p class="bsub">Sample first, then a small fixed-price pilot. You judge shipped work you can click — no inflated claims, no invented client logos.</p>
+<div class="steps">
+<div class="step"><span class="snum">1</span><h3>Send the link</h3><p>Your game, product or campaign page, plus whatever brand assets you have. Public materials are enough to start.</p></div>
+<div class="step"><span class="snum">2</span><h3>See a sample</h3><p>We build a clickable sample from your own material and send it to you privately. You see the quality bar before any commitment.</p></div>
+<div class="step"><span class="snum">3</span><h3>Small fixed-price pilot</h3><p>One concept, scoped and priced upfront. Main version within 48 hours of kickoff, then variants for testing.</p></div>
+<div class="step"><span class="snum">4</span><h3>Cadence, if it earns it</h3><p>If the pilot performs, a weekly drop of fresh concepts and variants. If it does not, you keep the work and we stop.</p></div>
+</div></section>
+
+<section class="bsec"><h2>Who this is for</h2>
+<div class="who">
+<div><h3>Mobile game teams</h3><p>Your best creative is fatiguing and the in-house queue is full. Overflow playable capacity, shipped weekly, without another hire.</p></div>
+<div><h3>Funded startups</h3><p>Fresh budget, growth pressure, team not yet hired. A demo or ROI tool that makes the product tangible while you recruit.</p></div>
+<div><h3>Growth &amp; marketing teams</h3><p>Campaigns that need an interactive hero this week — a playable, a calculator, a landing page — not next quarter.</p></div>
+</div></section>
+
+<section class="bsec faq"><h2>Questions, answered plainly</h2>
+<details><summary>What do you need from us to start?</summary><p>A link to the game or product and any brand assets you want used. For a playable, your store listing and gameplay footage are enough for the sample; production assets make the pilot sharper.</p></details>
+<details><summary>What exactly do we receive?</summary><p>A single self-contained HTML file per concept — no external requests, so it loads fast and packages cleanly to ad-network requirements — plus the variants agreed in the pilot scope.</p></details>
+<details><summary>How is pricing structured?</summary><p>Sample first, then a small fixed-price pilot quoted upfront for one concept with variants. A weekly cadence is priced only after the pilot proves itself. No long contract to start.</p></details>
+<details><summary>Who owns the work?</summary><p>Work built from your game, product and brand materials is yours to run. Pilot terms are agreed in writing before work starts — no surprises after delivery.</p></details>
+<details><summary>Why should we believe the 368-games claim?</summary><p>It is our production library: 368 complete HTML5 mini games, each shipped as a single file. Ask and we will send playable samples you can open on your phone — that is the proof, not a logo wall.</p></details>
+</section>
+
+<section class="ctaband"><h2>Send us your game or product link</h2>
+<p>We reply with what a sample would look like for it — concept, format and pilot scope. If it is not a fit, we say so plainly.</p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">tavinosourcing@proton.me</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+</section>
+{cross_doors('studio')}
 </main>
 {FOOTER}"""
 open(os.path.join(ROOT,'studio/index.html'),'w').write(_studio)
-_auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Tavino','AI automation for chat enquiries, lead follow-up and support, plus a ready-made n8n AI agent template pack. Sample first, small fixed-price pilot.','/automation/','assets/categories/computer-accessories.webp') + f"""<body>
+_auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Tavino','AI automation for chat enquiries, lead follow-up and customer support, plus a ready-made n8n AI agent template pack for $49. Sample first, small fixed-price pilot.','/automation/','assets/categories/computer-accessories.webp') + f"""<body>
 {HEADER}
 <main>
-<section class="xhero branch-hero">
-<span class="xeyebrow">03 · Automation</span>
+<section class="bhero bhero-green">
+<span class="beyebrow">03 · AUTOMATION</span>
 <h1>Capacity, without<br><span class="grad">hiring the whole unit.</span></h1>
-<p class="xlede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that tracks China-side data every day.</p>
-<p class="xhero-btns"><a class="xbtn xbtn-amber" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">Start with a pilot</a><a class="xbtn xbtn-ghost" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
-</section>
-<div class="branch-grid">
-<div class="branch-card"><h3>Enquiry &amp; support agents</h3><p>Chat enquiry handling with human handoff, so overnight questions from other time zones stop going cold.</p><span class="p-go">Sample first, small pilot</span></div>
-<div class="branch-card"><h3>Lead follow-up</h3><p>New leads assigned, messaged and written back to your CRM automatically — the follow-up that actually happens, every time.</p><span class="p-go">Built on your existing stack</span></div>
-<div class="branch-card"><h3>n8n AI Agent Template Pack — $49</h3><p>Three production workflows (chat enquiries, lead follow-up, AI support) using built-in n8n nodes only, no credentials baked in. <a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">Get it on Gumroad</a> or <a href="https://whop.com/tavinosourcing/n8n-ai-agent-templates-whatsapp-enquiries-lead-follow-up-rag-support">Whop</a>.</p><span class="p-go">Run it yourself today</span></div>
+<p class="blede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that collects and checks China-side data every day.</p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">Start with a pilot</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<div class="proofstrip">
+<div><b>24/7</b><span>first response, every time zone</span></div>
+<div><b>3</b><span>production workflows in the template pack</span></div>
+<div><b>$49</b><span>template pack, run it yourself today</span></div>
+<div><b>1</b><span>workflow pilot before any cadence</span></div>
 </div>
-<section class="about"><h2>How we work</h2><p>Sample first, then a small fixed-price pilot, then a monthly cadence if it earns it. Write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> or <a href="https://www.linkedin.com/company/tavinosourcing/">message the LinkedIn page</a>.</p></section>
+</section>
+
+<section class="bsec"><h2>What we automate</h2>
+<p class="bsub">Three jobs that quietly leak revenue when they depend on someone remembering. Each one is built with a human handoff — automation handles the routine, your team handles the judgement.</p>
+<div class="bgrid">
+<div class="bcard acc-green"><h3>Enquiry handling</h3><p>Chat enquiries answered in seconds, day and night: the questions your team repeats daily, handled consistently, with anything unusual routed to a human with the full conversation attached. Overnight questions from other time zones stop going cold.</p><ul><li>Instant first response on your existing chat channels</li><li>Structured capture: who, what, how much, when</li><li>Human handoff with context, never a dead end</li></ul></div>
+<div class="bcard acc-navy"><h3>Lead follow-up</h3><p>New leads assigned, messaged and written back to your CRM automatically — the follow-up that actually happens, every time, including the second and third touch that busy teams skip.</p><ul><li>Assignment rules matched to your sales process</li><li>Follow-up sequence with reply detection</li><li>Every step logged back to the CRM record</li></ul></div>
+<div class="bcard acc-amber"><h3>AI customer support</h3><p>A support agent grounded in your own documentation, answering the repeatable questions and escalating the rest with a summary. Your team reads fewer tickets and better ones.</p><ul><li>Answers from your docs, not from thin air</li><li>Escalation with conversation summary attached</li><li>Unanswered questions reported back as doc gaps</li></ul></div>
+<div class="bcard acc-brick"><h3>n8n AI Agent Template Pack — $49</h3><p>The same three workflows as ready-made n8n templates: chat enquiries, lead follow-up and AI support, built with built-in n8n nodes only and no credentials baked in. Import, connect your accounts, run it yourself today.</p><ul><li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">Get it on Gumroad — $49</a></li><li><a href="https://whop.com/tavinosourcing/n8n-ai-agent-templates-whatsapp-enquiries-lead-follow-up-rag-support">Get it on Whop — $49</a></li><li>Placeholders documented; your keys stay yours</li></ul></div>
+</div></section>
+
+<section class="bsec"><h2>Template or custom?</h2>
+<p class="bsub">Start where the risk is lowest. The template pack proves the workflow on your stack for $49; custom work adapts it to your process, channels and CRM.</p>
+<div class="who">
+<div><h3>Template pack — $49</h3><p>Three production workflows, self-installed. Right if you run n8n already and want the pattern working this week.</p></div>
+<div><h3>Custom pilot</h3><p>One workflow, built and tuned on your channels and data, scoped and priced upfront. Right if the process has quirks a template cannot know.</p></div>
+<div><h3>Monthly cadence</h3><p>New workflows and tuning each month, only after a pilot earns it. Right when automation becomes a habit, not a project.</p></div>
+</div></section>
+
+<section class="bsec"><h2>How a pilot works</h2>
+<div class="steps steps-green">
+<div class="step"><span class="snum">1</span><h3>Map one workflow</h3><p>Pick the leakiest job — enquiries, follow-up or support. We map the current process and where it breaks.</p></div>
+<div class="step"><span class="snum">2</span><h3>See it working</h3><p>A working sample on your real scenario, not a slide deck. You judge behaviour, tone and handoff quality.</p></div>
+<div class="step"><span class="snum">3</span><h3>Small fixed-price pilot</h3><p>One workflow in production, scoped and priced upfront, with success criteria agreed before kickoff.</p></div>
+<div class="step"><span class="snum">4</span><h3>Expand, if it earns it</h3><p>More workflows on a monthly cadence — or stop, keep the workflow, and run it yourself.</p></div>
+</div></section>
+
+<section class="bsec faq"><h2>Questions, answered plainly</h2>
+<details><summary>What stack do you build on?</summary><p>n8n workflows with built-in nodes wherever possible, so you are not locked into exotic tooling. The template pack runs on a standard n8n install, cloud or self-hosted.</p></details>
+<details><summary>What happens to our credentials and data?</summary><p>Your keys stay in your accounts. Templates ship with documented placeholders and no credentials baked in; custom work is connected under your own accounts, so you can revoke access at any time.</p></details>
+<details><summary>Will customers be stuck talking to a bot?</summary><p>No. Every workflow is built with a human handoff: anything the agent cannot answer confidently is routed to your team with the full conversation and a summary attached.</p></details>
+<details><summary>How is pricing structured?</summary><p>The template pack is $49, one payment. Custom work starts with a small fixed-price pilot for one workflow, quoted upfront; a monthly cadence is priced only after the pilot proves itself.</p></details>
+<details><summary>We are not technical. Can we still use this?</summary><p>That is what the custom pilot is for: we build and tune it on your channels, and hand over a workflow your team operates by exception, not by engineering.</p></details>
+</section>
+
+<section class="ctaband ctaband-green"><h2>Tell us which job leaks the most</h2>
+<p>Enquiries going cold overnight, leads followed up late, or support tickets repeating the same answers. We reply with what a pilot would look like — scope, timeline and fixed price.</p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">tavinosourcing@proton.me</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+</section>
+{cross_doors('automation')}
 </main>
 {FOOTER}"""
 open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
