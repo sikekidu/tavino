@@ -80,7 +80,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215p.css">
+<link rel="stylesheet" href="{BASE}/style-20261215q.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -456,7 +456,7 @@ FOOTER = f'''<footer class="site-footer">
 <p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me \u29c9</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
 </div>
 <div class="footer-col">
-<p class="footer-head">01 · Sourcing</p>
+<p class="footer-head">Sourcing</p>
 <ul>
 <li><a href="{BASE}/topics/">Sourcing overview</a></li>
 <li><a href="{BASE}/import-cost-guides/">60 import-cost category guides</a></li>
@@ -467,7 +467,7 @@ FOOTER = f'''<footer class="site-footer">
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">02 · Playable &amp; Demos</p>
+<p class="footer-head">Playable &amp; Demos</p>
 <ul>
 <li><a href="{BASE}/studio/">Playable ads &amp; interactive demos</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">ROI calculator — live example</a></li>
@@ -475,7 +475,7 @@ FOOTER = f'''<footer class="site-footer">
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">03 · Automation</p>
+<p class="footer-head">Automation</p>
 <ul>
 <li><a href="{BASE}/automation/">AI automation</a></li>
 <li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
@@ -485,7 +485,7 @@ FOOTER = f'''<footer class="site-footer">
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">04 · Signal</p>
+<p class="footer-head">Signal</p>
 <ul>
 <li><a href="{BASE}/podcast/">China Market Signal podcast</a></li>
 <li><a href="{BASE}/china-trends/">China trends archive</a></li>
@@ -512,13 +512,13 @@ document.addEventListener('click',function(e){{var b=e.target.closest('.copy-ema
 
 def cross_doors(current):
     doors = [
-        ('sourcing', '01 \u00b7 SOURCING', 'China sourcing intelligence',
+        ('sourcing', 'SOURCING', 'China sourcing intelligence',
          'What things cost, who really makes them \u2014 checked before deposits move.', '/topics/'),
-        ('studio', '02 \u00b7 PLAYABLE', 'Playable ads &amp; interactive demos',
+        ('studio', 'PLAYABLE &amp; DEMOS', 'Playable ads &amp; interactive demos',
          'Playables and demos visitors try in the first 10 seconds. 368 games shipped.', '/studio/'),
-        ('automation', '03 \u00b7 AUTOMATION', 'AI automation',
+        ('automation', 'AUTOMATION', 'AI automation',
          'Enquiry bots and lead follow-up that answer while you sleep.', '/automation/'),
-        ('signal', '04 \u00b7 SIGNAL', 'China Market Signal',
+        ('signal', 'SIGNAL', 'China Market Signal',
          'A weekly podcast on what foreigners actually ask about China.', '/podcast/'),
     ]
     cards = ''.join(
@@ -970,7 +970,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215p.css'):
+for _css_name in ('style.css', 'style-20261215q.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -1404,10 +1404,10 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 </section>
 <section id="pillars">
 <div class="fdoors">
-<a class="fdoor" href="{BASE}/topics/"><span class="fd-num">01 · SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">02 · PLAYABLE</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter playable &amp; demos <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/automation/"><span class="fd-num">03 · AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">04 · SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/topics/"><span class="fd-num">SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">PLAYABLE &amp; DEMOS</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter playable &amp; demos <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/automation/"><span class="fd-num">AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
 </section>
 <script>(function(){{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=document.querySelector(".fhero"),sh=h?h.querySelectorAll(".fshape"):[];if(!h||!sh.length)return;h.addEventListener("mousemove",function(e){{var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.forEach(function(el,i){{var d=(i+1)*7;el.style.translate=(x*d)+"px "+(y*d)+"px"}})}})}})();</script>
@@ -1799,27 +1799,27 @@ with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
 
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 tools_items = ''
-tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool · 03 Automation', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
+tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool · Automation', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
 tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
     'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
-    'Worksheet · 01 Sourcing', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
+    'Worksheet · Sourcing', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
 tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record Checklist',
     'Tick off the 15 IOR, bond, and liability checks and fill in your open shipments before the January 5, 2027 foreign-IOR rule bites — print or save as PDF for your entry file.',
-    'Checklist · 01 Sourcing', img=guide_img('us-importer-of-record-checklist'), alt='Importer of Record checklist')
+    'Checklist · Sourcing', img=guide_img('us-importer-of-record-checklist'), alt='Importer of Record checklist')
 tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
-    'Free tool · 01 Sourcing', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
+    'Free tool · Sourcing', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     '60 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
-    'Free guides · 01 Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
-tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check · 01 Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
+    'Free guides · Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
 <section class="hero"><h1>Tools</h1>
 <p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p>
-<p class="lede">This page is the shared toolbox for all four desks: most tools belong to <a href="{BASE}/topics/"><strong>01 · Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides), the transcript generator sits with <a href="{BASE}/automation/"><strong>03 · Automation</strong></a>, and each item below is labelled with its desk. The other doors: <a href="{BASE}/studio/"><strong>02 · Playable &amp; Demos</strong></a> and <a href="{BASE}/podcast/"><strong>04 · Signal</strong></a>.</p></section>
+<p class="lede">This page is the shared toolbox for all four desks: most tools belong to <a href="{BASE}/topics/"><strong>Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides), the transcript generator sits with <a href="{BASE}/automation/"><strong>Automation</strong></a>, and each item below is labelled with its desk. The other doors: <a href="{BASE}/studio/"><strong>Playable &amp; Demos</strong></a> and <a href="{BASE}/podcast/"><strong>Signal</strong></a>.</p></section>
 <div class="hub-list">
 {tools_items}
 </div>
@@ -2473,7 +2473,7 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 {HEADER}
 <main>
 <section class="bhero">
-<span class="beyebrow">02 · PLAYABLE &amp; DEMOS</span>
+<span class="beyebrow">PLAYABLE &amp; DEMOS</span>
 <h1>Demo experiences<br><span class="grad">visitors can actually try.</span></h1>
 <p class="blede">Playable ads, interactive product demos, ROI calculators and landing pages — single-file, lightweight, no external requests, ready in days. Built for teams that need marketing engineering fast, and would rather show than tell.</p>
 <p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-build">What we build</a></p>
@@ -2531,7 +2531,7 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 {HEADER}
 <main>
 <section class="bhero bhero-green">
-<span class="beyebrow">03 · AUTOMATION</span>
+<span class="beyebrow">AUTOMATION</span>
 <h1>Capacity, without<br><span class="grad">hiring the whole unit.</span></h1>
 <p class="blede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that collects and checks China-side data every day.</p>
 <p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-automate">What we automate</a></p>
@@ -2692,7 +2692,11 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215p.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215q.css', _doc)
+    # pillar numbers removed site-wide (2026-12-15 silva): static pages keep
+    # old footers, so strip '01 \u00b7 ' style prefixes here idempotently
+    _doc = re.sub(r'0[1-4] \u00b7 (?=(?:Sourcing|Playable|Automation|Signal|SOURCING|PLAYABLE|AUTOMATION|SIGNAL))', '', _doc)
+    _doc = re.sub(r'\u00b7 0[1-4] (?=(?:Sourcing|Automation))', '\u00b7 ', _doc)
     _doc = re.sub(r'<style id="nav-critical">.*?</style>\n?', '', _doc, flags=re.S)
     if '</head>' in _doc:
         _doc = _doc.replace('</head>', NAV_CRITICAL + '\n</head>', 1)
