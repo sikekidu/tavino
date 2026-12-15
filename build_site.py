@@ -38,6 +38,21 @@ for f in ['avatar.png', 'favicon.ico', 'favicon-32.png']:
     shutil.copy(os.path.join(BRAND, f), os.path.join(ROOT, 'assets/brand', f))
 
 # ---------- shared template pieces ----------
+
+# Critical nav styles inlined into every page <head> (2026-12-15 cache fix):
+# external style.css ?v= query strings can be served stale per-page by
+# browser/CDN cache, which made the active pill render in three different
+# styles on three pages. Inline rules with !important always win over any
+# cached external sheet, so a plain refresh is guaranteed unified.
+NAV_CRITICAL = """<style id="nav-critical">
+.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
+.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
+.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify{background:#fff!important;color:#0A2E5F!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid #0A2E5F!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#0A2E5F!important;color:#fff!important;text-decoration:none!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+</style>"""
 def head(title, desc, path, og_img, article=None):
     url = f'{BASE}{path}'
     ld = ''
@@ -63,7 +78,8 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215m">
+<link rel="stylesheet" href="{BASE}/style-20261215n.css">
+{NAV_CRITICAL}
 {ld}
 {CLARITY}
 </head>'''
@@ -592,8 +608,8 @@ article.report{max-width:880px}
 /* current section (2026-12-15 unified): one style for all four pillars — navy pill, white text */
 .site-nav>a.nav-active{background:#0A2E5F;color:#fff;font-weight:700;text-decoration:none;box-shadow:none}
 .site-nav>a.nav-active:hover{background:#0A2E5F;color:#fff;text-decoration:none}
-.nav-verify{background:var(--amber);color:#231a00!important;font-weight:700;padding:8px 16px;border-radius:999px;margin-left:10px!important}
-.nav-verify:hover{background:#ffb93e;text-decoration:none!important}
+.nav-verify{background:#fff;color:#0A2E5F!important;font-weight:700;padding:8px 16px;border:1.5px solid #0A2E5F;border-radius:999px;margin-left:10px!important}
+.nav-verify:hover{background:#0A2E5F;color:#fff!important;text-decoration:none!important}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
 .search-wrap{position:relative;margin-left:16px}
 #site-search{width:210px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink);outline:none}
@@ -791,51 +807,6 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 }
 
 
-/* --- 2026-12-15 four-pillar homepage (Linear/Vercel/Stripe-inspired: dark hero, glow, big type, card grid) --- */
-.xhero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(900px 480px at 85% -10%,rgba(245,166,35,.35),transparent 60%),radial-gradient(800px 520px at 0% 110%,rgba(38,110,220,.45),transparent 60%),linear-gradient(160deg,#071d3d,#0A2E5F 55%,#0d3f7d);color:#eaf1fa;padding:64px 56px 52px;margin:14px 0 8px}
-.xhero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 90% at 50% 0%,#000 30%,transparent 100%);pointer-events:none}
-.xhero>*{position:relative}
-.xeyebrow{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ffd88a;background:rgba(255,255,255,.06)}
-.xhero h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;letter-spacing:-1.5px;margin:20px 0 16px;color:#fff;font-weight:800}
-.xhero h1 .grad{background:linear-gradient(92deg,#ffd88a,#F5A623 45%,#7db4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.xhero .xlede{font-size:19px;line-height:1.6;color:#c9d8ec;max-width:680px;margin:0}
-.xhero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.xbtn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.xbtn:hover{transform:translateY(-2px)}
-.xbtn-amber{background:var(--amber);color:#231a00;box-shadow:0 8px 28px rgba(245,166,35,.35)}
-.xbtn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.05)}
-.xstats{display:flex;gap:38px;flex-wrap:wrap;margin-top:42px;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
-.xstats div b{display:block;font-size:27px;color:#fff;letter-spacing:-.5px}
-.xstats div span{font-size:13px;color:#a9bed8}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 6px}
-.pillar{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
-.pillar:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(10,46,95,.16);border-color:transparent}
-.pillar .p-media{height:190px;position:relative;overflow:hidden}
-.pillar .p-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.pillar:hover .p-media img{transform:scale(1.05)}
-.pillar .p-media .p-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,29,61,.55))}
-.pillar .p-num{position:absolute;top:14px;left:16px;background:rgba(7,29,61,.72);color:#ffd88a;font-weight:800;font-size:13px;letter-spacing:1.6px;border-radius:999px;padding:4px 12px;backdrop-filter:blur(4px)}
-.pillar .p-body{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
-.pillar h3{margin:0 0 8px;font-size:25px;letter-spacing:-.4px;color:var(--navy);line-height:1.2}
-.pillar p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.6}
-.p-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.p-links span{border:1px solid var(--line);background:#fbf9f4;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;color:var(--navy)}
-.p-go{margin-top:auto;padding-top:16px;font-weight:800;color:#9a6a00;font-size:15.5px}
-.pillar.dark{background:linear-gradient(160deg,#071d3d,#0A2E5F);border:none;color:#eaf1fa}
-.pillar.dark h3{color:#fff}.pillar.dark p{color:#b9cbe2}
-.pillar.dark .p-links span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#dbe7f6}
-.pillar.dark .p-go{color:#ffd88a}
-.p-collage{display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:190px}
-.p-collage img{width:100%;height:190px;object-fit:cover;display:block}
-.branch-hero{padding:52px 56px 44px}
-.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0}
-.branch-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 1px 3px rgba(10,46,95,.05)}
-.branch-card h3{margin:0 0 8px;color:var(--navy);font-size:20px}
-.branch-card p{margin:0;color:var(--mut);font-size:15px;line-height:1.6}
-.branch-card .p-go{display:block}
-@media (max-width:860px){.xhero{padding:38px 24px 34px;border-radius:20px}.branch-hero{padding:34px 24px 30px}.pillars{grid-template-columns:1fr;gap:16px}.pillar .p-media,.p-collage{height:160px}.p-collage img{height:160px}.xstats{gap:22px}.xstats div b{font-size:22px}.xhero .xlede{font-size:16.5px}.pillar h3{font-size:22px}}
-
-
 /* --- 2026-12-15 Figma-style homepage: white canvas, four colour doors, motion (brand colours) --- */
 .fhero{position:relative;overflow:hidden;text-align:center;padding:72px 24px 40px;margin:6px 0 10px}
 .fshape{position:absolute;border-radius:26%;opacity:.9;pointer-events:none;animation:ffloat 7s ease-in-out infinite}
@@ -992,8 +963,12 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
   article a{color:#000;text-decoration:none}
 }
 '''
-with open(os.path.join(ROOT, 'style.css'), 'w') as f:
-    f.write(CSS.strip() + '\n')
+# Hashed filename: bump the suffix on every CSS change so no browser/CDN
+# cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
+# is still written for any external/hotlinked references.
+for _css_name in ('style.css', 'style-20261215n.css'):
+    with open(os.path.join(ROOT, _css_name), 'w') as f:
+        f.write(CSS.strip() + '\n')
 
 # ---------- Article 2 & 3 from markdown ----------
 ALTS = {
@@ -2702,7 +2677,10 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=20261215m', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215n.css', _doc)
+    _doc = re.sub(r'<style id="nav-critical">.*?</style>\n?', '', _doc, flags=re.S)
+    if '</head>' in _doc:
+        _doc = _doc.replace('</head>', NAV_CRITICAL + '\n</head>', 1)
     if _doc != _orig:
         open(_fp, 'w').write(_doc)
     if _pillar:
