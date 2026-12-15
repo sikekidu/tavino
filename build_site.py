@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215k">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215l">
 {ld}
 {CLARITY}
 </head>'''
@@ -72,10 +72,10 @@ HEADER = f'''<header class="site-header">
 <a class="brand" href="{BASE}/"><img src="{BASE}/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
 <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
 <nav id="site-nav" class="site-nav">
-<a href="{BASE}/topics/">Sourcing</a>
-<a href="{BASE}/studio/">Playable &amp; Demos</a>
-<a href="{BASE}/automation/">Automation</a>
-<a href="{BASE}/podcast/">Signal</a>
+<a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>
+<a class="nav-link" data-pillar="playable" href="{BASE}/studio/">Playable &amp; Demos</a>
+<a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
+<a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
 <a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
@@ -587,8 +587,15 @@ article.report{max-width:880px}
 /* --- 2026-12-10 redesign phase 1: nav, search, CTA, footer --- */
 .site-header{max-width:1180px;gap:16px;position:relative;flex-wrap:wrap}
 .site-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
-.site-nav>a{margin-left:14px;font-weight:550}
+.site-nav>a{margin-left:6px;font-weight:550;padding:6px 12px;border-radius:999px}
 .site-nav>a:hover{color:#0d4a94;text-decoration:underline;text-underline-offset:4px}
+/* current-pillar colour label (2026-12-15): tinted pill + pillar-colour underline bar */
+.site-nav>a.nav-active{font-weight:800;text-decoration:none;box-shadow:inset 0 -3px 0 currentColor}
+.site-nav>a.nav-active[data-pillar="sourcing"]{color:#0A2E5F;background:rgba(10,46,95,.10);box-shadow:inset 0 -3px 0 #0A2E5F}
+.site-nav>a.nav-active[data-pillar="playable"]{color:#8a5a00;background:rgba(245,166,35,.22);box-shadow:inset 0 -3px 0 #F5A623}
+.site-nav>a.nav-active[data-pillar="automation"]{color:#14665A;background:rgba(20,102,90,.12);box-shadow:inset 0 -3px 0 #14665A}
+.site-nav>a.nav-active[data-pillar="signal"]{color:#B5502F;background:rgba(181,80,47,.12);box-shadow:inset 0 -3px 0 #B5502F}
+.site-nav>a.nav-active:hover{text-decoration:none}
 .nav-verify{background:var(--amber);color:#231a00!important;font-weight:700;padding:8px 16px;border-radius:999px;margin-left:18px!important}
 .nav-verify:hover{background:#ffb93e;text-decoration:none!important}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
@@ -656,7 +663,12 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .nav-toggle{display:block}
   .site-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0 6px;border-top:1px solid var(--line)}
   .site-nav.open{display:flex}
-  .site-nav>a{margin:0;padding:11px 4px;font-size:16px}
+  .site-nav>a{margin:2px 0;padding:11px 14px;font-size:16px;border-radius:12px}
+  .site-nav>a.nav-active{box-shadow:inset 4px 0 0 currentColor}
+  .site-nav>a.nav-active[data-pillar="sourcing"]{box-shadow:inset 4px 0 0 #0A2E5F}
+  .site-nav>a.nav-active[data-pillar="playable"]{box-shadow:inset 4px 0 0 #F5A623}
+  .site-nav>a.nav-active[data-pillar="automation"]{box-shadow:inset 4px 0 0 #14665A}
+  .site-nav>a.nav-active[data-pillar="signal"]{box-shadow:inset 4px 0 0 #B5502F}
   .nav-verify{margin:8px 0!important;text-align:center}
   .search-wrap{margin:8px 0 4px}
   #site-search,#site-search:focus{width:100%}
@@ -2645,6 +2657,65 @@ print('search index entries:', len(search_entries))
 os.makedirs(os.path.join(ROOT,'search'),exist_ok=True)
 _search_page = head('Search Tavino — categories, guides, tools | Tavino','Search all Tavino import-cost category guides, free tools and checklists.','/search/','assets/img/reports/kg-test.png') + '<body>' + HEADER + '<main><section class="hero"><h1>Search Tavino</h1><span class="search-wrap big-search" style="display:block"><input id="search-page-input" class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, \u9999\u7247\u2026" aria-label="Search Tavino" autocomplete="off"><span class="search-results" hidden></span></span></section><div class="hub-list" id="search-page-results"></div></main>' + FOOTER
 open(os.path.join(ROOT,'search/index.html'),'w').write(_search_page)
+
+# ---------- nav current-pillar label (2026-12-15) ----------
+# HEADER is a shared constant, so the active state is stamped per page here,
+# after every page (incl. the search page) has been written. Static pages
+# that predate data-pillar get their nav anchors normalised first.
+def _pillar_for(path):
+    """Map a site path to its pillar key, or None for no highlight.
+    /tools/ is the shared cross-pillar toolbox, so it highlights nothing;
+    home, search and thanks likewise."""
+    if path in ('/', '/tools/', '/search/', '/thanks/'):
+        return None
+    if path.startswith('/studio/'):
+        return 'playable'
+    if path.startswith(('/automation/', '/templates/', '/youtube-transcript/')):
+        return 'automation'
+    if path.startswith(('/podcast/', '/china-trends/', '/who-supplies-americas-',
+                        '/us-import-data-buyers/')):
+        return 'signal'
+    return 'sourcing'
+
+_NAV_OLD = [
+    (f'<a href="{BASE}/topics/">Sourcing</a>',
+     f'<a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>'),
+    (f'<a href="{BASE}/studio/">Playable &amp; Demos</a>',
+     f'<a class="nav-link" data-pillar="playable" href="{BASE}/studio/">Playable &amp; Demos</a>'),
+    (f'<a href="{BASE}/automation/">Automation</a>',
+     f'<a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>'),
+    (f'<a href="{BASE}/podcast/">Signal</a>',
+     f'<a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>'),
+]
+_nav_stamped = 0
+for _dirpath, _dirnames, _files in os.walk(ROOT):
+    _dirnames[:] = [d for d in _dirnames if d not in ('assets', 'dl', 'downloads-src',
+                                                      'guides-src', '__pycache__')]
+    if 'index.html' not in _files:
+        continue
+    _fp = os.path.join(_dirpath, 'index.html')
+    _rel = os.path.relpath(_dirpath, ROOT)
+    _path = '/' if _rel == '.' else '/' + _rel.replace(os.sep, '/') + '/'
+    _doc = open(_fp).read()
+    if 'class="site-nav"' not in _doc:
+        continue
+    _orig = _doc
+    for _old, _new in _NAV_OLD:
+        _doc = _doc.replace(_old, _new)
+    # clear any stale stamp (idempotent re-runs on static pages)
+    _doc = _doc.replace('class="nav-link nav-active"', 'class="nav-link"')
+    _doc = re.sub(r'(<a class="nav-link" data-pillar="\w+") aria-current="page"', r'\1', _doc)
+    _pillar = _pillar_for(_path)
+    if _pillar:
+        _doc = _doc.replace(
+            f'<a class="nav-link" data-pillar="{_pillar}"',
+            f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
+    _doc = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=20261215l', _doc)
+    if _doc != _orig:
+        open(_fp, 'w').write(_doc)
+    if _pillar:
+        _nav_stamped += 1
+print('nav active stamped:', _nav_stamped)
 
 print('BUILD OK')
 for dirpath, _, files in os.walk(ROOT):
