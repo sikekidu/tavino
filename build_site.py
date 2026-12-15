@@ -2554,7 +2554,8 @@ for u in urls:
     md_ = re.search(r'<meta name="description" content="(.*?)"', doc, re.S)
     title = _strip_tags(mt.group(1)).replace(' — Tavino', '') if mt else u
     desc = _strip_tags(md_.group(1))[:220] if md_ else ''
-    heads = ' '.join(_strip_tags(h) for h in re.findall(r'<h[123][^>]*>(.*?)</h[123]>', doc, re.S))
+    _doc_ns = re.sub(r'<script.*?</script>', ' ', doc, flags=re.S)
+    heads = ' '.join(_strip_tags(h) for h in re.findall(r'<h[123][^>]*>(.*?)</h[123]>', _doc_ns, re.S))
     _tag = 'Category' if u.startswith('/importing-') else ('Tool' if u in ('/tools/','/landed-cost-calculator/','/tariff-exposure-worksheet/','/youtube-transcript/') else ('Guide' if any(k in u for k in ('checklist','guide','red-flags','inspection','badges','safely','1688','tariff','fcc','uflpa','food-contact','toy-import')) else 'Page'))
     _alias = ''
     if u.startswith('/importing-'):
