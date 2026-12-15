@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215l">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215m">
 {ld}
 {CLARITY}
 </head>'''
@@ -587,16 +587,12 @@ article.report{max-width:880px}
 /* --- 2026-12-10 redesign phase 1: nav, search, CTA, footer --- */
 .site-header{max-width:1180px;gap:16px;position:relative;flex-wrap:wrap}
 .site-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
-.site-nav>a{margin-left:6px;font-weight:550;padding:6px 12px;border-radius:999px}
-.site-nav>a:hover{color:#0d4a94;text-decoration:underline;text-underline-offset:4px}
-/* current-pillar colour label (2026-12-15): tinted pill + pillar-colour underline bar */
-.site-nav>a.nav-active{font-weight:800;text-decoration:none;box-shadow:inset 0 -3px 0 currentColor}
-.site-nav>a.nav-active[data-pillar="sourcing"]{color:#0A2E5F;background:rgba(10,46,95,.10);box-shadow:inset 0 -3px 0 #0A2E5F}
-.site-nav>a.nav-active[data-pillar="playable"]{color:#8a5a00;background:rgba(245,166,35,.22);box-shadow:inset 0 -3px 0 #F5A623}
-.site-nav>a.nav-active[data-pillar="automation"]{color:#14665A;background:rgba(20,102,90,.12);box-shadow:inset 0 -3px 0 #14665A}
-.site-nav>a.nav-active[data-pillar="signal"]{color:#B5502F;background:rgba(181,80,47,.12);box-shadow:inset 0 -3px 0 #B5502F}
-.site-nav>a.nav-active:hover{text-decoration:none}
-.nav-verify{background:var(--amber);color:#231a00!important;font-weight:700;padding:8px 16px;border-radius:999px;margin-left:18px!important}
+.site-nav>a{margin-left:6px;font-size:15px;font-weight:600;line-height:1.2;padding:8px 14px;border-radius:999px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.site-nav>a:hover{background:rgba(10,46,95,.08);color:#0A2E5F;text-decoration:none}
+/* current section (2026-12-15 unified): one style for all four pillars — navy pill, white text */
+.site-nav>a.nav-active{background:#0A2E5F;color:#fff;font-weight:700;text-decoration:none;box-shadow:none}
+.site-nav>a.nav-active:hover{background:#0A2E5F;color:#fff;text-decoration:none}
+.nav-verify{background:var(--amber);color:#231a00!important;font-weight:700;padding:8px 16px;border-radius:999px;margin-left:10px!important}
 .nav-verify:hover{background:#ffb93e;text-decoration:none!important}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
 .search-wrap{position:relative;margin-left:16px}
@@ -664,11 +660,7 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
   .site-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0 6px;border-top:1px solid var(--line)}
   .site-nav.open{display:flex}
   .site-nav>a{margin:2px 0;padding:11px 14px;font-size:16px;border-radius:12px}
-  .site-nav>a.nav-active{box-shadow:inset 4px 0 0 currentColor}
-  .site-nav>a.nav-active[data-pillar="sourcing"]{box-shadow:inset 4px 0 0 #0A2E5F}
-  .site-nav>a.nav-active[data-pillar="playable"]{box-shadow:inset 4px 0 0 #F5A623}
-  .site-nav>a.nav-active[data-pillar="automation"]{box-shadow:inset 4px 0 0 #14665A}
-  .site-nav>a.nav-active[data-pillar="signal"]{box-shadow:inset 4px 0 0 #B5502F}
+  .site-nav>a.nav-active{background:#0A2E5F;color:#fff;box-shadow:none}
   .nav-verify{margin:8px 0!important;text-align:center}
   .search-wrap{margin:8px 0 4px}
   #site-search,#site-search:focus{width:100%}
@@ -2710,7 +2702,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=20261215l', _doc)
+    _doc = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=20261215m', _doc)
     if _doc != _orig:
         open(_fp, 'w').write(_doc)
     if _pillar:
