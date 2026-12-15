@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215i">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215k">
 {ld}
 {CLARITY}
 </head>'''
@@ -435,7 +435,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
 <p>Four desks, one team: China sourcing intelligence, playable ads &amp; interactive demos, AI automation, and a weekly signal on what China is doing next.</p>
-<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+<p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me \u29c9</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
 </div>
 <div class="footer-col">
 <p class="footer-head">01 · Sourcing</p>
@@ -454,7 +454,6 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/studio/">Playable ads &amp; interactive demos</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">ROI calculator — live example</a></li>
 <li><a href="https://www.linkedin.com/company/tavinosourcing/">Tavino on LinkedIn</a></li>
-<li><a href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -485,6 +484,9 @@ FOOTER = f'''<footer class="site-footer">
 <p class="footer-base">© 2026 Tavino LLC · China, first-hand. Products, shipped. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+<script>
+document.addEventListener('click',function(e){{var b=e.target.closest('.copy-email');if(!b)return;var email=b.getAttribute('data-email')||'tavinosourcing@proton.me';var done=function(){{var old=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',old);b.textContent='Copied \u2713';setTimeout(function(){{b.textContent=old;}},2000);}};if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(email).then(done,function(){{fallback();}});}}else{{fallback();}}function fallback(){{var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{{document.execCommand('copy');}}catch(_){{}}document.body.removeChild(t);done();}}}});
+</script>
 {SEARCH_JS}
 </body>
 </html>'''
@@ -881,7 +883,11 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero .blede{font-size:19px;line-height:1.6;color:var(--mut);max-width:720px;margin:0}
 .bbtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.bbtn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.bbtn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
+.copy-email{cursor:pointer}
+.cta-mailto{align-self:center;font-size:14px;color:var(--mut)}
+.footer-copy{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 .bbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,46,95,.18)}
 .bbtn-navy{background:var(--navy);color:#fff}
 .bbtn-light{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
@@ -2034,12 +2040,12 @@ _pod_page = f"""{head("China Market Signal Podcast \u2014 China's Market in Five
 <p class="pod-lede">A weekly five-minute brief on China\u2019s market \u2014 for sellers, founders, investors, and anyone outside China who needs to understand it. One concrete fact per episode: a tariff date, a platform shift, a consumer trend, a cost breakdown \u2014 with the numbers, the source, and what it means. No hype, no guru talk.</p>
 <div class="pod-btns">
 <a class="pod-btn" href="https://redcircle.com/shows/china-market-signal">\u25b6 Listen on RedCircle</a>
-<a class="pod-btn alt" href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20\u2014%20question">Ask a question</a>
+<a class="pod-btn alt" href="#episodes">Browse episodes &darr;</a>
 </div>
 <p class="pod-note">Free, no account needed. Spotify and Apple Podcasts: distribution submitted, listing coming soon.</p>
 </div>
 </section>
-<div class="sec-head"><h2>Episodes</h2><span class="sec-note">New episode every week</span></div>
+<div class="sec-head" id="episodes"><h2>Episodes</h2><span class="sec-note">New episode every week</span></div>
 <div class="ep-grid">{_ep_cards}</div>
 <section class="pod-listen">
 <h2>Subscribe in any podcast app</h2>
@@ -2053,9 +2059,11 @@ _pod_page = f"""{head("China Market Signal Podcast \u2014 China's Market in Five
 <h2>Tell us what to cover</h2>
 <p>The show is built from questions outsiders actually ask about China\u2019s market. Send yours \u2014 a topic you want explained, a number you cannot verify, a supplier story you want checked against the data. Topic requests go into the episode queue, and business enquiries get a reply first.</p>
 <div class="pod-btns" style="justify-content:center">
-<a class="pod-btn" href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20\u2014%20question">tavinosourcing@proton.me</a>
+<button type="button" class="pod-btn copy-email" data-email="tavinosourcing@proton.me">Copy our email</button>
 <a class="pod-btn alt" href="https://x.com/Nathonni">@Nathonni on X</a>
+<a class="cta-mailto" href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20\u2014%20question">or open your mail app</a>
 </div>
+<p class="pod-note">tavinosourcing@proton.me</p>
 <p class="pod-note">The written record behind the show \u2014 trends, prices, policy, tools \u2014 lives on this site, starting with the <a href="{BASE}/topics/">topics index</a>.</p>
 </section>
 {cross_doors('signal')}
@@ -2485,7 +2493,7 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 <span class="beyebrow">02 · PLAYABLE &amp; DEMOS</span>
 <h1>Demo experiences<br><span class="grad">visitors can actually try.</span></h1>
 <p class="blede">Playable ads, interactive product demos, ROI calculators and landing pages — single-file, lightweight, no external requests, ready in days. Built for teams that need marketing engineering fast, and would rather show than tell.</p>
-<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-build">What we build</a></p>
 <div class="proofstrip">
 <div><b>368</b><span>HTML5 mini games shipped</span></div>
 <div><b>1 file</b><span>complete experience, no external requests</span></div>
@@ -2494,7 +2502,7 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 </div>
 </section>
 
-<section class="bsec"><h2>What we build</h2>
+<section class="bsec" id="what-we-build"><h2>What we build</h2>
 <p class="bsub">Four formats, one pipeline: the same production line that shipped a library of 368 HTML5 mini games, each a complete single-file experience with its own art, logic and tests.</p>
 <div class="bgrid">
 <div class="bcard acc-amber"><h3>Playable ads</h3><p>Short playables built from your real gameplay — an instant hook, real interaction, and an end card that earns the install tap. Creative fatigue is the tax every scaling game pays; a weekly cadence of fresh playables is how you stop paying it.</p><ul><li>Built from your game&rsquo;s own mechanic and art direction</li><li>Single HTML file, packaged to ad-network specs</li><li>Variants included, so creative testing starts immediately</li></ul></div>
@@ -2503,7 +2511,7 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 <div class="bcard acc-brick"><h3>Landing pages</h3><p>Conversion-focused pages for launches, new markets and campaign traffic — mobile-first, fast, and written around one action. The page a funded team needs this week, not after a redesign project.</p><ul><li>One message, one call to action, no template bloat</li><li>Localized variants for new-market tests</li><li>Pairs with a playable or demo as the hero</li></ul></div>
 </div></section>
 
-<section class="bsec"><h2>How a pilot works</h2>
+<section class="bsec" id="how-a-pilot-works"><h2>How a pilot works</h2>
 <p class="bsub">Sample first, then a small fixed-price pilot. You judge shipped work you can click — no inflated claims, no invented client logos.</p>
 <div class="steps">
 <div class="step"><span class="snum">1</span><h3>Send the link</h3><p>Your game, product or campaign page, plus whatever brand assets you have. Public materials are enough to start.</p></div>
@@ -2529,7 +2537,8 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 
 <section class="ctaband"><h2>Send us your game or product link</h2>
 <p>We reply with what a sample would look like for it — concept, format and pilot scope. If it is not a fit, we say so plainly.</p>
-<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">tavinosourcing@proton.me</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<p class="bbtns"><button type="button" class="bbtn bbtn-navy copy-email" data-email="tavinosourcing@proton.me">Copy our email</button><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a><a class="cta-mailto" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">or open your mail app</a></p>
+<p class="bsub">tavinosourcing@proton.me — subject: Playable / demo pilot</p>
 </section>
 {cross_doors('studio')}
 </main>
@@ -2542,7 +2551,7 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 <span class="beyebrow">03 · AUTOMATION</span>
 <h1>Capacity, without<br><span class="grad">hiring the whole unit.</span></h1>
 <p class="blede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that collects and checks China-side data every day.</p>
-<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">Start with a pilot</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-automate">What we automate</a></p>
 <div class="proofstrip">
 <div><b>24/7</b><span>first response, every time zone</span></div>
 <div><b>3</b><span>production workflows in the template pack</span></div>
@@ -2551,7 +2560,7 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 </div>
 </section>
 
-<section class="bsec"><h2>What we automate</h2>
+<section class="bsec" id="what-we-automate"><h2>What we automate</h2>
 <p class="bsub">Three jobs that quietly leak revenue when they depend on someone remembering. Each one is built with a human handoff — automation handles the routine, your team handles the judgement.</p>
 <div class="bgrid">
 <div class="bcard acc-green"><h3>Enquiry handling</h3><p>Chat enquiries answered in seconds, day and night: the questions your team repeats daily, handled consistently, with anything unusual routed to a human with the full conversation attached. Overnight questions from other time zones stop going cold.</p><ul><li>Instant first response on your existing chat channels</li><li>Structured capture: who, what, how much, when</li><li>Human handoff with context, never a dead end</li></ul></div>
@@ -2568,7 +2577,7 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 <div><h3>Monthly cadence</h3><p>New workflows and tuning each month, only after a pilot earns it. Right when automation becomes a habit, not a project.</p></div>
 </div></section>
 
-<section class="bsec"><h2>How a pilot works</h2>
+<section class="bsec" id="how-a-pilot-works"><h2>How a pilot works</h2>
 <div class="steps steps-green">
 <div class="step"><span class="snum">1</span><h3>Map one workflow</h3><p>Pick the leakiest job — enquiries, follow-up or support. We map the current process and where it breaks.</p></div>
 <div class="step"><span class="snum">2</span><h3>See it working</h3><p>A working sample on your real scenario, not a slide deck. You judge behaviour, tone and handoff quality.</p></div>
@@ -2586,7 +2595,8 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 
 <section class="ctaband ctaband-green"><h2>Tell us which job leaks the most</h2>
 <p>Enquiries going cold overnight, leads followed up late, or support tickets repeating the same answers. We reply with what a pilot would look like — scope, timeline and fixed price.</p>
-<p class="bbtns"><a class="bbtn bbtn-navy" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">tavinosourcing@proton.me</a><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+<p class="bbtns"><button type="button" class="bbtn bbtn-navy copy-email" data-email="tavinosourcing@proton.me">Copy our email</button><a class="bbtn bbtn-light" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a><a class="cta-mailto" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">or open your mail app</a></p>
+<p class="bsub">tavinosourcing@proton.me — subject: AI automation pilot</p>
 </section>
 {cross_doors('automation')}
 </main>

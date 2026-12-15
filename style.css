@@ -369,7 +369,11 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero .blede{font-size:19px;line-height:1.6;color:var(--mut);max-width:720px;margin:0}
 .bbtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.bbtn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.bbtn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
+.copy-email{cursor:pointer}
+.cta-mailto{align-self:center;font-size:14px;color:var(--mut)}
+.footer-copy{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 .bbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,46,95,.18)}
 .bbtn-navy{background:var(--navy);color:#fff}
 .bbtn-light{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
