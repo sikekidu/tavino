@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215h">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215i">
 {ld}
 {CLARITY}
 </head>'''
@@ -462,6 +462,7 @@ FOOTER = f'''<footer class="site-footer">
 <ul>
 <li><a href="{BASE}/automation/">AI automation</a></li>
 <li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
+<li><a href="{BASE}/templates/">Template library</a></li>
 <li><a href="{BASE}/tools/">Free tools</a></li>
 <li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
 </ul>
@@ -1809,26 +1810,27 @@ with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
 
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 tools_items = ''
-tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
+tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool · 03 Automation', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
 tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
     'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
-    'Worksheet', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
+    'Worksheet · 01 Sourcing', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
 tools_items += hub_item('us-importer-of-record-checklist', 'Importer of Record Checklist',
     'Tick off the 15 IOR, bond, and liability checks and fill in your open shipments before the January 5, 2027 foreign-IOR rule bites — print or save as PDF for your entry file.',
-    'Checklist', img=guide_img('us-importer-of-record-checklist'), alt='Importer of Record checklist')
+    'Checklist · 01 Sourcing', img=guide_img('us-importer-of-record-checklist'), alt='Importer of Record checklist')
 tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
-    'Free tool', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
+    'Free tool · 01 Sourcing', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     '60 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
-    'Free guides', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
-tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
+    'Free guides · 01 Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check · 01 Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
 <section class="hero"><h1>Tools</h1>
-<p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p></section>
+<p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p>
+<p class="lede">This page is the shared toolbox for all four desks: most tools belong to <a href="{BASE}/topics/"><strong>01 · Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides), the transcript generator sits with <a href="{BASE}/automation/"><strong>03 · Automation</strong></a>, and each item below is labelled with its desk. The other doors: <a href="{BASE}/studio/"><strong>02 · Playable &amp; Demos</strong></a> and <a href="{BASE}/podcast/"><strong>04 · Signal</strong></a>.</p></section>
 <div class="hub-list">
 {tools_items}
 </div>
@@ -2296,6 +2298,71 @@ def _apply_sampled(c):
     return (c[0],c[1],b[0],b[1],b[2])+tuple(c[5:11])+(src,)
 CATEGORIES=[_apply_sampled(c) for c in CATEGORIES]
 
+
+# Related checklists per category (2026-12-15 IA fix): lifts six low-inbound
+# checklist/guide pages via genuinely related category pages.
+_CHECKLISTS = {
+ 'uflpa-cotton-document-checklist': ('UFLPA & Cotton: The Document File to Build Before You Order',
+   'If this product contains cotton, build the bale-to-garment evidence file before the purchase order.'),
+ 'china-export-controls-tracker': ('China Export Controls Tracker: Rare Earths, Gallium, Germanium, Antimony',
+   'Export-licence controls on critical minerals can move component prices and lead times — track the current list.'),
+ 'fcc-certification-path-checklist': ('FCC Certification or SDoC? A Path Checklist for Importers',
+   'Anything with a radio needs the right FCC path — whose name is on the grant decides your label.'),
+ 'food-contact-materials-document-checklist': ('Food-Contact Products: The Four Documents to Ask For',
+   'There is no "FDA certificate" for a finished product — ask for these four documents by name.'),
+ 'how-much-does-it-cost-to-import-from-china': ('How Much Does It Cost to Import from China?',
+   'The full cost stack beyond the factory price — freight, duty, inspection and the fees in between.'),
+ 'toy-import-compliance-checklist': ('Importing Toys from China: The Compliance Checklist Behind the CPC',
+   'A supplier test report is not your Children\'s Product Certificate — the eFiled data must be right at entry.'),
+}
+_CAT_CHECKLISTS = {
+ # cotton / textiles -> UFLPA
+ 'tote-bags': ['uflpa-cotton-document-checklist'],
+ 'towels': ['uflpa-cotton-document-checklist'],
+ 'bedding-sets': ['uflpa-cotton-document-checklist'],
+ 'socks': ['uflpa-cotton-document-checklist'],
+ 'hats-caps': ['uflpa-cotton-document-checklist'],
+ 'activewear-leggings': ['uflpa-cotton-document-checklist'],
+ # electronics / components -> export controls + FCC where radio-bearing
+ 'computer-accessories': ['china-export-controls-tracker'],
+ 'gaming-accessories': ['china-export-controls-tracker'],
+ 'power-banks': ['china-export-controls-tracker'],
+ 'smart-home-devices': ['china-export-controls-tracker', 'fcc-certification-path-checklist'],
+ 'wireless-earbuds': ['china-export-controls-tracker', 'fcc-certification-path-checklist'],
+ 'bluetooth-speakers': ['china-export-controls-tracker', 'fcc-certification-path-checklist'],
+ 'led-strip-lights': ['fcc-certification-path-checklist'],
+ 'solar-lights': ['fcc-certification-path-checklist'],
+ 'phone-accessories': ['fcc-certification-path-checklist'],
+ # food contact
+ 'kitchen-gadgets': ['food-contact-materials-document-checklist'],
+ 'water-bottles': ['food-contact-materials-document-checklist'],
+ 'ceramic-mugs': ['food-contact-materials-document-checklist'],
+ 'cookware': ['food-contact-materials-document-checklist'],
+ 'coffee-accessories': ['food-contact-materials-document-checklist'],
+ 'silicone-products': ['food-contact-materials-document-checklist'],
+ # toys / children
+ 'toys': ['toy-import-compliance-checklist'],
+ 'plush-toys': ['toy-import-compliance-checklist'],
+ 'board-games': ['toy-import-compliance-checklist'],
+ 'baby-products': ['toy-import-compliance-checklist'],
+ 'party-supplies': ['toy-import-compliance-checklist'],
+ # total-cost overview from high-volume starter categories
+ 'car-air-fresheners': ['how-much-does-it-cost-to-import-from-china'],
+ 'pet-supplies': ['how-much-does-it-cost-to-import-from-china'],
+ 'yoga-mats': ['how-much-does-it-cost-to-import-from-china'],
+ 'camping-gear': ['how-much-does-it-cost-to-import-from-china'],
+ 'watches': ['how-much-does-it-cost-to-import-from-china'],
+ 'luggage-suitcases': ['how-much-does-it-cost-to-import-from-china'],
+}
+def _checklist_html(slug):
+    items = _CAT_CHECKLISTS.get(slug)
+    if not items:
+        return ''
+    lis = ''.join(
+        f'<li><a href="{BASE}/{k}/">{_CHECKLISTS[k][0]}</a> — {_CHECKLISTS[k][1]}</li>'
+        for k in items)
+    return f'<h2>Related checklists</h2><ul>{lis}</ul>\n'
+
 def _cat_page(c, idx):
     slug, name, b1688, bali, bretail, moq, hs, compliance, redflag, fob, qty = c[:11]
     source = c[11] if len(c)>11 else 'Price bands are indicative December 2026 estimates for orientation, not quotes; sampled real-listing data for this category is queued for the next data pass.'
@@ -2357,7 +2424,7 @@ def _cat_page(c, idx):
 <h2>Frequently asked questions</h2>
 {faq_html}
 <!-- ad-slot: in-article (AdSense/Journey placeholder, activate after approval) -->
-<h2>Related import-cost guides</h2>
+{_checklist_html(slug)}<h2>Related import-cost guides</h2>
 <ul>{rel_html}</ul>
 <p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> · <a href="{BASE}/tools/">free tools</a> · <a href="{BASE}/guides/">guides &amp; checklists</a></p>
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
@@ -2490,7 +2557,7 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 <div class="bcard acc-green"><h3>Enquiry handling</h3><p>Chat enquiries answered in seconds, day and night: the questions your team repeats daily, handled consistently, with anything unusual routed to a human with the full conversation attached. Overnight questions from other time zones stop going cold.</p><ul><li>Instant first response on your existing chat channels</li><li>Structured capture: who, what, how much, when</li><li>Human handoff with context, never a dead end</li></ul></div>
 <div class="bcard acc-navy"><h3>Lead follow-up</h3><p>New leads assigned, messaged and written back to your CRM automatically — the follow-up that actually happens, every time, including the second and third touch that busy teams skip.</p><ul><li>Assignment rules matched to your sales process</li><li>Follow-up sequence with reply detection</li><li>Every step logged back to the CRM record</li></ul></div>
 <div class="bcard acc-amber"><h3>AI customer support</h3><p>A support agent grounded in your own documentation, answering the repeatable questions and escalating the rest with a summary. Your team reads fewer tickets and better ones.</p><ul><li>Answers from your docs, not from thin air</li><li>Escalation with conversation summary attached</li><li>Unanswered questions reported back as doc gaps</li></ul></div>
-<div class="bcard acc-brick"><h3>n8n AI Agent Template Pack — $49</h3><p>The same three workflows as ready-made n8n templates: chat enquiries, lead follow-up and AI support, built with built-in n8n nodes only and no credentials baked in. Import, connect your accounts, run it yourself today.</p><ul><li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">Get it on Gumroad — $49</a></li><li><a href="https://whop.com/tavinosourcing/n8n-ai-agent-templates-whatsapp-enquiries-lead-follow-up-rag-support">Get it on Whop — $49</a></li><li>Placeholders documented; your keys stay yours</li></ul></div>
+<div class="bcard acc-brick"><h3>n8n AI Agent Template Pack — $49</h3><p>The same three workflows as ready-made n8n templates: chat enquiries, lead follow-up and AI support, built with built-in n8n nodes only and no credentials baked in. Import, connect your accounts, run it yourself today.</p><ul><li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">Get it on Gumroad — $49</a></li><li><a href="https://whop.com/tavinosourcing/n8n-ai-agent-templates-whatsapp-enquiries-lead-follow-up-rag-support">Get it on Whop — $49</a></li><li>Placeholders documented; your keys stay yours</li><li><a href="{BASE}/templates/">Browse the template library</a> — the workbook portfolio behind the pack</li></ul></div>
 </div></section>
 
 <section class="bsec"><h2>Template or custom?</h2>
@@ -2528,7 +2595,7 @@ open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/'] + guide_urls + topic_urls + category_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
