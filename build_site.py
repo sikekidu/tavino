@@ -49,9 +49,11 @@ NAV_CRITICAL = """<style id="nav-critical">
 .site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
 .site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
 .site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
-.site-nav>a.nav-verify{background:#fff!important;color:#0A2E5F!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid #0A2E5F!important;border-radius:999px!important;margin-left:10px!important}
-.site-nav>a.nav-verify:hover{background:#0A2E5F!important;color:#fff!important;text-decoration:none!important}
-@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
+.site-nav>a.nav-verify.nav-active{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}.site-nav>a.nav-verify.nav-active{background:#0A2E5F!important;color:#fff!important}}
 </style>"""
 def head(title, desc, path, og_img, article=None):
     url = f'{BASE}{path}'
@@ -78,7 +80,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215n.css">
+<link rel="stylesheet" href="{BASE}/style-20261215o.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -92,7 +94,7 @@ HEADER = f'''<header class="site-header">
 <a class="nav-link" data-pillar="playable" href="{BASE}/studio/">Playable &amp; Demos</a>
 <a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
 <a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
-<a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
+<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Verify a supplier</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
 </header>'''
@@ -608,8 +610,10 @@ article.report{max-width:880px}
 /* current section (2026-12-15 unified): one style for all four pillars — navy pill, white text */
 .site-nav>a.nav-active{background:#0A2E5F;color:#fff;font-weight:700;text-decoration:none;box-shadow:none}
 .site-nav>a.nav-active:hover{background:#0A2E5F;color:#fff;text-decoration:none}
-.nav-verify{background:#fff;color:#0A2E5F!important;font-weight:700;padding:8px 16px;border:1.5px solid #0A2E5F;border-radius:999px;margin-left:10px!important}
-.nav-verify:hover{background:#0A2E5F;color:#fff!important;text-decoration:none!important}
+.nav-verify{background:#F5A623;color:#231a00!important;font-weight:700;padding:8px 16px;border:1.5px solid transparent;border-radius:999px;margin-left:10px!important}
+.nav-verify:hover{background:#ffb93e;color:#231a00!important;text-decoration:none!important}
+.site-nav>a.nav-verify.nav-active{background:#0A2E5F;color:#fff!important}
+.site-nav>a.nav-verify.nav-active:hover{background:#0A2E5F;color:#fff!important}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
 .search-wrap{position:relative;margin-left:16px}
 #site-search{width:210px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink);outline:none}
@@ -966,7 +970,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215n.css'):
+for _css_name in ('style.css', 'style-20261215o.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -2635,6 +2639,10 @@ def _pillar_for(path):
     home, search and thanks likewise."""
     if path in ('/', '/tools/', '/search/', '/thanks/'):
         return None
+    if path.startswith(('/verify/', '/verify-1688-supplier/',
+                        '/1688-supplier-red-flags/', '/alibaba-supplier-badges-explained/',
+                        '/factory-audit-vs-inspection-china/', '/pay-chinese-supplier-safely/')):
+        return 'verify'
     if path.startswith('/studio/'):
         return 'playable'
     if path.startswith(('/automation/', '/templates/', '/youtube-transcript/')):
@@ -2669,15 +2677,22 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
     _orig = _doc
     for _old, _new in _NAV_OLD:
         _doc = _doc.replace(_old, _new)
+    _doc = _doc.replace(f'<a class="nav-verify" href="{BASE}/verify/">',
+                        f'<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">')
     # clear any stale stamp (idempotent re-runs on static pages)
     _doc = _doc.replace('class="nav-link nav-active"', 'class="nav-link"')
-    _doc = re.sub(r'(<a class="nav-link" data-pillar="\w+") aria-current="page"', r'\1', _doc)
+    _doc = _doc.replace('class="nav-verify nav-active"', 'class="nav-verify"')
+    _doc = re.sub(r'(<a class="nav-(?:link|verify)" data-pillar="\w+") aria-current="page"', r'\1', _doc)
     _pillar = _pillar_for(_path)
-    if _pillar:
+    if _pillar == 'verify':
+        _doc = _doc.replace(
+            '<a class="nav-verify" data-pillar="verify"',
+            '<a class="nav-verify nav-active" data-pillar="verify" aria-current="page"', 1)
+    elif _pillar:
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215n.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215o.css', _doc)
     _doc = re.sub(r'<style id="nav-critical">.*?</style>\n?', '', _doc, flags=re.S)
     if '</head>' in _doc:
         _doc = _doc.replace('</head>', NAV_CRITICAL + '\n</head>', 1)

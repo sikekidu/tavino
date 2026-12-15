@@ -78,8 +78,10 @@ article.report{max-width:880px}
 /* current section (2026-12-15 unified): one style for all four pillars — navy pill, white text */
 .site-nav>a.nav-active{background:#0A2E5F;color:#fff;font-weight:700;text-decoration:none;box-shadow:none}
 .site-nav>a.nav-active:hover{background:#0A2E5F;color:#fff;text-decoration:none}
-.nav-verify{background:#fff;color:#0A2E5F!important;font-weight:700;padding:8px 16px;border:1.5px solid #0A2E5F;border-radius:999px;margin-left:10px!important}
-.nav-verify:hover{background:#0A2E5F;color:#fff!important;text-decoration:none!important}
+.nav-verify{background:#F5A623;color:#231a00!important;font-weight:700;padding:8px 16px;border:1.5px solid transparent;border-radius:999px;margin-left:10px!important}
+.nav-verify:hover{background:#ffb93e;color:#231a00!important;text-decoration:none!important}
+.site-nav>a.nav-verify.nav-active{background:#0A2E5F;color:#fff!important}
+.site-nav>a.nav-verify.nav-active:hover{background:#0A2E5F;color:#fff!important}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1;padding:6px 12px;color:var(--navy);cursor:pointer;margin-left:auto}
 .search-wrap{position:relative;margin-left:16px}
 #site-search{width:210px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink);outline:none}
