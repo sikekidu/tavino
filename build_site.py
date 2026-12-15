@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215g">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215h">
 {ld}
 {CLARITY}
 </head>'''
@@ -76,9 +76,8 @@ HEADER = f'''<header class="site-header">
 <a href="{BASE}/studio/">Playable &amp; Demos</a>
 <a href="{BASE}/automation/">Automation</a>
 <a href="{BASE}/podcast/">Signal</a>
-<a href="{BASE}/guides/">Guides</a>
 <a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
-<span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search 60 categories, tools, guides…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
+<span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
 </header>'''
 
@@ -435,48 +434,46 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>First-hand information from China — daily trends, dated price snapshots, supplier checks, trade policy and the public import record, published as we find it. If you need to know something about China, start here.</p>
+<p>Four desks, one team: China sourcing intelligence, playable ads &amp; interactive demos, AI automation, and a weekly signal on what China is doing next.</p>
 <p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
 </div>
 <div class="footer-col">
-<p class="footer-head">Topics</p>
+<p class="footer-head">01 · Sourcing</p>
 <ul>
-<li><a href="{BASE}/topics/china-trends/">What&rsquo;s Trending in China?</a></li>
-<li><a href="{BASE}/topics/prices-products/">What Does It Cost in China?</a></li>
-<li><a href="{BASE}/topics/suppliers-sourcing/">Is This Supplier Real?</a></li>
-<li><a href="{BASE}/topics/trade-policy/">What Rules Apply?</a></li>
-<li><a href="{BASE}/topics/data-tools/">Data &amp; Tools</a></li>
-<li><a href="{BASE}/topics/buying-going-china/">Can I Buy It Myself?</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<p class="footer-head">Research</p>
-<ul>
-<li><a href="{BASE}/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
-<li><a href="{BASE}/who-supplies-americas-lighting/">Who supplies America's lighting</a></li>
-<li><a href="{BASE}/who-supplies-americas-furniture/">Who supplies America's furniture</a></li>
-<li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<p class="footer-head">Guides &amp; tools</p>
-<ul>
-<li><a href="{BASE}/guides/">All guides &amp; checklists</a></li>
+<li><a href="{BASE}/topics/">Sourcing overview</a></li>
 <li><a href="{BASE}/import-cost-guides/">60 import-cost category guides</a></li>
-<li><a href="{BASE}/us-importer-of-record-checklist/">Importer of Record checklist</a></li>
-<li><a href="{BASE}/tariff-exposure-worksheet/">Tariff-exposure worksheet</a></li>
+<li><a href="{BASE}/guides/">Guides &amp; checklists</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
-<li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
-<li><a href="{BASE}/podcast/">Podcast: China Market Signal</a></li>
+<li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
+<li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">Verify</p>
+<p class="footer-head">02 · Playable &amp; Demos</p>
 <ul>
-<li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
-<li><a href="{BASE}/verify-1688-supplier/">Five-step 1688 desk check</a></li>
-<li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
-<li><a href="https://payhip.com/b/dk5Lb">Free guide: Buying from 1688</a></li>
+<li><a href="{BASE}/studio/">Playable ads &amp; interactive demos</a></li>
+<li><a href="{BASE}/landed-cost-calculator/">ROI calculator — live example</a></li>
+<li><a href="https://www.linkedin.com/company/tavinosourcing/">Tavino on LinkedIn</a></li>
+<li><a href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">03 · Automation</p>
+<ul>
+<li><a href="{BASE}/automation/">AI automation</a></li>
+<li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
+<li><a href="{BASE}/tools/">Free tools</a></li>
+<li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<p class="footer-head">04 · Signal</p>
+<ul>
+<li><a href="{BASE}/podcast/">China Market Signal podcast</a></li>
+<li><a href="{BASE}/china-trends/">China trends archive</a></li>
+<li><a href="{BASE}/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
+<li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
+<li><a href="#subscribe">Free weekly China brief</a></li>
 </ul>
 </div>
 </div>
@@ -484,7 +481,7 @@ FOOTER = f'''<footer class="site-footer">
 <p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
 </section>
-<p class="footer-base">© 2026 Tavino LLC · China sourcing, verified. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a></p>
+<p class="footer-base">© 2026 Tavino LLC · China, first-hand. Products, shipped. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 {SEARCH_JS}
@@ -1402,8 +1399,8 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'Tavino publishes first-hand information from China: daily trends, dated price snapshots, supplier verification, trade policy and US import records. Get the free weekly China brief.'
-home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/img/a1/img-1.jpg')}
+home_desc = 'Tavino is four desks, one team: China sourcing intelligence, playable ads and interactive demos, AI automation, and the weekly China Market Signal podcast.'
+home = f'''{head('Tavino — China sourcing intelligence + digital product studio', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
 <main>
@@ -1412,13 +1409,13 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <span class="feyebrow">China sourcing intelligence + digital product studio</span>
 <h1>China, first-hand.<br><span class="grad">Products, shipped.</span></h1>
 <p class="flede">Four desks, one team. Pick a door.</p>
-<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">See the studio</a></p>
+<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">Playable &amp; demos</a></p>
 <div class="fstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 </section>
 <section id="pillars">
 <div class="fdoors">
 <a class="fdoor" href="{BASE}/topics/"><span class="fd-num">01 · SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">02 · PLAYABLE</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter the studio <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">02 · PLAYABLE</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter playable &amp; demos <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/automation/"><span class="fd-num">03 · AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">04 · SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
@@ -1823,7 +1820,7 @@ tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FO
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
     'Free tool', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
-    '24 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
+    '60 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
     'Free guides', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 24-48 hours, from $49.', 'Supplier check', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
@@ -2183,12 +2180,13 @@ for tslug, tname, intent, tlede, items in TOPICS:
                      f'<div class="tc-body"><h3>{html.escape(tname)}</h3>'
                      f'<p>{html.escape(_hook)}</p>'
                      f'<span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></div></a>\n')
-topics_page = f"""{head('Topics — Tavino', 'Tavino by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
+topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Tavino sourcing desk by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
-<p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p></section>
+<p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
+<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>60 category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
@@ -2567,7 +2565,7 @@ with open(os.path.join(ROOT, 'search-index.json'), 'w') as f:
     _sjson.dump(search_entries, f, ensure_ascii=False)
 print('search index entries:', len(search_entries))
 os.makedirs(os.path.join(ROOT,'search'),exist_ok=True)
-_search_page = head('Search Tavino — categories, tools, guides | Tavino','Search all Tavino import-cost category guides, free tools and checklists.','/search/','assets/img/reports/kg-test.png') + '<body>' + HEADER + '<main><section class="hero"><h1>Search Tavino</h1><span class="search-wrap big-search" style="display:block"><input id="search-page-input" class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, \u9999\u7247\u2026" aria-label="Search Tavino" autocomplete="off"><span class="search-results" hidden></span></span></section><div class="hub-list" id="search-page-results"></div></main>' + FOOTER
+_search_page = head('Search Tavino — categories, guides, tools | Tavino','Search all Tavino import-cost category guides, free tools and checklists.','/search/','assets/img/reports/kg-test.png') + '<body>' + HEADER + '<main><section class="hero"><h1>Search Tavino</h1><span class="search-wrap big-search" style="display:block"><input id="search-page-input" class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, \u9999\u7247\u2026" aria-label="Search Tavino" autocomplete="off"><span class="search-results" hidden></span></span></section><div class="hub-list" id="search-page-results"></div></main>' + FOOTER
 open(os.path.join(ROOT,'search/index.html'),'w').write(_search_page)
 
 print('BUILD OK')
