@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215c">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215d">
 {ld}
 {CLARITY}
 </head>'''
@@ -72,11 +72,11 @@ HEADER = f'''<header class="site-header">
 <a class="brand" href="{BASE}/"><img src="{BASE}/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
 <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
 <nav id="site-nav" class="site-nav">
-<a href="{BASE}/topics/">Topics</a>
+<a href="{BASE}/topics/">Sourcing</a>
+<a href="{BASE}/studio/">Playable &amp; Demos</a>
+<a href="{BASE}/automation/">Automation</a>
+<a href="{BASE}/podcast/">Signal</a>
 <a href="{BASE}/guides/">Guides</a>
-<a href="{BASE}/tools/">Tools</a>
-<a href="{BASE}/podcast/">Podcast</a>
-<a href="{BASE}/#about">About</a>
 <a class="nav-verify" href="{BASE}/verify/">Verify a supplier</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search 60 categories, tools, guides…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
@@ -765,6 +765,51 @@ li.chk-item{list-style:none;margin-left:-1.35em}
   .about{font-size:15px}
 }
 
+
+/* --- 2026-12-15 four-pillar homepage (Linear/Vercel/Stripe-inspired: dark hero, glow, big type, card grid) --- */
+.xhero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(900px 480px at 85% -10%,rgba(245,166,35,.35),transparent 60%),radial-gradient(800px 520px at 0% 110%,rgba(38,110,220,.45),transparent 60%),linear-gradient(160deg,#071d3d,#0A2E5F 55%,#0d3f7d);color:#eaf1fa;padding:64px 56px 52px;margin:14px 0 8px}
+.xhero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 90% at 50% 0%,#000 30%,transparent 100%);pointer-events:none}
+.xhero>*{position:relative}
+.xeyebrow{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ffd88a;background:rgba(255,255,255,.06)}
+.xhero h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;letter-spacing:-1.5px;margin:20px 0 16px;color:#fff;font-weight:800}
+.xhero h1 .grad{background:linear-gradient(92deg,#ffd88a,#F5A623 45%,#7db4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xhero .xlede{font-size:19px;line-height:1.6;color:#c9d8ec;max-width:680px;margin:0}
+.xhero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.xbtn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.xbtn:hover{transform:translateY(-2px)}
+.xbtn-amber{background:var(--amber);color:#231a00;box-shadow:0 8px 28px rgba(245,166,35,.35)}
+.xbtn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.05)}
+.xstats{display:flex;gap:38px;flex-wrap:wrap;margin-top:42px;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
+.xstats div b{display:block;font-size:27px;color:#fff;letter-spacing:-.5px}
+.xstats div span{font-size:13px;color:#a9bed8}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 6px}
+.pillar{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(10,46,95,.16);border-color:transparent}
+.pillar .p-media{height:190px;position:relative;overflow:hidden}
+.pillar .p-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pillar:hover .p-media img{transform:scale(1.05)}
+.pillar .p-media .p-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,29,61,.55))}
+.pillar .p-num{position:absolute;top:14px;left:16px;background:rgba(7,29,61,.72);color:#ffd88a;font-weight:800;font-size:13px;letter-spacing:1.6px;border-radius:999px;padding:4px 12px;backdrop-filter:blur(4px)}
+.pillar .p-body{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
+.pillar h3{margin:0 0 8px;font-size:25px;letter-spacing:-.4px;color:var(--navy);line-height:1.2}
+.pillar p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.6}
+.p-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.p-links span{border:1px solid var(--line);background:#fbf9f4;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;color:var(--navy)}
+.p-go{margin-top:auto;padding-top:16px;font-weight:800;color:#9a6a00;font-size:15.5px}
+.pillar.dark{background:linear-gradient(160deg,#071d3d,#0A2E5F);border:none;color:#eaf1fa}
+.pillar.dark h3{color:#fff}.pillar.dark p{color:#b9cbe2}
+.pillar.dark .p-links span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#dbe7f6}
+.pillar.dark .p-go{color:#ffd88a}
+.p-collage{display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:190px}
+.p-collage img{width:100%;height:190px;object-fit:cover;display:block}
+.branch-hero{padding:52px 56px 44px}
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0}
+.branch-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 1px 3px rgba(10,46,95,.05)}
+.branch-card h3{margin:0 0 8px;color:var(--navy);font-size:20px}
+.branch-card p{margin:0;color:var(--mut);font-size:15px;line-height:1.6}
+.branch-card .p-go{display:block}
+@media (max-width:860px){.xhero{padding:38px 24px 34px;border-radius:20px}.branch-hero{padding:34px 24px 30px}.pillars{grid-template-columns:1fr;gap:16px}.pillar .p-media,.p-collage{height:160px}.p-collage img{height:160px}.xstats{gap:22px}.xstats div b{font-size:22px}.xhero .xlede{font-size:16.5px}.pillar h3{font-size:22px}}
+
 /* --- podcast page 2026-12-15 --- */
 .pod-hero{display:flex;gap:34px;align-items:center;margin:26px 0 8px}
 .pod-hero img{width:260px;height:260px;border-radius:18px;box-shadow:0 14px 34px rgba(10,46,95,.22);flex:0 0 auto}
@@ -1237,28 +1282,19 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <body>
 {HEADER}
 <main>
-<section class="hero">
-<h1>China, first-hand.</h1>
-<p class="lede">Whatever you need to know about China — what is trending, what things cost, who really makes them, and which rules are changing — we track it on the ground and publish what the data actually shows.</p>
-<p class="hero-btns"><a class="btn btn-navy" href="{BASE}/topics/">Browse by topic</a><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
-<div class="hero-collage">
-<a href="{BASE}/importing-pet-supplies-from-china/"><img src="{BASE}/assets/categories/pet-supplies.webp" alt="Pet supplies imported from China" width="1200" height="800"></a>
-<a href="{BASE}/importing-solar-lights-from-china/"><img src="{BASE}/assets/categories/solar-lights.webp" alt="Solar lights imported from China" width="1200" height="800"></a>
-<a href="{BASE}/importing-coffee-accessories-from-china/"><img src="{BASE}/assets/categories/coffee-accessories.webp" alt="Coffee accessories imported from China" width="1200" height="800"></a>
-<a href="{BASE}/importing-wireless-earbuds-from-china/"><img src="{BASE}/assets/categories/wireless-earbuds.webp" alt="Wireless earbuds imported from China" width="1200" height="800"></a>
-<a href="{BASE}/importing-ceramic-mugs-from-china/"><img src="{BASE}/assets/categories/ceramic-mugs.webp" alt="Ceramic mugs imported from China" width="1200" height="800"></a>
-<a href="{BASE}/importing-backpacks-from-china/"><img src="{BASE}/assets/categories/backpacks.webp" alt="Backpacks imported from China" width="1200" height="800"></a>
-</div>
+<section class="xhero">
+<span class="xeyebrow">China sourcing intelligence + digital product studio</span>
+<h1>China, first-hand.<br><span class="grad">Products, shipped.</span></h1>
+<p class="xlede">Four desks, one team: ground-truth sourcing intelligence from China, playable ads and interactive demos, AI automation for enquiries and leads, and a weekly signal on what China is doing next.</p>
+<p class="xhero-btns"><a class="xbtn xbtn-amber" href="{BASE}/verify/">Verify a supplier</a><a class="xbtn xbtn-ghost" href="{BASE}/studio/">See the studio</a></p>
+<div class="xstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 </section>
-<section id="topics">
-<div class="sec-head"><h2>Start with a topic</h2><span class="sec-note">Six shelves, one information desk</span></div>
-<div class="topic-grid">
-<a class="topic-card" href="{BASE}/topics/china-trends/"><img src="{BASE}/assets/categories/home-decor.webp" alt="Home decor products trending in China" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What&rsquo;s Trending in China?</h3><p>What China is talking about, buying and searching for — hourly snapshots of what is trending, archived weekly and read for what it means outside China.</p><span class="topic-meta">Daily on X · weekly archive on site</span></div></a>
-<a class="topic-card" href="{BASE}/topics/prices-products/"><img src="{BASE}/assets/categories/car-air-fresheners.webp" alt="Car air fresheners priced from Chinese factories" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What Does It Cost in China?</h3><p>Dated price snapshots from 1688 and Chinese exporters, with the full landed-cost stack — what a product really costs, line by line.</p><span class="topic-meta">2 price studies</span></div></a>
-<a class="topic-card" href="{BASE}/topics/suppliers-sourcing/"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights from a Chinese supplier" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Is This Supplier Real?</h3><p>Who really makes what: factory-or-trader checks, red flags, inspection math, and the Two-Sided Dossier on America's supply chains.</p><span class="topic-meta">9 reports &amp; guides</span></div></a>
-<a class="topic-card" href="{BASE}/topics/trade-policy/"><img src="{BASE}/assets/categories/packaging-boxes.webp" alt="Packaging boxes for imported goods" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>What Rules Apply?</h3><p>Tariffs, importer rules and compliance files — the checklists and worksheets for rules with effective dates attached.</p><span class="topic-meta">6 checklists, worksheets &amp; the export-controls tracker</span></div></a>
-<a class="topic-card" href="{BASE}/topics/data-tools/"><img src="{BASE}/assets/categories/computer-accessories.webp" alt="Computer accessories and import data tools" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Data &amp; Tools</h3><p>Public records read properly, plus free tools built from the same desk — import data methods and utilities with no signup.</p><span class="topic-meta">Methods &amp; free tools</span></div></a>
-<a class="topic-card" href="{BASE}/topics/buying-going-china/"><img src="{BASE}/assets/categories/luggage-suitcases.webp" alt="Luggage for a buying trip to China" loading="lazy" width="1200" height="800"><div class="tc-body"><h3>Can I Buy It Myself?</h3><p>Order from 1688 from abroad, work the Canton Fair, visit factories, and set up visa-free entry, Alipay and connectivity before you fly.</p><span class="topic-meta">Buying &amp; going to China guides</span></div></a>
+<section id="pillars">
+<div class="pillars">
+<a class="pillar" href="{BASE}/topics/"><div class="p-media"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights from a Chinese supplier" width="1200" height="800"><div class="p-shade"></div><span class="p-num">01 · SOURCING</span></div><div class="p-body"><h3>China sourcing intelligence</h3><p>What things cost, who really makes them, and which rules are changing — dated 1688 vs Alibaba vs US-retail price snapshots and supplier verification before deposits move.</p><div class="p-links"><span>60 category guides</span><span>Supplier verification</span><span>Landed-cost calculator</span></div><span class="p-go">Enter sourcing →</span></div></a>
+<a class="pillar dark" href="{BASE}/studio/"><div class="p-media"><div class="p-collage"><img src="{BASE}/assets/img/games/tide-blocks.jpg" alt="Tide Blocks HTML5 game" loading="lazy"><img src="{BASE}/assets/img/games/pearl-match.jpg" alt="Pearl Match HTML5 game" loading="lazy"><img src="{BASE}/assets/img/games/aurora-2048.jpg" alt="Aurora 2048 HTML5 game" loading="lazy"></div><div class="p-shade"></div><span class="p-num">02 · PLAYABLE</span></div><div class="p-body"><h3>Playable ads &amp; interactive demos</h3><p>Single-file HTML5 playables and product demos visitors can try in the first 10 seconds — lightweight, no external requests, ready in days. 368 games shipped is the production proof.</p><div class="p-links"><span>Playable ads</span><span>Demo experiences</span><span>ROI calculators</span></div><span class="p-go">Enter the studio →</span></div></a>
+<a class="pillar dark" href="{BASE}/automation/"><div class="p-media"><img src="{BASE}/assets/categories/computer-accessories.webp" alt="Computer accessories and automation tools" loading="lazy" width="1200" height="800"><div class="p-shade"></div><span class="p-num">03 · AUTOMATION</span></div><div class="p-body"><h3>AI automation</h3><p>Chat enquiry handling, lead follow-up and support agents for teams that need capacity fast — plus ready-made n8n agent templates you can run yourself.</p><div class="p-links"><span>Enquiry bots</span><span>Lead follow-up</span><span>n8n template pack</span></div><span class="p-go">Enter automation →</span></div></a>
+<a class="pillar" href="{BASE}/podcast/"><div class="p-media"><img src="{BASE}/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" loading="lazy"><div class="p-shade"></div><span class="p-num">04 · SIGNAL</span></div><div class="p-body"><h3>China Market Signal</h3><p>A weekly podcast and brief on what foreigners actually ask about China — trends, prices, policy and the moves that matter outside China.</p><div class="p-links"><span>Podcast</span><span>China trends</span><span>Weekly brief</span></div><span class="p-go">Enter the signal →</span></div></a>
 </div>
 </section>
 <section id="categories">
@@ -1274,15 +1310,6 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <a class="cat-card" href="{BASE}/import-cost-guides/"><img src="{BASE}/assets/categories/toys.webp" alt="Toys and 60 import-cost category guides" loading="lazy" width="1200" height="800"><div><h3>All 60 categories →</h3><p>Searchable index with sampled price bands.</p></div></a>
 </div>
 </section>
-<section id="studio">
-<div class="sec-head"><h2>Digital product studio</h2><span class="sec-note">368 HTML5 games shipped</span></div>
-<div class="studio-grid">
-<a class="studio-card" href="https://www.linkedin.com/company/tavinosourcing/"><h3>Playable ads &amp; interactive demos</h3><p>Single-file HTML5 playable ads and product demos visitors can try in the first 10 seconds — lightweight, no external requests, ready in days.</p><span class="topic-meta">For mobile game &amp; product teams →</span></a>
-<a class="studio-card" href="{BASE}/landed-cost-calculator/"><h3>ROI calculators &amp; landing pages</h3><p>Interactive calculators and conversion pages that show the numbers instead of claiming them — like our free landed-cost calculator.</p><span class="topic-meta">See a live example →</span></a>
-<a class="studio-card" href="https://www.linkedin.com/company/tavinosourcing/"><h3>AI automation for enquiries &amp; lead follow-up</h3><p>Chat enquiry handling, lead follow-up and support agents for teams that need capacity fast, without hiring a full in-house unit.</p><span class="topic-meta">Sample first, small pilot →</span></a>
-</div>
-<p class="studio-cta">Launching or scaling and need a demo that sells? <a href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a> or email <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a>.</p>
-</section>
 <section id="research">
 {featured}
 <div class="sec-head"><h2>The Two-Sided Dossier</h2><span class="sec-note">Episode 4 is featured above</span></div>
@@ -1294,7 +1321,7 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 </section>
 <section class="about" id="about">
 <h2>What Tavino does</h2>
-<p>Tavino is an information desk on China. We follow what is trending in China every day, keep dated price snapshots of 1688 and exporter listings, verify suppliers before money moves, track the trade rules that change what importing costs, and mine public import records to find who is really buying what. Sourcing is where we started; it is no longer the whole shelf. Everything is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
+<p>Tavino is an information desk on China and a digital product studio. We follow what is trending in China every day, keep dated price snapshots of 1688 and exporter listings, verify suppliers before money moves, track the trade rules that change what importing costs, and mine public import records to find who is really buying what. Sourcing is where we started; it is no longer the whole shelf. Everything is published here first, and readers who want it in their inbox can subscribe at the bottom of any article.</p>
 <p>Need a specific piece of information about China that is not on the site yet? <a href="mailto:tavinosourcing@proton.me">Ask us</a> — if it can be found on the ground, that is the job.</p>
 <p>Ordering from a Chinese supplier you have never paid before? <a href="{BASE}/verify/">Get them checked first</a> — a desk verification with a clear verdict, before any deposit moves.</p>
 </section>
@@ -2287,9 +2314,50 @@ with open(os.path.join(ROOT, 'import-cost-guides/index.html'), 'w') as f:
 category_urls.append('/import-cost-guides/')
 
 
+
+# ---------- branch pages: studio + automation (2026-12-15 four pillars) ----------
+os.makedirs(os.path.join(ROOT,'studio'),exist_ok=True)
+os.makedirs(os.path.join(ROOT,'automation'),exist_ok=True)
+_studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file HTML5 playable ads, interactive product demos and ROI calculators for mobile game teams and funded startups. 368 HTML5 games shipped; sample first, small fixed-price pilot.','/studio/','assets/img/games/tide-blocks.jpg') + f"""<body>
+{HEADER}
+<main>
+<section class="xhero branch-hero">
+<span class="xeyebrow">02 · Playable &amp; demos</span>
+<h1>Demo experiences<br><span class="grad">visitors can actually try.</span></h1>
+<p class="xlede">Playable ads, interactive product demos and ROI calculators — single-file, lightweight, no external requests, ready in days. Our production proof: a library of 368 HTML5 mini games, each a complete experience with its own art, logic and tests.</p>
+<p class="xhero-btns"><a class="xbtn xbtn-amber" href="mailto:tavinosourcing@proton.me?subject=Playable%20%2F%20demo%20pilot">Start with a sample</a><a class="xbtn xbtn-ghost" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+</section>
+<div class="branch-grid">
+<div class="branch-card"><h3>Playable ads</h3><p>30-second playables built from your real gameplay — instant hook, real interaction, an end card that converts. Packaged for major ad networks, variants included for creative testing.</p><span class="p-go">Sample first, then a small pilot</span></div>
+<div class="branch-card"><h3>Interactive demos &amp; ROI tools</h3><p>Demo sandboxes and calculators your visitors can play with in the first 10 seconds, before booking a call — like our own <a href="{BASE}/landed-cost-calculator/">landed-cost calculator</a>.</p><span class="p-go">Shipped in days, not quarters</span></div>
+<div class="branch-card"><h3>Landing pages</h3><p>Conversion-focused pages for launches and new markets — mobile-first, localized, and built by the same pipeline that shipped 368 games.</p><span class="p-go">Fixed-price pilot, no long contract</span></div>
+</div>
+<section class="about"><h2>How we work</h2><p>Sample first — we show, not tell. Then a small fixed-price pilot, then a weekly cadence if the pilot earns it. No inflated claims, no invented client logos: shipped work you can click. Write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> or <a href="https://www.linkedin.com/company/tavinosourcing/">message the LinkedIn page</a>.</p></section>
+</main>
+{FOOTER}"""
+open(os.path.join(ROOT,'studio/index.html'),'w').write(_studio)
+_auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Tavino','AI automation for chat enquiries, lead follow-up and support, plus a ready-made n8n AI agent template pack. Sample first, small fixed-price pilot.','/automation/','assets/categories/computer-accessories.webp') + f"""<body>
+{HEADER}
+<main>
+<section class="xhero branch-hero">
+<span class="xeyebrow">03 · Automation</span>
+<h1>Capacity, without<br><span class="grad">hiring the whole unit.</span></h1>
+<p class="xlede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that tracks China-side data every day.</p>
+<p class="xhero-btns"><a class="xbtn xbtn-amber" href="mailto:tavinosourcing@proton.me?subject=AI%20automation%20pilot">Start with a pilot</a><a class="xbtn xbtn-ghost" href="https://www.linkedin.com/company/tavinosourcing/">Message us on LinkedIn</a></p>
+</section>
+<div class="branch-grid">
+<div class="branch-card"><h3>Enquiry &amp; support agents</h3><p>Chat enquiry handling with human handoff, so overnight questions from other time zones stop going cold.</p><span class="p-go">Sample first, small pilot</span></div>
+<div class="branch-card"><h3>Lead follow-up</h3><p>New leads assigned, messaged and written back to your CRM automatically — the follow-up that actually happens, every time.</p><span class="p-go">Built on your existing stack</span></div>
+<div class="branch-card"><h3>n8n AI Agent Template Pack — $49</h3><p>Three production workflows (chat enquiries, lead follow-up, AI support) using built-in n8n nodes only, no credentials baked in. <a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">Get it on Gumroad</a> or <a href="https://whop.com/tavinosourcing/n8n-ai-agent-templates-whatsapp-enquiries-lead-follow-up-rag-support">Whop</a>.</p><span class="p-go">Run it yourself today</span></div>
+</div>
+<section class="about"><h2>How we work</h2><p>Sample first, then a small fixed-price pilot, then a monthly cadence if it earns it. Write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> or <a href="https://www.linkedin.com/company/tavinosourcing/">message the LinkedIn page</a>.</p></section>
+</main>
+{FOOTER}"""
+open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/'] + guide_urls + topic_urls + category_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
