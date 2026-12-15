@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215e">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215f">
 {ld}
 {CLARITY}
 </head>'''
@@ -811,6 +811,48 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 .branch-card .p-go{display:block}
 @media (max-width:860px){.xhero{padding:38px 24px 34px;border-radius:20px}.branch-hero{padding:34px 24px 30px}.pillars{grid-template-columns:1fr;gap:16px}.pillar .p-media,.p-collage{height:160px}.p-collage img{height:160px}.xstats{gap:22px}.xstats div b{font-size:22px}.xhero .xlede{font-size:16.5px}.pillar h3{font-size:22px}}
 
+
+/* --- 2026-12-15 Figma-style homepage: white canvas, four colour doors, motion (brand colours) --- */
+.fhero{position:relative;overflow:hidden;text-align:center;padding:72px 24px 40px;margin:6px 0 10px}
+.fshape{position:absolute;border-radius:26%;opacity:.9;pointer-events:none;animation:ffloat 7s ease-in-out infinite}
+.fshape.s1{width:74px;height:74px;background:#0A2E5F;left:4%;top:16%;transform:rotate(14deg)}
+.fshape.s2{width:46px;height:46px;border-radius:50%;background:#F5A623;right:7%;top:12%;animation-delay:-2s}
+.fshape.s3{width:34px;height:34px;background:#14665A;left:11%;bottom:14%;animation-delay:-4s}
+.fshape.s4{width:56px;height:56px;border-radius:50%;background:#B5502F;right:4%;bottom:20%;animation-delay:-1s}
+@keyframes ffloat{0%,100%{margin-top:0}50%{margin-top:-16px}}
+.fhero>*{position:relative}
+.feyebrow{display:inline-block;background:#fdf0d8;color:#8a5c00;border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;animation:frise .7s ease both}
+.fhero h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-2px;margin:22px 0 18px;color:var(--navy);font-weight:800;animation:frise .7s .08s ease both}
+.fhero h1 .grad{background:linear-gradient(92deg,#F5A623,#B5502F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fhero .flede{font-size:19px;line-height:1.6;color:var(--mut);max-width:640px;margin:0 auto;animation:frise .7s .16s ease both}
+.fhero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;animation:frise .7s .24s ease both}
+.fbtn{display:inline-block;padding:15px 32px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.fbtn:hover{transform:translateY(-3px) scale(1.02)}
+.fbtn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 28px rgba(10,46,95,.28)}
+.fbtn-light{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.fstats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:44px;animation:frise .7s .32s ease both}
+.fstats div b{display:block;font-size:28px;color:var(--navy);letter-spacing:-.5px}
+.fstats div span{font-size:13px;color:var(--mut)}
+@keyframes frise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.fdoors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 10px}
+.fdoor{position:relative;overflow:hidden;border-radius:30px;min-height:272px;padding:34px 36px 30px;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:frise .7s ease both}
+.fdoor:nth-child(1){background:linear-gradient(150deg,#0d3f7d,#0A2E5F);animation-delay:.35s}
+.fdoor:nth-child(2){background:linear-gradient(150deg,#ffb63e,#F5A623);color:#2b1d00;animation-delay:.45s}
+.fdoor:nth-child(3){background:linear-gradient(150deg,#1a7a6a,#14665A);animation-delay:.55s}
+.fdoor:nth-child(4){background:linear-gradient(150deg,#c65f3a,#B5502F);animation-delay:.65s}
+.fdoor:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.13);right:-80px;top:-80px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fdoor:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 28px 52px rgba(10,46,95,.28)}
+.fdoor:hover:after{transform:scale(1.45)}
+.fdoor .fd-num{font-size:14px;font-weight:800;letter-spacing:2.2px;opacity:.75;position:relative;z-index:1}
+.fdoor h3{margin:14px 0 10px;font-size:31px;line-height:1.15;letter-spacing:-.6px;position:relative;z-index:1}
+.fdoor p{margin:0;font-size:16.5px;line-height:1.55;opacity:.88;max-width:400px;position:relative;z-index:1}
+.fdoor .fd-go{margin-top:auto;padding-top:26px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.fdoor .fd-arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);font-size:18px;transition:transform .25s,background .25s}
+.fdoor:nth-child(2) .fd-arrow{background:rgba(43,29,0,.14)}
+.fdoor:hover .fd-arrow{transform:translateX(8px);background:rgba(255,255,255,.4)}
+@media (max-width:860px){.fhero{padding:44px 8px 28px}.fdoors{grid-template-columns:1fr;gap:16px}.fdoor{min-height:0;padding:28px 26px 24px}.fdoor h3{font-size:26px}.fshape{opacity:.45}.fshape.s1{width:44px;height:44px}.fshape.s4{width:36px;height:36px}.fstats{gap:24px}}
+@media (prefers-reduced-motion:reduce){.fshape,.feyebrow,.fhero h1,.fhero .flede,.fhero-btns,.fstats,.fdoor{animation:none}.fdoor,.fdoor:after,.fdoor .fd-arrow,.fbtn{transition:none}}
+
 /* --- podcast page 2026-12-15 --- */
 .pod-hero{display:flex;gap:34px;align-items:center;margin:26px 0 8px}
 .pod-hero img{width:260px;height:260px;border-radius:18px;box-shadow:0 14px 34px rgba(10,46,95,.22);flex:0 0 auto}
@@ -1283,21 +1325,23 @@ home = f'''{head('Tavino — China sourcing, verified', home_desc, '/', 'assets/
 <body>
 {HEADER}
 <main>
-<section class="xhero">
-<span class="xeyebrow">China sourcing intelligence + digital product studio</span>
+<section class="fhero">
+<span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
+<span class="feyebrow">China sourcing intelligence + digital product studio</span>
 <h1>China, first-hand.<br><span class="grad">Products, shipped.</span></h1>
-<p class="xlede">Four desks, one team: ground-truth sourcing intelligence from China, playable ads and interactive demos, AI automation for enquiries and leads, and a weekly signal on what China is doing next.</p>
-<p class="xhero-btns"><a class="xbtn xbtn-amber" href="{BASE}/verify/">Verify a supplier</a><a class="xbtn xbtn-ghost" href="{BASE}/studio/">See the studio</a></p>
-<div class="xstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<p class="flede">Four desks, one team. Pick a door.</p>
+<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">See the studio</a></p>
+<div class="fstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 </section>
 <section id="pillars">
-<div class="pillars">
-<a class="pillar" href="{BASE}/topics/"><div class="p-media"><img src="{BASE}/assets/categories/led-strip-lights.webp" alt="LED strip lights from a Chinese supplier" width="1200" height="800"><div class="p-shade"></div><span class="p-num">01 · SOURCING</span></div><div class="p-body"><h3>China sourcing intelligence</h3><p>What things cost, who really makes them, and which rules are changing — dated 1688 vs Alibaba vs US-retail price snapshots and supplier verification before deposits move.</p><div class="p-links"><span>60 category guides</span><span>Supplier verification</span><span>Landed-cost calculator</span></div><span class="p-go">Enter sourcing →</span></div></a>
-<a class="pillar dark" href="{BASE}/studio/"><div class="p-media"><div class="p-collage"><img src="{BASE}/assets/img/games/tide-blocks.jpg" alt="Tide Blocks HTML5 game" loading="lazy"><img src="{BASE}/assets/img/games/pearl-match.jpg" alt="Pearl Match HTML5 game" loading="lazy"><img src="{BASE}/assets/img/games/aurora-2048.jpg" alt="Aurora 2048 HTML5 game" loading="lazy"></div><div class="p-shade"></div><span class="p-num">02 · PLAYABLE</span></div><div class="p-body"><h3>Playable ads &amp; interactive demos</h3><p>Single-file HTML5 playables and product demos visitors can try in the first 10 seconds — lightweight, no external requests, ready in days. 368 games shipped is the production proof.</p><div class="p-links"><span>Playable ads</span><span>Demo experiences</span><span>ROI calculators</span></div><span class="p-go">Enter the studio →</span></div></a>
-<a class="pillar dark" href="{BASE}/automation/"><div class="p-media"><img src="{BASE}/assets/categories/computer-accessories.webp" alt="Computer accessories and automation tools" loading="lazy" width="1200" height="800"><div class="p-shade"></div><span class="p-num">03 · AUTOMATION</span></div><div class="p-body"><h3>AI automation</h3><p>Chat enquiry handling, lead follow-up and support agents for teams that need capacity fast — plus ready-made n8n agent templates you can run yourself.</p><div class="p-links"><span>Enquiry bots</span><span>Lead follow-up</span><span>n8n template pack</span></div><span class="p-go">Enter automation →</span></div></a>
-<a class="pillar" href="{BASE}/podcast/"><div class="p-media"><img src="{BASE}/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" loading="lazy"><div class="p-shade"></div><span class="p-num">04 · SIGNAL</span></div><div class="p-body"><h3>China Market Signal</h3><p>A weekly podcast and brief on what foreigners actually ask about China — trends, prices, policy and the moves that matter outside China.</p><div class="p-links"><span>Podcast</span><span>China trends</span><span>Weekly brief</span></div><span class="p-go">Enter the signal →</span></div></a>
+<div class="fdoors">
+<a class="fdoor" href="{BASE}/topics/"><span class="fd-num">01 · SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">02 · PLAYABLE</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter the studio <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/automation/"><span class="fd-num">03 · AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">04 · SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
 </section>
+<script>(function(){{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=document.querySelector(".fhero"),sh=h?h.querySelectorAll(".fshape"):[];if(!h||!sh.length)return;h.addEventListener("mousemove",function(e){{var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.forEach(function(el,i){{var d=(i+1)*7;el.style.translate=(x*d)+"px "+(y*d)+"px"}})}})}})();</script>
 </main>
 {FOOTER}'''
 home = home.replace('<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>', '')
