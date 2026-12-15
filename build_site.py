@@ -63,7 +63,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style.css?v=20261215b">
+<link rel="stylesheet" href="{BASE}/style.css?v=20261215c">
 {ld}
 {CLARITY}
 </head>'''
@@ -764,6 +764,40 @@ li.chk-item{list-style:none;margin-left:-1.35em}
   .verify-card{padding:22px 20px}
   .about{font-size:15px}
 }
+
+/* --- podcast page 2026-12-15 --- */
+.pod-hero{display:flex;gap:34px;align-items:center;margin:26px 0 8px}
+.pod-hero img{width:260px;height:260px;border-radius:18px;box-shadow:0 14px 34px rgba(10,46,95,.22);flex:0 0 auto}
+.pod-kicker{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#9a6a00;margin:0 0 8px}
+.pod-hero h1{font-size:44px;color:var(--navy);margin:0 0 10px;line-height:1.12}
+.pod-hero .pod-lede{font-size:18px;color:var(--mut);line-height:1.6;margin:0 0 18px;max-width:560px}
+.pod-btns{display:flex;gap:12px;flex-wrap:wrap}
+.pod-btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:11px 22px}
+.pod-btn:hover{background:#0d4a94}
+.pod-btn.alt{background:var(--amber);color:#231a00}
+.pod-btn.alt:hover{background:#ffb63e}
+.pod-note{font-size:13.5px;color:var(--mut);margin:12px 0 0}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin:24px 0;align-items:stretch}
+.ep-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(10,46,95,.05)}
+.ep-card:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(10,46,95,.12);transform:translateY(-2px)}
+.ep-card img{width:100%;height:auto;display:block}
+.ep-body{padding:18px 20px;display:flex;flex-direction:column;flex:1}
+.ep-meta{font-size:12.5px;font-weight:700;color:#9a6a00;letter-spacing:.4px;text-transform:uppercase;margin:0 0 6px}
+.ep-body h3{margin:0 0 8px;color:var(--navy);font-size:18.5px;line-height:1.35}
+.ep-body p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.ep-links{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:700}
+.ep-links a{color:var(--navy);text-decoration:none}
+.ep-links a:hover{text-decoration:underline}
+.pod-listen{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:30px 0}
+.pod-listen h2{margin:0 0 6px;color:var(--navy);font-size:22px}
+.pod-listen p{color:var(--mut);margin:0 0 16px;font-size:15px;line-height:1.6}
+.rss-row{display:flex;gap:10px;flex-wrap:wrap}
+.rss-row input{flex:1;min-width:240px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:13.5px;color:var(--mut);background:var(--paper)}
+.rss-row button{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14.5px;cursor:pointer}
+.pod-ask{text-align:center;margin:36px auto 6px;max-width:640px}
+.pod-ask h2{color:var(--navy);font-size:24px;margin:0 0 8px}
+.pod-ask p{color:var(--mut);font-size:15.5px;line-height:1.65;margin:0 0 18px}
+@media (max-width:860px){.pod-hero{flex-direction:column;text-align:center;gap:22px}.pod-hero img{width:210px;height:210px}.pod-hero h1{font-size:34px}.pod-hero .pod-lede{margin-left:auto;margin-right:auto}.pod-btns{justify-content:center}}
 @media print{
   .site-header,.site-footer,.verify-card,.subscribe-quiet,.cta-strip,.toc,.ws-print,.ws-addrow{display:none!important}
   body{background:#fff}
@@ -1851,41 +1885,60 @@ _calc_page = f"""{head('Landed Cost Calculator — FOB to Warehouse Door | Tavin
 {FOOTER}"""
 with open(os.path.join(ROOT, 'landed-cost-calculator/index.html'), 'w') as f:
     f.write(_calc_page)
-# ---------- Podcast landing page (2026-12-13, China Market Signal) ----------
+# ---------- Podcast landing page (2026-12-13, China Market Signal; redesign 2026-12-15) ----------
 os.makedirs(os.path.join(ROOT, 'podcast'), exist_ok=True)
-_pod_body = '''
-<p class="lede summary-box">China Market Signal is a weekly five-minute brief on China's market — for sellers, founders, investors, and anyone outside China who needs to understand it. One concrete fact per episode: a tariff date, a platform shift, a consumer trend, a cost breakdown — with the numbers, the source, and what it means. No hype, no guru talk.</p>
-<p><img src="''' + BASE + '''/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" width="240" height="240" style="border-radius:14px"></p>
-<h2>Subscribe</h2>
-<ul>
-<li><a href="https://redcircle.com/shows/china-market-signal">Listen on RedCircle</a> — every episode, free, no account needed</li>
-<li><a href="https://feeds.redcircle.com/5256b055-5c89-4c6a-acbc-9c5943afa33a">RSS feed</a> — paste into any podcast app</li>
-<li>Spotify and Apple Podcasts: distribution submitted, listing coming soon</li>
-</ul>
-<h2>Episodes</h2>
-<h3>1. The January 9 Trap: Your Exclusion Expires at Customs, Not at the Factory</h3>
-<p>6 min · 13 December 2026. Section 301 exclusions expire for goods entered after 9 January 2027 — the date that counts is the customs entry date, not the ship date or the factory completion date. What to check on every open purchase order now. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Run your numbers: <a href="''' + BASE + '''/landed-cost-calculator/">landed cost calculator</a></p>
-<h3>2. $1.85 Becomes $2.18: The 18 Percent Nobody Quotes You</h3>
-<p>5 min 49 s · 13 December 2026. A $1.85 FOB quote becomes $2.18 at your warehouse door. The full cost stack — freight, insurance, duty, clearance, domestic trucking — worked line by line, and why comparing suppliers on FOB alone misleads you. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Run your numbers: <a href="''' + BASE + '''/landed-cost-calculator/">landed cost calculator</a></p>
-<h3>3. Five Supplier Red Flags You Can Check From Your Desk</h3>
-<p>5 min 17 s · 13 December 2026. Five supplier red flags you can check before wiring a deposit: license age mismatch, borrowed factory photos, sample-fee chaos, a too-perfect price ladder, and changing payment details. <a href="https://redcircle.com/shows/china-market-signal">Listen</a> · Want the checks done for you: <a href="''' + BASE + '''/verify/">supplier verification</a></p>
-<h2>Tell us what to cover</h2>
-<p>The show is built from questions outsiders actually ask about China's market. Send yours — a topic you want explained, a number you cannot verify, a supplier story you want checked against the data. Topic requests go into the episode queue, and business enquiries get a reply first.</p>
-<ul>
-<li>Email: <a href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20—%20question">tavinosourcing@proton.me</a></li>
-<li>X: <a href="https://x.com/Nathonni">@Nathonni</a></li>
-</ul>
-<p>New episode every week. The written record behind the show — trends, prices, policy, tools — lives on this site, starting with the <a href="''' + BASE + '''/topics/">topics index</a>.</p>
-'''
-_pod_page = f"""{head("China Market Signal Podcast — China's Market in Five Minutes a Week | Tavino", "China Market Signal: a weekly five-minute podcast on China's market for sellers, founders and investors. One concrete fact per episode — tariff dates, platform shifts, consumer trends, cost breakdowns — with numbers and sources. Listen free, send your questions.", '/podcast/', 'assets/img/podcast/cover.jpg')}
+_pod_eps = [
+    ('ep01', 'Episode 1', '6 min', 'The January 9 Trap: Your Exclusion Expires at Customs, Not at the Factory',
+     'Section 301 exclusions expire for goods entered after 9 January 2027 \u2014 the date that counts is the customs entry date, not the ship date. What to check on every open purchase order now.',
+     '/landed-cost-calculator/', 'Run your numbers: landed cost calculator'),
+    ('ep02', 'Episode 2', '5 min 49 s', '$1.85 Becomes $2.18: The 18 Percent Nobody Quotes You',
+     'A $1.85 FOB quote becomes $2.18 at your warehouse door. The full cost stack \u2014 freight, insurance, duty, clearance, domestic trucking \u2014 worked line by line.',
+     '/landed-cost-calculator/', 'Run your numbers: landed cost calculator'),
+    ('ep03', 'Episode 3', '5 min 17 s', 'Five Supplier Red Flags You Can Check From Your Desk',
+     'Five checks before wiring a deposit: license age mismatch, borrowed factory photos, sample-fee chaos, a too-perfect price ladder, and changing payment details.',
+     '/verify/', 'Want the checks done for you: supplier verification'),
+]
+_ep_cards = ''.join(
+    f'<div class="ep-card"><img src="{BASE}/assets/img/podcast/cover-{slug}.jpg" alt="{title} episode cover" width="800" height="800" loading="lazy">'
+    f'<div class="ep-body"><p class="ep-meta">{tag} \u00b7 {dur} \u00b7 13 December 2026</p><h3>{title}</h3><p>{desc}</p>'
+    f'<p class="ep-links"><a href="https://redcircle.com/shows/china-market-signal">\u25b6 Listen</a> &nbsp;\u00b7&nbsp; <a href="{BASE}{link}">{link_text}</a></p></div></div>'
+    for slug, tag, dur, title, desc, link, link_text in _pod_eps)
+_pod_page = f"""{head("China Market Signal Podcast \u2014 China's Market in Five Minutes a Week | Tavino", "China Market Signal: a weekly five-minute podcast on China's market for sellers, founders and investors. One concrete fact per episode \u2014 tariff dates, platform shifts, consumer trends, cost breakdowns \u2014 with numbers and sources. Listen free, send your questions.", '/podcast/', 'assets/img/podcast/cover.jpg')}
 <body>
 {HEADER}
 <main>
-<article>
-<p class="meta">Tavino podcast · weekly · 5 minutes</p>
+<section class="pod-hero">
+<img src="{BASE}/assets/img/podcast/cover.jpg" alt="China Market Signal podcast cover" width="800" height="800">
+<div>
+<p class="pod-kicker">Tavino podcast \u00b7 weekly \u00b7 5 minutes</p>
 <h1>China Market Signal</h1>
-{with_toc_and_cta(_pod_body)}
-</article>
+<p class="pod-lede">A weekly five-minute brief on China\u2019s market \u2014 for sellers, founders, investors, and anyone outside China who needs to understand it. One concrete fact per episode: a tariff date, a platform shift, a consumer trend, a cost breakdown \u2014 with the numbers, the source, and what it means. No hype, no guru talk.</p>
+<div class="pod-btns">
+<a class="pod-btn" href="https://redcircle.com/shows/china-market-signal">\u25b6 Listen on RedCircle</a>
+<a class="pod-btn alt" href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20\u2014%20question">Ask a question</a>
+</div>
+<p class="pod-note">Free, no account needed. Spotify and Apple Podcasts: distribution submitted, listing coming soon.</p>
+</div>
+</section>
+<div class="sec-head"><h2>Episodes</h2><span class="sec-note">New episode every week</span></div>
+<div class="ep-grid">{_ep_cards}</div>
+<section class="pod-listen">
+<h2>Subscribe in any podcast app</h2>
+<p>Paste the RSS feed into Apple Podcasts, Pocket Casts, Overcast or any app that accepts a feed URL \u2014 new episodes arrive automatically.</p>
+<div class="rss-row">
+<input id="rss-url" type="text" readonly value="https://feeds.redcircle.com/5256b055-5c89-4c6a-acbc-9c5943afa33a" aria-label="Podcast RSS feed URL">
+<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('rss-url').value);this.textContent='Copied'">Copy RSS</button>
+</div>
+</section>
+<section class="pod-ask">
+<h2>Tell us what to cover</h2>
+<p>The show is built from questions outsiders actually ask about China\u2019s market. Send yours \u2014 a topic you want explained, a number you cannot verify, a supplier story you want checked against the data. Topic requests go into the episode queue, and business enquiries get a reply first.</p>
+<div class="pod-btns" style="justify-content:center">
+<a class="pod-btn" href="mailto:tavinosourcing@proton.me?subject=China%20Market%20Signal%20\u2014%20question">tavinosourcing@proton.me</a>
+<a class="pod-btn alt" href="https://x.com/Nathonni">@Nathonni on X</a>
+</div>
+<p class="pod-note">The written record behind the show \u2014 trends, prices, policy, tools \u2014 lives on this site, starting with the <a href="{BASE}/topics/">topics index</a>.</p>
+</section>
 {VERIFY_CARD}
 {SUBSCRIBE}
 </main>
