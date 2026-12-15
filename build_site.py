@@ -80,7 +80,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215r.css">
+<link rel="stylesheet" href="{BASE}/style-20261215s.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -452,7 +452,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>Four desks, one team: China sourcing intelligence, playable ads &amp; interactive demos, AI automation, and a weekly signal on what China is doing next.</p>
+<p>We find it. We build it. China sourcing intelligence, playable ads &amp; interactive demos, AI automation, and a weekly signal on what China is doing next.</p>
 <p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me \u29c9</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
 </div>
 <div class="footer-col">
@@ -499,7 +499,7 @@ FOOTER = f'''<footer class="site-footer">
 <p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
 </section>
-<p class="footer-base">© 2026 Tavino LLC · China, first-hand. Products, shipped. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
+<p class="footer-base">© 2026 Tavino LLC · We find it. We build it. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 <script>
@@ -526,7 +526,7 @@ def cross_doors(current):
         f'<h3>{t}</h3><p>{d}</p><span class="cd-go">Enter <span class="cd-arrow">\u2192</span></span></a>'
         for k, num, t, d, u in doors if k != current)
     return ('<section class="bsec cross-sec"><h2>The other three doors</h2>'
-            '<p class="bsub">Four desks, one team. If you came in through the wrong door, start again here.</p>'
+            '<p class="bsub">If you came in through the wrong door, start again here.</p>'
             f'<div class="crossdoors">{cards}</div></section>')
 
 CSS = '''
@@ -968,7 +968,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215r.css'):
+for _css_name in ('style.css', 'style-20261215s.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -1387,7 +1387,7 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'Tavino is four desks, one team: China sourcing intelligence, playable ads and interactive demos, AI automation, and the weekly China Market Signal podcast.'
+home_desc = 'We find it. We build it. Tavino: China sourcing intelligence, playable ads and interactive demos, AI automation, and the weekly China Market Signal podcast.'
 home = f'''{head('Tavino — China sourcing intelligence + digital product studio', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
@@ -1395,8 +1395,8 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <section class="fhero">
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
 <span class="feyebrow">China sourcing intelligence + digital product studio</span>
-<h1>China, first-hand.<br><span class="grad">Products, shipped.</span></h1>
-<p class="flede">Four desks, one team. Pick a door.</p>
+<h1>We find it.<br><span class="grad">We build it.</span></h1>
+<p class="flede">Sourcing intelligence, playable demos, automation and a weekly China signal. Pick a door.</p>
 <p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">Playable &amp; demos</a></p>
 <div class="fstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 </section>
@@ -2688,7 +2688,11 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215r.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215s.css', _doc)
+    # slogan change 2026-12-15 (silva): static pages keep old footers
+    _doc = _doc.replace('China, first-hand. Products, shipped.', 'We find it. We build it.')
+    _doc = _doc.replace('Four desks, one team: ', 'We find it. We build it. ')
+    _doc = _doc.replace('Four desks, one team. If you came', 'If you came')
     # pillar numbers removed site-wide (2026-12-15 silva): static pages keep
     # old footers, so strip '01 \u00b7 ' style prefixes here idempotently
     _doc = re.sub(r'0[1-4] \u00b7 (?=(?:Sourcing|Playable|Automation|Signal|SOURCING|PLAYABLE|AUTOMATION|SIGNAL))', '', _doc)
