@@ -80,7 +80,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215o.css">
+<link rel="stylesheet" href="{BASE}/style-20261215p.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -970,7 +970,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215o.css'):
+for _css_name in ('style.css', 'style-20261215p.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -2692,7 +2692,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215o.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215p.css', _doc)
     _doc = re.sub(r'<style id="nav-critical">.*?</style>\n?', '', _doc, flags=re.S)
     if '</head>' in _doc:
         _doc = _doc.replace('</head>', NAV_CRITICAL + '\n</head>', 1)
