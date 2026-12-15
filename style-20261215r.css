@@ -323,9 +323,7 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 
 /* --- branch pages fill 2026-12-15: light Figma language, four-colour accents --- */
 .bhero{padding:54px 8px 10px}
-.bhero .beyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;padding:7px 14px;border-radius:999px;background:#fdf0d5;color:#8a5c00}
-.bhero-green .beyebrow{background:#dff0ec;color:#0f4f45}
-.bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:20px 0 16px;font-weight:800}
+.bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:0 0 16px;font-weight:800}
 .bhero h1 .grad{background:linear-gradient(92deg,#F5A623,#B5502F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero .blede{font-size:19px;line-height:1.6;color:var(--mut);max-width:720px;margin:0}

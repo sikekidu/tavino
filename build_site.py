@@ -80,7 +80,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215q.css">
+<link rel="stylesheet" href="{BASE}/style-20261215r.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -855,9 +855,7 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 
 /* --- branch pages fill 2026-12-15: light Figma language, four-colour accents --- */
 .bhero{padding:54px 8px 10px}
-.bhero .beyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;padding:7px 14px;border-radius:999px;background:#fdf0d5;color:#8a5c00}
-.bhero-green .beyebrow{background:#dff0ec;color:#0f4f45}
-.bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:20px 0 16px;font-weight:800}
+.bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:0 0 16px;font-weight:800}
 .bhero h1 .grad{background:linear-gradient(92deg,#F5A623,#B5502F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero .blede{font-size:19px;line-height:1.6;color:var(--mut);max-width:720px;margin:0}
@@ -970,7 +968,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215q.css'):
+for _css_name in ('style.css', 'style-20261215r.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -2473,7 +2471,6 @@ _studio = head('Playable Ads & Interactive Demos — Tavino Studio','Single-file
 {HEADER}
 <main>
 <section class="bhero">
-<span class="beyebrow">PLAYABLE &amp; DEMOS</span>
 <h1>Demo experiences<br><span class="grad">visitors can actually try.</span></h1>
 <p class="blede">Playable ads, interactive product demos, ROI calculators and landing pages — single-file, lightweight, no external requests, ready in days. Built for teams that need marketing engineering fast, and would rather show than tell.</p>
 <p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-build">What we build</a></p>
@@ -2531,7 +2528,6 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 {HEADER}
 <main>
 <section class="bhero bhero-green">
-<span class="beyebrow">AUTOMATION</span>
 <h1>Capacity, without<br><span class="grad">hiring the whole unit.</span></h1>
 <p class="blede">Chat enquiry handling, lead follow-up and support agents for teams that just raised, just launched, or just got busy — built on the same desk that collects and checks China-side data every day.</p>
 <p class="bbtns"><a class="bbtn bbtn-navy" href="#how-a-pilot-works">See how a pilot works &darr;</a><a class="bbtn bbtn-light" href="#what-we-automate">What we automate</a></p>
@@ -2692,7 +2688,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215q.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215r.css', _doc)
     # pillar numbers removed site-wide (2026-12-15 silva): static pages keep
     # old footers, so strip '01 \u00b7 ' style prefixes here idempotently
     _doc = re.sub(r'0[1-4] \u00b7 (?=(?:Sourcing|Playable|Automation|Signal|SOURCING|PLAYABLE|AUTOMATION|SIGNAL))', '', _doc)
