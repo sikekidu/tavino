@@ -16,6 +16,8 @@ BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 CLARITY_ID = 'zjh5mut81j'
+STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
+STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 CLARITY = f'''<script type="text/javascript">
     (function(c,l,a,r,i,t,y){{
         c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
@@ -203,10 +205,11 @@ SEARCH_JS = """
 VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
 <p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 24-48 hours. Full check $79, priced against the deposit it protects.</p>
-<p><a class="btn btn-amber" href="{BASE}/verify/">Verify a supplier</a></p>
+<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
+<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">What the check covers</a></p>
 </section>'''
 
-CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><a href="{BASE}/verify/">Get them verified first &rarr;</a></aside>'''
+CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{STRIPE_VERIFY_79}">Order verification &mdash; $79 &rarr;</a> &middot; <a href="{BASE}/verify/">Details</a></span></aside>'''
 
 def wrap_tables(body_html):
     # Wrap every table in a scroll container; right-align numeric columns.
@@ -1265,6 +1268,8 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <h1>Before you wire the money, verify the supplier.</h1>
 <p class="lede">Send us a Chinese supplier — a company name or a 1688 shop link. Within 24–48 hours you get a PDF report that says who they really are, what the red flags are, and whether we would pay them. A remote desk check, done from the China side, in English.</p>
 <p>The maths is the whole pitch: a first deposit to a new supplier is usually in the thousands, and a wire sent to the wrong company does not come back. The Full check below is $79 — priced against the mistake it prevents, not against the paperwork it produces.</p>
+<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification — $79</a></p>
+<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a> · <a href="{STRIPE_PLAYBOOK_19}">Not ready? Get the $19 Playbook first</a></p>
 
 <h2>What we check</h2>
 <ul>
@@ -1287,13 +1292,13 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <p>Every check is researched by a person on the China side — registry by registry, record by record — so we take a limited number each week. If an order button below is live, a slot is open.</p>
 <ul>
 <li><strong>Basic — $49.</strong> Registry cross-check, status and penalty records, red-flag screen, verdict. One supplier. <a href="{PAYHIP_BASIC}">Order the Basic check</a></li>
-<li><strong>Full — $79.</strong> Everything in Basic, plus factory-or-trader determination, platform trade signals, litigation and dishonesty records, price snapshot with two comparables, contact details cross-checked against a second source. One supplier. <a href="{PAYHIP_FULL}">Order the Full check</a></li>
+<li><strong>Full — $79.</strong> Everything in Basic, plus factory-or-trader determination, platform trade signals, litigation and dishonesty records, price snapshot with two comparables, contact details cross-checked against a second source. One supplier. <a href="{STRIPE_VERIFY_79}">Order the Full check — $79</a></li>
 <li><strong>Compare — $149.</strong> The Full check on up to five suppliers for the same product, one comparative report with a ranked recommendation, within 48 hours. <a href="{PAYHIP_COMPARE}">Order the Compare check</a></li>
 </ul>
 
 <h2>How it works</h2>
 <ul>
-<li>1. Order above — checkout is handled by Payhip.</li>
+<li>1. Order above — the Full check checks out securely via Stripe; Basic and Compare via Payhip.</li>
 <li>2. Email your supplier's company name and/or 1688 shop link, plus the product you plan to buy, to <strong>tavinosourcing@proton.me</strong>.</li>
 <li>3. Your report lands in your inbox within 24–48 hours of us receiving the details.</li>
 </ul>
@@ -1399,6 +1404,8 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <p class="flede">Sourcing intelligence, playable demos, automation and a weekly China signal. Pick a door.</p>
 <p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">Playable &amp; demos</a></p>
 <div class="fstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>24–48h</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, playable demos, automation, signal"></video>
+<style>.freel{{display:block;width:min(880px,92vw);margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
 </section>
 <section id="pillars">
 <div class="fdoors">
@@ -2410,6 +2417,8 @@ def _cat_page(c, idx):
 </ul>
 <h2>Next steps: quote, inspection, verification</h2>
 <p>Three moves before a deposit: (1) get a dated, specification-level quote and run the <a href="{calc_url}">landed cost</a>; (2) line up a pre-shipment inspection so the balance releases against checked goods; (3) verify the supplier's registry identity and factory-or-trader status. For freight and inspection quotes, or to have the supplier checked first, write to <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20—%20quote%20%2F%20inspection%20%2F%20verification">tavinosourcing@proton.me</a> with the product link and quantity — or start with the <a href="{BASE}/verify/">supplier verification</a> and the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a> scorecard.</p>
+<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Verify your {html.escape(name.lower())} supplier — $79</a></p>
+<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a> · <a href="{STRIPE_PLAYBOOK_19}">Not ready? Get the $19 Playbook first</a></p>
 <h2>Frequently asked questions</h2>
 {faq_html}
 <!-- ad-slot: in-article (AdSense/Journey placeholder, activate after approval) -->
