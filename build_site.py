@@ -1311,7 +1311,7 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <p class="small">Scope, stated plainly: this is a remote desk verification based on platform records, public registries and the supplier's public materials. It is not an on-site factory audit and does not replace one — it is the check you run before an audit (or a deposit) is worth paying for.</p>
 
 <h2>Want the whole order handled?</h2>
-<p>Verification is step one. If you would rather not run the rest yourself — supplier negotiation in Chinese, ordering on 1688, payment, photo QC, consolidation and international shipping — our <a href="{BASE}/sourcing-service/">full-service sourcing</a> does it end to end: you approve one itemized quote, pay once, and receive the goods. You stay the importer of record; we never take title to your goods.</p>
+<p>Verification is step one. If you would rather not run the rest yourself — supplier negotiation in Chinese, ordering on 1688, payment, photo QC, consolidation and international shipping — our <a href="{BASE}/sourcing-service/">full-service sourcing</a> does it end to end: you approve one itemized quote, pay our service fee, wire the supplier directly for the goods, and receive the shipment. You stay the importer of record; we never take title to your goods.</p>
 
 <section class="subscribe-quiet">
 <h2 style="color:var(--navy);font-size:20px;margin:0 0 8px">Not ordering yet?</h2>
@@ -1419,7 +1419,7 @@ with open(os.path.join(ROOT, 'verify/sample-report/index.html'), 'w') as f:
 # ---------- Full-service sourcing page (代采; top of the sourcing ladder) ----------
 os.makedirs(os.path.join(ROOT, 'sourcing-service'), exist_ok=True)
 sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Verify, Buy and Ship | Tavino',
-                   'Done-for-you purchasing from Chinese suppliers: shortlist, verification, ordering, photo QC, consolidation and international shipping. One itemized quote, paid once, you stay the importer of record.',
+                   'Done-for-you purchasing from Chinese suppliers: shortlist, verification, ordering, photo QC, consolidation and international shipping. You pay the supplier directly; our service fee is separate. You stay the importer of record.',
                    '/sourcing-service/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -1427,17 +1427,18 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <article>
 <p class="meta">Tavino Sourcing Service</p>
 <h1>You approve one quote. We handle China.</h1>
-<p class="lede">Tell us what you want to buy. We find the suppliers, verify who they really are, negotiate in Chinese, place the order, check the goods with photos before they leave, consolidate and ship internationally. You approve one itemized quote, pay once, and receive the goods — without a 1688 account, a Chinese bank card, or a single supplier chat thread of your own.</p>
+<p class="lede">Tell us what you want to buy. We find the suppliers, verify who they really are, negotiate in Chinese, place the order, check the goods with photos before they leave, consolidate and ship internationally. You approve one itemized quote; our service fee is paid to Tavino, and the product cost is wired by you directly to the supplier against their invoice — the goods money never passes through our hands. No 1688 account or supplier chat thread of your own needed.</p>
 <p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Full-service%20sourcing%20enquiry">Start with an email — tavinosourcing@proton.me</a></p>
 <p>Not sure about a supplier yet? Start smaller: <a href="{STRIPE_VERIFY_79}">order the $79 supplier verification</a> first, or <a href="{BASE}/verify/sample-report/">read a sample verification report</a> to see how we work before you commit to anything.</p>
 
 <h2>What is included</h2>
 <ul>
 <li><strong>Supplier shortlist</strong> — candidates from 1688 and factory-direct channels, priced against our <a href="{BASE}/import-cost-guides/">60 sampled category price bands</a> so you can see where every quote sits in the market, with sample sizes stated.</li>
-<li><strong>Verification before money moves</strong> — the same registry cross-check, factory-or-trader determination and graded red-flag screen as our <a href="{BASE}/verify/">Supplier Check</a>, run on the supplier we are about to pay with your money. If the check fails, we stop and tell you why before any payment reaches the supplier.</li>
-<li><strong>Negotiation and ordering</strong> — MOQ, tier pricing, packaging, labelling and lead time negotiated in Chinese; the order placed and paid on the China side by us.</li>
+<li><strong>Verification before money moves</strong> — the same registry cross-check, factory-or-trader determination and graded red-flag screen as our <a href="{BASE}/verify/">Supplier Check</a>, run on the supplier you are about to wire. If the check fails, we stop and tell you why before any payment reaches the supplier.</li>
+<li><strong>Negotiation and ordering</strong> — MOQ, tier pricing, packaging, labelling and lead time negotiated in Chinese; we place the order as your agent, and you wire the product cost directly to the supplier against their invoice.</li>
 <li><strong>Photo QC before dispatch</strong> — quantity, packaging and visible defects photographed and sent to you before the goods leave the warehouse. Third-party inspection (AQL) can be arranged at cost when the order value justifies it.</li>
-<li><strong>Consolidation and international shipping</strong> — multiple suppliers combined into one shipment where it saves freight; export paperwork prepared; tracking shared with you in English until delivery.</li>
+<li><strong>Consolidation and international shipping</strong> — multiple suppliers combined into one shipment where it saves freight; export paperwork prepared.</li>
+<li><strong>Order tracking dashboard</strong> — both legs in one place: the domestic leg from supplier to consolidation warehouse, and the international leg to your door, with status in English and proactive alerts when anything stalls, so you never have to chase a Chinese tracking page.</li>
 <li><strong>One point of contact</strong> — every update, photo and document from us, in English. No supplier is ever given your contact details unless you ask us to introduce you.</li>
 </ul>
 
@@ -1446,17 +1447,19 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <li>1. <strong>Email us the brief</strong> — product, quantity, target price if you have one, destination country, and any spec or reference link. Photos and competitor links help.</li>
 <li>2. <strong>Shortlist and verification</strong> — we come back with supplier options, dated prices positioned against the category band, and our verification verdict on the recommended supplier.</li>
 <li>3. <strong>One itemized quote</strong> — product cost, domestic freight, international freight estimate, and our service fee as separate lines. Nothing is buried in the product price.</li>
-<li>4. <strong>You pay once, in full</strong> — by card or bank transfer against the approved quote. We then pay the supplier on the China side and run the order.</li>
-<li>5. <strong>QC photos, then shipment</strong> — you see the goods before they move; final freight is reconciled against the estimate, and any difference is refunded or invoiced with the carrier receipt attached.</li>
+<li>4. <strong>Service fee first, then we order</strong> — our service fee is paid to Tavino by card or bank transfer; we then negotiate and place the order with the verified supplier.</li>
+<li>5. <strong>You pay the supplier directly</strong> — the product cost is wired by you to the supplier against their invoice, on the terms stated in your quote. The goods money never passes through our hands, and title to the goods is yours throughout.</li>
+<li>6. <strong>QC photos, then shipment</strong> — you see the goods before they move; freight and duties are passed through at cost with receipts, and both shipping legs are visible on your tracking dashboard until delivery.</li>
 </ul>
 <p>Timelines depend on the supplier's production lead time and the shipping lane; both are stated in your quote before you pay, and we update you at every milestone rather than promising a date we do not control.</p>
 
 <h2>Pricing, stated plainly</h2>
 <ul>
 <li><strong>Service fee: 5% of the product cost, minimum $149 per order.</strong> Quoted as a fixed line before you pay — it does not grow after approval.</li>
-<li><strong>Pass-through at cost:</strong> product cost, domestic freight, international freight, inspection fees and any duties or taxes are charged at the amount actually paid, with receipts available. We do not mark up freight or hide margin in the exchange rate; the rate used is stated on your quote.</li>
-<li><strong>Payment in full before ordering.</strong> We do not extend credit and we do not hold inventory: your payment funds your order, which is how the fee stays at 5% instead of a trader's margin. If a supplier fails verification or cannot fulfil after payment, unspent funds are refunded; work already done is itemized.</li>
-<li><strong>You are the importer of record.</strong> Goods are bought for you and shipped to you; title passes to you, and import compliance in your country (duties, product regulations, labelling) remains yours — we flag what we know, in writing, before you pay.</li>
+<li><strong>Product cost paid by you, directly to the supplier.</strong> We act as your sourcing agent, not as a reseller: you wire the supplier against their invoice, the goods money never passes through our hands, and title to the goods is yours throughout.</li>
+<li><strong>Pass-through at cost:</strong> domestic freight, international freight, inspection fees and any duties or taxes are charged at the amount actually paid, with receipts available. We do not mark up freight or hide margin in the exchange rate; the rate used is stated on your quote.</li>
+<li><strong>Service fee before ordering.</strong> We do not extend credit and we do not hold inventory — which is how the fee stays at 5% instead of a trader's margin. If a supplier fails verification, we stop before you wire anything and tell you why; the service fee for work already done is itemized.</li>
+<li><strong>You are the importer of record.</strong> Goods are bought for you and shipped to you, and import compliance in your country (duties, product regulations, labelling) remains yours — we flag what we know, in writing, before you pay.</li>
 </ul>
 
 <h2>Why importers hand this over</h2>
