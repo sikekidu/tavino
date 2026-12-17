@@ -1270,6 +1270,11 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <p>The maths is the whole pitch: a first deposit to a new supplier is usually in the thousands, and a wire sent to the wrong company does not come back. The Full check below is $79 — priced against the mistake it prevents, not against the paperwork it produces.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification — $79</a></p>
 <p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a> · <a href="{STRIPE_PLAYBOOK_19}">Not ready? Get the $19 Playbook first</a></p>
+<section style="background:#0A2E5F;color:#e8eef6;border-radius:16px;padding:24px 28px;margin:28px 0">
+<h2 style="color:#fff;margin:0 0 8px;font-size:21px">See exactly what you get — sample report</h2>
+<p style="margin:0 0 14px;font-size:15.5px;line-height:1.6">A real Supplier Check on a Dongguan watch-parts manufacturer, supplier details anonymized: verdict first, registry cross-check, factory-or-trader determination, price positioning, graded red flags, and payment terms. Read it before you pay us anything.</p>
+<p style="margin:0"><a class="btn btn-amber" href="{BASE}/verify/sample-report/">Read the sample report</a> &nbsp;<a href="{BASE}/assets/downloads/tavino-supplier-check-sample.pdf" style="color:#fff;text-decoration:underline">or download the PDF</a></p>
+</section>
 
 <h2>What we check</h2>
 <ul>
@@ -1286,7 +1291,7 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <p>From a recent check: a shop presenting itself as a 9-year factory. The registered company behind it was two years old, and the factory shown on its page belonged to a sister company. Verdict: real factory, messy paperwork — sample first, never prepay in full. That is the normal shape of a bad supplier: not a cartoon scam, just paperwork that does not match the story — invisible until someone checks.</p>
 
 <h2>See a real report first</h2>
-<p>This is an actual Supplier Check we ran on a Dongguan watch manufacturer, with names and identifiers masked: <a href="{BASE}/assets/downloads/tavino-supplier-check-sample.pdf">download the sample report (PDF)</a>.</p>
+<p>This is an actual Supplier Check we ran on a Dongguan watch-parts manufacturer, with names and identifiers masked: <a href="{BASE}/verify/sample-report/">read the sample report</a> or <a href="{BASE}/assets/downloads/tavino-supplier-check-sample.pdf">download it as a PDF</a>.</p>
 
 <h2>Choose your check</h2>
 <p>Every check is researched by a person on the China side — registry by registry, record by record — so we take a limited number each week. If an order button below is live, a slot is open.</p>
@@ -1314,6 +1319,98 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 {FOOTER}'''
 with open(os.path.join(ROOT, 'verify/index.html'), 'w') as f:
     f.write(verify)
+
+# ---------- Sample report page (anonymized real check; trust piece for /verify/) ----------
+os.makedirs(os.path.join(ROOT, 'verify/sample-report'), exist_ok=True)
+sample_report = f'''{head('Sample supplier verification report — Tavino Supplier Check',
+                   'An anonymized real Supplier Check: verdict, registry cross-check, factory-or-trader determination, price positioning, graded red flags and payment terms for a Dongguan watch-parts manufacturer.',
+                   '/verify/sample-report/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino Supplier Check &middot; Sample report</p>
+<h1>Supplier Verification Report — Sample</h1>
+<p class="lede"><strong>Sample — supplier details anonymized.</strong> This is an actual check we ran, with the company name, shop link, contact numbers and identifiers withheld. The structure, evidence grading and wording are exactly what a paying client receives.</p>
+<ul>
+<li><strong>Supplier:</strong> Supplier A — a Dongguan-based watch-parts manufacturer (mod case kits; smartwatch straps &amp; cases), Dalang, Dongguan, Guangdong</li>
+<li><strong>Channel:</strong> 1688 shop (URL withheld)</li>
+<li><strong>Check date:</strong> 2026-11-21 &middot; <strong>Type:</strong> remote desk verification</li>
+<li><strong>PDF version:</strong> <a href="{BASE}/assets/downloads/tavino-supplier-check-sample.pdf">download this report as a PDF</a></li>
+</ul>
+
+<section style="background:#0A2E5F;color:#e8eef6;border-radius:16px;padding:24px 28px;margin:28px 0">
+<h2 style="color:#fff;margin:0 0 8px;font-size:21px">Verdict: Partially verified — go for a sample, no-go for bulk yet</h2>
+<p style="margin:0;font-size:15.5px;line-height:1.6">A real, factory-backed supplier; safe to sample now. Two entity questions (Flags 1–2 below) must close before any bulk order or full prepayment: the contracting company is two years old behind a nine-year-old shop, and the plant sits with a sister company, not the entity you would pay.</p>
+</section>
+
+<h2>1. Identity &amp; registration</h2>
+<ul>
+<li>Shop display name and legal company name match exactly (name withheld); the shop publishes a photo of its business licence.</li>
+<li>Platform-stated incorporation date: <strong>8 Nov 2023</strong> (1688 merchant profile).</li>
+<li>Platform tenure: <strong>9 years on 1688</strong> — the shop account is far older than the contracting company (Flag 1).</li>
+<li>Shop-published address: Dalang Town, Dongguan, Guangdong (full address in the client report).</li>
+<li><strong>Could not verify in this pass:</strong> registered capital, legal representative, unified credit code, penalty / abnormal-operation records. The public registry mirrors were behind verification walls at check time; per our policy these fields are reported as unverified rather than estimated.</li>
+</ul>
+
+<h2>2. Factory or trader?</h2>
+<p>Evidence points to a real manufacturer behind the shop:</p>
+<ul>
+<li>1688 badges: &ldquo;Super Factory&rdquo; and &ldquo;One-Diamond Factory 2026&rdquo;; platform ranking data cites a 2,200&nbsp;m&sup2; facility and a completed in-depth factory audit.</li>
+<li>The shop publishes factory-exterior and equipment photos, and sells under its own house brand in a focused product line (watch cases and straps).</li>
+<li>One structural caveat: the factory described in the shop&rsquo;s own company introduction is a <strong>different legal entity</strong> — a sister company (name withheld) credited there with the plant, the production lines and &ldquo;dozens of domestic and international patents&rdquo;. The two companies share the house brand and the same address.</li>
+</ul>
+<p>Reading: the supplier is best understood as the sales arm of a factory group — not a shell, but the entity you would contract and pay is not the entity that manufactures (Flag 2).</p>
+
+<h2>3. Platform trading signals (1688, checked 2026-11-21)</h2>
+<ul>
+<li>Repeat-purchase rate: <strong>58.2%</strong> &middot; quality pass rate <strong>99.8%</strong> &middot; overall fulfilment <strong>98.2%</strong></li>
+<li>Service score 4.0 / 5 — consultation 4.0, after-sales 3.7, logistics 3.1, product experience 3.0</li>
+<li>Checked SKU (316L mod case kit): rated 5.0, 200+ reviews, 100% positive; 70+ sets sold</li>
+<li>Followers 2,856; cross-border supply: yes; stated export regions include Europe, North America, Southeast Asia, Middle East, Africa, South America and Northeast Asia</li>
+</ul>
+
+<h2>4. Price positioning</h2>
+<ul>
+<li>Checked SKU: <strong>&yen;120/set</strong> with resin strap, <strong>&yen;180/set</strong> with steel strap, MOQ 1 set (live page, 2026-11-21). Our 2026-11-16 snapshot of the same offer read &yen;120&ndash;210; the top configuration had come down ~&yen;30.</li>
+<li>Same-shop range for case kits: &yen;120&ndash;730 depending on material and finish. Against the five comparable mod-kit suppliers in our category snapshot, this supplier sits <strong>mid-range</strong> — neither the cheapest claim nor an outlier.</li>
+<li>Category context from our 2026-12-14 sampled price bands (whole watches, not mod kits — context only): 1688 electronic/quartz watches &yen;0.67&ndash;22.92 and smart watches &yen;16.5&ndash;151.9 (n=47); Alibaba quartz $0.35&ndash;12.90, automatic $16.80&ndash;120 (n=50); US retail (Walmart) $12.71&ndash;62 (n=45). A machined steel case kit at &yen;120&ndash;180 is an accessory price, not a whole-watch price, and is not directly comparable to those bands.</li>
+</ul>
+
+<h2>5. Red flags, graded</h2>
+<p>Every claim in a Tavino report carries an evidence grade: <strong>Confirmed</strong> (independent or documentary evidence), <strong>Partly</strong> (platform-stated or single-source), <strong>Not verified</strong> (could not be checked — stated, never estimated).</p>
+<ul>
+<li><strong>Flag 1 (medium) — tenure vs. entity age. Grade: Confirmed mismatch.</strong> The shop claims 9 years on the platform; the contracting company was incorporated in Nov 2023. Common when a shop is re-registered under a new entity, but ask for the business licence and confirm which entity issues the proforma invoice before a bulk order.</li>
+<li><strong>Flag 2 (medium) — manufacturing claims sit with the sister company. Grade: Confirmed.</strong> The plant and patents belong on paper to the sister company, not to the supplier. If QC responsibility or IP matters for your order, get the relationship in writing.</li>
+<li><strong>Flag 3 (low) — mediocre service sub-scores. Grade: Partly (platform data).</strong> Product experience 3.0/5 and logistics 3.1/5 sit oddly next to a 99.8% quality-pass rate. Expect average communication and shipping speed; keep first orders on 1688 escrow.</li>
+<li><strong>Contact details. Grade: Not verified.</strong> The shop publishes one landline and one mobile (withheld here; the client report carries them in full). They could not be independently confirmed outside 1688 in this pass — treat as shop-published only and confirm on first contact before paying any deposit.</li>
+<li><strong>Registry depth. Grade: Not verified.</strong> Capital, legal representative and penalty records were inaccessible at check time (see &sect;1).</li>
+<li>Note: the shop&rsquo;s platform main category is registered as &ldquo;digital / computers&rdquo; while it sells watch parts — cosmetic and common on 1688; no action needed.</li>
+</ul>
+
+<h2>6. Payment terms we would insist on</h2>
+<ul>
+<li>Sample first (MOQ is 1 set — there is no reason to skip this), first order via 1688 platform escrow, never full prepayment to a bank account on order one.</li>
+<li>Before scaling: business licence copy received, contracting entity confirmed, and the proforma invoice issued by that same entity.</li>
+<li>Get the sister-company relationship in writing if QC or IP responsibility matters.</li>
+<li>On arrival, check fit and finish of the case kit (buyer reviews praise fit; 70+ sold on the checked SKU).</li>
+</ul>
+
+<h2>Appendix — method, sources, limits</h2>
+<p class="small">Desk verification from 1688 platform data (merchant profile, product pages, platform rankings) and public web sources, checked 2026-11-21; category price bands from Tavino&rsquo;s 2026-12-14 sampled listings (sample sizes stated in &sect;4). This is not an on-site factory audit and does not replace one. Fields marked &ldquo;could not verify&rdquo; were inaccessible at check time and were not estimated. Prices are snapshots and move; re-confirm before ordering.</p>
+<p class="small">Sources: 1688 shop profile &amp; offer page (2026-11-21); 1688 platform ranking/wiki pages (Nov 2026); Tavino mod-kit category snapshot (2026-11-16); Tavino sampled price bands (2026-12-14).</p>
+
+<section class="verify-card">
+<h2>Want this check on your supplier?</h2>
+<p>Registry cross-check, factory-or-trader determination, graded red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">What the check covers</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
+</section>
+</article>
+</main>
+{FOOTER}'''
+with open(os.path.join(ROOT, 'verify/sample-report/index.html'), 'w') as f:
+    f.write(sample_report)
 
 # ---------- Thanks page (post-subscribe landing; not indexed, not in sitemap) ----------
 thanks_head = head('Thanks — your data packs — Tavino',
@@ -2593,7 +2690,7 @@ open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
