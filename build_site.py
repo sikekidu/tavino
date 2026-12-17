@@ -466,6 +466,7 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/guides/">Guides &amp; checklists</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
 <li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
+<li><a href="{BASE}/sourcing-service/">Full-service sourcing — we buy for you</a></li>
 <li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
 </ul>
 </div>
@@ -1309,6 +1310,9 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 </ul>
 <p class="small">Scope, stated plainly: this is a remote desk verification based on platform records, public registries and the supplier's public materials. It is not an on-site factory audit and does not replace one — it is the check you run before an audit (or a deposit) is worth paying for.</p>
 
+<h2>Want the whole order handled?</h2>
+<p>Verification is step one. If you would rather not run the rest yourself — supplier negotiation in Chinese, ordering on 1688, payment, photo QC, consolidation and international shipping — our <a href="{BASE}/sourcing-service/">full-service sourcing</a> does it end to end: you approve one itemized quote, pay once, and receive the goods. You stay the importer of record; we never take title to your goods.</p>
+
 <section class="subscribe-quiet">
 <h2 style="color:var(--navy);font-size:20px;margin:0 0 8px">Not ordering yet?</h2>
 <p>Subscribe to the free weekly brief — the same research, published as we find it.</p>
@@ -1412,6 +1416,65 @@ sample_report = f'''{head('Sample supplier verification report — Tavino Suppli
 with open(os.path.join(ROOT, 'verify/sample-report/index.html'), 'w') as f:
     f.write(sample_report)
 
+# ---------- Full-service sourcing page (代采; top of the sourcing ladder) ----------
+os.makedirs(os.path.join(ROOT, 'sourcing-service'), exist_ok=True)
+sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Verify, Buy and Ship | Tavino',
+                   'Done-for-you purchasing from Chinese suppliers: shortlist, verification, ordering, photo QC, consolidation and international shipping. One itemized quote, paid once, you stay the importer of record.',
+                   '/sourcing-service/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino Sourcing Service</p>
+<h1>You approve one quote. We handle China.</h1>
+<p class="lede">Tell us what you want to buy. We find the suppliers, verify who they really are, negotiate in Chinese, place the order, check the goods with photos before they leave, consolidate and ship internationally. You approve one itemized quote, pay once, and receive the goods — without a 1688 account, a Chinese bank card, or a single supplier chat thread of your own.</p>
+<p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Full-service%20sourcing%20enquiry">Start with an email — tavinosourcing@proton.me</a></p>
+<p>Not sure about a supplier yet? Start smaller: <a href="{STRIPE_VERIFY_79}">order the $79 supplier verification</a> first, or <a href="{BASE}/verify/sample-report/">read a sample verification report</a> to see how we work before you commit to anything.</p>
+
+<h2>What is included</h2>
+<ul>
+<li><strong>Supplier shortlist</strong> — candidates from 1688 and factory-direct channels, priced against our <a href="{BASE}/import-cost-guides/">60 sampled category price bands</a> so you can see where every quote sits in the market, with sample sizes stated.</li>
+<li><strong>Verification before money moves</strong> — the same registry cross-check, factory-or-trader determination and graded red-flag screen as our <a href="{BASE}/verify/">Supplier Check</a>, run on the supplier we are about to pay with your money. If the check fails, we stop and tell you why before any payment reaches the supplier.</li>
+<li><strong>Negotiation and ordering</strong> — MOQ, tier pricing, packaging, labelling and lead time negotiated in Chinese; the order placed and paid on the China side by us.</li>
+<li><strong>Photo QC before dispatch</strong> — quantity, packaging and visible defects photographed and sent to you before the goods leave the warehouse. Third-party inspection (AQL) can be arranged at cost when the order value justifies it.</li>
+<li><strong>Consolidation and international shipping</strong> — multiple suppliers combined into one shipment where it saves freight; export paperwork prepared; tracking shared with you in English until delivery.</li>
+<li><strong>One point of contact</strong> — every update, photo and document from us, in English. No supplier is ever given your contact details unless you ask us to introduce you.</li>
+</ul>
+
+<h2>How it works</h2>
+<ul>
+<li>1. <strong>Email us the brief</strong> — product, quantity, target price if you have one, destination country, and any spec or reference link. Photos and competitor links help.</li>
+<li>2. <strong>Shortlist and verification</strong> — we come back with supplier options, dated prices positioned against the category band, and our verification verdict on the recommended supplier.</li>
+<li>3. <strong>One itemized quote</strong> — product cost, domestic freight, international freight estimate, and our service fee as separate lines. Nothing is buried in the product price.</li>
+<li>4. <strong>You pay once, in full</strong> — by card or bank transfer against the approved quote. We then pay the supplier on the China side and run the order.</li>
+<li>5. <strong>QC photos, then shipment</strong> — you see the goods before they move; final freight is reconciled against the estimate, and any difference is refunded or invoiced with the carrier receipt attached.</li>
+</ul>
+<p>Timelines depend on the supplier's production lead time and the shipping lane; both are stated in your quote before you pay, and we update you at every milestone rather than promising a date we do not control.</p>
+
+<h2>Pricing, stated plainly</h2>
+<ul>
+<li><strong>Service fee: 5% of the product cost, minimum $149 per order.</strong> Quoted as a fixed line before you pay — it does not grow after approval.</li>
+<li><strong>Pass-through at cost:</strong> product cost, domestic freight, international freight, inspection fees and any duties or taxes are charged at the amount actually paid, with receipts available. We do not mark up freight or hide margin in the exchange rate; the rate used is stated on your quote.</li>
+<li><strong>Payment in full before ordering.</strong> We do not extend credit and we do not hold inventory: your payment funds your order, which is how the fee stays at 5% instead of a trader's margin. If a supplier fails verification or cannot fulfil after payment, unspent funds are refunded; work already done is itemized.</li>
+<li><strong>You are the importer of record.</strong> Goods are bought for you and shipped to you; title passes to you, and import compliance in your country (duties, product regulations, labelling) remains yours — we flag what we know, in writing, before you pay.</li>
+</ul>
+
+<h2>Why importers hand this over</h2>
+<p>The hard part of buying from China is rarely the product price. It is knowing whether the company behind the shop page is who it claims to be, whether the quote sits inside the real market band, and who notices when production slips. That judgement is what our <a href="{BASE}/verify/sample-report/">verification reports</a> and <a href="{BASE}/import-cost-guides/">sampled price data</a> already do for clients who order themselves; this service simply runs the whole chain for clients who would rather spend their hours selling.</p>
+<p>Scope, stated plainly: we are a sourcing agent, not a manufacturer, freight forwarder or customs broker. We do not guarantee a supplier's product quality beyond the checks described above, and for high-value orders we will recommend third-party inspection before final payment to the supplier.</p>
+
+<section class="verify-card">
+<h2>Send us the brief</h2>
+<p>Product, quantity, destination, target price if you have one. We reply with what a shortlist and quote would look like — no obligation, and no payment until you approve an itemized quote.</p>
+<p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Full-service%20sourcing%20enquiry">Email tavinosourcing@proton.me</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Just verify a supplier — from $49</a> &middot; <a href="{BASE}/verify/sample-report/" style="color:#fff;text-decoration:underline">Read the sample report</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Get the $19 Playbook</a></p>
+</section>
+</article>
+</main>
+{FOOTER}'''
+with open(os.path.join(ROOT, 'sourcing-service/index.html'), 'w') as f:
+    f.write(sourcing_service)
+
 # ---------- Thanks page (post-subscribe landing; not indexed, not in sitemap) ----------
 thanks_head = head('Thanks — your data packs — Tavino',
                    'Thanks for subscribing. Your Tavino data packs are here.',
@@ -1511,6 +1574,7 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <a class="fdoor" href="{BASE}/automation/"><span class="fd-num">AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
+<p style="text-align:center;margin:26px auto 0;font-size:16px">Buying from China and want it handled end to end? <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing — we find, verify, buy and ship for you →</strong></a></p>
 </section>
 <script>(function(){{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=document.querySelector(".fhero"),sh=h?h.querySelectorAll(".fshape"):[];if(!h||!sh.length)return;h.addEventListener("mousemove",function(e){{var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.forEach(function(el,i){{var d=(i+1)*7;el.style.translate=(x*d)+"px "+(y*d)+"px"}})}})}})();</script>
 </main>
@@ -2281,7 +2345,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
-<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>60 category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a></p></section>
+<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>60 category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
@@ -2690,7 +2754,7 @@ open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
+        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
