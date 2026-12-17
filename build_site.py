@@ -1462,7 +1462,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <li><strong>Domestic-only 1688 supplier</strong> (RMB only): you pay through 1688's official cross-border RMB settlement (Kuajingbao) — we set up the order and walk you through the payment step; you never negotiate or chat with the supplier.</li>
 <li><strong>Larger orders</strong>: you pay a licensed Chinese export agent, who settles with the supplier by corporate transfer, declares customs and arranges international freight. We negotiate and coordinate; the agent runs the money-and-freight channel. Agent fees (typically around 1% of goods value) are passed through at cost.</li>
 </ul></li>
-<li><strong>Pass-through at cost:</strong> domestic freight, international freight, inspection fees and any duties or taxes are charged at the amount actually paid, with receipts available. We do not mark up freight or hide margin in the exchange rate; the rate used is stated on your quote.</li>
+<li><strong>Pass-through at cost:</strong> domestic freight, international freight and any duties or taxes are charged at the amount actually paid, with receipts available. We do not mark up freight or hide margin in the exchange rate; the rate used is stated on your quote.</li>
 <li><strong>Service fee before ordering.</strong> We do not extend credit and we do not hold inventory — which is how the fee stays at 5% instead of a trader's margin. If a supplier fails verification, we stop before you wire anything and tell you why; the service fee for work already done is itemized.</li>
 <li><strong>You are the importer of record.</strong> Goods are bought for you and shipped to you, and import compliance in your country (duties, product regulations, labelling) remains yours — we flag what we know, in writing, before you pay.</li>
 </ul>
@@ -1470,8 +1470,8 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <h2>Factory checks, two ways</h2>
 <p>Want eyes on the factory before you commit? Two tiers, stated in your quote before you pay:</p>
 <ul>
-<li><strong>Remote factory tour — included.</strong> A live video walkthrough of the premises, production lines, equipment and stock, with photos and recordings filed to your order record. Part of the verification step; no extra charge.</li>
-<li><strong>On-site audit or inspection — third-party, always.</strong> Any in-person factory audit or inspection is done by an independent inspection firm (QIMA, SGS or similar), never by us — we have no inspectors on staff, and an independent report is worth more than our own say-so. You book and pay the firm directly; we coordinate access with the supplier, write the checklist around your product and its risks, interpret the report in plain language, and follow up on corrective actions with the supplier. The firm's fee is passed through at cost with no markup from us.</li>
+<li><strong>Remote factory tour — included.</strong> A supplier-led live video walkthrough of the premises, production lines, equipment and stock, which we attend remotely, with photos and recordings filed to your order record. Part of the verification step; no extra charge.</li>
+<li><strong>On-site audit or inspection — third-party, always.</strong> Any in-person factory audit or inspection is done by an independent inspection firm (QIMA, SGS or similar), never by us — we have no inspectors on staff, and an independent report is worth more than our own say-so. You book and pay the firm directly; we coordinate access with the supplier, write the checklist around your product and its risks, interpret the report in plain language, and follow up on corrective actions with the supplier. You pay the firm directly — the fee never passes through us and carries no markup from us.</li>
 </ul>
 
 <h2>Why importers hand this over</h2>
