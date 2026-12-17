@@ -57,4 +57,4 @@ For production quantities, skip the platform checkout and treat the 1688 listing
 4. Import duty and tax in your country — the [tariff exposure worksheet](https://tavinosourcing.com/tariff-exposure-worksheet/) prices the US side.
 5. A returns plan that assumes returning to China is not economical — because it usually is not.
 
-If the supplier behind the listing matters more than the listing — production orders, repeat business, a deposit you cannot afford to lose — [get them verified](https://tavinosourcing.com/verify/) before money moves: registry cross-check, factory-or-trader determination, and a clear verdict in 24–48 hours.
+If the supplier behind the listing matters more than the listing — production orders, repeat business, a deposit you cannot afford to lose — [get them verified](https://tavinosourcing.com/verify/) before money moves: registry cross-check, factory-or-trader determination, and a clear verdict in 3 business days.
