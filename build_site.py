@@ -14,6 +14,8 @@ CE = os.path.expanduser('~/workspace/tavino-car-export')
 AF = os.path.expanduser('~/workspace/tavino-air-freshener')
 BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
+# Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
+GUIDE_COUNT = 63
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 CLARITY_ID = 'zjh5mut81j'
 STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
@@ -462,7 +464,7 @@ FOOTER = f'''<footer class="site-footer">
 <p class="footer-head">Sourcing</p>
 <ul>
 <li><a href="{BASE}/topics/">Sourcing overview</a></li>
-<li><a href="{BASE}/import-cost-guides/">60 import-cost category guides</a></li>
+<li><a href="{BASE}/import-cost-guides/">{GUIDE_COUNT} import-cost category guides</a></li>
 <li><a href="{BASE}/guides/">Guides &amp; checklists</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
 <li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
@@ -1433,7 +1435,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 
 <h2>What is included</h2>
 <ul>
-<li><strong>Supplier shortlist</strong> — candidates from 1688 and factory-direct channels, priced against our <a href="{BASE}/import-cost-guides/">60 sampled category price bands</a> so you can see where every quote sits in the market, with sample sizes stated.</li>
+<li><strong>Supplier shortlist</strong> — candidates from 1688 and factory-direct channels, priced against our <a href="{BASE}/import-cost-guides/">{GUIDE_COUNT} sampled category price bands</a> so you can see where every quote sits in the market, with sample sizes stated.</li>
 <li><strong>Verification before money moves</strong> — the same registry cross-check, factory-or-trader determination and graded red-flag screen as our <a href="{BASE}/verify/">Supplier Check</a>, run on the supplier you are about to wire. If the check fails, we stop and tell you why before any payment reaches the supplier.</li>
 <li><strong>Negotiation and ordering</strong> — MOQ, tier pricing, packaging, labelling and lead time negotiated in Chinese; we place the order as your agent, and you wire the product cost directly to the supplier against their invoice.</li>
 <li><strong>Photo QC before dispatch</strong> — quantity, packaging and visible defects photographed and sent to you before the goods leave the warehouse. Third-party inspection (AQL) can be arranged at cost when the order value justifies it.</li>
@@ -1578,7 +1580,7 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <h1>We find it.<br><span class="grad">We build it.</span></h1>
 <p class="flede">Sourcing intelligence, playable demos, automation and a weekly China signal. Pick a door.</p>
 <p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">Playable &amp; demos</a></p>
-<div class="fstats"><div><b>60</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, playable demos, automation, signal"></video>
 <style>.freel{{display:block;width:min(880px,92vw);margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
 </section>
@@ -1991,7 +1993,7 @@ tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FO
     'Enter the FOB price, quantity, freight, insurance, duty rate and clearance fees: get the true landed cost per unit, the full shipment total, and a line-by-line breakdown of where the money goes. Free, no signup.',
     'Free tool · Sourcing', img='assets/categories/car-air-fresheners.webp', alt='Landed cost calculator')
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
-    '60 free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
+    f'{GUIDE_COUNT} free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
     'Free guides · Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days, from $49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
@@ -2255,9 +2257,9 @@ TOPICS = [
       ('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
        'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Worked example: $1.85 FOB lands at $2.18. Free, no signup.', 'Free tool'),
       ('how-much-does-it-cost-to-import-from-china', 'How Much Does It Cost to Import from China?',
-       'The first-order budget frame: landed cost runs 1.3–2.2× the factory invoice by shipping method, plus samples, inspection, duty and the fees nobody quotes. With 60 category guides.', 'Cost guide'),
+       f'The first-order budget frame: landed cost runs 1.3–2.2× the factory invoice by shipping method, plus samples, inspection, duty and the fees nobody quotes. With {GUIDE_COUNT} category guides.', 'Cost guide'),
       ('import-cost-guides', 'Import-Cost Guides by Category',
-       '60 categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples.', 'Category guides')]),
+       f'{GUIDE_COUNT} categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples.', 'Category guides')]),
     ('suppliers-sourcing', 'Is This Supplier Real?',
      'Suppliers & sourcing — I want to find, check and pay a supplier safely',
      'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
@@ -2360,7 +2362,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
-<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>60 category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
+<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
@@ -2758,7 +2760,7 @@ _cat_items = ''.join(hub_item(f'importing-{c[0]}-from-china', f'Importing {c[1]}
                               f'1688 {c[2]} vs Alibaba {c[3]} vs US retail {c[4]}. MOQ {c[5]}, compliance notes and a landed-cost example.',
                               'Import-cost guide', img=f'assets/categories/{c[0]}.webp',
                               alt=f'{c[1]} imported from China — wholesale product photo') for c in CATEGORIES) + _equipment_items
-_cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', f'Free import-cost guides for {len(CATEGORIES)} product categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
+_cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', f'Free import-cost guides for {len(CATEGORIES) + len(EQUIPMENT)} product categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
