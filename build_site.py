@@ -2624,12 +2624,137 @@ def _cat_page(c, idx):
 
 category_urls = [_cat_page(c, i) for i, c in enumerate(CATEGORIES)]
 
+# ---------- Commercial equipment category pages (2026-12-18) ----------
+# Demand-side research: ~/workspace/proactivity/2026-12-18-equipment-demand/
+# China-side 1688 sampling pending; Alibaba list prices used and labelled as such.
+EQUIPMENT = [
+ dict(slug='laser-rust-removal-machines', name='Laser Rust Removal Machines',
+  title='Importing Laser Rust Removal Machines from China: Prices, FDA Rules & Landed Cost',
+  desc='Laser cleaning machine prices from China vs US retail, the FDA CDRH Class IV rules importers miss, spec fraud red flags, and honest payback math before you wire a deposit.',
+  lede='Alibaba list prices for laser cleaning machines run <strong>$800&ndash;6,380</strong>, while US-warehouse retail for comparable units runs about <strong>$9,069 (1000W)</strong> to <strong>$14,545 (3000W)</strong>. That gap is real &mdash; and so is the reason it exists: power ratings are inflated, pulsed and continuous machines are mixed in the same listings, and a Class IV laser carries FDA obligations most first-time importers never hear about until customs asks.',
+  rows=[('Alibaba (export list prices)','$800&ndash;6,380','Extremely wide band: 100W&ndash;3000W, pulsed vs continuous, handheld vs cabinet mixed together. List prices, not quotes.'),
+        ('1688 (domestic wholesale)','Not yet sampled','Our 1688 sampling pass for this category is queued; until then we do not publish a domestic band we have not measured.'),
+        ('US retail (US warehouse)','1000W &asymp;$9,069; 3000W &asymp;$14,545','Landed, supported, and priced with US-side compliance and warranty baked in.')],
+  source='Price anchors checked 2026-12-18 from Alibaba category listings and US retail listings. Alibaba figures are list prices across mixed specifications &mdash; compare like-for-like wattage and laser type only.',
+  payback='''<p>Short-video math usually divides the Alibaba price by a day rate and calls it payback. The honest stack is: machine + sea/air freight for a heavy, fragile optical system + duty + FDA compliance work + safety eyewear, fume extraction and training + the jobs you cannot take while the machine is down waiting on a part from Shenzhen. Run your own numbers as break-even jobs: <em>landed total &divide; net margin per job</em>. Purely as arithmetic, a $9,000 landed machine needs 30 jobs at $300 net margin or 90 jobs at $100 &mdash; your local demand for rust removal, paint stripping and weld cleaning decides which side of that line you land on, not the listing price. Beware the $150&ndash;300 &ldquo;cordless laser guns&rdquo; in social ads: real industrial machines start around $5,100, and the cheap guns are the scam that creates demand for verification in the first place.</p>''',
+  pitfalls='''<ul>
+<li><strong>Spec fraud is the core trap.</strong> A &ldquo;3000W&rdquo; listing may be peak power, a smaller source overdriven, or a continuous-wave unit sold where a pulsed unit was promised. The laser source brand and model, measured output, and cooling type belong in the contract &mdash; not in a chat screenshot.</li>
+<li><strong>Class IV means FDA CDRH.</strong> Importing a Class IV laser into the US requires a product report and accession number, a US agent, and 21 CFR 1040.10 labelling and interlocks. As importer you are treated as the manufacturer for compliance &mdash; &ldquo;the factory said CE is enough&rdquo; does not clear customs.</li>
+<li><strong>Eye and fire liability.</strong> Reflected beams injure eyes at distance; rust and paint removal produces fumes and sparks. Budget certified eyewear for the exact wavelength, extraction, and insurance before the first paid job.</li>
+<li><strong>Service distance.</strong> Fibre, scan head and chiller failures idle the machine. Ask who stocks parts in your country and what a replacement source costs before you buy, not after.</li>
+</ul>''',
+  faq=[('How much does a laser rust removal machine cost from China?',
+        'Alibaba list prices sampled December 2026 run $800–6,380 across mixed specifications; realistic industrial units start around $5,100. US-warehouse retail is about $9,069 for 1000W and $14,545 for 3000W. A dated quote against a named laser source and measured output is the only comparable number.'),
+       ('Do I need FDA approval to import a laser cleaning machine?',
+        'Class IV lasers need an FDA CDRH product report with an accession number, a US agent, and 21 CFR 1040.10 labelling and safety interlocks. The importer carries manufacturer-level responsibility, so confirm the exact model\u2019s paperwork before paying a deposit.'),
+       ('Pulsed or continuous laser for rust removal?',
+        'Pulsed machines clean delicate surfaces with less heat input; continuous machines are faster on heavy rust and thick coatings but can warp or discolour thin metal. Listings mix the two freely — specify which one you are buying, in writing.')]),
+ dict(slug='cotton-candy-vending-machines', name='Cotton Candy Vending Machines',
+  title='Importing Cotton Candy Vending Machines from China: Prices, Locations & Payback',
+  desc='Fully automatic cotton candy machine prices, why Guangzhou factories already sell direct in the US, location economics, and the honest payback math behind the vendor claims.',
+  lede='A fully automatic cotton candy vending machine from a Guangzhou factory sells direct in the US for <strong>$4,800&ndash;5,299</strong> &mdash; the factories already export to 130+ countries and stock US warehouses. So the question is no longer &ldquo;can I buy it cheaper in China?&rdquo; but &ldquo;which machine, in which location, with what consumables supply?&rdquo; That is a selection and location decision, and it is where the money is made or lost.',
+  rows=[('Factory-direct US price (Guangzhou makers)','$4,800&ndash;5,299','Exported to 130+ countries, US warehousing offered. The factory has already captured most of the import margin.'),
+        ('1688 (domestic wholesale)','Not yet sampled','Our 1688 sampling pass for this category is queued; we do not publish a domestic band we have not measured.'),
+        ('Vendor payback claims','&asymp;$0.31 cost vs $5&ndash;10 selling price','Manufacturer marketing figures &mdash; directionally useful, not a promise. Location decides the real number.')],
+  source='Price anchors checked 2026-12-18 from Guangzhou factory-direct US listings and vendor economics pages. Payback figures are vendor-stated and downgraded accordingly.',
+  payback='''<p>The vendor version: sugar and stick cost about $0.31, a cotton candy sells for $5&ndash;10, so the machine &ldquo;pays back in weeks.&rdquo; The honest version adds the three lines vendors leave out: <strong>location rent or revenue share (typically 10&ndash;30%)</strong>, your time restocking and cleaning a sugar machine in a public place, and downtime when a heating head or payment module fails. At a strong location &mdash; mall, cinema, tourist flow &mdash; the unit economics can genuinely work. At a weak location the same machine is a $5,000 ornament. Price the location before you price the machine: footfall, opening hours, who else sells snacks within sight, and what the venue charges for the corner.</p>''',
+  pitfalls='''<ul>
+<li><strong>Food safety is local.</strong> CE/UKCA/RoHS from the factory does not replace your city or state food-vending rules, health permits, and cleaning requirements for a machine that heats sugar in public.</li>
+<li><strong>Consumables lock-in.</strong> Sugar, sticks and flavourings may be proprietary cartridges. Price a year of consumables and confirm a second source before the machine ships.</li>
+<li><strong>Payment and connectivity.</strong> Card readers, QR payment and remote monitoring are region-specific. A machine configured for Chinese payment rails is a paperweight at a US mall.</li>
+<li><strong>Direct-sell competition.</strong> When the factory itself sells in your country with a warehouse and warranty, importing the same unit only wins if your landed cost, service plan or location deal is genuinely better &mdash; run that comparison in the open.</li>
+</ul>''',
+  faq=[('How much does a cotton candy vending machine cost?',
+        'Guangzhou factories sell fully automatic units direct in the US for $4,800–5,299 as of December 2026, with exports to 130+ countries. Cheaper listings usually mean smaller capacity, manual steps, or no payment system — compare the full specification.'),
+       ('How fast does a cotton candy machine pay back?',
+        'Vendors cite roughly $0.31 consumable cost against a $5–10 selling price, but location rent or revenue share of 10–30%, restocking time and downtime decide the real payback. A strong location can work; a weak one cannot be saved by a cheaper machine.'),
+       ('Should I import one or buy factory-direct locally?',
+        'If the factory already warehouses and supports the machine in your country, importing only wins on a verified landed-cost or service advantage. We check both routes against the same specification before you commit.')]),
+ dict(slug='360-photo-booths', name='360 Photo Booths',
+  title='Importing 360 Photo Booths from China: Prices, Rental Math & What to Check',
+  desc='360 photo booth prices from China vs US sellers, rental income benchmarks, software subscription costs, and the checks that matter before importing a platform and arm.',
+  lede='A complete 360 photo booth setup sells in the US for <strong>$1,949&ndash;3,349</strong>, with platform units listed at <strong>$1,099&ndash;2,199</strong> on import channels. Rental benchmarks are equally public: operators charge <strong>$400&ndash;1,500 per event</strong>, and booking-platform data puts the average photo booth booking around <strong>$681</strong>. The hardware is the easy part &mdash; software, insurance and your local event calendar decide whether it earns.',
+  rows=[('Import-channel platform units','$1,099&ndash;2,199','Platform and rotating arm; camera, lighting, props and software often extra. Confirm what is in the crate.'),
+        ('1688 (domestic wholesale)','Not yet sampled','Our 1688 sampling pass for this category is queued; we do not publish a domestic band we have not measured.'),
+        ('US complete setups','$1,949&ndash;3,349','Bundled with local support, financing and software onboarding &mdash; the competition is service, not hardware.')],
+  source='Price and rental anchors checked 2026-12-18 from US operator and booking-platform sources (average booking &asymp;$681 across roughly 118,000 bookings) and import-channel listings. Rental figures are market benchmarks, not guaranteed income.',
+  payback='''<p>At an average booking near $681, a $2,500 landed setup grosses its cost back in about four events &mdash; before the lines the ads omit: <strong>software subscriptions of roughly $499&ndash;1,799 per year</strong> for capture, effects and sharing, liability insurance venues increasingly require, transport and an attendant for every event, and the seasonality of weddings and corporate parties in your city. The honest question is not &ldquo;how many events to pay back?&rdquo; but &ldquo;how many events can I actually book per month, at what price, against how many local competitors?&rdquo; Count competitors within driving distance before you count profit.</p>''',
+  pitfalls='''<ul>
+<li><strong>Software is the product.</strong> Guests judge the video, not the platform. Confirm which app the unit runs, subscription cost after year one, offline behaviour at venues with bad signal, and whether your branding can replace the vendor watermark.</li>
+<li><strong>Stability and safety.</strong> A rotating arm over guests on a wobbling platform is a liability claim waiting for a wedding. Load rating, motor quality and emergency stop belong in the specification.</li>
+<li><strong>What is in the crate.</strong> Platform-only prices exclude camera or phone mount, ring light, props, backdrop and flight cases. Compare complete, event-ready setups.</li>
+<li><strong>Thin service fees cut both ways.</strong> At $1,000&ndash;3,000 per unit this is a low-ticket import; freight and a single repair can erase the saving versus a local seller. Sometimes buying locally is the right answer, and we will say so.</li>
+</ul>''',
+  faq=[('How much does a 360 photo booth cost from China?',
+        'Import-channel platform units list at $1,099–2,199 as of December 2026; complete US setups run $1,949–3,349. Confirm whether camera, lighting, props, cases and software are included before comparing prices.'),
+       ('How much can a 360 photo booth earn per event?',
+        'US operators charge $400–1,500 per event, and booking-platform data puts the average photo booth booking around $681. Software subscriptions ($499–1,799/year), insurance, transport and attendant time come out of that gross.'),
+       ('Is importing a 360 photo booth worth it?',
+        'It can be, if the landed saving survives freight and you have the software and service side covered. At this ticket size a local seller with warranty and financing is often competitive — compare complete setups, not platform prices.')]),
+]
+
+def _equipment_page(e):
+    import json as _json
+    slug, name = e['slug'], e['name']
+    rows = ''.join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in e['rows'])
+    faq_html = ''.join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in e['faq'])
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
+              'mainEntity': [{'@type': 'Question', 'name': q,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in e['faq']]}
+    others = ''.join(f'<li><a href="{BASE}/importing-{o["slug"]}-from-china/">Importing {o["name"]} from China</a></li>'
+                     for o in EQUIPMENT if o['slug'] != slug)
+    body = f'''
+<p class="lede summary-box">{e['lede']}</p>
+<h2>Price bands: China vs overseas retail</h2>
+<table>
+<thead><tr><th>Channel</th><th>Band</th><th>What it usually includes</th></tr></thead>
+<tbody>{rows}</tbody>
+</table>
+<p class="small">{e['source']}</p>
+<h2>Payback math, honestly</h2>
+{e['payback']}
+<h2>What buyers actually get hurt by</h2>
+{e['pitfalls']}
+<h2>Buying one without wiring money into the dark</h2>
+<p>Equipment orders fail differently from carton goods: one unit, one factory, one wire &mdash; and a specification that only gets tested after it lands. Our <a href="{BASE}/sourcing-service/">full-service sourcing</a> runs the chain on your side of the table: supplier verification against registry records, specification confirmed in writing before money moves, staged payment terms, remote live-video factory walkthrough, and independent on-site inspection by a firm you book and pay directly. The service fee is <strong>5% of the goods value, minimum $149 per order</strong>, stated upfront &mdash; and your goods money never passes through us: you pay the supplier or a licensed trade agency directly. Not ready for the full chain? Start with a <a href="{BASE}/verify/">supplier verification</a> of the factory you are already talking to.</p>
+<p><a class="btn btn-amber" href="{BASE}/sourcing-service/">See how full-service sourcing works</a></p>
+<p><a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20enquiry">Questions first? Email us the listing you are looking at</a></p>
+<h2>Frequently asked questions</h2>
+{faq_html}
+<h2>Related equipment guides</h2>
+<ul>{others}</ul>
+<p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> &middot; <a href="{BASE}/landed-cost-calculator/">landed cost calculator</a> &middot; <a href="{BASE}/sourcing-service/">full-service sourcing</a></p>
+<script type="application/ld+json">{_json.dumps(faq_ld)}</script>
+'''
+    page = f"""{head(e['title'] + ' | Tavino', e['desc'][:300], f'/importing-{slug}-from-china/', 'assets/img/reports/kg-test.png', {'headline': e['title'], 'date': '2026-12-18'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino equipment import guide &middot; updated 2026-12-18 &middot; price anchors: see source note under the table</p>
+<h1>{html.escape(e['title'])}</h1>
+{with_toc_and_cta(body)}
+</article>
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+    d = os.path.join(ROOT, f'importing-{slug}-from-china')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w') as f:
+        f.write(page)
+    return f'/importing-{slug}-from-china/'
+
+equipment_urls = [_equipment_page(e) for e in EQUIPMENT]
+category_urls += equipment_urls
+_equipment_items = ''.join(hub_item(f"importing-{e['slug']}-from-china", f"Importing {e['name']} from China",
+                                    e['desc'], 'Equipment import guide') for e in EQUIPMENT)
+
 # Category hub
 os.makedirs(os.path.join(ROOT, 'import-cost-guides'), exist_ok=True)
 _cat_items = ''.join(hub_item(f'importing-{c[0]}-from-china', f'Importing {c[1]} from China',
                               f'1688 {c[2]} vs Alibaba {c[3]} vs US retail {c[4]}. MOQ {c[5]}, compliance notes and a landed-cost example.',
                               'Import-cost guide', img=f'assets/categories/{c[0]}.webp',
-                              alt=f'{c[1]} imported from China — wholesale product photo') for c in CATEGORIES)
+                              alt=f'{c[1]} imported from China — wholesale product photo') for c in CATEGORIES) + _equipment_items
 _cat_hub = f"""{head('Import-Cost Guides by Category — China Supplier Prices & Landed Cost | Tavino', f'Free import-cost guides for {len(CATEGORIES)} product categories: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, category red flags and landed-cost examples for importing from China.', '/import-cost-guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
