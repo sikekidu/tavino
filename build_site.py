@@ -2704,6 +2704,7 @@ def _equipment_page(e):
     others = ''.join(f'<li><a href="{BASE}/importing-{o["slug"]}-from-china/">Importing {o["name"]} from China</a></li>'
                      for o in EQUIPMENT if o['slug'] != slug)
     body = f'''
+<figure class="cat-hero"><img src="{BASE}/assets/equipment/{slug}.svg" alt="Schematic illustration of {html.escape(name.lower())} imported from China" width="1200" height="800" fetchpriority="high"><figcaption style="font-family:system-ui,sans-serif;font-size:13.5px;color:var(--mut);margin-top:6px">Schematic illustration &mdash; actual model photos provided during verification.</figcaption></figure>
 <p class="lede summary-box">{e['lede']}</p>
 <h2>Price bands: China vs overseas retail</h2>
 <table>
@@ -2747,7 +2748,9 @@ def _equipment_page(e):
 equipment_urls = [_equipment_page(e) for e in EQUIPMENT]
 category_urls += equipment_urls
 _equipment_items = ''.join(hub_item(f"importing-{e['slug']}-from-china", f"Importing {e['name']} from China",
-                                    e['desc'], 'Equipment import guide') for e in EQUIPMENT)
+                                    e['desc'], 'Equipment import guide',
+                                    img=f"assets/equipment/{e['slug']}.svg",
+                                    alt=f"Schematic illustration of {e['name'].lower()}") for e in EQUIPMENT)
 
 # Category hub
 os.makedirs(os.path.join(ROOT, 'import-cost-guides'), exist_ok=True)

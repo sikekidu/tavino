@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Schematic of a laser rust removal machine</title>
+<desc id="desc">Line diagram: laser source cabinet connected by a fibre cable to a handheld scan head cleaning rust from a metal plate.</desc>
+<rect width="1200" height="800" fill="#FAF8F5"/>
+<g fill="none" stroke="#0A2E5F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ground -->
+  <path d="M70 690 H1130" stroke="#e5e0d8" stroke-width="5"/>
+  <!-- cabinet -->
+  <rect x="150" y="210" width="300" height="430" rx="22" fill="#fff"/>
+  <rect x="185" y="250" width="230" height="120" rx="12" fill="#eef3f9"/>
+  <path d="M205 330 L255 300 L300 318 L350 282 L395 300" stroke="#F5A623" stroke-width="6"/>
+  <circle cx="215" cy="425" r="17"/><circle cx="285" cy="425" r="17" fill="#F5A623" stroke="none"/>
+  <path d="M190 490 H410 M190 535 H410 M190 580 H340" stroke="#5b6a78" stroke-width="5"/>
+  <circle cx="215" cy="668" r="26" fill="#fff"/><circle cx="390" cy="668" r="26" fill="#fff"/>
+  <!-- fibre cable -->
+  <path d="M450 330 C 600 250, 640 430, 735 360" stroke-dasharray="2 16" stroke-width="9"/>
+  <!-- handheld gun -->
+  <path d="M735 360 L860 300 L905 350 L800 430 L760 405 Z" fill="#fff"/>
+  <path d="M800 430 L845 520 L790 545 L745 450" fill="#fff"/>
+  <path d="M860 300 L930 345" />
+  <!-- beam -->
+  <path d="M930 345 L1065 520 L955 575 Z" fill="#F5A623" fill-opacity="0.28" stroke="#F5A623" stroke-width="5"/>
+  <path d="M945 365 L1025 535" stroke="#F5A623" stroke-width="5"/>
+  <!-- metal plate -->
+  <path d="M880 610 L1110 560 L1110 640 L880 690 Z" fill="#fff"/>
+  <path d="M880 610 L985 588 L985 668 L880 690" fill="#eef3f9"/>
+  <!-- rust specks on uncleaned half -->
+  <g fill="#b4652a" stroke="none">
+    <circle cx="1030" cy="595" r="7"/><circle cx="1065" cy="585" r="5"/><circle cx="1050" cy="615" r="6"/>
+    <circle cx="1085" cy="605" r="5"/><circle cx="1015" cy="620" r="4"/>
+  </g>
+  <!-- sparks -->
+  <g stroke="#F5A623" stroke-width="5">
+    <path d="M1010 520 l18 -34 M1045 535 l34 -22 M985 505 l4 -38"/>
+  </g>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="27" fill="#0A2E5F">
+  <text x="150" y="160" font-weight="700">Laser source cabinet</text>
+  <text x="150" y="195" font-size="23" fill="#5b6a78">pulsed or continuous — specify which</text>
+  <text x="560" y="215" font-weight="700">Fibre cable</text>
+  <text x="745" y="255" font-weight="700">Handheld scan head</text>
+  <text x="880" y="745" font-size="23" fill="#5b6a78">rust layer &#8594; clean metal</text>
+</g>
+<g stroke="#5b6a78" stroke-width="3" stroke-dasharray="6 7" fill="none">
+  <path d="M300 205 V240 M600 230 C 610 260, 620 290, 635 315 M820 270 L835 295"/>
+</g>
+</svg>

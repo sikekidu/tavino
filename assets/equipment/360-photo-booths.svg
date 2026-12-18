@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Schematic of a 360 photo booth</title>
+<desc id="desc">Line diagram: guest standing on a circular platform while a rotating arm with phone and ring light circles around them.</desc>
+<rect width="1200" height="800" fill="#FAF8F5"/>
+<g fill="none" stroke="#0A2E5F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 705 H1130" stroke="#e5e0d8" stroke-width="5"/>
+  <!-- rotation arc -->
+  <path d="M235 560 a385 150 0 0 1 730 -30" stroke="#F5A623" stroke-dasharray="3 16" stroke-width="9"/>
+  <path d="M965 530 l-8 -42 M965 530 l-44 6" stroke="#F5A623" stroke-width="7"/>
+  <!-- platform -->
+  <ellipse cx="600" cy="620" rx="265" ry="62" fill="#fff"/>
+  <path d="M335 620 v38 a265 62 0 0 0 530 0 v-38" fill="#eef3f9"/>
+  <ellipse cx="600" cy="620" rx="150" ry="34" stroke="#5b6a78" stroke-width="4"/>
+  <!-- guest -->
+  <circle cx="600" cy="300" r="42" fill="#fff"/>
+  <path d="M600 342 v150"/>
+  <path d="M600 385 L515 440 M600 385 L690 325"/>
+  <path d="M600 492 L545 600 M600 492 L665 600"/>
+  <!-- rotating arm -->
+  <path d="M600 640 L905 470" />
+  <circle cx="600" cy="640" r="18" fill="#F5A623" stroke="none"/>
+  <path d="M905 470 v-95"/>
+  <!-- ring light + phone -->
+  <circle cx="905" cy="300" r="72" fill="#fff"/>
+  <circle cx="905" cy="300" r="72" stroke="#F5A623" stroke-width="5" stroke-dasharray="3 13"/>
+  <rect x="882" y="258" width="46" height="84" rx="9" fill="#eef3f9"/>
+  <circle cx="905" cy="300" r="9" fill="#0A2E5F" stroke="none"/>
+  <!-- light rays toward guest -->
+  <g stroke="#F5A623" stroke-width="5">
+    <path d="M825 265 L715 300 M830 335 L725 375"/>
+  </g>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="27" fill="#0A2E5F">
+  <text x="90" y="270" font-weight="700">Guest on platform</text>
+  <text x="90" y="305" font-size="23" fill="#5b6a78">load rating + stability</text>
+  <text x="90" y="340" font-size="23" fill="#5b6a78">belong in the spec</text>
+  <text x="880" y="165" font-weight="700">Phone + ring light</text>
+  <text x="880" y="200" font-size="23" fill="#5b6a78">software is the product</text>
+  <text x="760" y="610" font-weight="700">Rotating arm</text>
+  <text x="120" y="610" font-weight="700">360&#176; sweep</text>
+</g>
+<g stroke="#5b6a78" stroke-width="3" stroke-dasharray="6 7" fill="none">
+  <path d="M360 285 H540 M905 215 V225 M800 585 L845 520 M275 590 L300 565"/>
+</g>
+</svg>

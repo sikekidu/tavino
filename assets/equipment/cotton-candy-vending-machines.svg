@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Schematic of a fully automatic cotton candy vending machine</title>
+<desc id="desc">Line diagram: vending cabinet with glass window, spinning sugar head, robotic arm holding a cotton candy stick, payment screen and dispensing hatch.</desc>
+<rect width="1200" height="800" fill="#FAF8F5"/>
+<g fill="none" stroke="#0A2E5F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 690 H1130" stroke="#e5e0d8" stroke-width="5"/>
+  <!-- cabinet -->
+  <rect x="330" y="110" width="540" height="565" rx="26" fill="#fff"/>
+  <!-- glass window -->
+  <rect x="375" y="165" width="330" height="360" rx="18" fill="#eef3f9"/>
+  <!-- spinning head / bowl -->
+  <ellipse cx="540" cy="455" rx="115" ry="34" fill="#fff"/>
+  <path d="M455 455 a85 30 0 0 0 170 0" />
+  <circle cx="540" cy="425" r="26" fill="#F5A623" stroke="none"/>
+  <path d="M455 395 a95 55 0 0 1 170 0" stroke="#F5A623" stroke-dasharray="3 14" stroke-width="8"/>
+  <!-- robotic arm + stick -->
+  <path d="M660 210 L600 300 L545 345"/>
+  <circle cx="660" cy="210" r="15" fill="#fff"/><circle cx="600" cy="300" r="13" fill="#fff"/>
+  <path d="M545 345 L520 430" stroke-width="6"/>
+  <!-- floss cloud -->
+  <path d="M470 300 a42 42 0 0 1 35 -62 a48 48 0 0 1 82 -18 a42 42 0 0 1 48 44 a40 40 0 0 1 -28 52 a46 46 0 0 1 -72 14 a42 42 0 0 1 -65 -30 Z"
+        fill="#fbe3ee" stroke="#d66aa0" stroke-width="6"/>
+  <!-- payment screen -->
+  <rect x="740" y="180" width="95" height="140" rx="12" fill="#eef3f9"/>
+  <path d="M758 225 h59 M758 258 h59" stroke="#F5A623" stroke-width="6"/>
+  <circle cx="787" cy="375" r="24"/>
+  <path d="M787 360 v30 M772 375 h30" stroke-width="5"/>
+  <!-- dispensing hatch -->
+  <rect x="405" y="555" width="280" height="82" rx="14" fill="#eef3f9"/>
+  <path d="M545 578 v34" stroke="#5b6a78" stroke-width="6"/>
+  <rect x="720" y="555" width="115" height="82" rx="14"/>
+  <path d="M745 596 h65" stroke="#5b6a78" stroke-width="5"/>
+  <!-- feet -->
+  <path d="M390 675 v18 M810 675 v18"/>
+</g>
+<g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="27" fill="#0A2E5F">
+  <text x="90" y="200" font-weight="700">Glass cabinet</text>
+  <text x="90" y="235" font-size="23" fill="#5b6a78">food-contact rules</text>
+  <text x="90" y="268" font-size="23" fill="#5b6a78">are local</text>
+  <text x="905" y="215" font-weight="700">Payment</text>
+  <text x="905" y="250" font-size="23" fill="#5b6a78">card / QR rails</text>
+  <text x="905" y="285" font-size="23" fill="#5b6a78">are region-specific</text>
+  <text x="90" y="470" font-weight="700">Spinning head</text>
+  <text x="90" y="505" font-size="23" fill="#5b6a78">+ robotic arm</text>
+  <text x="405" y="745" font-size="23" fill="#5b6a78">dispensing hatch</text>
+</g>
+<g stroke="#5b6a78" stroke-width="3" stroke-dasharray="6 7" fill="none">
+  <path d="M300 215 H360 M890 230 H840 M300 475 H430"/>
+</g>
+</svg>
