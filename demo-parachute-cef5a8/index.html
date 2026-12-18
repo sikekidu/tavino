@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parachute contract review — 2 hours to 20 minutes (sample)</title>
+<style>
+:root{--bg:oklch(93.1% .006 84.6);--card:oklch(97.5% .004 84.6);--ink:oklch(14.7% .046 33.5);--muted:oklch(52% .022 33.5);--accent:oklch(64.5% .241 29.8);--on-accent:oklch(93.1% .006 84.6);--line:oklch(83% .01 84.6);--radius:10px;--font:Geograph,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:36px 24px 48px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--accent)}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:14px 0 10px}
+.sub{color:var(--muted);font-size:17px;line-height:1.5;max-width:680px}
+.heroNum{font-size:clamp(64px,10vw,104px);font-weight:800;color:var(--accent);line-height:1;margin:28px 0 4px;transition:color .3s}
+.heroLab{color:var(--muted);font-size:15px;margin-bottom:24px}
+.toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(480px,100%);
+ border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card)}
+.pill{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);
+ border-radius:999px;background:var(--accent);transition:left .35s cubic-bezier(.4,0,.2,1)}
+.toggle.after .pill{left:50%}
+.toggle button{position:relative;z-index:1;font:inherit;cursor:pointer;border:0;background:transparent;
+ color:var(--muted);padding:12px 8px;font-size:15px;font-weight:700;transition:color .3s}
+.toggle button.on{color:var(--on-accent)}
+.rows{margin-top:28px;display:grid;gap:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.row .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}
+.row .val{font-weight:800;color:var(--accent)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.math{margin-top:26px;color:var(--muted);line-height:1.65;font-size:15px;max-width:720px}
+.cta{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta a{background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+</style></head><body><div class="wrap">
+<div class="brand" id="brand"></div>
+<h1 id="headline"></h1><p class="sub" id="sub"></p>
+<div class="heroNum" id="heroNum"></div>
+<div class="heroLab" id="heroLab"></div>
+<div class="toggle" id="toggle"><div class="pill"></div>
+<button id="btnBefore"></button><button id="btnAfter"></button></div>
+<div class="rows" id="rows"></div>
+<p class="math" id="math"></p>
+<div class="cta"><span id="ctaText"></span><a id="ctaLink" target="_blank" rel="noopener"></a></div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+const D={"brandLine": "PARACHUTE — LEGAL AI WORKSPACE (SAMPLE)", "headline": "One contract review: 2 hours, or 20 minutes?", "sub": "Flip the switch. This is the self-serve version of your Book a demo walkthrough: a firm visitor sees the contract-review saving in 60 seconds, before booking time with your team. Stage split below is fictional/illustrative; the 2h and 20min figures are yours.", "heroBefore": "2h", "heroAfter": "20min", "heroLabBefore": "to review one contract by hand (your published figure)", "heroLabAfter": "with Parachute automated contract review (your published figure) — 6x faster, 100 minutes back per contract", "beforeLabel": "Manual review", "afterLabel": "With Parachute", "rows": [{"name": "Read the contract end to end — share of the 2-hour manual review", "before": 38, "after": 5}, {"name": "Flag risky clauses (liability, term, termination) — share of the 2 hours", "before": 33, "after": 5}, {"name": "Check against firm precedents — share of the 2 hours", "before": 17, "after": 3}, {"name": "Mark up and draft comments — share of the 2 hours", "before": 12, "after": 3}], "math": "The math, in order: 2 hours manual = 120 minutes. With Parachute = 20 minutes, which is 17% of the manual time (the four bars above add to 100% before, 16% after, rounding). That is 100 minutes back on every contract — the same saving behind your published figure of 8 hours saved per lawyer per week. A visitor who flips this switch already understands the offer before the human demo, so your team spends demo time on firms that already get it.", "ctaText": "Want one like this for your launch? $950 fixed, paid via Contra — no account needed on your side.", "ctaLabel": "See how it works", "ctaUrl": "https://contra.com/s/3bYMOMvr-playable-ads-and-interactive-demos", "foot": "Interactive sample built by Tavino. All accounts, people and numbers shown are fictional/illustrative, except figures quoted from Parachute public materials. Not affiliated with Parachute."};const $=id=>document.getElementById(id);
+$("brand").textContent=D.brandLine;$("headline").textContent=D.headline;
+$("sub").textContent=D.sub;$("math").textContent=D.math;
+$("ctaText").textContent=D.ctaText;
+const link=$("ctaLink");link.textContent=D.ctaLabel;link.href=D.ctaUrl;
+$("foot").textContent=D.foot;
+$("btnBefore").textContent=D.beforeLabel;$("btnAfter").textContent=D.afterLabel;
+const rowEls=D.rows.map(r=>{const d=document.createElement("div");d.className="row";
+ const top=document.createElement("div");top.className="top";
+ const name=document.createElement("span");name.textContent=r.name;
+ const val=document.createElement("span");val.className="val";
+ top.append(name,val);
+ const bar=document.createElement("div");bar.className="bar";
+ const fill=document.createElement("i");bar.appendChild(fill);
+ d.append(top,bar);$("rows").appendChild(d);return{val,fill};});
+let after=false;
+function render(){
+ $("heroNum").textContent=after?D.heroAfter:D.heroBefore;
+ $("heroLab").textContent=after?D.heroLabAfter:D.heroLabBefore;
+ $("toggle").classList.toggle("after",after);
+ $("btnBefore").classList.toggle("on",!after);
+ $("btnAfter").classList.toggle("on",after);
+ D.rows.forEach((r,i)=>{const v=after?r.after:r.before;
+  rowEls[i].val.textContent=v+"%";rowEls[i].fill.style.width=v+"%";});
+}
+$("btnBefore").onclick=()=>{after=false;render();};
+$("btnAfter").onclick=()=>{after=true;render();};
+render();
+</script></body></html>

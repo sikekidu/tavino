@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Copley ABM Agent — one account in, 36 ads out (sample)</title>
+<style>
+:root{--bg:#0a1a26;--card:#10293a;--ink:#f2f6f9;--muted:#7f96a8;--accent:#64d9e2;--on-accent:#0a1a26;--line:rgba(255,255,255,.14);--radius:16px;--font:Gotham,-apple-system,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 48px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--accent)}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:14px 0 10px;max-width:760px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;line-height:1.5}
+.hero{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0}
+.stat{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px}
+.stat b{display:block;font-size:38px;color:var(--accent);line-height:1}
+.stat span{color:var(--muted);font-size:13px;display:block;margin-top:7px;line-height:1.4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.label{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);
+ border-radius:999px;padding:10px 18px;font-size:15px;transition:all .25s}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.go{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:700;
+ background:var(--accent);color:var(--on-accent);transition:transform .15s}
+.go:active{transform:scale(.97)}
+.status{color:var(--muted);font-size:14px}
+.wall{margin-top:22px;display:none}
+.wall.show{display:block}
+.counts{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+.counts div b{font-size:30px;color:var(--accent)}
+.counts div span{color:var(--muted);font-size:13px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ad{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:92px;opacity:0;transform:translateY(8px);
+ transition:opacity .35s,transform .35s;background:var(--bg)}
+.ad.in{opacity:1;transform:none}
+.ad .ch{font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ad .hd{font-size:14px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.ad .ps{font-size:12px;color:var(--muted)}
+.math{margin-top:26px;color:var(--muted);line-height:1.65;font-size:15px;max-width:760px}
+.math b{color:var(--ink)}
+.cta{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta a{background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+</style></head><body><div class="wrap">
+<div class="brand" id="brand"></div>
+<h1 id="headline"></h1>
+<p class="sub" id="sub"></p>
+<div class="hero" id="hero"></div>
+<div class="panel">
+ <div class="label" id="inputLabel"></div>
+ <div class="chips" id="chips"></div>
+ <div class="row">
+  <button class="go" id="goBtn"></button>
+  <span class="status" id="status"></span>
+ </div>
+ <div class="wall" id="wall">
+  <div class="counts" id="counts"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</div>
+<p class="math" id="math"></p>
+<div class="cta"><span id="ctaText"></span><a id="ctaLink" target="_blank" rel="noopener"></a></div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+const D={"accounts": [{"concepts": ["Denials down, cash up", "The 90-day RCM reset", "Audit-ready by default", "Stop chasing claims", "One queue, zero leakage", "Security review, pre-answered", "From pilot to every facility", "What your peers automated first", "The board metric nobody tracks", "Fewer write-offs, same headcount", "Payer mix, finally visible", "The denial nobody appeals", "Revenue integrity, weekly", "What CFOs ask at board time", "Clean claims, first pass", "The audit trail writes itself", "Cash flow without the chase", "One dashboard, every facility"], "done": "Program built for Northwind Health. One approval pass, then live across Meta, LinkedIn, Google, X, ChatGPT and Reddit.", "hint": "2,400 employees - hospital network - buying committee: CIO, VP Revenue Cycle, IT Security", "name": "Northwind Health (fictional)", "personas": ["CIO", "VP Revenue Cycle", "IT Security Lead"]}, {"concepts": ["Empty miles are a choice", "The lane-level P&L", "Peak season without panic", "Tender season, handled", "One network, one number", "Cut dwell time first", "What top carriers automated", "Margin hiding in your routes", "The 30-day network audit", "Backhauls without the phone tag", "Driver hours, protected", "The empty-mile tax", "Spot market, on your terms", "What shippers actually pay for", "Dwell time is margin", "One bid, whole network", "Peak surcharges, planned", "The lane you keep losing"], "done": "Program built for Atlas Logistics. One approval pass, then live across Meta, LinkedIn, Google, X, ChatGPT and Reddit.", "hint": "5,100 employees - freight network - buying committee: COO, VP Network, Head of Procurement", "name": "Atlas Logistics (fictional)", "personas": ["COO", "VP Network", "Head of Procurement"]}, {"concepts": ["Digital onboarding in minutes", "The branch is not dead", "Fraud signals before losses", "Deposits follow experience", "Compliance without the queue", "One customer, every channel", "What peer banks shipped first", "Cost-to-serve, cut visibly", "The quarterly growth review", "Onboarding drop-off, fixed", "Deposits that stay", "Fraud caught before the loss", "The branch visit that matters", "KYC without the paperwork pile", "One login, every product", "What challenger banks shipped", "Cost-to-serve, in plain sight", "Growth your risk team signs off"], "done": "Program built for Vertex Bank. One approval pass, then live across Meta, LinkedIn, Google, X, ChatGPT and Reddit.", "hint": "8,900 employees - regional bank - buying committee: CDO, Head of Retail, Chief Risk Officer", "name": "Vertex Bank (fictional)", "personas": ["Chief Digital Officer", "Head of Retail", "Chief Risk Officer"]}], "adTotal": 36, "againLabel": "Reset", "brandLine": "COPLEY — DEMAND ENGINEERING (SAMPLE)", "channels": ["Meta", "LinkedIn", "Google", "X", "ChatGPT", "Reddit"], "counts": [{"label": "personas researched", "value": "3"}, {"label": "concepts created", "value": "9"}, {"label": "ads generated", "value": "36"}], "goLabel": "Build the ABM program", "headline": "One target account in. A full ABM program out.", "hero": [{"label": "ABM campaigns launched in one week by one Copley customer (your published case)", "value": "15"}, {"label": "ads generated per target account — 3 personas x 9 concepts, ready for one approval pass", "value": "36"}, {"label": "approval pass before ads go live across Meta, LinkedIn, Google, X, ChatGPT and Reddit", "value": "1"}], "inputLabel": "Step 1 — pick a target account (fictional)", "math": "The math, in order: 1 target account -> 3 personas in the buying committee -> 9 concepts -> 36 ads across Meta, LinkedIn, Google, X, ChatGPT and Reddit -> 1 approval pass. That is the work an agency team spends weeks on, compressed into a single review. At your published pace of 15 campaigns in one week, a visitor who plays with this for 60 seconds already understands the offer before booking the human demo.", "sub": "Pick a fictional target account and watch the ABM Agent build its personas, concepts and ad wall — the self-serve version of the demo your team runs by appointment.", "ctaText": "Want one like this for your launch? $950 fixed, paid via Contra — no account needed on your side.", "ctaLabel": "See how it works", "ctaUrl": "https://contra.com/s/3bYMOMvr-playable-ads-and-interactive-demos", "foot": "Interactive sample built by Tavino. All accounts, people and numbers shown are fictional/illustrative, except figures quoted from Copley public materials. Not affiliated with Copley."};
+const $=id=>document.getElementById(id);
+$("brand").textContent=D.brandLine;
+$("headline").textContent=D.headline;
+$("sub").textContent=D.sub;
+$("inputLabel").textContent=D.inputLabel;
+$("goBtn").textContent=D.goLabel;
+$("math").textContent=D.math;
+$("ctaText").textContent=D.ctaText;
+const link=$("ctaLink");link.textContent=D.ctaLabel;link.href=D.ctaUrl;
+$("foot").textContent=D.foot;
+D.hero.forEach(h=>{const d=document.createElement("div");d.className="stat";
+ const b=document.createElement("b");b.textContent=h.value;
+ const s=document.createElement("span");s.textContent=h.label;
+ d.append(b,s);$("hero").appendChild(d);});
+let cur=0,generated=false;
+const chipEls=D.accounts.map((a,i)=>{const c=document.createElement("button");
+ c.className="chip"+(i===0?" on":"");c.textContent=a.name;
+ c.onclick=()=>{cur=i;chipEls.forEach((x,j)=>x.classList.toggle("on",j===i));
+   if(generated)render(); else $("status").textContent=a.hint;};
+ $("chips").appendChild(c);return c;});
+$("status").textContent=D.accounts[0].hint;
+const countEls=D.counts.map(c=>{const d=document.createElement("div");
+ const b=document.createElement("b");b.textContent="0";
+ const s=document.createElement("span");s.textContent=c.label;
+ d.append(b,s);$("counts").appendChild(d);return b;});
+const adEls=[];
+for(let i=0;i<D.adTotal;i++){const d=document.createElement("div");d.className="ad";
+ const ch=document.createElement("div");ch.className="ch";
+ const hd=document.createElement("div");hd.className="hd";
+ const ps=document.createElement("div");ps.className="ps";
+ d.append(ch,hd,ps);$("grid").appendChild(d);adEls.push({d,ch,hd,ps});}
+function render(){
+ const a=D.accounts[cur];
+ D.counts.forEach((c,i)=>countEls[i].textContent=c.value);
+ adEls.forEach((el,i)=>{
+   const concept=a.concepts[i%a.concepts.length];
+   el.ch.textContent=D.channels[i%D.channels.length];
+   el.hd.textContent=concept;
+   el.ps.textContent=a.personas[i%a.personas.length];
+   el.d.classList.remove("in");
+   setTimeout(()=>el.d.classList.add("in"),40*i);
+ });
+ $("status").textContent=a.done;
+}
+$("goBtn").onclick=()=>{
+ if(!generated){generated=true;$("wall").classList.add("show");
+   $("goBtn").textContent=D.againLabel;render();}
+ else{generated=false;$("wall").classList.remove("show");
+   $("goBtn").textContent=D.goLabel;
+   $("status").textContent=D.accounts[cur].hint;}
+};
+</script></body></html>

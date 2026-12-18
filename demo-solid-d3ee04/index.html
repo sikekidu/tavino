@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Solid — assign a job, watch the agents finish it (sample)</title>
+<style>
+:root{--bg:#eaedec;--card:#ffffff;--ink:#0a0a0a;--muted:#505754;--accent:#234b38;--on-accent:#ffffff;--line:#dedfdd;--radius:18px;--font:"Geist Variable","Geist Sans",-apple-system,"Segoe UI","Helvetica Neue",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 48px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--accent)}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:14px 0 10px;max-width:760px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;line-height:1.5}
+.hero{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0}
+.stat{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px}
+.stat b{display:block;font-size:38px;color:var(--accent);line-height:1}
+.stat span{color:var(--muted);font-size:13px;display:block;margin-top:7px;line-height:1.4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.label{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);
+ border-radius:999px;padding:10px 18px;font-size:15px;transition:all .25s}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.go{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:700;
+ background:var(--accent);color:var(--on-accent);transition:transform .15s}
+.go:active{transform:scale(.97)}
+.status{color:var(--muted);font-size:14px}
+.wall{margin-top:22px;display:none}
+.wall.show{display:block}
+.counts{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+.counts div b{font-size:30px;color:var(--accent)}
+.counts div span{color:var(--muted);font-size:13px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ad{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:92px;opacity:0;transform:translateY(8px);
+ transition:opacity .35s,transform .35s;background:var(--bg)}
+.ad.in{opacity:1;transform:none}
+.ad .ch{font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ad .hd{font-size:14px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.ad .ps{font-size:12px;color:var(--muted)}
+.math{margin-top:26px;color:var(--muted);line-height:1.65;font-size:15px;max-width:760px}
+.math b{color:var(--ink)}
+.cta{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta a{background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+</style></head><body><div class="wrap">
+<div class="brand" id="brand"></div>
+<h1 id="headline"></h1>
+<p class="sub" id="sub"></p>
+<div class="hero" id="hero"></div>
+<div class="panel">
+ <div class="label" id="inputLabel"></div>
+ <div class="chips" id="chips"></div>
+ <div class="row">
+  <button class="go" id="goBtn"></button>
+  <span class="status" id="status"></span>
+ </div>
+ <div class="wall" id="wall">
+  <div class="counts" id="counts"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</div>
+<p class="math" id="math"></p>
+<div class="cta"><span id="ctaText"></span><a id="ctaLink" target="_blank" rel="noopener"></a></div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+const D={"accounts": [{"concepts": ["Work order read and split into tasks", "Part variant A drafted in CAD", "Part variant B drafted in CAD", "Equipment program generated", "Toolpath checked against tolerances", "Material quote requested in budget", "Supplier lead time confirmed", "Shift handover note written", "Quality checklist prepared", "Photo of first article requested", "Throughput log updated", "Approval pack sent to plant lead"], "done": "Run complete (simulated): 12 outputs ready — part variants, machine programs and checks — held at your approval checkpoint before anything touches the line.", "hint": "Fictional plant job: program the equipment and design the next part variant. Guardrail: spend and machine changes need your approval.", "name": "Manufacturing run (fictional)", "personas": ["Lead agent", "CAD agent", "Ops agent"]}, {"concepts": ["CRM exported and profiled", "Duplicate accounts matched", "Stale contacts flagged", "Missing fields enriched via API", "Owner rules re-applied", "Pipeline stages normalised", "Broken automations listed", "Change log written for review", "Rollback snapshot saved", "Team notified in Slack", "Weekly hygiene job scheduled", "Approval pack sent to RevOps"], "done": "Run complete (simulated): 12 outputs ready — deduped records, enriched fields and a change log — held at your approval checkpoint before any bulk edit lands.", "hint": "Fictional ops job: clean a legacy CRM nobody wants to touch. Guardrail: deletes and bulk edits need your approval.", "name": "Legacy CRM cleanup (fictional)", "personas": ["Lead agent", "Data agent", "Ops agent"]}, {"concepts": ["Ticket queue triaged", "Bug reproduced on a cloud machine", "Fix drafted with a coding agent", "Tests run and passing", "Dependency updates staged", "Status page draft prepared", "Support replies drafted", "Usage report compiled", "Changelog entry written", "Release checklist prepared", "Rollback plan documented", "Approval pack sent to product lead"], "done": "Run complete (simulated): 12 outputs ready — fixes, tests and release notes — held at your approval checkpoint before anything ships to production.", "hint": "Fictional product job: keep a SaaS product maintained. Guardrail: production deploys and payments need your approval; coding agents can be called in.", "name": "SaaS product upkeep (fictional)", "personas": ["Lead agent", "Coding agent", "Support agent"]}], "adTotal": 12, "againLabel": "Reset", "brandLine": "SOLID — PUT AGENTS TO WORK (SAMPLE)", "channels": ["Web", "Desktop", "Mobile", "API"], "counts": [{"label": "execution surfaces", "value": "4"}, {"label": "agents on the job", "value": "3"}, {"label": "outputs on the wall", "value": "12"}], "goLabel": "Assign to the agents", "headline": "Assign the job. Agents finish it — on their own machines.", "hero": [{"label": "throughput at a 90,000-employee manufacturing customer (your published case: equipment programming + part design in a 100-person facility)", "value": "3x"}, {"label": "interfaces one agent team works across — web, desktop, mobile and API, each agent with its own machine, accounts and approved budget", "value": "4"}, {"label": "to initial automations with your forward-deployed engineers (your published delivery pace)", "value": "Weeks"}], "inputLabel": "Step 1 — pick a job to assign (fictional)", "math": "The math, in order: 1 job assigned -> 3 agents pick it up, each with its own machine, accounts and approved budget -> work runs across 4 surfaces (web, desktop, mobile, API) -> 12 outputs land on one wall -> 1 approval checkpoint before spend, deletes or deploys. The 3x above is Solid's own published manufacturing case, not a promise for every job. A visitor who plays with this for 60 seconds already understands the own-machine / own-accounts / own-budget model before requesting the human demo and trial.", "sub": "Pick a fictional job and watch a Solid-style agent team execute it across web, desktop, mobile and API — the self-serve screening layer that sits before your booked demo and trial.", "ctaText": "Want one like this for your launch? $950 fixed, paid via Contra — no account needed on your side.", "ctaLabel": "See how it works", "ctaUrl": "https://contra.com/s/3bYMOMvr-playable-ads-and-interactive-demos", "foot": "Interactive sample built by Tavino. All accounts, people and numbers shown are fictional/illustrative, except figures quoted from Solid public materials. Not affiliated with Solid."};
+const $=id=>document.getElementById(id);
+$("brand").textContent=D.brandLine;
+$("headline").textContent=D.headline;
+$("sub").textContent=D.sub;
+$("inputLabel").textContent=D.inputLabel;
+$("goBtn").textContent=D.goLabel;
+$("math").textContent=D.math;
+$("ctaText").textContent=D.ctaText;
+const link=$("ctaLink");link.textContent=D.ctaLabel;link.href=D.ctaUrl;
+$("foot").textContent=D.foot;
+D.hero.forEach(h=>{const d=document.createElement("div");d.className="stat";
+ const b=document.createElement("b");b.textContent=h.value;
+ const s=document.createElement("span");s.textContent=h.label;
+ d.append(b,s);$("hero").appendChild(d);});
+let cur=0,generated=false;
+const chipEls=D.accounts.map((a,i)=>{const c=document.createElement("button");
+ c.className="chip"+(i===0?" on":"");c.textContent=a.name;
+ c.onclick=()=>{cur=i;chipEls.forEach((x,j)=>x.classList.toggle("on",j===i));
+   if(generated)render(); else $("status").textContent=a.hint;};
+ $("chips").appendChild(c);return c;});
+$("status").textContent=D.accounts[0].hint;
+const countEls=D.counts.map(c=>{const d=document.createElement("div");
+ const b=document.createElement("b");b.textContent="0";
+ const s=document.createElement("span");s.textContent=c.label;
+ d.append(b,s);$("counts").appendChild(d);return b;});
+const adEls=[];
+for(let i=0;i<D.adTotal;i++){const d=document.createElement("div");d.className="ad";
+ const ch=document.createElement("div");ch.className="ch";
+ const hd=document.createElement("div");hd.className="hd";
+ const ps=document.createElement("div");ps.className="ps";
+ d.append(ch,hd,ps);$("grid").appendChild(d);adEls.push({d,ch,hd,ps});}
+function render(){
+ const a=D.accounts[cur];
+ D.counts.forEach((c,i)=>countEls[i].textContent=c.value);
+ adEls.forEach((el,i)=>{
+   const concept=a.concepts[i%a.concepts.length];
+   el.ch.textContent=D.channels[i%D.channels.length];
+   el.hd.textContent=concept;
+   el.ps.textContent=a.personas[i%a.personas.length];
+   el.d.classList.remove("in");
+   setTimeout(()=>el.d.classList.add("in"),40*i);
+ });
+ $("status").textContent=a.done;
+}
+$("goBtn").onclick=()=>{
+ if(!generated){generated=true;$("wall").classList.add("show");
+   $("goBtn").textContent=D.againLabel;render();}
+ else{generated=false;$("wall").classList.remove("show");
+   $("goBtn").textContent=D.goLabel;
+   $("status").textContent=D.accounts[cur].hint;}
+};
+</script></body></html>
