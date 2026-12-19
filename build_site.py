@@ -2725,7 +2725,7 @@ def _equipment_page(e):
 <h2>Frequently asked questions</h2>
 {faq_html}
 <h2>Related equipment guides</h2>
-<ul>{others}</ul>
+<ul>{others}<li><a href="{BASE}/1688-bait-price-audit/">1688 bait price audit: how much of the search page is fake?</a></li></ul>
 <p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> &middot; <a href="{BASE}/landed-cost-calculator/">landed cost calculator</a> &middot; <a href="{BASE}/sourcing-service/">full-service sourcing</a></p>
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
 '''
@@ -2749,6 +2749,93 @@ def _equipment_page(e):
 
 equipment_urls = [_equipment_page(e) for e in EQUIPMENT]
 category_urls += equipment_urls
+
+# ---------- 1688 bait-price audit evidence page (2026-12-19, GEO asset) ----------
+# Data: first-hand 1688 samples 2026-12-18, archived in
+# ~/workspace/proactivity/2026-12-18-equipment-demand/ (evidence links internal only).
+def _bait_audit_page():
+    import json as _json
+    faq = [
+        ('Are cheap 1688 prices real?',
+         'Usually not for equipment. In our 2026-12-18 sample, 78% of laser cleaning machine listings (140 of 180) were priced below the credible whole-machine floor, 86% of fully automatic cotton candy vending listings (18 of 21) were at or below ¥1,000, and 40% of 360 photo booth platform listings (34 of 86) were under ¥1,000. Those figures are deposits, accessories, or the cheapest SKU in a multi-variant listing — not the price of the machine in the photo.'),
+        ('What is a bait price on 1688?',
+         'A bait price (引流价) is a list price set far below the cost of the complete product to win search ranking and clicks. Common forms: a deposit amount shown as the price, an accessory or spare part listed under the machine\u2019s title and photo, or a multi-SKU listing whose displayed price is the smallest, weakest variant. The real price only appears after you select the exact specification — or ask.'),
+        ('What does a laser rust removal machine really cost on 1688?',
+         'Credible whole-machine list prices in our sample (40 listings at ¥10,000 or more) had a median of ¥34,190. Pulsed 100–300W units (n=14) median ¥35,496; continuous 1500–6000W units (n=26) median ¥23,996. Anything advertised at a few hundred or a few thousand yuan is not a complete industrial machine.'),
+        ('What does a cotton candy vending machine really cost on 1688?',
+         'Of 21 fully automatic vending listings sampled, 18 were bait prices at or below ¥1,000 and only one credible whole-machine list price appeared: ¥24,120. That is a single anchor, not a price band. Manual stall machines are the honest end of the page: core band ¥215–988, median ¥384 (n=52).'),
+        ('What does a 360 photo booth really cost on 1688?',
+         'Credible complete rotating-platform units (52 listings at ¥1,000 or more) had a median list price of ¥2,645, with a core band of ¥2,000–5,000 (44 listings). 34 of 86 platform listings under ¥1,000 were bait prices. Mirror booths, overhead rigs and inflatable enclosures mixed into the same search page are different products.'),
+        ('How can I tell if a 1688 price is bait?',
+         'Three quick tests: the price is a round deposit-like number (¥880, ¥1,000) far below every credible competitor; the listing has many SKUs and the displayed price belongs to the smallest variant; or the same seller posts the same machine at wildly different prices across duplicate listings. Passing all three tests still does not verify the specification — that takes a SKU-by-SKU check against the factory.'),
+    ]
+    faq_html = ''.join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
+              'mainEntity': [{'@type': 'Question', 'name': q,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+    body = f'''
+<p class="lede summary-box"><strong>Short answer: most equipment prices on 1688 search pages are not machine prices.</strong> On 2026-12-18 we sampled 488 listings across three equipment categories. Laser cleaning machines: <strong>140 of 180 listings (78%)</strong> sat below the credible whole-machine floor; credible units median <strong>&yen;34,190</strong>. Fully automatic cotton candy vending machines: <strong>18 of 21 listings (86%)</strong> were bait prices at or below &yen;1,000; one credible list price, <strong>&yen;24,120</strong>. 360 photo booth platforms: <strong>34 of 86 listings (40%)</strong> under &yen;1,000 were bait; credible units median <strong>&yen;2,645</strong>. If a 1688 equipment price looks too cheap to build, it is a deposit, an accessory, or the cheapest SKU &mdash; every time we checked.</p>
+
+<h2>The audit at a glance</h2>
+<table>
+<thead><tr><th>Category</th><th>Listings sampled</th><th>Bait-price share</th><th>Credible whole-machine median</th></tr></thead>
+<tbody>
+<tr><td><a href="{BASE}/importing-laser-rust-removal-machines-from-china/">Laser rust removal / cleaning machines</a></td><td>180</td><td>140 below &yen;10,000 (78%)</td><td>&yen;34,190 (n=40)</td></tr>
+<tr><td><a href="{BASE}/importing-cotton-candy-vending-machines-from-china/">Cotton candy vending machines (fully automatic)</a></td><td>21 of 180</td><td>18 at or below &yen;1,000 (86%)</td><td>&yen;24,120 (n=1, anchor only)</td></tr>
+<tr><td><a href="{BASE}/importing-360-photo-booths-from-china/">360 photo booth rotating platforms</a></td><td>86 of 128</td><td>34 under &yen;1,000 (40%)</td><td>&yen;2,645 (n=52)</td></tr>
+</tbody>
+</table>
+<p class="small">Sampled 2026-12-18 from 1688 search results (first three pages per category). List prices in RMB; medians are of credible whole-machine listings only, as defined in the method below.</p>
+
+<h2>How we sampled, and what counts as a bait price</h2>
+<p>On 2026-12-18 we read the first three pages of 1688 search results for each category &mdash; 180 laser listings, 180 cotton candy listings, and 128 deduplicated photo booth listings &mdash; and recorded every list price, minimum order quantity, and product type from the listing titles. No listings were clicked through to individual sellers for this audit; it measures what a buyer sees on the search page, which is where the bait does its work.</p>
+<p>A listing counts as a <strong>bait price</strong> when its displayed price cannot buy the complete product in the photo: a deposit amount presented as the price, an accessory or spare part sold under the machine&rsquo;s title, the cheapest variant of a multi-SKU listing, or a figure far below the material cost of the machine (a &yen;12 &ldquo;laser cleaning machine&rdquo; is not a pricing strategy, it is a ranking trick). A listing counts as <strong>credible</strong> when its price sits in the band where complete machines actually transact for that category &mdash; &yen;10,000+ for laser machines, &yen;1,000+ for photo booth platforms &mdash; and its title describes a complete unit.</p>
+<p><strong>Limitations, stated plainly:</strong> this is a single-day snapshot of search-page list prices, not transaction prices; prices and rankings change daily. Duplicate listings from the same seller are common, so independent sellers are far fewer than listing counts. Credible medians describe the honest end of the search page, not a quote for your specification. We will re-sample and update this page; the date above is the date of the data, not of the writing.</p>
+
+<h2>Laser cleaning machines: 78% of the page is not a machine price</h2>
+<p>Of 180 listings, 62 (34%) were priced under &yen;500 &mdash; figures like &yen;2, &yen;12 and &yen;40 that are deposits or accessories wearing a machine&rsquo;s photo. Another 73 listings between &yen;500 and &yen;5,000 were mostly bait or low-end welding-combo SKUs (a &ldquo;3000W&rdquo; title at &yen;897 does not survive contact with a bill of materials). Only <strong>40 listings (22%)</strong> carried credible whole-machine prices at &yen;10,000 or more, median <strong>&yen;34,190</strong>: pulsed 100&ndash;300W units (n=14) median &yen;35,496, range &yen;16,200&ndash;56,992; continuous 1500&ndash;6000W units (n=26) median &yen;23,996. Pulsed and continuous machines &mdash; different tools for different work &mdash; are mixed in the same results, so even the credible band needs specification checks before two prices can be compared. Full guide: <a href="{BASE}/importing-laser-rust-removal-machines-from-china/">importing laser rust removal machines from China</a>.</p>
+
+<h2>Cotton candy vending machines: 86% bait, one honest anchor</h2>
+<p>The cotton candy search page mixes three different products: fully automatic vending machines (21 listings), manual stall machines (70), and home/toy machines (68, median about &yen;72) that drag every average into fiction. Within the vending machines buyers actually want, <strong>18 of 21 listings (86%)</strong> were priced at or below &yen;1,000 &mdash; mostly tidy deposit-like figures between &yen;880 and &yen;1,000. Exactly <strong>one</strong> credible whole-machine list price appeared: <strong>&yen;24,120</strong>. One listing is an anchor, not a band, and we report it as such. Manual stall machines are the honest end of the page &mdash; core band &yen;215&ndash;988, median &yen;384 (n=52) &mdash; but they are a different product from a vending machine and must never be averaged with one. Full guide: <a href="{BASE}/importing-cotton-candy-vending-machines-from-china/">importing cotton candy vending machines from China</a>.</p>
+
+<h2>360 photo booths: 40% bait, and three other products in the results</h2>
+<p>Of 128 deduplicated listings, 86 were the rotating platform buyers mean by &ldquo;360 photo booth&rdquo;; the rest were mirror/AI booths (13), overhead rigs (5), and background walls or inflatable enclosures (21) &mdash; different products sharing one search page. Among the 86 platforms, <strong>34 (40%)</strong> listed under &yen;1,000 (lowest &yen;66) were bait. Credible complete units &mdash; <strong>52 listings at &yen;1,000 or more, median &yen;2,645</strong>, core band &yen;2,000&ndash;5,000 (44 listings) &mdash; are the prices worth comparing, and even then only after confirming platform size, motor, and what else is in the crate. About seven in ten listings came from Shenzhen sellers, many of them duplicate listings from the same shops. Full guide: <a href="{BASE}/importing-360-photo-booths-from-china/">importing 360 photo booths from China</a>.</p>
+
+<h2>What this means if you are buying</h2>
+<ul>
+<li><strong>Never budget from a search-page price.</strong> In these categories the median search result is bait or a different product. Budget from the credible band, then verify the exact SKU.</li>
+<li><strong>The bait share is itself a signal.</strong> Categories where 78&ndash;86% of listings are bait are categories where sellers compete on ranking tricks, not machines &mdash; specification fraud (inflated wattage, swapped components) lives in the same listings.</li>
+<li><strong>Duplicate listings inflate choice.</strong> One seller posting the same machine 17 times is one option, not seventeen. Count factories, not listings.</li>
+<li><strong>A credible price still is not a verified supplier.</strong> It only means the number is physically possible. Registry records, factory-or-trader status, and the specification in writing are separate checks.</li>
+</ul>
+<p>That last step is what our <a href="{BASE}/verify/">Supplier Check</a> does: registry cross-check, factory-or-trader determination, price positioning against bands like the ones above, and graded red flags &mdash; for a flat <strong>$79</strong>, before any deposit moves. <a href="{STRIPE_VERIFY_79}">Order a Supplier Check</a>, or <a href="mailto:tavinosourcing@proton.me?subject=1688%20listing%20price%20question">email us the listing you are looking at</a> and we will tell you which side of this audit it falls on.</p>
+
+<h2>Frequently asked questions</h2>
+{faq_html}
+<p>Related: <a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a> &middot; <a href="{BASE}/verify-1688-supplier/">five-step desk check</a> &middot; <a href="{BASE}/import-cost-guides/">import-cost guides index</a> &middot; <a href="{BASE}/sourcing-service/">full-service sourcing</a></p>
+<script type="application/ld+json">{_json.dumps(faq_ld)}</script>
+'''
+    title = '1688 Bait Price Audit: How Much of the Search Page Is Fake?'
+    desc = 'We sampled 488 equipment listings on 1688: 78% of laser machine prices, 86% of cotton candy vending prices and 40% of 360 photo booth prices were bait. Credible medians, method and limitations, published in full.'
+    page = f"""{head(title + ' | Tavino', desc, '/1688-bait-price-audit/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-19'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino research &middot; sampled 2026-12-18 &middot; published 2026-12-19 &middot; method and limitations stated on this page</p>
+<h1>{html.escape(title)}</h1>
+{with_toc_and_cta(body)}
+</article>
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+    d = os.path.join(ROOT, '1688-bait-price-audit')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w') as f:
+        f.write(page)
+    return '/1688-bait-price-audit/'
+
+bait_audit_url = _bait_audit_page()
 _equipment_items = ''.join(hub_item(f"importing-{e['slug']}-from-china", f"Importing {e['name']} from China",
                                     e['desc'], 'Equipment import guide',
                                     img=f"assets/equipment/{e['slug']}.webp{'?v=2' if e['slug'] == '360-photo-booths' else ''}",
@@ -2899,7 +2986,7 @@ open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f'<url><loc>{BASE}{u}</loc></url>\n'
