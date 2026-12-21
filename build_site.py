@@ -1829,6 +1829,10 @@ GUIDES = [
     ('chinese-new-year-2027', 'chinese-new-year-2027-factory-shutdown', '2026-12-14', 'Tavino guide'),
     ('factory-audit-vs-inspection', 'factory-audit-vs-inspection-china', '2026-12-14', 'Tavino guide'),
     ('cost-to-import-from-china', 'how-much-does-it-cost-to-import-from-china', '2026-12-14', 'Tavino guide'),
+    # 2026-12-21 weekly iteration: trend edition 3 + private label/FBA + de minimis
+    ('china-trends-week-2026-12-14', 'china-trends/week-of-2026-12-14', '2026-12-21', 'China Trends Weekly'),
+    ('private-label-china', 'private-label-sourcing-from-china', '2026-12-21', 'Tavino guide'),
+    ('de-minimis-ended', 'de-minimis-ended-small-importers', '2026-12-21', 'Tavino guide'),
 ]
 def guide_src(name):
     p = os.path.join(ROOT, 'guides-src', name + '.md')
@@ -1865,6 +1869,9 @@ GUIDE_IMG = {
  'chinese-new-year-2027-factory-shutdown': 'party-supplies',
  'factory-audit-vs-inspection-china': 'led-strip-lights',
  'how-much-does-it-cost-to-import-from-china': 'car-air-fresheners',
+ 'china-trends/week-of-2026-12-14': 'party-supplies',
+ 'private-label-sourcing-from-china': 'packaging-boxes',
+ 'de-minimis-ended-small-importers': 'luggage-suitcases',
  'pay-chinese-supplier-safely': 'wallets',
  'verify-1688-supplier': 'car-air-fresheners',
  'us-import-data-buyers': 'packaging-boxes',
@@ -2244,7 +2251,9 @@ TOPICS = [
      'China trends — I want to know what is happening in China',
      'What China is talking about, buying and searching for, ranked from hourly snapshots of what is trending in China and archived weekly — read for what it means outside China: products about to travel, prices about to move, policy about to land.',
      [('china-trends', 'China Trends Weekly: What China Is Talking About',
-       'The permanent archive: weekly editions ranked from hourly trending snapshots (171,473 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+       'The permanent archive: weekly editions ranked from hourly trending snapshots (196,862 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+      ('china-trends/week-of-2026-12-14', 'China Trends, Week of 14\u201320 December 2026',
+       'The Mar-a-Lago meeting and Miami G20 swallow the week, chip-export lines trend on their own, and December ritual season begins: annual reports, a gala mascot, certified power banks at \u00a5400. From 25,397 snapshots.', 'Week of 14 Dec 2026'),
       ('china-trends/week-of-2026-12-07', 'China Trends, Week of 7\u201313 December 2026',
        'First full Monday-to-Sunday week: New York attacks and the 2027 policy tone lead, joined by the Nanjing memorial day, a meme blind box, an apple-candy backlash and tighter power-bank flight rules. From 25,345 snapshots.', 'Week of 7 Dec 2026'),
       ('china-trends/week-of-2026-12-05', 'China Trends, Week of 5\u201311 December 2026',
@@ -2275,6 +2284,8 @@ TOPICS = [
        'Most money lost paying Chinese suppliers is wired to the wrong account. Beneficiary-name matching, the bank-account switch scam, 30/70 structure and the pre-deposit checklist.', 'Payment safety'),
       ('factory-audit-vs-inspection-china', 'Factory Audit vs Pre-Shipment Inspection: Which to Buy',
        'Audit answers can this supplier produce, inspection answers does this batch match spec. Public price ranges, a decision rule by order size, and how to buy either well.', 'Audit guide'),
+      ('private-label-sourcing-from-china', 'Private Label Sourcing from China: MOQs, Tooling, FBA Math',
+       'Four purchases wearing one name: stock-plus-sticker at 50\u2013200 units to your own mould at 2,000\u20135,000. Packaging MOQs, sample fees, mould ownership and the FBA cost stack.', 'Private label'),
       (R4[0], R4[1], D7, 'Dossier Ep.4'),
       (R3[0], R3[1], D6, 'Dossier Ep.3'),
       (R2[0], R2[1], D5, 'Dossier Ep.2'),
@@ -2285,7 +2296,9 @@ TOPICS = [
      [('china-export-controls-tracker', 'China Export Controls Tracker: Rare Earths, Gallium, Germanium, Antimony',
        'Two suspension clocks — October 2025 expansion to 10 Jan 2027, US-specific clause to 27 Jan 2027 — while April 2025 rare-earth licensing never paused. Status table against MOFCOM announcements.', 'Tracker'),
       ('chinese-new-year-2027-factory-shutdown', 'Chinese New Year 2027: Factory Shutdown and Order Deadlines',
-       'Official holiday 5–13 Feb 2027, real factory shutdown three to four weeks. Order-release deadlines by lead time, and what to do if you already missed the window.', 'Calendar')]
+       'Official holiday 5–13 Feb 2027, real factory shutdown three to four weeks. Order-release deadlines by lead time, and what to do if you already missed the window.', 'Calendar'),
+      ('de-minimis-ended-small-importers', 'De Minimis Is Gone: What Small Importers Pay Now',
+       'The $800 duty-free door closed for China in May 2025 and everywhere that August, with statutory repeal in July 2027. Entry types, the duty stack, and why bulk now beats per-parcel.', 'Policy change')]
      + [(s, _gm[s][0], _gm[s][1], 'Checklist') for s, _, *_ in GUIDES if s in _gm and s in _orig_guides]),
     ('data-tools', 'Data & Tools',
      'I want the data, or a tool that does it for me',
