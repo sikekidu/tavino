@@ -2774,7 +2774,7 @@ def _bait_audit_page():
               'mainEntity': [{'@type': 'Question', 'name': q,
                               'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
     body = f'''
-<p class="lede summary-box"><strong>Short answer: most equipment prices on 1688 search pages are not machine prices.</strong> On 2026-12-18 we sampled 488 listings across three equipment categories. Laser cleaning machines: <strong>140 of 180 listings (78%)</strong> sat below the credible whole-machine floor; credible units median <strong>&yen;34,190</strong>. Fully automatic cotton candy vending machines: <strong>18 of 21 listings (86%)</strong> were bait prices at or below &yen;1,000; one credible list price, <strong>&yen;24,120</strong>. 360 photo booth platforms: <strong>34 of 86 listings (40%)</strong> under &yen;1,000 were bait; credible units median <strong>&yen;2,645</strong>. If a 1688 equipment price looks too cheap to build, it is a deposit, an accessory, or the cheapest SKU &mdash; every time we checked.</p>
+<p class="lede summary-box"><strong>Short answer: most equipment prices on 1688 search pages are not machine prices.</strong> On 2026-12-18 and 2026-12-21 we sampled 1,263 listings across eight equipment categories. Laser cleaning machines: <strong>140 of 180 listings (78%)</strong> sat below the credible whole-machine floor; credible units median <strong>&yen;34,190</strong>. Fully automatic cotton candy vending machines: <strong>18 of 21 listings (86%)</strong> were bait prices at or below &yen;1,000; one credible list price, <strong>&yen;24,120</strong>. 360 photo booth platforms: <strong>34 of 86 listings (40%)</strong> under &yen;1,000 were bait; credible units median <strong>&yen;2,645</strong>. If a 1688 equipment price looks too cheap to build, it is a deposit, an accessory, or the cheapest SKU &mdash; every time we checked.</p>
 
 <h2>The audit at a glance</h2>
 <table>
@@ -2783,9 +2783,14 @@ def _bait_audit_page():
 <tr><td><a href="{BASE}/importing-laser-rust-removal-machines-from-china/">Laser rust removal / cleaning machines</a></td><td>180</td><td>140 below &yen;10,000 (78%)</td><td>&yen;34,190 (n=40)</td></tr>
 <tr><td><a href="{BASE}/importing-cotton-candy-vending-machines-from-china/">Cotton candy vending machines (fully automatic)</a></td><td>21 of 180</td><td>18 at or below &yen;1,000 (86%)</td><td>&yen;24,120 (n=1, anchor only)</td></tr>
 <tr><td><a href="{BASE}/importing-360-photo-booths-from-china/">360 photo booth rotating platforms</a></td><td>86 of 128</td><td>34 under &yen;1,000 (40%)</td><td>&yen;2,645 (n=52)</td></tr>
+<tr><td>Coffee / food trailers</td><td>34</td><td>33 under &yen;10,000 (97%)</td><td>&yen;50,000 (n=1, anchor only)</td></tr>
+<tr><td>Commercial soft-serve ice cream machines</td><td>82</td><td>32 under &yen;1,000 (39%)</td><td>&yen;3,079 (n=50)</td></tr>
+<tr><td>Claw machines</td><td>123</td><td>110 under &yen;1,000 (89%)</td><td>&yen;1,800 (n=13)</td></tr>
+<tr><td>Massage chairs</td><td>85</td><td>25 under &yen;1,000 (29%)</td><td>&yen;1,986 (n=60)</td></tr>
+<tr><td>Vending machines</td><td>112</td><td>101 under &yen;2,000 (90%)</td><td>&yen;4,100 (n=11)</td></tr>
 </tbody>
 </table>
-<p class="small">Sampled 2026-12-18 from 1688 search results (first three pages per category). List prices in RMB; medians are of credible whole-machine listings only, as defined in the method below.</p>
+<p class="small">Sampled 2026-12-18 (first three categories) and 2026-12-21 (five more categories) from 1688 search results, first three pages per category. Batch 2 uses title-keyword filtering plus a stated price floor per category; the floor is shown in the table. List prices in RMB; medians are of credible whole-machine listings only, as defined in the method below.</p>
 
 <h2>How we sampled, and what counts as a bait price</h2>
 <p>On 2026-12-18 we read the first three pages of 1688 search results for each category &mdash; 180 laser listings, 180 cotton candy listings, and 128 deduplicated photo booth listings &mdash; and recorded every list price, minimum order quantity, and product type from the listing titles. No listings were clicked through to individual sellers for this audit; it measures what a buyer sees on the search page, which is where the bait does its work.</p>
@@ -2816,13 +2821,13 @@ def _bait_audit_page():
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
 '''
     title = '1688 Bait Price Audit: How Much of the Search Page Is Fake?'
-    desc = 'We sampled 488 equipment listings on 1688: 78% of laser machine prices, 86% of cotton candy vending prices and 40% of 360 photo booth prices were bait. Credible medians, method and limitations, published in full.'
+    desc = 'We sampled 1,263 equipment listings on 1688 across eight categories: bait shares from 29% (massage chairs) to 97% (coffee trailers). Credible medians, method and limitations, published in full.'
     page = f"""{head(title + ' | Tavino', desc, '/1688-bait-price-audit/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-19'})}
 <body>
 {HEADER}
 <main>
 <article>
-<p class="meta">Tavino research &middot; sampled 2026-12-18 &middot; published 2026-12-19 &middot; method and limitations stated on this page</p>
+<p class="meta">Tavino research &middot; sampled 2026-12-18 and 2026-12-21 &middot; updated 2026-12-21 &middot; method and limitations stated on this page</p>
 <h1>{html.escape(title)}</h1>
 {with_toc_and_cta(body)}
 </article>
