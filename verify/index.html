@@ -360,10 +360,9 @@ function runCheck(email){
   var input=currentInput();
   if(!input.text||input.text.trim().length<2){
     document.getElementById("paywall").style.display="none";
-    var el0=document.getElementById("result"); el0.style.display="block";
-    el0.innerHTML="<p><b>Type the product first</b> — e.g. <i>claw machine \u00a53800, 3-year shop, factory</i> — or tap a category below the search box.</p>";
+    document.getElementById("result").style.display="none";
+    showQuota("Type the product first — e.g. claw machine \u00a53800, 3-year shop, factory — or tap a category below the search box.");
     document.getElementById("product").focus();
-    el0.scrollIntoView({behavior:"smooth"});
     return;
   }
   if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
