@@ -357,13 +357,6 @@ function renderResult(r,input,tier){
   return r;
 }
 function runCheck(email){
-  if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
-    document.getElementById("result").style.display="none";
-    document.getElementById("paywall").style.display="block";
-    showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
-    document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
-    return;
-  }
   var input=currentInput();
   if(!input.text||input.text.trim().length<2){
     document.getElementById("paywall").style.display="none";
@@ -371,6 +364,13 @@ function runCheck(email){
     el0.innerHTML="<p><b>Type the product first</b> — e.g. <i>claw machine \u00a53800, 3-year shop, factory</i> — or tap a category below the search box.</p>";
     document.getElementById("product").focus();
     el0.scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
+    document.getElementById("result").style.display="none";
+    document.getElementById("paywall").style.display="block";
+    showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
+    document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
     return;
   }
   var r=VerifyLogic.judge(input);
