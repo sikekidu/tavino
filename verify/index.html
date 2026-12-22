@@ -344,6 +344,13 @@ function renderResult(r,input,tier){
   return r;
 }
 function runCheck(email){
+  if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
+    document.getElementById("result").style.display="none";
+    document.getElementById("paywall").style.display="block";
+    showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
+    document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+    return;
+  }
   var input=currentInput();
   var r=VerifyLogic.judge(input);
   if(r.status==="matched"){
