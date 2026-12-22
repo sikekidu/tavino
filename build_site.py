@@ -102,7 +102,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261222b.css">
+<link rel="stylesheet" href="{BASE}/style-20261222c.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -986,7 +986,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261222b.css'):
+for _css_name in ('style.css', 'style-20261222c.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -3468,7 +3468,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(' — the free weekly China brief in the footer carries the change the week it happens.', '.')
         _doc = _doc.replace('Want the week in your inbox instead of checking back? The free weekly China brief — trends, prices, policy, and new research — is in the footer of this page.', 'New editions land in this archive each week.')
         _doc = re.sub(r', or in the free weekly China brief in the footer', '', _doc)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222b.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222c.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
     # slogan change 2026-12-15 (silva): static pages keep old footers
