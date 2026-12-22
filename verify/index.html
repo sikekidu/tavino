@@ -370,10 +370,20 @@ function runCheck(email){
   if(r.status!=="matched"){
     // Not in the KB: log the search term (topic table), show generic guidance,
     // and do NOT consume a free check — authorize is never called.
-    fetch(CFG.API_BASE+"/search",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({query:input.text,matched_category_id:null,price_cny:input.targetCny||null,shop_years:input.shopYears||null})}).catch(function(){});
-    document.getElementById("paywall").style.display="none";
-    renderResult(r,input);
+    fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fingerprint:fingerprint(),email:email||localStorage.getItem("tv_email")||"",query:input.text,matched_category_id:null,price_cny:input.targetCny||null,shop_years:input.shopYears||null})})
+    .then(function(resp){return resp.json();}).then(function(d){
+      if(d&&d.free_remaining<=0&&!localStorage.getItem("tv_email")){
+        localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));
+        document.getElementById("result").style.display="none";
+        document.getElementById("paywall").style.display="block";
+        showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
+        document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+      document.getElementById("paywall").style.display="none";
+      renderResult(r,input);
+    }).catch(function(){document.getElementById("paywall").style.display="none";renderResult(r,input);});
     showQuota("That category is not sampled yet — no free check used. Free instant checks: "+
       Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");
     document.getElementById("result").scrollIntoView({behavior:"smooth"});
