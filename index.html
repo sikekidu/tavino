@@ -59,7 +59,28 @@
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5b6a78;font-weight:700">Sample verdict</div><div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><b style="color:#0A2E5F;font-size:24px">Claw machine ¥3,800</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">High risk</span></div><div style="height:13px;border-radius:7px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);position:relative;margin:16px 0 6px"><i style="position:absolute;left:18%;top:-6px;width:4px;height:25px;background:#1c2733;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6a78"><span>Bait zone</span><span>Credible band</span></div>
 <p style="margin:8px 0 0;color:#445">A ¥3,800 claw machine from a 2-year &ldquo;factory&rdquo; sits below the credible price floor — 55.6% of factory-claimed shops in our data quote bait prices. The full report shows the price band, red flags and five questions to ask before any deposit.</p>
 </div></div>
-<style>.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}.hero-left .flede{margin-left:0}.fhero h1{text-align:left}.fhero .feyebrow{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:.14em}@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}</style><div class="fstats"><div><b>68</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<style>.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}.hero-left .flede{margin-left:0}.fhero h1{text-align:left}.fhero .feyebrow{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:.14em}@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}</style><script>
+(function(){
+var cards=[
+{t:"Claw machine ¥3,800",r:"High risk",rc:"#b3261e",rb:"#fdecec",pos:18,p:"A ¥3,800 claw machine from a 2-year “factory” sits below the credible price floor — 55.6% of factory-claimed shops in our data quote bait prices. The full report shows the price band, red flags and five questions to ask before any deposit."},
+{t:"Soft serve machine ¥2,800",r:"In band",rc:"#1f6b57",rb:"#dff0ec",pos:55,p:"Quoted CNY 2,800 against a credible median of CNY 3,079 (n=50 credible of 158 sampled). Price is in band — negotiate freight and a spare-parts kit before deposit, and sample first."},
+{t:"Vending machine quote",r:"Check the unit",rc:"#b3261e",rb:"#fdecec",pos:12,p:"In this category 89.4% of judged listings are bait-priced, credible median CNY 1,800 (n=13). A price far below the band is usually a deposit, a part, or a different configuration — not the machine."},
+{t:"1–2 year shop",r:"Age signal",rc:"#9a6a00",rb:"#fdf0d5",pos:30,p:"Shops aged 1–2 years bait-price 49.4% of judged listings in our sample; 11+ year shops, 31.5%. Shop age is one of the first fields we check — claimed is not verified."}
+];
+var card=document.querySelector(".hero-grid>div:last-child"); if(!card)return;
+var title=card.querySelector("b"),risk=card.querySelector("span"),marker=card.querySelector("i"),para=card.querySelector("p");
+var dots=document.createElement("div");dots.style.cssText="display:flex;gap:7px;margin-top:16px";
+cards.forEach(function(_,i){var d=document.createElement("button");d.setAttribute("aria-label","Sample "+(i+1));d.style.cssText="width:26px;height:5px;border:0;border-radius:3px;background:#d8d2c6;cursor:pointer;padding:0";d.onclick=function(){show(i);reset()};dots.appendChild(d)});
+card.appendChild(dots);
+var idx=0,timer;
+function show(i){idx=i;var c=cards[i];card.style.transition="opacity .35s";card.style.opacity=0;
+setTimeout(function(){title.textContent=c.t;risk.textContent=c.r;risk.style.color=c.rc;risk.style.background=c.rb;marker.style.left=c.pos+"%";para.textContent=c.p;
+Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===i?"#F5A623":"#d8d2c6"});card.style.opacity=1},360)}
+function reset(){clearInterval(timer);timer=setInterval(function(){show((idx+1)%cards.length)},4500)}
+Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===0?"#F5A623":"#d8d2c6"});
+card.addEventListener("mouseenter",function(){clearInterval(timer)});card.addEventListener("mouseleave",reset);reset();
+})();
+</script><div class="fstats"><div><b>68</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="https://tavinosourcing.com/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>#pillars{margin-top:0}.fhero{padding-bottom:22px}.fhero{background:transparent!important;box-shadow:none!important;border:0!important}.freel{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}</style>
 </section>
