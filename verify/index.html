@@ -361,7 +361,7 @@ function runCheck(email){
   if(!input.text||input.text.trim().length<2){
     document.getElementById("paywall").style.display="none";
     document.getElementById("result").style.display="none";
-    showQuota("Type the product first — e.g. claw machine \u00a53800, 3-year shop, factory — or tap a category below the search box.");
+    alert("Type the product first — e.g. claw machine \u00a53800, 3-year shop, factory — or tap a category below the search box.");
     document.getElementById("product").focus();
     return;
   }
