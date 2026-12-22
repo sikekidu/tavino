@@ -116,7 +116,7 @@ HEADER = f'''<header class="site-header">
 <a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
 <a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
 <a class="nav-link" data-pillar="pricing" href="{BASE}/pricing/">Pricing</a>
-<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Check a quote — 2 free</a>
+<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Check a quote</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
 </header>'''
@@ -228,7 +228,7 @@ VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
 <p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
-<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote — 2 free checks</a></p>
+<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote checks</a></p>
 </section>'''
 
 CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{STRIPE_VERIFY_79}">Order verification &mdash; $79 &rarr;</a> &middot; <a href="{BASE}/verify/">Details</a></span></aside>'''
@@ -1447,7 +1447,7 @@ sample_report = f'''{head('Sample supplier verification report — Tavino Suppli
 <h2>Want this check on your supplier?</h2>
 <p>Registry cross-check, factory-or-trader determination, graded red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
-<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote — 2 free checks</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote checks</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
 </section>
 </article>
 </main>
@@ -2468,7 +2468,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
 <p class="fhero-btns" style="justify-content:flex-start"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote — 2 free</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
-<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote — 2 free</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
+<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
