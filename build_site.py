@@ -20,6 +20,9 @@ OFFLINE_PATHS = {'/youtube-transcript/', '/studio/'}
 # Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
 GUIDE_COUNT = 68
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
+# 2026-12-22 silva: email gate incl. weekly-brief Beehiiv form offline, NOT deleted.
+# Restore = set True (form id/embed code kept below; Beehiiv account untouched).
+BEEHIIV_ENABLED = False
 CLARITY_ID = 'zjh5mut81j'
 STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
@@ -111,9 +114,11 @@ HEADER = f'''<header class="site-header">
 SUBSCRIBE = f'''<section class="subscribe-quiet">
 <p>If this was useful — one free China brief a week: trends, prices, policy and the new research:</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
-</section>'''
+</section>''' if BEEHIIV_ENABLED else ''
 
 def datapack_block(pack_file, pack_desc):
+    if not BEEHIIV_ENABLED:
+        return ''
     return f'''<section class="subscribe-quiet">
 <h2 style="color:var(--navy);font-size:20px;margin:0 0 8px">Get the data pack</h2>
 <p>{pack_desc}</p>
@@ -493,17 +498,17 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/china-trends/">China trends archive</a></li>
 <li><a href="{BASE}/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
 <li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
-<li><a href="#subscribe">Free weekly China brief</a></li>
+{'<li><a href="#subscribe">Free weekly China brief</a></li>' if BEEHIIV_ENABLED else ''}
 </ul>
 </div>
 </div>
-<section class="footer-subscribe" id="subscribe">
+{'''<section class="footer-subscribe" id="subscribe">
 <p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
-<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
-</section>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="''' + BEEHIIV_FORM + '''"></script>
+</section>''' if BEEHIIV_ENABLED else ''}
 <p class="footer-base">© 2026 Tavino LLC · We find it. We build it. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
-<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+{'<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>' if BEEHIIV_ENABLED else ''}
 <script>
 document.addEventListener('click',function(e){{var b=e.target.closest('.copy-email');if(!b)return;var email=b.getAttribute('data-email')||'tavinosourcing@proton.me';var done=function(){{var old=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',old);b.textContent='Copied \u2713';setTimeout(function(){{b.textContent=old;}},2000);}};if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(email).then(done,function(){{fallback();}});}}else{{fallback();}}function fallback(){{var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{{document.execCommand('copy');}}catch(_){{}}document.body.removeChild(t);done();}}}});
 </script>
@@ -1310,11 +1315,11 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <h2>Want the whole order handled?</h2>
 <p>Verification is step one. If you would rather not run the rest yourself — supplier negotiation in Chinese, ordering on 1688, payment, photo QC, consolidation and international shipping — our <a href="{BASE}/sourcing-service/">full-service sourcing</a> does it end to end: you approve one itemized quote, pay our service fee, wire the supplier directly for the goods, and receive the shipment. You stay the importer of record; we never take title to your goods.</p>
 
-<section class="subscribe-quiet">
+{'''<section class="subscribe-quiet">
 <h2 style="color:var(--navy);font-size:20px;margin:0 0 8px">Not ordering yet?</h2>
 <p>Subscribe to the free weekly brief — the same research, published as we find it.</p>
-<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{BEEHIIV_FORM}"></script>
-</section>
+<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="''' + BEEHIIV_FORM + '''"></script>
+</section>''' if BEEHIIV_ENABLED else ''}
 </article>
 </main>
 {FOOTER}'''
@@ -2380,7 +2385,7 @@ for tslug, tname, intent, tlede, items in TOPICS:
 <ul>
 {others_html}
 </ul>
-<p>Still not it? <a href="mailto:tavinosourcing@proton.me">Tell us what information you need</a> — if it can be found on the ground in China, that is the job. Or get the free weekly China brief below and the new pages land in your inbox.</p>
+<p>Still not it? <a href="mailto:tavinosourcing@proton.me">Tell us what information you need</a> — if it can be found on the ground in China, that is the job.{' Or get the free weekly China brief below and the new pages land in your inbox.' if BEEHIIV_ENABLED else ''}</p>
 </div>
 {VERIFY_CARD}
 </main>
@@ -2422,7 +2427,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 {_topic_cards}</div>
 <div class="hub-list">
 <h2>Daily snapshots, weekly archive</h2>
-<p>Every day we publish hourly snapshots of what is trending in China on <a href="https://x.com/Nathonni">X (@Nathonni)</a>; the <a href="{BASE}/china-trends/">weekly archive</a> on this site is the permanent record, ranked from the same snapshots with the method stated. The free weekly China brief in the footer carries trends, prices, policy and new research in one email.</p>
+<p>Every day we publish hourly snapshots of what is trending in China on <a href="https://x.com/Nathonni">X (@Nathonni)</a>; the <a href="{BASE}/china-trends/">weekly archive</a> on this site is the permanent record, ranked from the same snapshots with the method stated.{' The free weekly China brief in the footer carries trends, prices, policy and new research in one email.' if BEEHIIV_ENABLED else ''}</p>
 </div>
 {cross_doors('sourcing')}
 {VERIFY_CARD}
@@ -3407,6 +3412,14 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = re.sub(r'<div class="footer-col">\s*<p class="footer-head">Playable.*?</ul>\s*</div>', '', _doc, flags=re.S)
         _doc = re.sub(r'<li><a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a></li>', '', _doc, flags=re.S)
         _doc = re.sub(r'<a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a>', '', _doc, flags=re.S)
+    if not BEEHIIV_ENABLED:
+        # weekly-brief form offline 2026-12-22: strip embeds from static pages too
+        _doc = re.sub(r'<section class="(?:subscribe-quiet|footer-subscribe)"[^>]*>.*?</section>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<script[^>]+beehiiv\.com[^>]*></script>', '', _doc)
+        _doc = re.sub(r'<li><a href="#subscribe">.*?</a></li>', '', _doc, flags=re.S)
+        _doc = _doc.replace(' — the free weekly China brief in the footer carries the change the week it happens.', '.')
+        _doc = _doc.replace('Want the week in your inbox instead of checking back? The free weekly China brief — trends, prices, policy, and new research — is in the footer of this page.', 'New editions land in this archive each week.')
+        _doc = re.sub(r', or in the free weekly China brief in the footer', '', _doc)
     _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215s.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
