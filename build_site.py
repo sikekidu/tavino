@@ -1519,7 +1519,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <h2>Send us the brief</h2>
 <p>Product, quantity, destination, target price if you have one. We reply with what a shortlist and quote would look like — no obligation, and no payment until you approve an itemized quote.</p>
 <p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Full-service%20sourcing%20enquiry">Email tavinosourcing@proton.me</a></p>
-<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Just verify a supplier — 2 free checks$49</a> &middot; <a href="{BASE}/verify/sample-report/" style="color:#fff;text-decoration:underline">Read the sample report</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Get the $19 Playbook</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Just verify a supplier — 2 free checks</a> &middot; <a href="{BASE}/verify/sample-report/" style="color:#fff;text-decoration:underline">Read the sample report</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Get the $19 Playbook</a></p>
 </section>
 </article>
 </main>
