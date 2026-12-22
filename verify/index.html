@@ -171,6 +171,7 @@ function fingerprint(){
 function localUsed(){return parseInt(localStorage.getItem("tv_free_used")||"0",10)||0;}
 function showQuota(msg){document.getElementById("quota").textContent=msg||("Free instant checks: "+Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");}
 showQuota();
+fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fingerprint:fingerprint(),email:localStorage.getItem("tv_email")||"",query:"",matched_category_id:null})}).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.free_remaining==="number"){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT-d.free_remaining));showQuota();}}).catch(function(){});
 // Category list + input suggestions (from logic.js synonym map + data.js)
 (function(){
   var dl=document.getElementById("product-suggestions");
