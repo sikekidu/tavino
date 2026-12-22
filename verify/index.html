@@ -67,8 +67,8 @@ Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years
 <p class="small" style="margin:4px 0 0">Categories we have sampled — tap one to start, or search anything
 (anything else still gets cross-category guidance, free, and does not use a free check).</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px">
-<button id="check" style="margin:0;height:52px;padding:0 34px;font-size:18px;font-weight:700;border-radius:999px;box-sizing:border-box">Check</button>
-<a href="#deep" style="display:inline-flex;align-items:center;height:52px;padding:0 34px;border-radius:999px;background:linear-gradient(160deg,#10263c,#0b5cad);color:#fff;font-size:18px;font-weight:700;text-decoration:none;box-sizing:border-box;box-shadow:0 6px 18px rgba(11,92,173,.25)">$79 Deep Check</a>
+<a id="check" href="#" role="button" style="display:inline-flex;align-items:center;justify-content:center;height:52px !important;padding:0 34px !important;border-radius:999px !important;font-size:18px !important;font-weight:700 !important;line-height:1 !important;box-sizing:border-box;text-decoration:none;cursor:pointer;border:0;background:#0b5cad;color:#fff">Check</a>
+<a href="#deep" style="display:inline-flex;align-items:center;justify-content:center;height:52px !important;padding:0 34px !important;border-radius:999px !important;font-size:18px !important;font-weight:700 !important;line-height:1 !important;box-sizing:border-box;text-decoration:none;cursor:pointer;border:0;background:linear-gradient(160deg,#10263c,#0b5cad);color:#fff;box-shadow:0 6px 18px rgba(11,92,173,.25)">$79 Deep Check</a>
 </div>
 <details class="advanced"><summary>Advanced options</summary>
 <label for="target">Quoted price per unit (CNY, required — overrides the search line)</label>
@@ -429,7 +429,7 @@ function runCheck(email){
     }else{showQuota("Check service unavailable right now — please try again shortly.");}
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
 }
-document.getElementById("check").addEventListener("click",function(){runCheck();});
+document.getElementById("check").addEventListener("click",function(e){e.preventDefault();runCheck();});
 (function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/verify/#deep\">deep check section below</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
 document.getElementById("product").addEventListener("keydown",function(e){
   if(e.key==="Enter")runCheck();});
