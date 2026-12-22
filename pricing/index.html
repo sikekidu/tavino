@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Pricing — Tavino Supplier Check</title>
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#14202b;line-height:1.55}
@@ -73,6 +74,8 @@ page): full refund, or a free replacement check on another link — your choice.
 (we never guess), and your next deep check is half price.
 <b>If we miss the 48-hour deadline:</b> automatic full refund.</p>
 <p>Progress is visible at every step — received → collecting → analyzing → report complete — and we email you at each step. Collected fields are shown first; analysis and judgement follow in the full report.</p>
+<label for="product">Product / supplier — name or 1688 link you want checked</label>
+<input id="product" placeholder="e.g. claw machine, or paste the 1688 listing link">
 <label for="specs">Key specs — size, power, material, voltage, certifications ("don't know" is fine)</label>
 <textarea id="specs" rows="2"></textarea>
 <label for="qty">First order quantity (+ expected repeat)</label>
@@ -125,8 +128,9 @@ document.getElementById("order").addEventListener("click",function(){
   var email=document.getElementById("email").value.trim();
   var note=document.getElementById("ordernote");
   if(!email){note.textContent="Enter your email so we can deliver the report.";return;}
+  if(document.getElementById("product").value.trim().length<3){note.textContent="Tell us the product or paste the supplier link — that is what we check.";return;}
   localStorage.setItem("tv_email",email);
-  var payload={email:email,product:"",specs:document.getElementById("specs").value,
+  var payload={email:email,product:document.getElementById("product").value.trim(),specs:document.getElementById("specs").value,
     qty:document.getElementById("qty").value,dest:document.getElementById("dest").value,
     must:document.getElementById("must").value,timeline:document.getElementById("timeline").value,
     target:"",years:"",factory:"",snapshot:""};
