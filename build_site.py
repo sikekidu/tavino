@@ -2490,8 +2490,8 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
-<p class="fhero-btns" style="justify-content:flex-start"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
-<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
+<p class="fhero-btns" style="justify-content:center"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
+<p class="lede" style="font-size:16px;text-align:center"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
