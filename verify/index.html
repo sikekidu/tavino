@@ -353,7 +353,18 @@ function runCheck(email){
     return;
   }
   var r=VerifyLogic.judge(input);
-  if(r.status==="matched"){
+  if(!localStorage.getItem("tv_email")){
+    fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fingerprint:fingerprint(),email:"",query:input.text,matched_category_id:null})})
+    .then(function(resp){return resp.json();}).then(function(d){
+      if(d&&d.free_remaining<=0){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));showPaywall();return;}
+      runCheckInner(input,r,email);
+    }).catch(function(){runCheckInner(input,r,email);});
+    return;
+  }
+  runCheckInner(input,r,email);
+}
+function runCheckInner(input,r,email){
     var missing=VerifyLogic.missingRequired(input);
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
