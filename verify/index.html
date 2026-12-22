@@ -14,7 +14,7 @@ button{background:#0b5cad;color:#fff;border:0;padding:12px 20px;border-radius:8p
 .small{color:#5a6b78;font-size:14px} .paid{margin-top:32px;border-top:2px solid #0b5cad;padding-top:16px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
 .tier{border:1px solid #d5dde4;border-radius:12px;padding:14px}.tier b{font-size:20px}
-#paywall{display:none;margin-top:24px;border:2px solid #b26a00;border-radius:12px;padding:16px;background:#fff8ec}
+#paywall{display:none;position:fixed;inset:0;background:rgba(10,30,60,.55);z-index:999;align-items:center;justify-content:center;padding:20px}#paywall .box{background:#fff8ec;border:2px solid #b26a00;border-radius:16px;padding:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
 button.secondary{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
 #product{font-size:19px;padding:16px 18px;border:2px solid #0b5cad;border-radius:999px}
 #check{font-size:18px;padding:14px 34px;border-radius:999px}
@@ -98,7 +98,7 @@ Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years
 </details>
 
 <div id="result"></div>
-<div id="paywall">
+<div id="paywall"><div class="box">
 <h2>Your 2 free checks are used up</h2>
 <p>Keep going: <b>$9 for 3 checks</b> with the same full evidence pack, plus a <b>$10 credit toward the $79 deep report</b> — or order the
 <b>$79 deep check</b> with a written report. Paid checks are tied to your
@@ -108,17 +108,9 @@ email — no password, no account.</p>
 <button id="pay9">Buy 3 instant checks — $9 (incl. $10 deep-report credit)</button>
 <button id="unlock" class="secondary">I already paid — unlock with my email</button>
 <p class="small" id="paynote"></p>
-</div>
+<button class="secondary" onclick="document.getElementById('paywall').style.display='none'">Close</button>
+</div></div>
 
-<div style="background:linear-gradient(160deg,#fff7e8,#fdeeda);border:1.5px solid #e8910c;border-radius:16px;padding:20px 22px;margin:26px 0">
-<h2 style="margin:0 0 6px">3 more checks — $9</h2>
-<p style="margin:0 0 14px">Same full evidence pack as the free checks, plus a <b>$10 credit toward the $79 deep report</b> (pack first, upgrading totals $78). Paid checks are tied to your email — no password, no account.</p>
-<label for="payemail2">Your email (your paid checks are tied to it)</label>
-<input id="payemail2" type="email" placeholder="you@example.com">
-<button id="pay9b">Buy 3 instant checks — $9</button>
-<button id="unlock2" class="secondary">I already paid — unlock with my email</button>
-<p class="small" id="paynote2"></p>
-</div>
 <section class="reveal" id="preview">
 <h2>What a check looks like</h2>
 <div class="report-card">
@@ -172,9 +164,7 @@ email — no password, no account.</p>
 <details><summary>How fast is the deep report?</summary><p>Snapshot instantly, fields within 24 hours, written report within 48 hours. If we cannot collect it, full refund or a link swap.</p></details>
 </section>
 <p class="riskline">Free 2 full checks · $9 for 3 more (with $10 credit) · $79 deep report — <a href="/pricing/">see pricing</a>.</p>
-<script src="config.js">document.getElementById("pay9b").onclick=function(){document.getElementById("payemail").value=document.getElementById("payemail2").value;document.getElementById("pay9").click();document.getElementById("paynote2").textContent=document.getElementById("paynote").textContent;};
-document.getElementById("unlock2").onclick=function(){document.getElementById("payemail").value=document.getElementById("payemail2").value;document.getElementById("unlock").click();};
-</script>
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="logic.js"></script>
 <script>
@@ -367,9 +357,9 @@ function runCheck(email){
   }
   if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
     document.getElementById("result").style.display="none";
-    document.getElementById("paywall").style.display="block";
+    document.getElementById("paywall").style.display="flex";
     showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
-    document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+    
     return;
   }
   var r=VerifyLogic.judge(input);
@@ -396,9 +386,9 @@ function runCheck(email){
       if(d&&d.free_remaining<=0&&!localStorage.getItem("tv_email")){
         localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));
         document.getElementById("result").style.display="none";
-        document.getElementById("paywall").style.display="block";
+        document.getElementById("paywall").style.display="flex";
         showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
-        document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+        
         return;
       }
       document.getElementById("paywall").style.display="none";
@@ -427,8 +417,8 @@ function runCheck(email){
     }else if(x.status===402){
       localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT)); showQuota();
       document.getElementById("result").style.display="none";
-      document.getElementById("paywall").style.display="block";
-      document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+      document.getElementById("paywall").style.display="flex";
+      
     }else{showQuota("Check service unavailable right now — please try again shortly.");}
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
 }
