@@ -487,7 +487,7 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/import-cost-guides/">{GUIDE_COUNT} import-cost category guides</a></li>
 <li><a href="{BASE}/guides/">Guides &amp; checklists</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
-<li><a href="{BASE}/verify/">Check a supplier quote — 2 free</a></li>
+<li><a href="{BASE}/verify/">Check a supplier quote</a></li>
 <li><a href="{BASE}/sourcing-service/">Full-service sourcing — we buy for you</a></li>
 <li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
 </ul>
@@ -1620,7 +1620,7 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <b style="color:#0A2E5F">Sample verdict</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">High risk</span>
 <p style="margin:8px 0 0;color:#445">A ¥3,800 claw machine from a 2-year &ldquo;factory&rdquo; sits below the credible price floor — 55.6% of factory-claimed shops in our data quote bait prices. The full report shows the price band, red flags and five questions to ask before any deposit.</p>
 </div>
-<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>1,263</b><span>1688 listings audited</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>#pillars{margin-top:0}.fhero{padding-bottom:22px}.fhero{background:transparent!important;box-shadow:none!important;border:0!important}#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}.freel{{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}}</style>
 </section>
@@ -2463,7 +2463,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
-<p class="fhero-btns" style="justify-content:flex-start"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote — 2 free</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
+<p class="fhero-btns" style="justify-content:flex-start"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
 <p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>

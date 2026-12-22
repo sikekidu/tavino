@@ -435,3 +435,8 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
   .chk-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   article a{color:#000;text-decoration:none}
 }
+
+a{color:#0A2E5F;text-decoration-color:#F5A623;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#B5502F}
+::selection{background:#F5A623;color:#231a00}
+:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
