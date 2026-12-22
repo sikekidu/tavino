@@ -36,6 +36,6 @@ Two habits separate budgets that survive from budgets that do not. First, get pr
 
 ## Category numbers, not generic ones
 
-Generic multipliers start the budget; category data finishes it. Our [import-cost guides](https://tavinosourcing.com/import-cost-guides/) cover 63 categories with sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, and a worked landed-cost example each — start from your category, then run your own quote through the [calculator](https://tavinosourcing.com/landed-cost-calculator/).
+Generic multipliers start the budget; category data finishes it. Our [import-cost guides](https://tavinosourcing.com/import-cost-guides/) cover 68 categories with sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, and a worked landed-cost example each — start from your category, then run your own quote through the [calculator](https://tavinosourcing.com/landed-cost-calculator/).
 
 Before the deposit: [verify the supplier](https://tavinosourcing.com/verify/) (registry cross-check, factory-or-trader determination, verdict in 3 business days), read [how to pay safely](https://tavinosourcing.com/pay-chinese-supplier-safely/), and check the [Chinese New Year 2027 shutdown dates](https://tavinosourcing.com/chinese-new-year-2027-factory-shutdown/) if your order lands anywhere near February. Questions with a product link and quantity: tavinosourcing@proton.me.

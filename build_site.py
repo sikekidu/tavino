@@ -1594,6 +1594,16 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <a class="fdoor" href="{BASE}/automation/"><span class="fd-num">AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
+<section style="max-width:880px;margin:34px auto 0;text-align:left">
+<h2 style="text-align:center">Start here: importing from China</h2>
+<ul style="font-size:16.5px;line-height:1.9">
+<li><a href="{BASE}/how-to-find-a-manufacturer-in-china/">How to find a manufacturer in China for your product</a></li>
+<li><a href="{BASE}/how-to-import-from-china-to-the-usa/">How to import from China to the USA, step by step</a></li>
+<li><a href="{BASE}/most-profitable-products-to-import-from-china/">Most profitable products to import from China in 2026</a></li>
+<li><a href="{BASE}/importing-from-china-mistakes/">10 importing-from-China mistakes that cost beginners money</a></li>
+<li><a href="{BASE}/questions-to-ask-a-chinese-supplier-before-paying-a-deposit/">Questions to ask a Chinese supplier before paying a deposit</a></li>
+</ul>
+</section>
 <p style="text-align:center;margin:26px auto 0;font-size:16px">Buying from China and want it handled end to end? <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing — we find, verify, buy and ship for you →</strong></a></p>
 </section>
 <script>(function(){{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=document.querySelector(".fhero"),sh=h?h.querySelectorAll(".fshape"):[];if(!h||!sh.length)return;h.addEventListener("mousemove",function(e){{var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.forEach(function(el,i){{var d=(i+1)*7;el.style.translate=(x*d)+"px "+(y*d)+"px"}})}})}})();</script>
@@ -1952,6 +1962,25 @@ def append_section(slug, sec_name):
 append_section('who-supplies-americas-furniture', 'section-furniture-tsca')
 append_section('who-supplies-americas-lighting', 'section-lighting-ul')
 append_section('1688-supplier-red-flags', 'section-redflags-payment-sop')
+
+# GEO fix 2026-12-22: red-flags FAQPage structured data (answers from page evidence)
+_rf_faq = [
+ ('What are the biggest 1688 supplier red flags?', 'A registry age that does not match the shop\u2019s claimed years, a sample fee no listing prints (0 of the 10 shops we read published one), and prices far below the credible band. In the verification behind this guide, a shop presenting nine years of history sat on a company registered two years earlier.'),
+ ('Do 1688 suppliers publish sample fees?', 'Rarely. None of the 10 air-freshener shops we read in nineteen locked fields published a sample fee, and five refunded it on a bulk order. Ask the fee, and whether it is refunded, in writing before ordering samples.'),
+ ('How can I check if a 1688 shop is really a factory?', 'Cross-check the company name and registration date on the business licence against the shop\u2019s claimed years and address, and against the bank account you will pay. A narrow, cluster-consistent product range and a live video walkthrough of the production line settle most remaining doubt.'),
+ ('Is a nine-year 1688 shop automatically trustworthy?', 'No. Shop tenure is a platform account age, not a company age. In our verification case the nine-year shop sat on a company registered two years earlier, so registry records, not shop badges, are the evidence.'),
+ ('What should I ask a 1688 supplier before paying a deposit?', 'The exact company name on the business licence, registration date, whether the bank account is in that same company name, factory-or-trader status, and a live video walkthrough of the line making your product. Compare every answer against registry records before money moves.'),
+ ('What prices on 1688 should make me suspicious?', 'Prices far below the credible band for the category. In our 1,263-listing audit across eight equipment categories, 29% to 97% of search-page listings were bait prices: deposits, accessories, or the cheapest SKU shown as the machine price.'),
+]
+_rf_faq_html = '<section class="faq"><h2>Frequently asked questions</h2>' + ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in _rf_faq) + '</section>'
+_rf_faq_ld = '<script type="application/ld+json">' + __import__('json').dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _rf_faq]}) + '</script>'
+_rf_path = os.path.join(ROOT, '1688-supplier-red-flags/index.html')
+_rf_page = open(_rf_path).read()
+if 'FAQPage' not in _rf_page:
+    _rf_page = _rf_page.replace('</article>', _rf_faq_html + '\n</article>', 1)
+    _rf_page = _rf_page.replace('</head>', _rf_faq_ld + '\n</head>', 1)
+    open(_rf_path, 'w').write(_rf_page)
+
 append_section('who-supplies-americas-auto-parts', 'section-autoparts-fmvss')
 
 
@@ -1977,6 +2006,12 @@ for _s, _t, _d in guide_meta:
     if _s not in _orig_guides:
         field_items += hub_item(_s, _t, _d, 'New guide', img=guide_img(_s), alt=_t)
 os.makedirs(os.path.join(ROOT, 'guides'), exist_ok=True)
+start_items = ''
+start_items += hub_item('how-to-find-a-manufacturer-in-china', 'How to Find a Manufacturer in China for Your Product (Step by Step)', 'Define the spec, search by industrial cluster, shortlist on 1688 and Alibaba, verify factory-or-trader status and registry age, sample, then contract.', 'Start here')
+start_items += hub_item('how-to-import-from-china-to-the-usa', 'How to Import from China to the USA: Step by Step (2026 Tariffs)', 'The full chain from supplier verification to US customs entry: tariffs, shipping, bonds, duties and the order each step has to happen in.', 'Start here')
+start_items += hub_item('most-profitable-products-to-import-from-china', 'Most Profitable Products to Import from China in 2026', 'What actually leaves margin after freight, duty and returns — judged on sampled China price bands against US retail, not guru lists.', 'Start here')
+start_items += hub_item('importing-from-china-mistakes', '10 Importing-from-China Mistakes That Cost Beginners Money', 'Budgeting from bait prices, trusting badges over registry records, and the other eight predictable places first orders lose money.', 'Start here')
+start_items += hub_item('questions-to-ask-a-chinese-supplier-before-paying-a-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit', 'Identity, specification, payment and production questions to put in writing before any deposit moves — with the answers that should stop you.', 'Start here')
 guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer checklists and field notes from Tavino: Importer of Record rules, tariff exposure, toy, FCC, UFLPA and food-contact compliance, 1688 supplier checks and AQL inspection.', '/guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -1984,6 +2019,8 @@ guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer che
 <section class="hero"><h1>Guides &amp; checklists</h1>
 <p class="lede">Find the checklist for the problem in front of you — compliance files, tariff exposure, supplier checks — each one built to be worked through before money moves.</p></section>
 <div class="hub-list">
+<h2>Start here: importing from China</h2>
+{start_items}
 <h2>Importer checklists</h2>
 {checklist_items}
 <h2>Guides &amp; field notes</h2>
@@ -2290,6 +2327,16 @@ TOPICS = [
        'Badge decoder'),
       ('pay-chinese-supplier-safely', 'How to Pay a Chinese Supplier Safely',
        'Most money lost paying Chinese suppliers is wired to the wrong account. Beneficiary-name matching, the bank-account switch scam, 30/70 structure and the pre-deposit checklist.', 'Payment safety'),
+      ('how-to-find-a-manufacturer-in-china', 'How to Find a Manufacturer in China for Your Product (Step by Step)',
+       'Define the spec, search by industrial cluster, shortlist on evidence, verify factory-or-trader status, sample, then contract.', 'Start here'),
+      ('how-to-import-from-china-to-the-usa', 'How to Import from China to the USA: Step by Step (2026 Tariffs)',
+       'Supplier verification to US customs entry: tariffs, shipping, bonds, duties and the order each step has to happen in.', 'Start here'),
+      ('most-profitable-products-to-import-from-china', 'Most Profitable Products to Import from China in 2026',
+       'Margin after freight, duty and returns, judged on sampled China price bands against US retail.', 'Start here'),
+      ('importing-from-china-mistakes', '10 Importing-from-China Mistakes That Cost Beginners Money',
+       'Budgeting from bait prices, trusting badges over registry records, and eight more predictable first-order losses.', 'Start here'),
+      ('questions-to-ask-a-chinese-supplier-before-paying-a-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit',
+       'Identity, specification, payment and production questions in writing before any deposit moves.', 'Start here'),
       ('factory-audit-vs-inspection-china', 'Factory Audit vs Pre-Shipment Inspection: Which to Buy',
        'Audit answers can this supplier produce, inspection answers does this batch match spec. Public price ranges, a decision rule by order size, and how to buy either well.', 'Audit guide'),
       ('private-label-sourcing-from-china', 'Private Label Sourcing from China: MOQs, Tooling, FBA Math',
@@ -2833,7 +2880,7 @@ def _equipment_page(e):
     others = ''.join(f'<li><a href="{BASE}/importing-{o["slug"]}-from-china/">Importing {o["name"]} from China</a></li>'
                      for o in EQUIPMENT if o['slug'] != slug)
     body = f'''
-<figure class="cat-hero"><img src="{BASE}/assets/equipment/{slug}.webp{'?v=2' if slug == '360-photo-booths' else ''}" alt="{html.escape(name)} imported from China — illustrative product image" width="1200" height="800" fetchpriority="high"><figcaption style="font-family:system-ui,sans-serif;font-size:13.5px;color:var(--mut);margin-top:6px">Illustrative image &mdash; actual model photos provided during verification.</figcaption></figure>
+<figure class="cat-hero"><img src="{BASE}/assets/equipment/{slug}.webp{'?v=2' if slug == '360-photo-booths' else '?v=3'}" alt="{html.escape(name)} from China — China price guide, illustrative product image" width="1200" height="800" fetchpriority="high"><figcaption style="font-family:system-ui,sans-serif;font-size:13.5px;color:var(--mut);margin-top:6px">Illustrative image &mdash; actual model photos provided during verification.</figcaption></figure>
 <p class="lede summary-box">{e['lede']}</p>
 <h2>Price bands: China vs overseas retail</h2>
 <table>
