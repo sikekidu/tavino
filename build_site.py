@@ -29,6 +29,9 @@ STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 # 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
 # CTA links stripped at build end; restore = set True and rebuild. Link kept above.
 PLAYBOOK_ENABLED = False
+# Book stays on Amazon Kindle/Kobo; ASIN not yet read back (2026-12-22) — no URL invented.
+# When silva provides ASIN, set AMAZON_KINDLE_URL and the verify-page line gains its href.
+AMAZON_KINDLE_URL = ''
 CLARITY = f'''<script type="text/javascript">
     (function(c,l,a,r,i,t,y){{
         c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
@@ -1278,7 +1281,8 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <p class="lede">Send us a Chinese supplier — a company name or a 1688 shop link. Within 3 business days you get a PDF report that says who they really are, what the red flags are, and whether we would pay them. A remote desk check, done from the China side, in English.</p>
 <p>The maths is the whole pitch: a first deposit to a new supplier is usually in the thousands, and a wire sent to the wrong company does not come back. The Full check below is $79 — priced against the mistake it prevents, not against the paperwork it produces.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification — $79</a></p>
-<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a> · <a href="{STRIPE_PLAYBOOK_19}">Not ready? Get the $19 Playbook first</a></p>
+<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a></p>
+<p class="small">Prefer to learn the method first? Our book <em>Importing from China: The Supplier Vetting Playbook</em> is also on Amazon Kindle{(' — <a href="' + AMAZON_KINDLE_URL + '">get it there</a>') if AMAZON_KINDLE_URL else ''}.</p>
 <section style="background:#0A2E5F;color:#e8eef6;border-radius:16px;padding:24px 28px;margin:28px 0">
 <h2 style="color:#fff;margin:0 0 8px;font-size:21px">See exactly what you get — sample report</h2>
 <p style="margin:0 0 14px;font-size:15.5px;line-height:1.6">A real Supplier Check on a Dongguan watch-parts manufacturer, supplier details anonymized: verdict first, registry cross-check, factory-or-trader determination, price positioning, graded red flags, and payment terms. Read it before you pay us anything.</p>
