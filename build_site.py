@@ -26,6 +26,9 @@ BEEHIIV_ENABLED = False
 CLARITY_ID = 'zjh5mut81j'
 STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
+# 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
+# CTA links stripped at build end; restore = set True and rebuild. Link kept above.
+PLAYBOOK_ENABLED = False
 CLARITY = f'''<script type="text/javascript">
     (function(c,l,a,r,i,t,y){{
         c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
@@ -3390,9 +3393,15 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
     _rel = os.path.relpath(_dirpath, ROOT)
     _path = '/' if _rel == '.' else '/' + _rel.replace(os.sep, '/') + '/'
     _doc = open(_fp).read()
-    if 'class="site-nav"' not in _doc:
-        continue
     _orig = _doc
+    if not PLAYBOOK_ENABLED:
+        # $19 Playbook delisted 2026-12-22: strip CTA anchor + preceding separator
+        _doc = re.sub(r'\s*(?:&middot;|\u00b7)\s*<a[^>]+href="' + re.escape(STRIPE_PLAYBOOK_19) + r'"[^>]*>.*?</a>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<a[^>]+href="' + re.escape(STRIPE_PLAYBOOK_19) + r'"[^>]*>.*?</a>', '', _doc, flags=re.S)
+    if 'class="site-nav"' not in _doc:
+        if _doc != _orig:
+            open(_fp, 'w').write(_doc)
+        continue
     for _old, _new in _NAV_OLD:
         _doc = _doc.replace(_old, _new)
     _doc = _doc.replace(f'<a class="nav-verify" href="{BASE}/verify/">',
