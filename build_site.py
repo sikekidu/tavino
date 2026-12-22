@@ -31,7 +31,7 @@ STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 PLAYBOOK_ENABLED = False
 # Book stays on Amazon Kindle/Kobo; ASIN not yet read back (2026-12-22) — no URL invented.
 # When silva provides ASIN, set AMAZON_KINDLE_URL and the verify-page line gains its href.
-AMAZON_KINDLE_URL = ''
+AMAZON_KINDLE_URL = 'https://www.amazon.com/dp/B0HWW7BGSM'
 CLARITY = f'''<script type="text/javascript">
     (function(c,l,a,r,i,t,y){{
         c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
