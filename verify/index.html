@@ -353,11 +353,11 @@ function runCheck(email){
     return;
   }
   var r=VerifyLogic.judge(input);
-  if(!localStorage.getItem("tv_email")){
+  {
     fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({fingerprint:fingerprint(),email:"",query:input.text,matched_category_id:null})})
+      body:JSON.stringify({fingerprint:fingerprint(),email:email||localStorage.getItem("tv_email")||"",query:input.text,matched_category_id:null})})
     .then(function(resp){return resp.json();}).then(function(d){
-      if(d&&d.free_remaining<=0){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));showPaywall();return;}
+      if(d&&d.free_remaining<=0&&!(d.balance>0)){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));showPaywall();return;}
       runCheckInner(input,r,email);
     }).catch(function(){runCheckInner(input,r,email);});
     return;
