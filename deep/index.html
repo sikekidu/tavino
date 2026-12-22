@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Deep Supplier Check — Tavino</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#14202b;line-height:1.55}
+h1{font-size:28px} label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:10px;border:1px solid #b9c4ce;border-radius:8px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:16px}
+#result{margin-top:24px;border:1px solid #d5dde4;border-radius:12px;padding:16px;display:none}
+.zone{font-weight:700;font-size:18px}.bait_zone{color:#b3261e}.below_band{color:#b26a00}
+.in_band{color:#137333}.above_band{color:#0b5cad}
+.small{color:#5a6b78;font-size:14px} .paid{margin-top:32px;border-top:2px solid #0b5cad;padding-top:16px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tier{border:1px solid #d5dde4;border-radius:12px;padding:14px}.tier b{font-size:20px}
+#paywall{display:none;margin-top:24px;border:2px solid #b26a00;border-radius:12px;padding:16px;background:#fff8ec}
+button.secondary{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
+#product{font-size:19px;padding:16px 18px;border:2px solid #0b5cad;border-radius:999px}
+#check{font-size:18px;padding:14px 34px;border-radius:999px}
+.understood{background:#f4f8fb;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.understood a{color:#0b5cad;cursor:pointer;text-decoration:underline}
+.refine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+details.advanced{margin-top:14px} details.advanced summary{cursor:pointer;color:#0b5cad;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1px solid #b9c4ce;background:#f4f8fb;color:#14202b;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;margin:0}
+.chip:hover{border-color:#0b5cad;color:#0b5cad}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 6px}
+.stats div{border:1px solid #d5dde4;border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:26px;color:#0b5cad}.stats span{font-size:13px;color:#5a6b78}
+.riskline{background:#fff8ec;border:1px solid #ecd9ae;border-radius:12px;padding:12px 16px}
+section{margin-top:36px}body.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+body.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.report-card{border:2px solid #0b5cad;border-radius:16px;padding:18px;background:#fbfdff}
+.verdict-sample{font-size:19px}
+.band{margin:16px 0}.band-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);overflow:visible}
+.band-marker{position:absolute;top:-6px;width:4px;height:28px;background:#14202b;border-radius:2px;transition:left 1.2s ease}
+.band-labels{display:flex;justify-content:space-between;font-size:13px;color:#5a6b78;margin-top:8px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+
+body{max-width:980px;margin:0 auto;padding:24px 28px 64px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#FAF8F5}
+h1{font-size:36px;letter-spacing:-.02em;color:#0A2E5F;margin:28px 0 12px}
+h2{color:#0A2E5F;letter-spacing:-.01em}
+a{color:#0A2E5F;text-decoration-color:#F5A623;text-decoration-thickness:2px;text-underline-offset:3px}
+.tier{min-height:0}
+.tiers{gap:16px}
+.site-header{margin:0 -4px 8px}
+p,li{max-width:72ch}
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap");
+</style></head><body>
+<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222b.css">
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a class="nav-link" href="https://tavinosourcing.com/topics/">Sourcing</a>
+<a class="nav-link" href="https://tavinosourcing.com/automation/">Automation</a>
+<a class="nav-link" href="https://tavinosourcing.com/podcast/">Signal</a>
+<a class="nav-link" href="https://tavinosourcing.com/pricing/">Pricing</a>
+<a class="nav-verify" href="https://tavinosourcing.com/verify/">Check a quote</a>
+</nav>
+</header>
+
+<h1>Deep check with report — $79</h1>
+<p>Full report within 48 hours, or automatic refund. Fill this in, then pay — we email you at every step. Bought the $9 pack? Your $10 credit applies at checkout ($79 − $10 = $69).</p>
+<div class="paid" id="deep">
+<label for="deep-product">Product / supplier — name or 1688 link you want checked</label>
+<input id="deep-product" placeholder="e.g. claw machine, or paste the 1688 listing link">
+<label for="specs">Key specs — size, power, material, voltage, certifications ("don't know" is fine)</label>
+<textarea id="specs" rows="2"></textarea>
+<label for="qty">First order quantity (+ expected repeat)</label>
+<input id="qty">
+<label for="dest">Ship to — country and city</label>
+<input id="dest">
+<label for="must">Must-haves (up to 3) / nice-to-haves (up to 3)</label>
+<textarea id="must" rows="2"></textarea>
+<label for="timeline">Timeline</label>
+<input id="timeline">
+<label for="email">Your email</label>
+<input id="email" type="email">
+<button id="order">Order the deep check — $79</button>
+<p class="small" id="ordernote">Desktop verification based on platform records, public registration and supplier materials. No on-site factory visit is included in the $79 — third-party inspection is quoted and paid separately, directly to the inspector.
+Sampled listing prices are asking prices, not transaction prices. Claimed is not verified.</p>
+</div>
+
+
+<div id="snapshot" style="display:none;margin-top:24px;border:2px solid #137333;border-radius:12px;padding:16px">
+<h2>Your instant snapshot</h2><div id="snapshot-body"></div>
+<p><b>Deep report in progress.</b> Collected fields within 24 hours, full report within 48 hours — or an automatic full refund. We email you at each step: received → collecting → analyzing → report complete.</p>
+<p class="small" id="snapshot-order"></p>
+<button id="continue-pay">Continue to payment — $79</button>
+</div>
+<div class="paid" id="progress-box">
+<h2>Track your order</h2>
+<label for="track-id">Order ID</label><input id="track-id" placeholder="int_...">
+<label for="track-email">Email used for the order</label><input id="track-email" type="email">
+<button id="track" class="secondary">Show progress</button>
+<div id="progress" style="margin-top:16px"></div>
+</div>
+
+
+<p><a href="/verify/">← Back to instant checks (free / $9)</a> · <a href="/pricing/">See pricing</a></p>
+<script src="/verify/config.js"></script>
+<script>
+var CFG=window.VERIFY_CONFIG, pendingPayUrl=null;
+document.getElementById("order").addEventListener("click",function(){
+  var email=document.getElementById("email").value.trim();
+  var note=document.getElementById("ordernote");
+  if(!email){note.textContent="Enter your email so we can deliver the report.";return;}
+  if(document.getElementById("deep-product").value.trim().length<3){note.textContent="Tell us the product or paste the supplier link — that is what we check.";return;}
+  localStorage.setItem("tv_email",email);
+  var payload={email:email,product:document.getElementById("deep-product").value.trim(),specs:document.getElementById("specs").value,
+    qty:document.getElementById("qty").value,dest:document.getElementById("dest").value,
+    must:document.getElementById("must").value,timeline:document.getElementById("timeline").value,
+    target:"",years:"",factory:"",snapshot:""};
+  fetch(CFG.API_BASE+"/intake",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email)+
+      (d.intake_id?"&client_reference_id="+encodeURIComponent(d.intake_id):"");
+    document.getElementById("snapshot-order").textContent=
+      "Order "+(d.intake_id||"")+" received. Track it with this ID + your email. Stage: received.";
+    document.getElementById("snapshot").style.display="block";
+    document.getElementById("track-id").value=d.intake_id||"";
+    document.getElementById("track-email").value=email;
+  }).catch(function(){pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email);
+    document.getElementById("snapshot").style.display="block";});
+});
+document.getElementById("continue-pay").addEventListener("click",function(){
+  var email=(localStorage.getItem("tv_email")||"").trim(), intakeId="";
+  try{intakeId=new URL(pendingPayUrl).searchParams.get("client_reference_id")||"";}catch(e){}
+  fetch(CFG.API_BASE+"/deep-checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:email,intake_id:intakeId})})
+  .then(function(r){return r.json();})
+  .then(function(d){window.location.href=(d&&d.ok&&d.url)?d.url:pendingPayUrl;})
+  .catch(function(){if(pendingPayUrl)window.location.href=pendingPayUrl;});
+});
+document.getElementById("track").addEventListener("click",function(){
+  var id=document.getElementById("track-id").value.trim();
+  var email=document.getElementById("track-email").value.trim();
+  var box=document.getElementById("progress");
+  fetch(CFG.API_BASE+"/order?id="+encodeURIComponent(id)+"&email="+encodeURIComponent(email))
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.ok){box.innerHTML="<p>Order not found — check the ID and email.</p>";return;}
+    var o=d.order, idx=d.stages.indexOf(o.stage||"received");
+    var steps=d.stages.map(function(st,i){
+      var label={received:"Received",collecting:"Collecting",analyzing:"Analyzing",done:"Report complete"}[st];
+      return (i<=idx?"<b>● "+label+"</b>":"○ "+label);}).join(" → ");
+    var html="<p>"+steps+"</p><p class='small'>Collected fields due: "+(o.due_collect_at||"")+
+      " UTC · Full report due: "+(o.due_report_at||"")+" UTC"+
+      (d.overdue_refund_due?" · <b>Deadline missed — refund due.</b>":"")+"</p>";
+    if(o.collected_fields)html+="<h3>Collected fields</h3><pre style='white-space:pre-wrap'>"+o.collected_fields+"</pre>";
+    if(o.report)html+="<h3>Full report</h3><pre style='white-space:pre-wrap'>"+o.report+"</pre>";
+    box.innerHTML=html;
+  }).catch(function(){box.innerHTML="<p>Progress service unavailable right now.</p>";});
+});
+(function(){var q=new URLSearchParams(location.search);
+  if(q.get("order")){document.getElementById("track-id").value=q.get("order");
+    document.getElementById("track-email").value=q.get("email")||localStorage.getItem("tv_email")||"";
+    document.getElementById("track").click();}})();
+
+</script>
+</body></html>

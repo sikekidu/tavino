@@ -78,7 +78,7 @@ Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years
 (anything else still gets cross-category guidance, free, and does not use a free check).</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px">
 <a id="check" href="#" role="button" style="display:inline-flex;align-items:center;justify-content:center;height:52px !important;padding:0 34px !important;border-radius:999px !important;font-size:18px !important;font-weight:700 !important;line-height:1 !important;box-sizing:border-box;text-decoration:none;cursor:pointer;border:0;background:#0b5cad;color:#fff">Check</a>
-<a href="#deep" style="display:inline-flex;align-items:center;justify-content:center;height:52px !important;padding:0 34px !important;border-radius:999px !important;font-size:18px !important;font-weight:700 !important;line-height:1 !important;box-sizing:border-box;text-decoration:none;cursor:pointer;border:0;background:#F5A623;color:#231a00">Deep Check</a>
+<a href="/deep/" style="display:inline-flex;align-items:center;justify-content:center;height:52px !important;padding:0 34px !important;border-radius:999px !important;font-size:18px !important;font-weight:700 !important;line-height:1 !important;box-sizing:border-box;text-decoration:none;cursor:pointer;border:0;background:#F5A623;color:#231a00">Deep Check</a>
 </div>
 <details class="advanced"><summary>Advanced options</summary>
 <label for="target">Quoted price per unit (CNY, required — overrides the search line)</label>
@@ -119,43 +119,6 @@ email — no password, no account.</p>
 <button id="unlock2" class="secondary">I already paid — unlock with my email</button>
 <p class="small" id="paynote2"></p>
 </div>
-<div class="paid" id="deep">
-<h2>Deep check with report — $79</h2>
-<p>Full report within 48 hours, or automatic refund. Fill this in, then pay — we email you at every step.</p>
-<label for="deep-product">Product / supplier — name or 1688 link you want checked</label>
-<input id="deep-product" placeholder="e.g. claw machine, or paste the 1688 listing link">
-<label for="specs">Key specs — size, power, material, voltage, certifications ("don't know" is fine)</label>
-<textarea id="specs" rows="2"></textarea>
-<label for="qty">First order quantity (+ expected repeat)</label>
-<input id="qty">
-<label for="dest">Ship to — country and city</label>
-<input id="dest">
-<label for="must">Must-haves (up to 3) / nice-to-haves (up to 3)</label>
-<textarea id="must" rows="2"></textarea>
-<label for="timeline">Timeline</label>
-<input id="timeline">
-<label for="email">Your email</label>
-<input id="email" type="email">
-<button id="order">Order the deep check — $79</button>
-<p class="small" id="ordernote">Desktop verification based on platform records, public registration and supplier materials. No on-site factory visit is included in the $79 — third-party inspection is quoted and paid separately, directly to the inspector.
-Sampled listing prices are asking prices, not transaction prices. Claimed is not verified.</p>
-</div>
-
-
-<div id="snapshot" style="display:none;margin-top:24px;border:2px solid #137333;border-radius:12px;padding:16px">
-<h2>Your instant snapshot</h2><div id="snapshot-body"></div>
-<p><b>Deep report in progress.</b> Collected fields within 24 hours, full report within 48 hours — or an automatic full refund. We email you at each step: received → collecting → analyzing → report complete.</p>
-<p class="small" id="snapshot-order"></p>
-<button id="continue-pay">Continue to payment — $79</button>
-</div>
-<div class="paid" id="progress-box">
-<h2>Track your order</h2>
-<label for="track-id">Order ID</label><input id="track-id" placeholder="int_...">
-<label for="track-email">Email used for the order</label><input id="track-email" type="email">
-<button id="track" class="secondary">Show progress</button>
-<div id="progress" style="margin-top:16px"></div>
-</div>
-
 <section class="reveal" id="preview">
 <h2>What a check looks like</h2>
 <div class="report-card">
@@ -364,7 +327,7 @@ function renderResult(r,input,tier){
       .catch(function(){note.textContent="Service unavailable right now — please try again shortly.";});
     });
     document.getElementById("nomatch-deep").addEventListener("click",function(){
-      window.location.href="/verify/#deep";
+      window.location.href="/deep/";
     });
     return r;
   }
@@ -433,7 +396,7 @@ function runCheck(email){
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
 }
 document.getElementById("check").addEventListener("click",function(e){e.preventDefault();runCheck();});
-(function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/verify/#deep\">deep check section below</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
+(function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/deep/\">deep check section below</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
 document.getElementById("product").addEventListener("keydown",function(e){
   if(e.key==="Enter")runCheck();});
 document.getElementById("unlock").addEventListener("click",function(){
@@ -471,61 +434,5 @@ document.getElementById("pay9").addEventListener("click",function(){
 })();
 </script>
 <script>
-var CFG=window.VERIFY_CONFIG, pendingPayUrl=null;
-document.getElementById("order").addEventListener("click",function(){
-  var email=document.getElementById("email").value.trim();
-  var note=document.getElementById("ordernote");
-  if(!email){note.textContent="Enter your email so we can deliver the report.";return;}
-  if(document.getElementById("deep-product").value.trim().length<3){note.textContent="Tell us the product or paste the supplier link — that is what we check.";return;}
-  localStorage.setItem("tv_email",email);
-  var payload={email:email,product:document.getElementById("deep-product").value.trim(),specs:document.getElementById("specs").value,
-    qty:document.getElementById("qty").value,dest:document.getElementById("dest").value,
-    must:document.getElementById("must").value,timeline:document.getElementById("timeline").value,
-    target:"",years:"",factory:"",snapshot:""};
-  fetch(CFG.API_BASE+"/intake",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-  .then(function(r){return r.json();})
-  .then(function(d){
-    pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email)+
-      (d.intake_id?"&client_reference_id="+encodeURIComponent(d.intake_id):"");
-    document.getElementById("snapshot-order").textContent=
-      "Order "+(d.intake_id||"")+" received. Track it with this ID + your email. Stage: received.";
-    document.getElementById("snapshot").style.display="block";
-    document.getElementById("track-id").value=d.intake_id||"";
-    document.getElementById("track-email").value=email;
-  }).catch(function(){pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email);
-    document.getElementById("snapshot").style.display="block";});
-});
-document.getElementById("continue-pay").addEventListener("click",function(){
-  var email=(localStorage.getItem("tv_email")||"").trim(), intakeId="";
-  try{intakeId=new URL(pendingPayUrl).searchParams.get("client_reference_id")||"";}catch(e){}
-  fetch(CFG.API_BASE+"/deep-checkout",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({email:email,intake_id:intakeId})})
-  .then(function(r){return r.json();})
-  .then(function(d){window.location.href=(d&&d.ok&&d.url)?d.url:pendingPayUrl;})
-  .catch(function(){if(pendingPayUrl)window.location.href=pendingPayUrl;});
-});
-document.getElementById("track").addEventListener("click",function(){
-  var id=document.getElementById("track-id").value.trim();
-  var email=document.getElementById("track-email").value.trim();
-  var box=document.getElementById("progress");
-  fetch(CFG.API_BASE+"/order?id="+encodeURIComponent(id)+"&email="+encodeURIComponent(email))
-  .then(function(r){return r.json();}).then(function(d){
-    if(!d.ok){box.innerHTML="<p>Order not found — check the ID and email.</p>";return;}
-    var o=d.order, idx=d.stages.indexOf(o.stage||"received");
-    var steps=d.stages.map(function(st,i){
-      var label={received:"Received",collecting:"Collecting",analyzing:"Analyzing",done:"Report complete"}[st];
-      return (i<=idx?"<b>● "+label+"</b>":"○ "+label);}).join(" → ");
-    var html="<p>"+steps+"</p><p class='small'>Collected fields due: "+(o.due_collect_at||"")+
-      " UTC · Full report due: "+(o.due_report_at||"")+" UTC"+
-      (d.overdue_refund_due?" · <b>Deadline missed — refund due.</b>":"")+"</p>";
-    if(o.collected_fields)html+="<h3>Collected fields</h3><pre style='white-space:pre-wrap'>"+o.collected_fields+"</pre>";
-    if(o.report)html+="<h3>Full report</h3><pre style='white-space:pre-wrap'>"+o.report+"</pre>";
-    box.innerHTML=html;
-  }).catch(function(){box.innerHTML="<p>Progress service unavailable right now.</p>";});
-});
-(function(){var q=new URLSearchParams(location.search);
-  if(q.get("order")){document.getElementById("track-id").value=q.get("order");
-    document.getElementById("track-email").value=q.get("email")||localStorage.getItem("tv_email")||"";
-    document.getElementById("track").click();}})();
 </script>
 </body></html>
