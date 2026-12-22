@@ -343,7 +343,7 @@ function renderResult(r,input,tier){
   el.innerHTML = html; wireResultExtras(input);
   return r;
 }
-function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}showPaywall();}
+function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}document.getElementById("paywall").style.display="flex";}
 function hidePaywall(){var p=document.getElementById("paywall");if(p)p.style.display="none";}
 var PAYWALL_HTML="<div id=\"paywall\"><div class=\"box\">\n<h2>Your 2 free checks are used up</h2>\n<p>Keep going: <b>$9 for 3 checks</b> with the same full evidence pack, plus a <b>$10 credit toward the $79 deep report</b> \u2014 or order the\n<b>$79 deep check</b> with a written report. Paid checks are tied to your\nemail \u2014 no password, no account.</p>\n<label for=\"payemail\">Your email (your paid checks are tied to it)</label>\n<input id=\"payemail\" type=\"email\" placeholder=\"you@example.com\">\n<button id=\"pay9\">Buy 3 instant checks \u2014 $9 (incl. $10 deep-report credit)</button>\n<button id=\"unlock\" class=\"secondary\">I already paid \u2014 unlock with my email</button>\n<p class=\"small\" id=\"paynote\"></p>\n<button class=\"secondary\" onclick=\"document.getElementById('paywall').style.display='none'\">Close</button>\n</div></div>";
 function runCheck(email){
