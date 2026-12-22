@@ -358,7 +358,7 @@ function runCheck(email){
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
       hidePaywall();
-      alert("Almost there — add "+need+". Example: soft serve machine \u00a5650 factory 1 years. Both are required. No free check was used.");
+      alert("Almost there — add "+need+". Example: soft serve machine \u00a5650 factory 1 years. both are required. No free check was used.");
       document.getElementById("product").focus();
       return;
     }
