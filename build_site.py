@@ -27,7 +27,7 @@ BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 # Restore = set True (form id/embed code kept below; Beehiiv account untouched).
 BEEHIIV_ENABLED = False
 CLARITY_ID = 'zjh5mut81j'
-STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
+STRIPE_VERIFY_79 = 'https://tavinosourcing.com/deep/'
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 # 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
 # CTA links stripped at build end; restore = set True and rebuild. Link kept above.
@@ -113,8 +113,6 @@ HEADER = f'''<header class="site-header">
 <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
 <nav id="site-nav" class="site-nav">
 <a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>
-<a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
-<a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
 <a class="nav-link" data-pillar="pricing" href="{BASE}/pricing/">Pricing</a>
 <a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Check a quote</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
@@ -226,7 +224,7 @@ SEARCH_JS = """
 
 VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
-<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
+<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 48 hours. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
 <p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote checks</a></p>
 </section>'''
@@ -1289,7 +1287,7 @@ PAYHIP_FULL = 'https://payhip.com/b/NvbAY'
 PAYHIP_COMPARE = 'https://payhip.com/b/Kw4pP'
 os.makedirs(os.path.join(ROOT, 'verify'), exist_ok=True)
 verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier Check',
-                   'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days.',
+                   'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 48 hours.',
                    '/verify/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -1297,7 +1295,7 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <article>
 <p class="meta">Tavino Supplier Check</p>
 <h1>Before you wire the money, verify the supplier.</h1>
-<p class="lede">Send us a Chinese supplier — a company name or a 1688 shop link. Within 3 business days you get a PDF report that says who they really are, what the red flags are, and whether we would pay them. A remote desk check, done from the China side, in English.</p>
+<p class="lede">Send us a Chinese supplier — a company name or a 1688 shop link. Within 48 hours you get a PDF report that says who they really are, what the red flags are, and whether we would pay them. A remote desk check, done from the China side, in English.</p>
 <p>The maths is the whole pitch: a first deposit to a new supplier is usually in the thousands, and a wire sent to the wrong company does not come back. The Full check below is $79 — priced against the mistake it prevents, not against the paperwork it produces.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification — $79</a></p>
 <p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a></p>
@@ -1337,7 +1335,7 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 <ul>
 <li>1. Order above — the Full check checks out securely via Stripe; Basic and Compare via Payhip.</li>
 <li>2. Email your supplier's company name and/or 1688 shop link, plus the product you plan to buy, to <strong>tavinosourcing@proton.me</strong>.</li>
-<li>3. Your report lands in your inbox within 3 business days of us receiving the details.</li>
+<li>3. Your report lands in your inbox within 48 hours of us receiving the details.</li>
 </ul>
 <p class="small">Scope, stated plainly: this is a remote desk verification based on platform records, public registries and the supplier's public materials. It is not an on-site factory audit and does not replace one — it is the check you run before an audit (or a deposit) is worth paying for.</p>
 
@@ -1445,7 +1443,7 @@ sample_report = f'''{head('Sample supplier verification report — Tavino Suppli
 
 <section class="verify-card">
 <h2>Want this check on your supplier?</h2>
-<p>Registry cross-check, factory-or-trader determination, graded red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
+<p>Registry cross-check, factory-or-trader determination, graded red flags and a clear verdict, in a PDF report within 48 hours. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
 <p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote checks</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
 </section>
@@ -1521,7 +1519,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <h2>Send us the brief</h2>
 <p>Product, quantity, destination, target price if you have one. We reply with what a shortlist and quote would look like — no obligation, and no payment until you approve an itemized quote.</p>
 <p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Full-service%20sourcing%20enquiry">Email tavinosourcing@proton.me</a></p>
-<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Just verify a supplier — from $49</a> &middot; <a href="{BASE}/verify/sample-report/" style="color:#fff;text-decoration:underline">Read the sample report</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Get the $19 Playbook</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Just verify a supplier — 2 free checks$49</a> &middot; <a href="{BASE}/verify/sample-report/" style="color:#fff;text-decoration:underline">Read the sample report</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Get the $19 Playbook</a></p>
 </section>
 </article>
 </main>
@@ -1605,8 +1603,8 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'We find it. We build it. Tavino: China sourcing intelligence, AI automation, and the weekly China Market Signal podcast.'
-home = f'''{head('Tavino — China sourcing intelligence + digital product studio', home_desc, '/', 'assets/img/a1/img-1.jpg')}
+home_desc = 'Check a 1688 supplier quote before you pay: 2 free instant checks from 665 sampled shops and 1,109 listings across 7 categories in depth, plus 68 import-cost category guides.'
+home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
 <main>
@@ -1641,7 +1639,7 @@ function reset(){clearInterval(timer);timer=setInterval(function(){show((idx+1)%
 Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===0?"#F5A623":"#d8d2c6"});
 card.addEventListener("mouseenter",function(){clearInterval(timer)});card.addEventListener("mouseleave",reset);reset();
 })();
-</script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+</script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>category guides (import cost)</span></div><div><b>665</b><span>shops in the structured check library (1,109 listings, 7 categories in depth)</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>1,263</b><span>listings sampled across 8 categories (bait-price audit)</span></div></div>
 <script>
 fetch("/stats.json").then(function(r){return r.json()}).then(function(s){
 var b=document.querySelectorAll(".fstats b");if(b.length<2)return;
@@ -2109,7 +2107,7 @@ tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FO
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     f'{GUIDE_COUNT} free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
     'Free guides · Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
-tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days, from $49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours$49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the tariff-exposure worksheet, the landed-cost calculator, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -2222,7 +2220,7 @@ _calc_body = '''
 </ul>
 <h2>What this calculator does not do</h2>
 <p>It does not look up your HS code or duty rate — that depends on the product, its classification and the current tariff schedule, and getting it wrong is expensive. It does not include VAT/GST where that applies, platform referral fees, advertising, or returns; add those on top of landed cost before you call anything margin. And it cannot tell you whether the supplier behind the $1.85 quote is real — a landed cost built on a fictional factory is fiction at any precision.</p>
-<p>For the spreadsheet version that tracks several suppliers side by side — scorecard, tracker, landed-cost sheet and red-flag list in one workbook — see the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a>. And before the deposit moves, <a href="''' + BASE + '''/verify/">get the supplier verified</a>: registry cross-check, factory-or-trader determination and a clear verdict within 3 business days.</p>
+<p>For the spreadsheet version that tracks several suppliers side by side — scorecard, tracker, landed-cost sheet and red-flag list in one workbook — see the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a>. And before the deposit moves, <a href="''' + BASE + '''/verify/">get the supplier verified</a>: registry cross-check, factory-or-trader determination and a clear verdict within 48 hours.</p>
 <script>
 (function(){
   var ids=["fob","qty","freight","insurance","duty","clearance","domestic","price"];
@@ -2380,7 +2378,7 @@ TOPICS = [
      'Suppliers & sourcing — I want to find, check and pay a supplier safely',
      'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
      [('verify', 'Verify a Chinese Supplier Before You Pay',
-       'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days, from $49.', 'Supplier check'),
+       'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours$49.', 'Supplier check'),
       (A1[0], t1_title, D1, 'Guide A1'),
       (A5[0], t5, D9, 'Guide A5'),
       (A6[0], t6, D10, 'Guide A6'),
@@ -2686,7 +2684,7 @@ def _cat_page(c, idx):
         (f'What duty applies to {name.lower()} imported from China?',
          f'Classification hint: {hs}. The duty rate depends on the exact HS code and the current Section 301 list status, which changes — confirm the rate with your customs broker or the HTS before you price the product, then run it through the landed cost calculator.'),
         ('How do I check the supplier is real before paying?',
-         'Match the business licence name to the bank beneficiary name, check the company on China\'s public enterprise register, and treat any request to pay a personal account as a stop sign. Our supplier verification does the registry cross-check and factory-or-trader determination for you within 3 business days.'),
+         'Match the business licence name to the bank beneficiary name, check the company on China\'s public enterprise register, and treat any request to pay a personal account as a stop sign. Our supplier verification does the registry cross-check and factory-or-trader determination for you within 48 hours.'),
     ]
     import json as _json
     faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
@@ -3442,9 +3440,9 @@ _NAV_OLD = [
     (f'<a href="{BASE}/studio/">Playable &amp; Demos</a>',
      f'<a class="nav-link" data-pillar="playable" href="{BASE}/studio/">Playable &amp; Demos</a>'),
     (f'<a href="{BASE}/automation/">Automation</a>',
-     f'<a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>'),
+     f''),
     (f'<a href="{BASE}/podcast/">Signal</a>',
-     f'<a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>'),
+     f''),
 ]
 _nav_stamped = 0
 for _dirpath, _dirnames, _files in os.walk(ROOT):
@@ -3497,7 +3495,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = re.sub(r', or in the free weekly China brief in the footer', '', _doc)
     _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222c.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
-    _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
+    _doc = _doc.replace('24\u201348 hours', '48 hours').replace('24-48 hours', '48 hours')
     # slogan change 2026-12-15 (silva): static pages keep old footers
     _doc = _doc.replace('China, first-hand. Products, shipped.', 'We find it. We build it.')
     _doc = _doc.replace('Four desks, one team: ', 'We find it. We build it. ')

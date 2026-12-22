@@ -98,18 +98,7 @@ Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years
 </details>
 
 <div id="result"></div>
-<div id="paywall"><div class="box">
-<h2>Your 2 free checks are used up</h2>
-<p>Keep going: <b>$9 for 3 checks</b> with the same full evidence pack, plus a <b>$10 credit toward the $79 deep report</b> — or order the
-<b>$79 deep check</b> with a written report. Paid checks are tied to your
-email — no password, no account.</p>
-<label for="payemail">Your email (your paid checks are tied to it)</label>
-<input id="payemail" type="email" placeholder="you@example.com">
-<button id="pay9">Buy 3 instant checks — $9 (incl. $10 deep-report credit)</button>
-<button id="unlock" class="secondary">I already paid — unlock with my email</button>
-<p class="small" id="paynote"></p>
-<button class="secondary" onclick="document.getElementById('paywall').style.display='none'">Close</button>
-</div></div>
+<div id="paywall-mount"></div>
 
 <section class="reveal" id="preview">
 <h2>What a check looks like</h2>
@@ -346,10 +335,13 @@ function renderResult(r,input,tier){
   el.innerHTML = html; wireResultExtras(input);
   return r;
 }
+function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}showPaywall();}
+function hidePaywall(){var p=document.getElementById("paywall");if(p)p.style.display="none";}
+var PAYWALL_HTML="<div id=\"paywall\"><div class=\"box\">\n<h2>Your 2 free checks are used up</h2>\n<p>Keep going: <b>$9 for 3 checks</b> with the same full evidence pack, plus a <b>$10 credit toward the $79 deep report</b> \u2014 or order the\n<b>$79 deep check</b> with a written report. Paid checks are tied to your\nemail \u2014 no password, no account.</p>\n<label for=\"payemail\">Your email (your paid checks are tied to it)</label>\n<input id=\"payemail\" type=\"email\" placeholder=\"you@example.com\">\n<button id=\"pay9\">Buy 3 instant checks \u2014 $9 (incl. $10 deep-report credit)</button>\n<button id=\"unlock\" class=\"secondary\">I already paid \u2014 unlock with my email</button>\n<p class=\"small\" id=\"paynote\"></p>\n<button class=\"secondary\" onclick=\"document.getElementById('paywall').style.display='none'\">Close</button>\n</div></div>";
 function runCheck(email){
   var input=currentInput();
   if(!input.text||input.text.trim().length<2){
-    document.getElementById("paywall").style.display="none";
+    hidePaywall();
     document.getElementById("result").style.display="none";
     alert("Type the product first — e.g. claw machine \u00a53800, 3-year shop, factory — or tap a category below the search box.");
     document.getElementById("product").focus();
@@ -357,7 +349,7 @@ function runCheck(email){
   }
   if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
     document.getElementById("result").style.display="none";
-    document.getElementById("paywall").style.display="flex";
+    showPaywall();
     showQuota("Your 2 free checks are used up — buy 3 more for $9.");
     
     return;
@@ -367,7 +359,7 @@ function runCheck(email){
     var missing=VerifyLogic.missingRequired(input);
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
-      document.getElementById("paywall").style.display="none";
+      hidePaywall();
       var el=document.getElementById("result"); el.style.display="block";
       el.innerHTML="<p><b>Almost there — add "+need+".</b></p>"+
         "<p class='small'>We judge your quote against this shop's age, so both are required. "+
@@ -386,14 +378,14 @@ function runCheck(email){
       if(d&&d.free_remaining<=0&&!localStorage.getItem("tv_email")){
         localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));
         document.getElementById("result").style.display="none";
-        document.getElementById("paywall").style.display="flex";
+        showPaywall();
         showQuota("Your 2 free checks are used up — buy 3 more for $9.");
         
         return;
       }
-      document.getElementById("paywall").style.display="none";
+      hidePaywall();
       renderResult(r,input);
-    }).catch(function(){document.getElementById("paywall").style.display="none";renderResult(r,input);});
+    }).catch(function(){hidePaywall();renderResult(r,input);});
     showQuota("That category is not sampled yet — no free check used. Free instant checks: "+
       Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");
     document.getElementById("result").scrollIntoView({behavior:"smooth"});
@@ -409,7 +401,7 @@ function runCheck(email){
   .then(function(x){
     btn.disabled=false;
     if(x.d.ok){
-      document.getElementById("paywall").style.display="none";
+      hidePaywall();
       if(x.d.tier==="free"){localStorage.setItem("tv_free_used",String(x.d.free_used));
         showQuota("Free instant checks: "+x.d.free_remaining+" of "+CFG.FREE_LIMIT+" remaining.");}
       else showQuota("Paid check used. Balance for your email: "+x.d.balance+" check(s).");
@@ -417,7 +409,7 @@ function runCheck(email){
     }else if(x.status===402){
       localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT)); showQuota();
       document.getElementById("result").style.display="none";
-      document.getElementById("paywall").style.display="flex";
+      showPaywall();
       
     }else{showQuota("Check service unavailable right now — please try again shortly.");}
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
@@ -426,7 +418,7 @@ document.getElementById("check").addEventListener("click",function(e){e.preventD
 (function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/deep/\">deep check page</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
 document.getElementById("product").addEventListener("keydown",function(e){
   if(e.key==="Enter")runCheck();});
-document.getElementById("unlock").addEventListener("click",function(){
+function wirePaywall(){document.getElementById("unlock").addEventListener("click",function(){
   var email=document.getElementById("payemail").value.trim();
   if(!email){document.getElementById("paynote").textContent="Enter the email you paid with.";return;}
   localStorage.setItem("tv_email",email); runCheck(email);
@@ -439,7 +431,7 @@ document.getElementById("pay9").addEventListener("click",function(){
   var url=CFG.STRIPE_9+(CFG.STRIPE_9.indexOf("?")>-1?"&":"?")+
     (email?"prefilled_email="+encodeURIComponent(email):"");
   window.location.href=url;
-});
+});}
 
 </script>
 <script>
