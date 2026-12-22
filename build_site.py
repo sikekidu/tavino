@@ -93,7 +93,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261215s.css">
+<link rel="stylesheet" href="{BASE}/style-20261222a.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -905,7 +905,10 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 .ctaband-green{background:linear-gradient(140deg,#dff0ec,#cfe8e1)}
 .ctaband h2{margin:0 0 10px;color:var(--navy);font-size:28px;letter-spacing:-.5px}
 .ctaband p{margin:0;color:#4a4234;font-size:16.5px;line-height:1.65;max-width:700px}
-.crossdoors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.crossdoors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+/* alignment 2026-12-22: CTA block matches the container above it (full-width card row / 820 hub list), article pages keep 720 */
+.cross-sec + .verify-card{max-width:none}
+.hub-list + .verify-card{max-width:820px}
 .cdoor{position:relative;overflow:hidden;border-radius:24px;padding:26px 26px 22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .cdoor:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(10,46,95,.26)}
 .cdoor-sourcing{background:linear-gradient(150deg,#0d3f7d,#0A2E5F)}
@@ -973,7 +976,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261215s.css'):
+for _css_name in ('style.css', 'style-20261222a.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -3420,7 +3423,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(' — the free weekly China brief in the footer carries the change the week it happens.', '.')
         _doc = _doc.replace('Want the week in your inbox instead of checking back? The free weekly China brief — trends, prices, policy, and new research — is in the footer of this page.', 'New editions land in this archive each week.')
         _doc = re.sub(r', or in the free weekly China brief in the footer', '', _doc)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215s.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222a.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
     # slogan change 2026-12-15 (silva): static pages keep old footers
