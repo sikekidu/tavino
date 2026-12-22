@@ -358,7 +358,7 @@ function runCheck(email){
   if(localUsed()>=CFG.FREE_LIMIT && !email && !localStorage.getItem("tv_email")){
     document.getElementById("result").style.display="none";
     document.getElementById("paywall").style.display="flex";
-    showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
+    showQuota("Your 2 free checks are used up — buy 3 more for $9.");
     
     return;
   }
@@ -387,7 +387,7 @@ function runCheck(email){
         localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT));
         document.getElementById("result").style.display="none";
         document.getElementById("paywall").style.display="flex";
-        showQuota("Your 2 free checks are used up — buy 3 more for $9 below.");
+        showQuota("Your 2 free checks are used up — buy 3 more for $9.");
         
         return;
       }
@@ -423,7 +423,7 @@ function runCheck(email){
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
 }
 document.getElementById("check").addEventListener("click",function(e){e.preventDefault();runCheck();});
-(function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/deep/\">deep check section below</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
+(function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/deep/\">deep check page</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
 document.getElementById("product").addEventListener("keydown",function(e){
   if(e.key==="Enter")runCheck();});
 document.getElementById("unlock").addEventListener("click",function(){
