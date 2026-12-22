@@ -92,7 +92,6 @@
     input = input || {};
     var missing = [];
     if (!(input.targetCny > 0)) missing.push("price");
-    if (!(input.shopYears > 0)) missing.push("shopYears");
     return missing;
   }
   // input: {text, targetCny, shopYears, factoryClaimed}

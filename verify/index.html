@@ -66,11 +66,16 @@ p,li{max-width:72ch}
 preliminary price-reality check from our sampled listings. No account needed.</p>
 <p class="small" id="quota"></p>
 
-<label for="product">Search a product + the price you were quoted</label>
-<input id="product" list="product-suggestions" placeholder="soft serve machine ¥800">
+<label for="product">What product?</label>
+<input id="product" list="product-suggestions" placeholder="e.g. soft serve ice cream machine">
 <datalist id="product-suggestions"></datalist>
-<p class="small">One line is enough — product, price in CNY, shop age or "factory" if you know them.
-Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years</i></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+<div style="flex:1;min-width:180px"><label for="price">Price you were quoted (¥ CNY)</label>
+<input id="price" type="number" min="1" placeholder="e.g. 650"></div>
+<div style="flex:1;min-width:180px"><label for="age">Shop age in years (optional)</label>
+<input id="age" type="number" min="0" step="0.5" placeholder="e.g. 2"></div>
+</div>
+<p class="small">Add "factory" in the product box if the shop claims to be a factory. Shop age makes the risk read sharper, but price alone is enough to start.</p>
 <div class="chips" id="category-chips"></div>
 <p class="small" style="margin:4px 0 0">Categories we have sampled — tap one to start, or search anything
 (anything else still gets cross-category guidance, free, and does not use a free check).</p>
@@ -189,6 +194,10 @@ fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"ap
 var lastInput=null;
 function currentInput(){
   var parsed=VerifyLogic.parseQuery(document.getElementById("product").value);
+  var boxPrice=parseFloat(document.getElementById("price").value);
+  if(boxPrice>0)parsed.targetCny=boxPrice;
+  var boxAge=parseFloat(document.getElementById("age").value);
+  if(boxAge>0){parsed.shopYears=boxAge;parsed.shopYearsAssumed=false;}
   var advTarget=parseFloat(document.getElementById("target").value);
   var advYears=parseFloat(document.getElementById("years").value);
   if(advTarget>0)parsed.targetCny=advTarget;
