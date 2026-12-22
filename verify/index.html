@@ -358,12 +358,8 @@ function runCheck(email){
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
       hidePaywall();
-      var el=document.getElementById("result"); el.style.display="block";
-      el.innerHTML="<p><b>Almost there — add "+need+".</b></p>"+
-        "<p class='small'>We judge your quote against this shop's age, so both are required. "+
-        "Example: <i>soft serve machine \u00a5650 factory 1 years</i>. No free check was used.</p>";
-      showQuota("No free check used — add the missing detail and check again.");
-      el.scrollIntoView({behavior:"smooth"});
+      alert("Almost there — add "+need+". Example: soft serve machine \u00a5650 factory 1 years. No free check was used.");
+      document.getElementById("product").focus();
       return;
     }
   }
