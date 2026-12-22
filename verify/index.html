@@ -110,6 +110,15 @@ email — no password, no account.</p>
 <p class="small" id="paynote"></p>
 </div>
 
+<div style="background:linear-gradient(160deg,#fff7e8,#fdeeda);border:1.5px solid #e8910c;border-radius:16px;padding:20px 22px;margin:26px 0">
+<h2 style="margin:0 0 6px">3 more checks — $9</h2>
+<p style="margin:0 0 14px">Same full evidence pack as the free checks, plus a <b>$10 credit toward the $79 deep report</b> (pack first, upgrading totals $78). Paid checks are tied to your email — no password, no account.</p>
+<label for="payemail2">Your email (your paid checks are tied to it)</label>
+<input id="payemail2" type="email" placeholder="you@example.com">
+<button id="pay9b">Buy 3 instant checks — $9</button>
+<button id="unlock2" class="secondary">I already paid — unlock with my email</button>
+<p class="small" id="paynote2"></p>
+</div>
 <div class="paid" id="deep">
 <h2>Deep check with report — $79</h2>
 <p>Full report within 48 hours, or automatic refund. Fill this in, then pay — we email you at every step.</p>
@@ -187,7 +196,9 @@ Sampled listing prices are asking prices, not transaction prices. Claimed is not
 <details><summary>How fast is the deep report?</summary><p>Snapshot instantly, fields within 24 hours, written report within 48 hours. If we cannot collect it, full refund or a link swap.</p></details>
 </section>
 <p class="riskline">Free 2 full checks · $9 for 3 more (with $10 credit) · $79 deep report — <a href="/pricing/">see pricing</a>.</p>
-<script src="config.js"></script>
+<script src="config.js">document.getElementById("pay9b").onclick=function(){document.getElementById("payemail").value=document.getElementById("payemail2").value;document.getElementById("pay9").click();document.getElementById("paynote2").textContent=document.getElementById("paynote").textContent;};
+document.getElementById("unlock2").onclick=function(){document.getElementById("payemail").value=document.getElementById("payemail2").value;document.getElementById("unlock").click();};
+</script>
 <script src="data.js"></script>
 <script src="logic.js"></script>
 <script>
