@@ -365,6 +365,7 @@ function runCheck(email){
   runCheckInner(input,r,email);
 }
 function runCheckInner(input,r,email){
+  if(r.status==="matched"){
     var missing=VerifyLogic.missingRequired(input);
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
