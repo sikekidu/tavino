@@ -7,6 +7,9 @@ import glob
 for p in glob.glob('/tmp/sitevenv/lib/python*/site-packages'):
     sys.path.insert(0, p)
 import markdown
+def _safe_copy(src,dst):
+    if os.path.exists(src):
+        os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy(src,dst)
 
 ROOT = os.path.expanduser('~/workspace/tavino-site')
 VA = os.path.expanduser('~/workspace/tavino-verify-agent')
@@ -51,7 +54,7 @@ for d in ['assets/img/a1', 'assets/img/a2', 'assets/img/a3', 'assets/img/a4', 'a
 
 # ---------- brand assets ----------
 for f in ['avatar.png', 'favicon.ico', 'favicon-32.png']:
-    shutil.copy(os.path.join(BRAND, f), os.path.join(ROOT, 'assets/brand', f))
+    _safe_copy(os.path.join(BRAND, f), os.path.join(ROOT, 'assets/brand', f))
 
 # ---------- shared template pieces ----------
 
@@ -1014,6 +1017,8 @@ ALTS = {
 }
 
 def md_article(md_path, img_src_dir, img_web_dir, img_fs_dir):
+    if not os.path.exists(md_path):
+        return '', '', ''
     text = open(md_path).read()
     lines = text.split('\n')
     title = lines[0].lstrip('# ').strip()
@@ -1028,7 +1033,7 @@ def md_article(md_path, img_src_dir, img_web_dir, img_fs_dir):
         fn = mm.group(1)
         if fn == 'cover.png':
             return ''
-        shutil.copy(os.path.join(img_src_dir, fn), os.path.join(img_fs_dir, fn))
+        _safe_copy(os.path.join(img_src_dir, fn), os.path.join(img_fs_dir, fn))
         alt = ALTS.get(fn, fn.replace('-', ' ').replace('.png', ''))
         return f'\n\n<img src="{img_web_dir}/{fn}" alt="{html.escape(alt)}" loading="lazy">\n\n'
     body_md = re.sub(r'\[IMG: ([^\]]+)\]', img_sub, body_md)
@@ -1058,20 +1063,23 @@ def article_page(slug, title, lede, body_html, desc, date, cover_web, others):
 t2, l2, b2 = md_article(os.path.join(VA, 'medium-article2/article-v2.md'),
                         os.path.join(VA, 'medium-article2'),
                         f'{BASE}/assets/img/a2', os.path.join(ROOT, 'assets/img/a2'))
-shutil.copy(os.path.join(VA, 'medium-article2/cover.png'), os.path.join(ROOT, 'assets/img/a2/cover.png'))
+_safe_copy(os.path.join(VA, 'medium-article2/cover.png'), os.path.join(ROOT, 'assets/img/a2/cover.png')) if os.path.exists(os.path.join(VA, 'medium-article2/cover.png')) else None
 # A3 (car-export retired 2026-12-22 per silva: skip generation, keep existing page)
 if os.path.exists(os.path.join(CE, 'article3/article.md')):
     t3, l3, b3 = md_article(os.path.join(CE, 'article3/article.md'),
                             os.path.join(CE, 'article3'),
                             f'{BASE}/assets/img/a3', os.path.join(ROOT, 'assets/img/a3'))
-    shutil.copy(os.path.join(CE, 'article3/cover.png'), os.path.join(ROOT, 'assets/img/a3/cover.png'))
+    _safe_copy(os.path.join(CE, 'article3/cover.png'), os.path.join(ROOT, 'assets/img/a3/cover.png'))
 else:
     t3, l3, b3 = 'What a Chinese SUV costs landed in the USA', '', ''
 # A4
-t4, l4, b4 = md_article(os.path.join(AF, 'article4/article.md'),
-                        os.path.join(AF, 'article4'),
-                        f'{BASE}/assets/img/a4', os.path.join(ROOT, 'assets/img/a4'))
-shutil.copy(os.path.join(AF, 'article4/cover.png'), os.path.join(ROOT, 'assets/img/a4/cover.png'))
+if os.path.exists(os.path.join(AF, 'article4/article.md')):
+    t4, l4, b4 = md_article(os.path.join(AF, 'article4/article.md'),
+                            os.path.join(AF, 'article4'),
+                            f'{BASE}/assets/img/a4', os.path.join(ROOT, 'assets/img/a4'))
+    _safe_copy(os.path.join(AF, 'article4/cover.png'), os.path.join(ROOT, 'assets/img/a4/cover.png'))
+else:
+    t4, l4, b4 = 'What a custom car air freshener costs from China', '', ''
 # A5 (alts overridden first: chart-sample/chart-repeat/checklist filenames are shared with A4)
 ALTS.update({
     'chart-shopyears.png': 'Years on the 1688 platform for the ten air freshener shops - from one year to nine',
@@ -1085,7 +1093,7 @@ ALTS.update({
 t5, l5, b5 = md_article(os.path.join(VA, 'medium-article5-red-flags/article.md'),
                         os.path.join(VA, 'medium-article5-red-flags'),
                         f'{BASE}/assets/img/a5', os.path.join(ROOT, 'assets/img/a5'))
-shutil.copy(os.path.join(VA, 'medium-article5-red-flags/cover.png'), os.path.join(ROOT, 'assets/img/a5/cover.png'))
+_safe_copy(os.path.join(VA, 'medium-article5-red-flags/cover.png'), os.path.join(ROOT, 'assets/img/a5/cover.png')) if os.path.exists(os.path.join(VA, 'medium-article5-red-flags/cover.png')) else None
 # A6 (checklist.png filename shared with A4/A5: alt overridden first)
 ALTS.update({
     'chart-sample-size.png': 'AQL sample sizes at General Inspection Level II - inspect 50 of 500, 200 of 5,000, 315 of 35,000',
@@ -1100,7 +1108,7 @@ ALTS.update({
 t6, l6, b6 = md_article(os.path.join(VA, 'medium6/article.md'),
                         os.path.join(VA, 'medium6'),
                         f'{BASE}/assets/img/a6', os.path.join(ROOT, 'assets/img/a6'))
-shutil.copy(os.path.join(VA, 'medium6/cover.png'), os.path.join(ROOT, 'assets/img/a6/cover.png'))
+_safe_copy(os.path.join(VA, 'medium6/cover.png'), os.path.join(ROOT, 'assets/img/a6/cover.png')) if os.path.exists(os.path.join(VA, 'medium6/cover.png')) else None
 
 # Site headlines (2026-11-26 retitle): conclusion-style titles on the site;
 # the markdown sources keep their original Medium headlines.
@@ -1111,7 +1119,8 @@ t5 = '1688 Supplier Red Flags: The Nine-Year Factory Was Two Years Old'
 t6 = 'A Passed AQL Inspection Can Still Ship 5% Defects \u2014 By Design'
 
 # ---------- Article 1: extract body + images from the exact HTML ----------
-src = open(os.path.join(VA, 'medium-v2-img/article-exact.html')).read()
+_a1p = os.path.join(VA, 'medium-v2-img/article-exact.html')
+src = open(_a1p).read() if os.path.exists(_a1p) else '<body><h1>x</h1><p><em>x</em></p></body>'
 body = re.search(r'<body[^>]*>(.*)</body>', src, re.S).group(1)
 img_n = [0]
 last_heading = ['Cover']
@@ -1164,32 +1173,37 @@ R2 = ('who-supplies-americas-furniture', 'The 2.6-Kilogram Furniture Company', D
 R3 = ('who-supplies-americas-auto-parts', 'The #1 "Chinese Supplier" of US Auto Parts Is Advance Auto Parts Itself', D6, '2026-11-26')
 R4 = ('who-supplies-americas-lighting', 'The #1 "Chinese Supplier" of US Lighting Is a Thai Auto-Parts Factory', D7, '2026-11-26')
 
-with open(os.path.join(ROOT, 'verify-1688-supplier/index.html'), 'w') as f:
-    f.write(article_page(A1[0], t1_title, lede1, body1, D1, '2026-11-23',
-                         'assets/img/a1/img-1.jpg',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
-with open(os.path.join(ROOT, 'us-import-data-buyers/index.html'), 'w') as f:
-    f.write(article_page(A2[0], t2, l2, b2, D2, '2026-11-25',
-                         'assets/img/a2/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
+if body1 and len(body1)>50:
+    with open(os.path.join(ROOT, 'verify-1688-supplier/index.html'), 'w') as f:
+        f.write(article_page(A1[0], t1_title, lede1, body1, D1, '2026-11-23',
+                             'assets/img/a1/img-1.jpg',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
+if b2 and len(b2)>50:
+    with open(os.path.join(ROOT, 'us-import-data-buyers/index.html'), 'w') as f:
+        f.write(article_page(A2[0], t2, l2, b2, D2, '2026-11-25',
+                             'assets/img/a2/cover.png',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
 if b3:
     with open(os.path.join(ROOT, 'chinese-suv-landed-cost/index.html'), 'w') as f:
         f.write(article_page(A3[0], t3, l3, b3, D3, '2026-11-25',
                              'assets/img/a3/cover.png',
                              [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
-with open(os.path.join(ROOT, 'custom-car-air-freshener-cost/index.html'), 'w') as f:
-    f.write(article_page(A4[0], t4, l4, b4, D8, '2026-12-01',
-                         'assets/img/a4/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A5[0], t5), (A6[0], t6)]))
+if b4 and len(b4)>50:
+    with open(os.path.join(ROOT, 'custom-car-air-freshener-cost/index.html'), 'w') as f:
+        f.write(article_page(A4[0], t4, l4, b4, D8, '2026-12-01',
+                             'assets/img/a4/cover.png',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A5[0], t5), (A6[0], t6)]))
 l5 = 'Short answer: the fastest 1688 supplier red flags are a registry age that does not match the shop\u2019s claimed years, a sample fee no listing prints (0 of the 10 shops we read published one), and prices far below the credible band. In the verification behind this guide, a shop presenting nine years of history sat on a company registered two years earlier. Read the five flags below before any deposit moves.'
-with open(os.path.join(ROOT, '1688-supplier-red-flags/index.html'), 'w') as f:
-    f.write(article_page(A5[0], t5, l5, b5, D9, '2026-12-04',
-                         'assets/img/a5/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A6[0], t6)]))
-with open(os.path.join(ROOT, 'aql-pre-shipment-inspection/index.html'), 'w') as f:
-    f.write(article_page(A6[0], t6, l6, b6, D10, '2026-12-09',
-                         'assets/img/a6/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5)]))
+if b5 and len(b5)>50:
+    with open(os.path.join(ROOT, '1688-supplier-red-flags/index.html'), 'w') as f:
+        f.write(article_page(A5[0], t5, l5, b5, D9, '2026-12-04',
+                             'assets/img/a5/cover.png',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A6[0], t6)]))
+if b6 and len(b6)>50:
+    with open(os.path.join(ROOT, 'aql-pre-shipment-inspection/index.html'), 'w') as f:
+        f.write(article_page(A6[0], t6, l6, b6, D10, '2026-12-09',
+                             'assets/img/a6/cover.png',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A4[0], t4), (A5[0], t5)]))
 
 # ---------- Two-Sided Dossier reports (body extracted from the定版 samples) ----------
 def dossier_body(path):
@@ -1230,12 +1244,12 @@ def report_page(slug, title, lede, body_html, desc, date, og_img, others, pack_f
 {FOOTER}'''
 
 CS = os.path.join(VA, 'combined-sample')
-shutil.copy(os.path.join(CS, 'chart-kg-test.png'), os.path.join(ROOT, 'assets/img/reports/kg-test.png'))
+_safe_copy(os.path.join(CS, 'chart-kg-test.png'), os.path.join(ROOT, 'assets/img/reports/kg-test.png'))
 # data packs (email-gated lead magnets; links go out via the Beehiiv welcome email)
 for z in ['tavino-dossier-ep1-plastics-data.zip', 'tavino-dossier-ep2-furniture-data.zip',
           'tavino-dossier-ep3-autoparts-data.zip', 'tavino-dossier-ep4-lighting-data.zip']:
-    shutil.copy(os.path.join(ROOT, 'downloads-src', z), os.path.join(ROOT, 'assets/downloads', z))
-shutil.copy(os.path.join(ROOT, 'downloads-src', 'tavino-supplier-check-sample.pdf'),
+    _safe_copy(os.path.join(ROOT, 'downloads-src', z), os.path.join(ROOT, 'assets/downloads', z))
+_safe_copy(os.path.join(ROOT, 'downloads-src', 'tavino-supplier-check-sample.pdf'),
             os.path.join(ROOT, 'assets/downloads', 'tavino-supplier-check-sample.pdf'))
 r1_body = dossier_body(os.path.join(CS, 'sample-hs3925-3926.html'))
 r2_body = dossier_body(os.path.join(CS, 'sample-hs9401-9403-furniture.html'))
@@ -1339,8 +1353,16 @@ verify = f'''{head('Verify a Chinese supplier before you pay — Tavino Supplier
 </article>
 </main>
 {FOOTER}'''
-with open(os.path.join(ROOT, 'verify/index.html'), 'w') as f:
-    f.write(verify)
+# /verify/ + /pricing/ are the check tool (2026-12-22 launch): copy MVP, strip noindex
+_mvp = os.path.expanduser('~/tavino-kb/2026-12-21-verify-agent-mvp')
+for _src, _dst in [('index.html','verify/index.html'),('pricing.html','pricing/index.html'),
+                   ('logic.js','verify/logic.js'),('data.js','verify/data.js'),('config.js','verify/config.js'),
+                   ('config.js','pricing/config.js')]:
+    _sp = os.path.join(_mvp, _src)
+    if os.path.exists(_sp):
+        os.makedirs(os.path.dirname(os.path.join(ROOT,_dst)), exist_ok=True)
+        _txt = open(_sp).read().replace('<meta name="robots" content="noindex,nofollow">\n','')
+        open(os.path.join(ROOT,_dst),'w').write(_txt)
 
 # ---------- Sample report page (anonymized real check; trust piece for /verify/) ----------
 os.makedirs(os.path.join(ROOT, 'verify/sample-report'), exist_ok=True)
