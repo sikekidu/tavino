@@ -115,7 +115,6 @@ HEADER = f'''<header class="site-header">
 <a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>
 <a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
 <a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
-<a class="nav-link" data-pillar="verify" href="{BASE}/verify/">Verify</a>
 <a class="nav-link" data-pillar="pricing" href="{BASE}/pricing/">Pricing</a>
 <a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Check a quote — 2 free</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
