@@ -39,6 +39,21 @@ body.js .reveal.in{opacity:1;transform:none}
 .band-marker{position:absolute;top:-6px;width:4px;height:28px;background:#14202b;border-radius:2px;transition:left 1.2s ease}
 .band-labels{display:flex;justify-content:space-between;font-size:13px;color:#5a6b78;margin-top:8px}
 details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+
+.tiers{align-items:stretch}
+.tier{display:flex;flex-direction:column;border-radius:16px;padding:20px;text-decoration:none;color:#14202b;transition:transform .15s ease,box-shadow .15s ease}
+.tier .price{font-size:30px;font-weight:800;line-height:1.1}
+.tier .cta{margin-top:auto;padding-top:14px;font-weight:700}
+.tier-free{background:#f4f8fb;border:1px solid #d5dde4}
+.tier-free .cta{color:#0b5cad}
+.tier-9{background:linear-gradient(160deg,#fff7e8,#ffedd0);border:2px solid #e8930c;box-shadow:0 8px 24px rgba(232,147,12,.18)}
+.tier-9 .price{color:#b26a00}.tier-9 .cta{color:#b26a00}
+.tier-79{background:linear-gradient(160deg,#10263c,#0b5cad);border:2px solid #0b5cad;color:#fff;box-shadow:0 8px 24px rgba(11,92,173,.25)}
+.tier-79 .price{color:#fff}.tier-79 .cta{color:#ffd9a0}
+a.tier:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,32,43,.18)}
+.tier .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-bottom:10px;background:#e8930c;color:#fff}
+.tier-79 .tag{background:rgba(255,255,255,.18);color:#ffd9a0}
+.tier-free .tag{background:#d5dde4;color:#42566b}
 </style></head><body>
 <link rel="stylesheet" href="https://tavinosourcing.com/style-20261222b.css">
 <header class="site-header">
@@ -57,9 +72,9 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600}
 <p>Start free on the <a href="/verify/">supplier check tool</a> — 2 full checks, no signup. Pay only when you want more.</p>
 <section id="pricing">
 <div class="tiers">
-<div class="tier"><b>Free</b><p>2 full checks — the complete evidence pack, same as paid. No registration.</p></div>
-<div class="tier"><b>$9 for 3 checks</b><p>Same full evidence pack, three more quotes after your 2 free ones — plus a <b>$10 credit toward the $79 deep report</b> — buy the pack first and upgrading costs $78 total, less than the report alone.</p></div>
-<div class="tier"><b>$79 deep check</b><p>Written report within 48 hours: online collection + human analysis of one supplier/product, plus a named shortlist of the most trustworthy alternatives matched to your spec.</p></div>
+<a class="tier tier-free" href="/verify/"><span class="tag">Start here</span><span class="price">Free</span><p>2 full checks — the complete evidence pack, same as paid. No registration.</p><span class="cta">Run a free check →</span></a>
+<a class="tier tier-9" href="https://buy.stripe.com/6oUaEW4Rd3RCdgg4ar0kE02"><span class="tag">Most popular</span><span class="price">$9</span><p><b>3 checks.</b> Same full evidence pack, three more quotes after your 2 free ones — plus a <b>$10 credit toward the $79 deep report</b> — buy the pack first and upgrading costs $78 total, less than the report alone.</p><span class="cta">Buy 3 checks — $9 →</span></a>
+<a class="tier tier-79" href="/verify/#deep"><span class="tag">Human report</span><span class="price">$79</span><p><b>Deep check.</b> Written report within 48 hours: online collection + human analysis of one supplier/product, plus a named shortlist of the most trustworthy alternatives matched to your spec.</p><span class="cta">Order the deep check →</span></a>
 </div>
 
 </section>
