@@ -93,7 +93,7 @@ def head(title, desc, path, og_img, article=None):
 <meta property="og:image" content="{BASE}/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{BASE}/assets/brand/favicon.ico">
-<link rel="stylesheet" href="{BASE}/style-20261222a.css">
+<link rel="stylesheet" href="{BASE}/style-20261222b.css">
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
@@ -859,7 +859,7 @@ li.chk-item{list-style:none;margin-left:-1.35em}
 
 
 /* --- branch pages fill 2026-12-15: light Figma language, four-colour accents --- */
-.bhero{padding:54px 8px 10px}
+.bhero{padding:54px 0 10px}
 .bhero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;letter-spacing:-1.5px;color:var(--navy);margin:0 0 16px;font-weight:800}
 .bhero h1 .grad{background:linear-gradient(92deg,#F5A623,#B5502F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bhero-green h1 .grad{background:linear-gradient(92deg,#14665A,#0A2E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -976,7 +976,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 # Hashed filename: bump the suffix on every CSS change so no browser/CDN
 # cache can serve a stale sheet (2026-12-15 nav-style incident). style.css
 # is still written for any external/hotlinked references.
-for _css_name in ('style.css', 'style-20261222a.css'):
+for _css_name in ('style.css', 'style-20261222b.css'):
     with open(os.path.join(ROOT, _css_name), 'w') as f:
         f.write(CSS.strip() + '\n')
 
@@ -3423,7 +3423,7 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(' — the free weekly China brief in the footer carries the change the week it happens.', '.')
         _doc = _doc.replace('Want the week in your inbox instead of checking back? The free weekly China brief — trends, prices, policy, and new research — is in the footer of this page.', 'New editions land in this archive each week.')
         _doc = re.sub(r', or in the free weekly China brief in the footer', '', _doc)
-    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222a.css', _doc)
+    _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261222b.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
     # slogan change 2026-12-15 (silva): static pages keep old footers
