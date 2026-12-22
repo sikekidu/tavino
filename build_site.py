@@ -645,7 +645,7 @@ article.report{max-width:880px}
 .big-search .search-results{width:100%;left:0;right:auto}
 .sr-none{display:block;padding:12px 16px;color:var(--mut);font-size:13.5px}
 .hero{padding:56px 10px 18px}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hero-btns{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:#0d4a94}
@@ -1612,15 +1612,15 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <main>
 <section class="fhero">
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
-<span class="feyebrow">China sourcing intelligence + digital product studio</span>
+<div class="hero-grid"><div class="hero-left"><span class="feyebrow">China sourcing intelligence + digital product studio</span>
 <h1>We find it.<br><span class="grad">We build it.</span></h1>
 <p class="flede">Before you pay a deposit, check the quote against 665 real 1688 shops. Two checks free, no signup.</p>
-<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
-<div style="max-width:640px;margin:22px auto 0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
-<b style="color:#0A2E5F">Sample verdict</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">High risk</span>
+<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p></div>
+<div style="margin:0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
+<div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5b6a78;font-weight:700">Sample verdict</div><div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><b style="color:#0A2E5F;font-size:24px">Claw machine ¥3,800</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">High risk</span></div><div style="height:13px;border-radius:7px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);position:relative;margin:16px 0 6px"><i style="position:absolute;left:18%;top:-6px;width:4px;height:25px;background:#1c2733;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6a78"><span>Bait zone</span><span>Credible band</span></div>
 <p style="margin:8px 0 0;color:#445">A ¥3,800 claw machine from a 2-year &ldquo;factory&rdquo; sits below the credible price floor — 55.6% of factory-claimed shops in our data quote bait prices. The full report shows the price band, red flags and five questions to ask before any deposit.</p>
-</div>
-<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+</div></div>
+<style>.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}.hero-left .flede{margin-left:0}.fhero h1{text-align:left}.fhero .feyebrow{display:inline-block}@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}</style><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>#pillars{margin-top:0}.fhero{padding-bottom:22px}.fhero{background:transparent!important;box-shadow:none!important;border:0!important}#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}.freel{{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}}</style>
 </section>
