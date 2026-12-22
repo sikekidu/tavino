@@ -1627,7 +1627,7 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 </div>
 <div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>1,263</b><span>1688 listings audited</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
-<style>.freel{{display:block;width:min(880px,92vw);margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
+<style>.freel{{display:block;width:100%;margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
 </section>
 <section id="pillars">
 <div class="fdoors">
