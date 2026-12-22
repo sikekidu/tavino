@@ -14,6 +14,9 @@ CE = os.path.expanduser('~/workspace/tavino-car-export')
 AF = os.path.expanduser('~/workspace/tavino-air-freshener')
 BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
+# 2026-12-22 silva: email-gate (transcript) + playable/games offline but NOT deleted.
+# Pages stay live at their URLs; restore = empty this set + re-add nav/footer/home entries.
+OFFLINE_PATHS = {'/youtube-transcript/', '/studio/'}
 # Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
 GUIDE_COUNT = 68
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
@@ -78,6 +81,7 @@ def head(title, desc, path, og_img, article=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+{'<meta name="robots" content="noindex,nofollow">' if path in OFFLINE_PATHS else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -97,7 +101,6 @@ HEADER = f'''<header class="site-header">
 <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
 <nav id="site-nav" class="site-nav">
 <a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>
-<a class="nav-link" data-pillar="playable" href="{BASE}/studio/">Playable &amp; Demos</a>
 <a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
 <a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
 <a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Verify a supplier</a>
@@ -459,7 +462,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>We find it. We build it. China sourcing intelligence, playable ads &amp; interactive demos, AI automation, and a weekly signal on what China is doing next.</p>
+<p>We find it. We build it. China sourcing intelligence, AI automation, and a weekly signal on what China is doing next.</p>
 <p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me \u29c9</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
 </div>
 <div class="footer-col">
@@ -475,21 +478,12 @@ FOOTER = f'''<footer class="site-footer">
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">Playable &amp; Demos</p>
-<ul>
-<li><a href="{BASE}/studio/">Playable ads &amp; interactive demos</a></li>
-<li><a href="{BASE}/landed-cost-calculator/">ROI calculator — live example</a></li>
-<li><a href="https://www.linkedin.com/company/tavinosourcing/">Tavino on LinkedIn</a></li>
-</ul>
-</div>
-<div class="footer-col">
 <p class="footer-head">Automation</p>
 <ul>
 <li><a href="{BASE}/automation/">AI automation</a></li>
 <li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
 <li><a href="{BASE}/templates/">Template library</a></li>
 <li><a href="{BASE}/tools/">Free tools</a></li>
-<li><a href="{BASE}/youtube-transcript/">YouTube transcript tool</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -522,8 +516,6 @@ def cross_doors(current):
     doors = [
         ('sourcing', 'SOURCING', 'China sourcing intelligence',
          'What things cost, who really makes them \u2014 checked before deposits move.', '/topics/'),
-        ('studio', 'PLAYABLE &amp; DEMOS', 'Playable ads &amp; interactive demos',
-         'Playables and demos visitors try in the first 10 seconds. 368 games shipped.', '/studio/'),
         ('automation', 'AUTOMATION', 'AI automation',
          'Enquiry bots and lead follow-up that answer while you sleep.', '/automation/'),
         ('signal', 'SIGNAL', 'China Market Signal',
@@ -533,7 +525,7 @@ def cross_doors(current):
         f'<a class="cdoor cdoor-{k}" href="{BASE}{u}"><span class="cd-num">{num}</span>'
         f'<h3>{t}</h3><p>{d}</p><span class="cd-go">Enter <span class="cd-arrow">\u2192</span></span></a>'
         for k, num, t, d, u in doors if k != current)
-    return ('<section class="bsec cross-sec"><h2>The other three doors</h2>'
+    return ('<section class="bsec cross-sec"><h2>The other doors</h2>'
             '<p class="bsub">If you came in through the wrong door, start again here.</p>'
             f'<div class="crossdoors">{cards}</div></section>')
 
@@ -659,7 +651,7 @@ article .lede.summary-box{font-style:normal;font-size:18px;color:var(--ink);font
 .toc a{color:var(--navy);text-decoration:none}
 .toc a:hover{text-decoration:underline}
 .site-footer{text-align:left;padding:44px 20px 26px}
-.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:28px;max-width:1060px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:28px;max-width:1060px;margin:0 auto}
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:26px 0;align-items:stretch}
 .topic-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;height:100%;box-sizing:border-box;box-shadow:0 1px 3px rgba(10,46,95,.05)}
 .topic-card:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(10,46,95,.12);transform:translateY(-2px)}
@@ -1559,7 +1551,6 @@ dossier_cards += dossier_card(R1[0], R1[1], D4, 'Episode 1 · HS 3925/3926', '8 
                               'top shippers are logistics shells, not factories')
 
 guide_cards = ''
-guide_cards += guide_card('youtube-transcript', 'YouTube Transcript Generator \u2014 Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool', 'YT \u2192 text', 'full transcript with timestamps in seconds')
 guide_cards += guide_card(A6[0], t6, D10, 'Field note', '10 of 200',
                           'major defects in the sample - and the lot still passes AQL 2.5, by design')
 guide_cards += guide_card(A5[0], t5, D9, 'Field note', '0 of 10',
@@ -1572,7 +1563,7 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'We find it. We build it. Tavino: China sourcing intelligence, playable ads and interactive demos, AI automation, and the weekly China Market Signal podcast.'
+home_desc = 'We find it. We build it. Tavino: China sourcing intelligence, AI automation, and the weekly China Market Signal podcast.'
 home = f'''{head('Tavino — China sourcing intelligence + digital product studio', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
@@ -1581,16 +1572,15 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
 <span class="feyebrow">China sourcing intelligence + digital product studio</span>
 <h1>We find it.<br><span class="grad">We build it.</span></h1>
-<p class="flede">Sourcing intelligence, playable demos, automation and a weekly China signal. Pick a door.</p>
-<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/studio/">Playable &amp; demos</a></p>
-<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>368</b><span>HTML5 games shipped</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
-<video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, playable demos, automation, signal"></video>
+<p class="flede">Sourcing intelligence, automation and a weekly China signal. Pick a door.</p>
+<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/import-cost-guides/">Import-cost guides</a></p>
+<div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>1,263</b><span>1688 listings audited</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
+<video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>.freel{{display:block;width:min(880px,92vw);margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
 </section>
 <section id="pillars">
 <div class="fdoors">
-<a class="fdoor" href="{BASE}/topics/"><span class="fd-num">SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/studio/"><span class="fd-num">PLAYABLE &amp; DEMOS</span><h3>Playable ads &amp; interactive demos</h3><p>Playables and demos visitors try in the first 10 seconds. 368 games shipped.</p><span class="fd-go">Enter playable &amp; demos <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" style="grid-column:1/-1" href="{BASE}/topics/"><span class="fd-num">SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/automation/"><span class="fd-num">AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
 </div>
@@ -2034,7 +2024,6 @@ with open(os.path.join(ROOT, 'guides/index.html'), 'w') as f:
 
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 tools_items = ''
-tools_items += hub_item('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps', 'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool · Automation', img='assets/categories/phone-accessories.webp', alt='Free YouTube transcript tool')
 tools_items += hub_item('tariff-exposure-worksheet', 'Tariff Exposure Worksheet',
     'Fill in your SKUs and supplier quote: find your Annex A/B tier under the proposed Section 301 excess-capacity duties and price two landed-cost scenarios — margin calculates as you type, print or save as PDF.',
     'Worksheet · Sourcing', img=guide_img('tariff-exposure-worksheet'), alt='Tariff exposure worksheet')
@@ -2048,13 +2037,13 @@ tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     f'{GUIDE_COUNT} free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
     'Free guides · Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
 tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days, from $49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
-tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the YouTube transcript generator, the tariff-exposure worksheet, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
+tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the tariff-exposure worksheet, the landed-cost calculator, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
 <main>
 <section class="hero"><h1>Tools</h1>
 <p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p>
-<p class="lede">This page is the shared toolbox for all four desks: most tools belong to <a href="{BASE}/topics/"><strong>Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides), the transcript generator sits with <a href="{BASE}/automation/"><strong>Automation</strong></a>, and each item below is labelled with its desk. The other doors: <a href="{BASE}/studio/"><strong>Playable &amp; Demos</strong></a> and <a href="{BASE}/podcast/"><strong>Signal</strong></a>.</p></section>
+<p class="lede">Most tools belong to <a href="{BASE}/topics/"><strong>Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides); automation tools sit with <a href="{BASE}/automation/"><strong>Automation</strong></a>, and each item below is labelled with its desk. The other door: <a href="{BASE}/podcast/"><strong>Signal</strong></a>.</p></section>
 <div class="hub-list">
 {tools_items}
 </div>
@@ -2359,8 +2348,6 @@ TOPICS = [
      'I want the data, or a tool that does it for me',
      'Public records read properly — how to dig real buyers out of US import data — plus free tools from the same desk. No signup, no invented numbers: if the data cannot support a claim, the page says so.',
      [(A2[0], t2, D2, 'Data method'),
-      ('youtube-transcript', 'YouTube Transcript Generator — Free, with Timestamps',
-       'Paste a link, get the full transcript with timestamps: manual captions preferred, auto-generated supported, copy or download .txt/.srt. No signup. Batch API: 1,000 videos for $2.', 'Free tool'),
       ('landed-cost-calculator', 'Landed Cost Calculator — FOB to Your Warehouse Door',
        'Enter FOB price, quantity, freight, insurance, duty rate and clearance fees: true landed cost per unit, shipment total and line-by-line breakdown. Free, no signup.', 'Free tool')]),
     ('buying-going-china', 'Can I Buy It Myself?',
@@ -3280,7 +3267,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
@@ -3415,6 +3402,11 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
         _doc = _doc.replace(
             f'<a class="nav-link" data-pillar="{_pillar}"',
             f'<a class="nav-link nav-active" data-pillar="{_pillar}" aria-current="page"', 1)
+    if _path not in OFFLINE_PATHS:
+        # offline 2026-12-22: strip entry links from every other page (static pages keep old nav/footer)
+        _doc = re.sub(r'<div class="footer-col">\s*<p class="footer-head">Playable.*?</ul>\s*</div>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<li><a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a></li>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a>', '', _doc, flags=re.S)
     _doc = re.sub(r'style(?:-\w+)?\.css(?:\?v=[^"]+)?', 'style-20261215s.css', _doc)
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '3 business days').replace('24-48 hours', '3 business days')
@@ -3434,6 +3426,13 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
     if _pillar:
         _nav_stamped += 1
 print('nav active stamped:', _nav_stamped)
+# offline demo pages (static, not built above): noindex, files kept
+import glob as _glob
+for _fp in _glob.glob(os.path.join(ROOT,'demo-*','index.html')) + _glob.glob(os.path.join(ROOT,'demos','*.html')):
+    _doc = open(_fp).read()
+    if 'noindex' not in _doc and '</head>' in _doc:
+        open(_fp,'w').write(_doc.replace('</head>','<meta name="robots" content="noindex,nofollow">\n</head>',1))
+        print('demo noindex added:', os.path.relpath(_fp, ROOT))
 
 print('BUILD OK')
 for dirpath, _, files in os.walk(ROOT):
