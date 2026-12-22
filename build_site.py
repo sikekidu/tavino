@@ -1642,7 +1642,13 @@ Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===
 card.addEventListener("mouseenter",function(){clearInterval(timer)});card.addEventListener("mouseleave",reset);reset();
 })();
 </script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>665</b><span>1688 shops sampled</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
-<video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
+<script>
+fetch("/stats.json").then(function(r){return r.json()}).then(function(s){
+var b=document.querySelectorAll(".fstats b");if(b.length<2)return;
+if(s.guides)b[0].textContent=s.guides;
+if(s.shops)b[1].textContent=s.shops;
+}).catch(function(){});
+</script><video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>#pillars{margin-top:0}.fhero{padding-bottom:22px}.fhero{background:transparent!important;box-shadow:none!important;border:0!important}#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}.freel{{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}}</style>
 </section>
 <section id="pillars">
