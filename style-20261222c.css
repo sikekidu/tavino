@@ -336,7 +336,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 .bbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,46,95,.18)}
 .bbtn-navy{background:var(--navy);color:#fff}
 .bbtn-light{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
-.proofstrip{display:flex;gap:44px;flex-wrap:wrap;margin:36px 0 4px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.proofstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:#fff;border:1px solid #e5e0d8;border-radius:18px;padding:28px;margin:36px 0}
 .proofstrip div b{display:block;font-size:28px;color:var(--navy);letter-spacing:-.5px}
 .proofstrip div span{font-size:13.5px;color:var(--mut)}
 .bsec{margin:46px 0 0}
@@ -385,7 +385,7 @@ button.pod-btn{border:0;cursor:pointer;font-family:inherit}
 .cdoor .cd-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);transition:transform .25s}
 .cdoor-studio .cd-arrow{background:rgba(43,29,0,.14)}
 .cdoor:hover .cd-arrow{transform:translateX(6px)}
-@media (max-width:860px){.bhero{padding:36px 4px 6px}.bgrid{grid-template-columns:1fr}.crossdoors{grid-template-columns:1fr}.proofstrip{gap:24px;padding:18px 20px}.ctaband{padding:28px 24px}}
+@media (max-width:860px){.bhero{padding:36px 4px 6px}.bgrid{grid-template-columns:1fr}.crossdoors{grid-template-columns:1fr}.proofstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:#fff;border:1px solid #e5e0d8;border-radius:18px;padding:28px;margin:36px 0}.ctaband{padding:28px 24px}}
 @media (prefers-reduced-motion:reduce){.bcard,.cdoor,.bbtn,.cdoor .cd-arrow{transition:none}}
 /* --- podcast page 2026-12-15 --- */
 .pod-hero{display:flex;gap:34px;align-items:center;margin:26px 0 8px}
@@ -441,3 +441,5 @@ a:hover{text-decoration:underline;text-decoration-color:#F5A623;text-decoration-
 a:hover{color:#B5502F}
 ::selection{background:#F5A623;color:#231a00}
 :focus-visible{outline:3px solid #F5A623;outline-offset:2px}
+
+@media(max-width:760px){.proofstrip{grid-template-columns:1fr 1fr}}
