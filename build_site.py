@@ -15,7 +15,7 @@ AF = os.path.expanduser('~/workspace/tavino-air-freshener')
 BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
 # Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
-GUIDE_COUNT = 63
+GUIDE_COUNT = 68
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 CLARITY_ID = 'zjh5mut81j'
 STRIPE_VERIFY_79 = 'https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00'
@@ -67,7 +67,9 @@ def head(title, desc, path, og_img, article=None):
         ld_obj = {"@context": "https://schema.org", "@type": "Article",
                   "headline": article['headline'], "description": desc,
                   "image": f"{BASE}/{og_img}", "datePublished": article['date'],
-                  "author": {"@type": "Organization", "name": "Tavino LLC", "url": f"{BASE}/"}}
+                  "dateModified": article.get('modified', article['date']),
+                  "author": {"@type": "Organization", "name": "Tavino LLC", "url": f"{BASE}/"},
+                  "publisher": {"@type": "Organization", "name": "Tavino LLC", "url": f"{BASE}/"}}
         ld = f'<script type="application/ld+json">{json.dumps(ld_obj)}</script>'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -1027,7 +1029,7 @@ def md_article(md_path, img_src_dir, img_web_dir, img_fs_dir):
 
 def article_page(slug, title, lede, body_html, desc, date, cover_web, others):
     more = '\n'.join(f'<li><a href="{BASE}/{s}/">{t}</a></li>' for s, t in others)
-    return f'''{head(title + ' — Tavino', desc, f'/{slug}/', cover_web, {'headline': title, 'date': date})}
+    return f'''{head(title + ' — Tavino', desc, f'/{slug}/', cover_web, {'headline': title, 'date': date, 'modified': '2026-12-22' if slug == '1688-supplier-red-flags' else date})}
 <body>
 {HEADER}
 <main>
@@ -1094,7 +1096,7 @@ shutil.copy(os.path.join(VA, 'medium6/cover.png'), os.path.join(ROOT, 'assets/im
 t2 = 'The Top of the US Import Record Is Freight Forwarders, Not Buyers'
 t3 = 'A $8,900 Chery Costs $15,020 Landed in Lagos'
 t4 = 'A \u00a50.88 Air Freshener Costs \u00a53.08 Once the Add-Ons Land'
-t5 = 'The Nine-Year Factory Was Two Years Old'
+t5 = '1688 Supplier Red Flags: The Nine-Year Factory Was Two Years Old'
 t6 = 'A Passed AQL Inspection Can Still Ship 5% Defects \u2014 By Design'
 
 # ---------- Article 1: extract body + images from the exact HTML ----------
@@ -1167,6 +1169,7 @@ with open(os.path.join(ROOT, 'custom-car-air-freshener-cost/index.html'), 'w') a
     f.write(article_page(A4[0], t4, l4, b4, D8, '2026-12-01',
                          'assets/img/a4/cover.png',
                          [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A3[0], t3), (A5[0], t5), (A6[0], t6)]))
+l5 = 'Short answer: the fastest 1688 supplier red flags are a registry age that does not match the shop\u2019s claimed years, a sample fee no listing prints (0 of the 10 shops we read published one), and prices far below the credible band. In the verification behind this guide, a shop presenting nine years of history sat on a company registered two years earlier. Read the five flags below before any deposit moves.'
 with open(os.path.join(ROOT, '1688-supplier-red-flags/index.html'), 'w') as f:
     f.write(article_page(A5[0], t5, l5, b5, D9, '2026-12-04',
                          'assets/img/a5/cover.png',
@@ -1596,6 +1599,10 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <script>(function(){{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=document.querySelector(".fhero"),sh=h?h.querySelectorAll(".fshape"):[];if(!h||!sh.length)return;h.addEventListener("mousemove",function(e){{var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.forEach(function(el,i){{var d=(i+1)*7;el.style.translate=(x*d)+"px "+(y*d)+"px"}})}})}})();</script>
 </main>
 {FOOTER}'''
+_home_ld = '<script type="application/ld+json">' + __import__('json').dumps([
+ {'@context':'https://schema.org','@type':'Organization','name':'Tavino LLC','url':BASE+'/','email':'tavinosourcing@proton.me','description':home_desc,'sameAs':['https://www.linkedin.com/company/tavinosourcing/','https://x.com/Nathonni','https://www.youtube.com/@TavinoLLC']},
+ {'@context':'https://schema.org','@type':'WebSite','name':'Tavino','url':BASE+'/','publisher':{'@type':'Organization','name':'Tavino LLC'}}]) + '</script>'
+home = home.replace('</head>', _home_ld + '</head>', 1)
 home = home.replace('<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>', '')
 with open(os.path.join(ROOT, 'index.html'), 'w') as f:
     f.write(home)
@@ -1959,6 +1966,7 @@ def hub_item(slug, title, desc, tag, img=None, alt=''):
 _orig_guides = {g[1] for g in GUIDES if len(g) == 3}
 checklist_items = ''.join(hub_item(slug, t, d, 'Importer checklist', img=guide_img(slug), alt=t) for slug, t, d in guide_meta if slug in _orig_guides)
 field_items = ''
+field_items += hub_item('1688-bait-price-audit', 'How to Spot Bait Prices on 1688: 1,263 Listings Audited', 'Bait-price shares from 29% to 97% across eight equipment categories, credible medians, method and limitations published in full.', 'Evidence', img='assets/img/reports/kg-test.png', alt='1688 bait price audit evidence page')
 field_items += hub_item(A1[0], t1_title, D1, 'Guide A1', img=guide_img(A1[0]), alt=t1_title)
 field_items += hub_item(A2[0], t2, D2, 'Field note', img=guide_img(A2[0]), alt=t2)
 field_items += hub_item(A3[0], t3, D3, 'Field note', img=guide_img(A3[0]), alt=t3)
@@ -2706,6 +2714,112 @@ EQUIPMENT = [
         'US operators charge $400–1,500 per event, and booking-platform data puts the average photo booth booking around $681. Software subscriptions ($499–1,799/year), insurance, transport and attendant time come out of that gross.'),
        ('Is importing a 360 photo booth worth it?',
         'It can be, if the landed saving survives freight and you have the software and service side covered. At this ticket size a local seller with warranty and financing is often competitive — compare complete setups, not platform prices.')]),
+
+ dict(slug='coffee-trailers', name='Coffee Trailers',
+  title='Importing Coffee Trailers from China: Real Prices, Bait Listings & Anti-Dumping Checks',
+  desc='How much a coffee trailer from China really costs: 97% of filtered 1688 listings are bait prices, one credible anchor at ¥50,000, plus trailer registration and anti-dumping scope checks.',
+  lede='Short answer: <strong>97% of the coffee-trailer listings we filtered on 1688 were bait prices</strong> &mdash; 33 of 34 title-matched listings sat under &yen;10,000, and exactly one credible whole-trailer list price appeared, <strong>&yen;50,000</strong> (one listing: an anchor, not a band). A roadworthy, fitted coffee trailer is a vehicle plus a commercial kitchen; any four-figure yuan price is a deposit, a bare cart, or a different product entirely.',
+  rows=[('1688 (domestic wholesale)','&yen;50,000 single credible anchor; 97% bait','Sampled 140 listings on 2026-12-21; 34 matched coffee/food-trailer titles, 33 priced under &yen;10,000 (97%). Most of the raw search page is hand carts, camping wagons and folding trolleys. One credible whole-trailer list price: &yen;50,000. Treat it as an anchor to verify against, not a market band.'),
+        ('What the cheap listings are','&yen;55&ndash;228 typical','The bulk of the page: folding hand carts and camping wagons (raw-sample median &yen;98). Useful for a market stall, useless as a trailer price reference.'),
+        ('Specification spread','Bare shell vs fitted kitchen','Trailer size, axle and brake spec, generator or battery system, espresso machine, refrigeration, water tanks and interior fit-out move the real price by multiples. No two quotes compare until the fit-out list is identical.')],
+  source='1688 sample 2026-12-21 (140 listings read, 34 title-matched), part of our <a href="https://tavinosourcing.com/1688-bait-price-audit/">1,263-listing bait-price audit</a>. List prices in RMB; the credible figure is a single listing, stated as such.',
+  payback='''<p>A coffee trailer earns on location and throughput, not on purchase price. Before pricing the trailer, price the pitch: market and festival fees, the permit your city requires for mobile food vending, power (generator fuel or battery capacity for a full service day), water and waste handling, and insurance for towing and trading. A cheap shell that needs a local fit-out, re-wiring to your voltage and plug standard, and a registration fight can cost more landed-and-legal than a correctly specified unit. Get the fit-out list, axle/brake specification and electrical spec in writing, then run landed cost with the <a href="https://tavinosourcing.com/landed-cost-calculator/">landed-cost calculator</a>.</p>''',
+  pitfalls='''<ul>
+<li><strong>Anti-dumping and countervailing duties: check scope before deposit.</strong> Trailers, chassis and steel components from China sit in a part of the tariff schedule where anti-dumping and countervailing duty orders have repeatedly been imposed, extended and litigated by product scope. Whether your unit &mdash; complete trailer, bare chassis, or kit &mdash; falls inside an existing order depends on its HTS classification and the order&rsquo;s written scope, not on what the seller calls it. Have your customs broker confirm classification and AD/CVD exposure in writing before money moves; a scope surprise can add duties larger than the trailer&rsquo;s price.</li>
+<li><strong>Road legality is local.</strong> Trailer registration, VIN, lighting, brakes, coupling type and weight limits differ by country and state. A trailer built for Chinese roads may need modification before it can be towed legally at home.</li>
+<li><strong>Food-business permits.</strong> Health department approval, water/waste capacity, refrigeration temperatures and electrical safety certification are judged where you trade, not where the trailer was built.</li>
+<li><strong>Electrical spec.</strong> Espresso machines, grinders, fridges and lighting must match your voltage, frequency and plug standard, on generator and on shore power.</li>
+</ul>''',
+  faq=[('How much does a coffee trailer cost from China?',
+        'In our 2026-12-21 1688 sample, 33 of 34 title-matched coffee/food-trailer listings were bait prices under ¥10,000 (97%). One credible whole-trailer list price appeared: ¥50,000. That is a single anchor, not a band — the real price depends on size and fit-out, and needs a dated quote against a written specification.'),
+       ('Why are coffee trailers on 1688 listed at a few hundred yuan?',
+        'Those listings are folding hand carts, camping wagons and stall trolleys mixed into the same search page, plus deposit-style bait prices on real trailers. The raw search-page median was ¥98 — a cart price, not a trailer price.'),
+       ('Do anti-dumping duties apply to Chinese trailers?',
+        'They can, depending on HTS classification and the written scope of existing anti-dumping/countervailing orders covering trailers, chassis and steel components. Confirm classification and duty exposure with a customs broker before paying a deposit; scope, not the seller’s product name, decides.')]),
+ dict(slug='soft-serve-ice-cream-machines', name='Soft Serve Ice Cream Machines',
+  title='Importing Soft Serve Ice Cream Machines from China: Real Prices & Bait Listings',
+  desc='Commercial soft serve machine prices from China: 39% of filtered 1688 listings are bait, credible median ¥3,079 (n=50), plus food-contact, refrigerant and voltage checks.',
+  lede='Short answer: credible commercial soft-serve machines on 1688 list at a <strong>median of &yen;3,079</strong> (50 listings at or above the &yen;1,000 floor, sampled 2026-12-21), while <strong>39% of title-matched listings (32 of 82)</strong> are bait prices below that floor. The honest end of this page is usable &mdash; but capacity, compressor brand and refrigerant decide whether two &yen;3,000 machines are the same product.',
+  rows=[('1688 credible whole machines','Median &yen;3,079 (n=50)','Sampled 158 listings on 2026-12-21; 82 matched commercial soft-serve titles, 32 under the &yen;1,000 floor (39% bait), 50 credible. Sellers cluster in Foshan, Guangzhou, Jiangmen and Yongkang.'),
+        ('Bait listings','Under &yen;1,000','Deposits, home/toy machines and cheapest-SKU figures under commercial titles. A countertop home unit is not a shop machine.'),
+        ('Specification spread','Single vs twin flavour, floor vs countertop','Output per hour, hopper size, compressor brand, refrigerant type and voltage move price and serviceability more than the badge does.')],
+  source='1688 sample 2026-12-21 (158 listings read, 82 title-matched), part of our <a href="https://tavinosourcing.com/1688-bait-price-audit/">1,263-listing bait-price audit</a>. List prices in RMB.',
+  payback='''<p>Soft-serve economics run on mix cost, serving price and cleaning discipline. The machine is the cheap part; daily cleaning and sanitising labour, mix supply, and downtime in peak season decide the margin. A machine that cannot hold temperature on a hot afternoon, or whose seals and scraper blades have no local source, loses the weekends that pay for it. Price a year of wear parts and confirm the refrigerant is legal and serviceable where you operate before comparing machine prices.</p>''',
+  pitfalls='''<ul>
+<li><strong>Food-contact documents.</strong> Parts touching mix need food-grade materials and documentation your health inspector accepts; a CE sticker alone does not cover food-contact compliance in most markets.</li>
+<li><strong>Refrigerant legality.</strong> Confirm the refrigerant type is permitted and serviceable in your country; phased-out gases turn a cheap machine into an unserviceable one.</li>
+<li><strong>Voltage and plug.</strong> Compressor machines are unforgiving about voltage and frequency. Specify your exact supply in the contract.</li>
+<li><strong>Wear parts.</strong> Seals, O-rings, scraper blades and dispensing valves are consumables. Order spares with the machine and get part numbers in writing.</li>
+</ul>''',
+  faq=[('How much does a soft serve ice cream machine cost from China?',
+        'Credible commercial listings on 1688 had a median list price of ¥3,079 (50 listings at or above ¥1,000, sampled 2026-12-21). 39% of title-matched listings were bait prices below that floor. Capacity and compressor specification decide the real quote.'),
+       ('Where are soft serve machine factories in China?',
+        'In our sample, sellers clustered in Foshan, Guangzhou and Jiangmen in Guangdong, plus Yongkang in Zhejiang. Cluster presence is a starting point, not proof a given shop is the factory.'),
+       ('What should I check before importing a soft serve machine?',
+        'Food-contact documentation, refrigerant type and legality, voltage/frequency match, output per hour at your ambient temperature, and local availability of seals and wear parts.')]),
+ dict(slug='claw-machines', name='Claw Machines',
+  title='Importing Claw Machines from China: Real Prices, 89% Bait Listings & Prize Rules',
+  desc='Claw machine prices from China: 89% of filtered 1688 listings are bait, credible median ¥1,800 (n=13), Shantou cluster, payment-system and prize-law checks.',
+  lede='Short answer: <strong>89% of title-matched claw-machine listings on 1688 are bait prices</strong> (110 of 123 under the &yen;1,000 floor, sampled 2026-12-21). Credible whole-machine list prices median <strong>&yen;1,800</strong> across just 13 listings &mdash; a thin honest end, so every quote needs specification-level verification before it means anything.',
+  rows=[('1688 credible whole machines','Median &yen;1,800 (n=13)','Sampled 165 listings on 2026-12-21; 123 matched claw-machine titles, 110 under &yen;1,000 (89% bait), 13 credible. Sellers cluster in Shantou, Guangdong.'),
+        ('Bait listings','Under &yen;1,000','Mini desktop toys, deposits and cheapest-SKU figures. A desktop claw toy and a mall floor machine share a search page, not a price.'),
+        ('Specification spread','Mini vs full-size floor machine','Cabinet size, claw strength adjustment, payment system (coin, bill, card, QR), prize chute and lighting decide both price and whether venues accept the machine.')],
+  source='1688 sample 2026-12-21 (165 listings read, 123 title-matched), part of our <a href="https://tavinosourcing.com/1688-bait-price-audit/">1,263-listing bait-price audit</a>. List prices in RMB; credible n is small and stated.',
+  payback='''<p>Claw machines earn on placement and prize cost, not cabinet price. The honest stack: machine landed, prizes customers actually want, venue rent or revenue share, restocking visits, and payment fees. A machine whose claw strength cannot be adjusted to a fair, legal payout rate either empties itself or earns a reputation that empties the location. Check your local rules on skill-vs-chance amusement devices before importing &mdash; in some jurisdictions payout settings are regulated.</p>''',
+  pitfalls='''<ul>
+<li><strong>Prize and gaming rules.</strong> Some states and countries regulate claw payout strength or classify machines by whether skill predominates. Confirm legality where the machine will stand.</li>
+<li><strong>Payment system.</strong> Coin mechanisms, bill validators and card readers are currency- and region-specific. A machine configured for Chinese QR payment earns nothing in a US mall.</li>
+<li><strong>Prize supply.</strong> Plush and prizes are a continuing import line of their own, with toy-safety rules attached. Price prizes before the cabinet.</li>
+<li><strong>Thin credible sample.</strong> Only 13 of 123 listings carried credible prices. Budget from verified quotes, not search-page medians.</li>
+</ul>''',
+  faq=[('How much does a claw machine cost from China?',
+        'Credible whole-machine list prices on 1688 median ¥1,800 across 13 listings (sampled 2026-12-21); 89% of title-matched listings were bait prices under ¥1,000. Cabinet size and payment system decide the real quote.'),
+       ('Where are claw machines made in China?',
+        'Sellers in our sample clustered in Shantou, Guangdong — the toy and amusement manufacturing cluster. Verify factory-or-trader status per supplier; cluster address alone proves nothing.'),
+       ('Are claw machines legal everywhere?',
+        'No. Payout-strength settings and skill-vs-chance classification are regulated in some jurisdictions. Check local amusement-device rules before importing.')]),
+ dict(slug='massage-chairs', name='Massage Chairs',
+  title='Importing Massage Chairs from China: Real Prices & the Fu’an Factory Cluster',
+  desc='Massage chair prices from China: only 29% bait listings, credible median ¥1,986 (n=60), Fu’an Fujian cluster, freight and warranty math for bulky goods.',
+  lede='Short answer: massage chairs are the most honest page in our audit &mdash; only <strong>29% bait listings</strong> (25 of 85 title-matched under &yen;1,000), with credible whole-chair list prices at a <strong>median of &yen;1,986</strong> (60 listings, sampled 2026-12-21). Sellers concentrate in <strong>Fu&rsquo;an, Fujian</strong>, the massage-appliance cluster. The trap here is not the list price; it is freight volume and warranty on a bulky, motorised product.',
+  rows=[('1688 credible whole chairs','Median &yen;1,986 (n=60)','Sampled 166 listings on 2026-12-21; 85 matched massage-chair titles, 25 under &yen;1,000 (29% bait), 60 credible. Fu&rsquo;an, Fujian dominates the seller map.'),
+        ('Bait listings','Under &yen;1,000','Massage cushions, pillows and cheapest-SKU figures under full-chair titles. A cushion is not a chair.'),
+        ('Specification spread','Track type, airbags, motors, upholstery','SL-track vs L-track, roller mechanism, airbag count, heating, zero-gravity positions and upholstery grade separate a &yen;1,500 chair from a &yen;6,000 one.')],
+  source='1688 sample 2026-12-21 (166 listings read, 85 title-matched), part of our <a href="https://tavinosourcing.com/1688-bait-price-audit/">1,263-listing bait-price audit</a>. List prices in RMB.',
+  payback='''<p>A massage chair&rsquo;s landed cost is dominated by volume: one chair can occupy the freight space of a pallet of small goods, and retail returns of a 60&ndash;100 kg motorised product are expensive. The honest comparison is landed-and-supported cost per chair against local retail, including a warranty reserve for motors, boards and air pumps. Importing wins at container scale with a service plan; at one or two units, local retail with warranty frequently wins, and we will say so when the math says so.</p>''',
+  pitfalls='''<ul>
+<li><strong>Freight volume.</strong> Quote freight on packed dimensions and weight per chair, not on the factory price. Bulky goods punish small orders.</li>
+<li><strong>Electrical safety.</strong> Motors, heating and control boards need the certification your market requires (UL/ETL in the US, CE in Europe) for the exact model, not a cousin model.</li>
+<li><strong>Warranty and parts.</strong> Motors, air pumps, boards and upholstery wear. Confirm spare-part pricing and who pays return freight before ordering.</li>
+<li><strong>Upholstery claims.</strong> &ldquo;Leather&rdquo; in listings ranges from genuine to PU to PVC. Specify material in the contract with a sample swatch.</li>
+</ul>''',
+  faq=[('How much does a massage chair cost from China?',
+        'Credible whole-chair list prices on 1688 median ¥1,986 across 60 listings (sampled 2026-12-21), with only 29% bait listings — the most honest category in our eight-category audit. Track type and mechanism decide the real quote.'),
+       ('Where are massage chairs made in China?',
+        'Fu’an in Fujian province dominates our sample — it is the recognised massage-appliance manufacturing cluster. Verify each supplier’s factory-or-trader status individually.'),
+       ('Is importing one massage chair worth it?',
+        'Usually not: freight volume and warranty risk on a single bulky unit often erase the factory-price saving versus local retail. Container-scale orders with a service plan are where importing wins.')]),
+ dict(slug='vending-machines', name='Vending Machines',
+  title='Importing Vending Machines from China: Real Prices, 90% Bait Listings & Payment Traps',
+  desc='Vending machine prices from China: 90% of filtered 1688 listings are bait, credible median ¥4,100 (n=11), plus payment-system, refrigeration and placement checks.',
+  lede='Short answer: <strong>90% of title-matched vending-machine listings on 1688 are bait prices</strong> (101 of 112 under the &yen;2,000 floor, sampled 2026-12-21). Credible whole-machine list prices median <strong>&yen;4,100</strong> across 11 listings. The machine is the easy part; payment rails, refrigeration and placement contracts decide whether it earns.',
+  rows=[('1688 credible whole machines','Median &yen;4,100 (n=11)','Sampled 146 listings on 2026-12-21; 112 matched vending-machine titles, 101 under &yen;2,000 (90% bait), 11 credible. Dongguan sellers appear most in the raw sample.'),
+        ('Bait listings','Under &yen;2,000','Deposits, mini desktop dispensers and cheapest-SKU figures. A desktop capsule toy machine is not a drink vendor.'),
+        ('Specification spread','Ambient vs refrigerated, coil vs locker','Capacity, refrigeration, payment system, telemetry and product type (drinks, snacks, lockers) move price by multiples.')],
+  source='1688 sample 2026-12-21 (146 listings read, 112 title-matched), part of our <a href="https://tavinosourcing.com/1688-bait-price-audit/">1,263-listing bait-price audit</a>. List prices in RMB; credible n is small and stated.',
+  payback='''<p>Vending payback is placement math: footfall, product margin, restocking labour, venue commission and downtime. A &yen;4,100 machine in a dead corridor earns less than a dearer machine in a busy gym. Price the location contract first, then the machine &mdash; and confirm the payment system works with your customers&rsquo; cards and phones before the machine ships, because retrofitting payment hardware is where cheap imports get expensive.</p>''',
+  pitfalls='''<ul>
+<li><strong>Payment rails are regional.</strong> Card readers, bill validators, coin mechanisms and QR systems must match your market. Chinese payment configuration is a paperweight abroad.</li>
+<li><strong>Refrigeration and refrigerant.</strong> Confirm cooling performance at your ambient temperature and that the refrigerant is legal and serviceable locally.</li>
+<li><strong>Telemetry and software.</strong> Remote stock monitoring often runs on vendor cloud services; confirm it works in your country and what it costs after year one.</li>
+<li><strong>Placement before purchase.</strong> Signed locations first, machines second. Inventory without placements is warehouse rent.</li>
+</ul>''',
+  faq=[('How much does a vending machine cost from China?',
+        'Credible whole-machine list prices on 1688 median ¥4,100 across 11 listings (sampled 2026-12-21); 90% of title-matched listings were bait prices under ¥2,000. Refrigeration, capacity and payment system decide the real quote.'),
+       ('Why are vending machines on 1688 listed so cheap?',
+        'Most cheap listings are deposits, mini desktop dispensers, or the cheapest SKU in a multi-variant listing. Only 11 of 112 title-matched listings in our sample carried credible whole-machine prices.'),
+       ('What matters most when importing a vending machine?',
+        'Payment-system compatibility with your market, refrigeration performance and refrigerant legality, telemetry that works in your country, and signed placement locations before purchase.')]),
 ]
 
 def _equipment_page(e):
@@ -2742,12 +2856,12 @@ def _equipment_page(e):
 <p>All categories: <a href="{BASE}/import-cost-guides/">import-cost guides index</a> &middot; <a href="{BASE}/landed-cost-calculator/">landed cost calculator</a> &middot; <a href="{BASE}/sourcing-service/">full-service sourcing</a></p>
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
 '''
-    page = f"""{head(e['title'] + ' | Tavino', e['desc'][:300], f'/importing-{slug}-from-china/', 'assets/img/reports/kg-test.png', {'headline': e['title'], 'date': '2026-12-18'})}
+    page = f"""{head(e['title'] + ' | Tavino', e['desc'][:300], f'/importing-{slug}-from-china/', 'assets/img/reports/kg-test.png', {'headline': e['title'], 'date': '2026-12-18', 'modified': '2026-12-22'})}
 <body>
 {HEADER}
 <main>
 <article>
-<p class="meta">Tavino equipment import guide &middot; updated 2026-12-18 &middot; price anchors: see source note under the table</p>
+<p class="meta">Tavino equipment import guide &middot; updated 2026-12-22 &middot; price anchors: see source note under the table</p>
 <h1>{html.escape(e['title'])}</h1>
 {with_toc_and_cta(body)}
 </article>
@@ -2796,11 +2910,11 @@ def _bait_audit_page():
 <tr><td><a href="{BASE}/importing-laser-rust-removal-machines-from-china/">Laser rust removal / cleaning machines</a></td><td>180</td><td>140 below &yen;10,000 (78%)</td><td>&yen;34,190 (n=40)</td></tr>
 <tr><td><a href="{BASE}/importing-cotton-candy-vending-machines-from-china/">Cotton candy vending machines (fully automatic)</a></td><td>21 of 180</td><td>18 at or below &yen;1,000 (86%)</td><td>&yen;24,120 (n=1, anchor only)</td></tr>
 <tr><td><a href="{BASE}/importing-360-photo-booths-from-china/">360 photo booth rotating platforms</a></td><td>86 of 128</td><td>34 under &yen;1,000 (40%)</td><td>&yen;2,645 (n=52)</td></tr>
-<tr><td>Coffee / food trailers</td><td>34</td><td>33 under &yen;10,000 (97%)</td><td>&yen;50,000 (n=1, anchor only)</td></tr>
-<tr><td>Commercial soft-serve ice cream machines</td><td>82</td><td>32 under &yen;1,000 (39%)</td><td>&yen;3,079 (n=50)</td></tr>
-<tr><td>Claw machines</td><td>123</td><td>110 under &yen;1,000 (89%)</td><td>&yen;1,800 (n=13)</td></tr>
-<tr><td>Massage chairs</td><td>85</td><td>25 under &yen;1,000 (29%)</td><td>&yen;1,986 (n=60)</td></tr>
-<tr><td>Vending machines</td><td>112</td><td>101 under &yen;2,000 (90%)</td><td>&yen;4,100 (n=11)</td></tr>
+<tr><td><a href="{BASE}/importing-coffee-trailers-from-china/">Coffee / food trailers</a></td><td>34</td><td>33 under &yen;10,000 (97%)</td><td>&yen;50,000 (n=1, anchor only)</td></tr>
+<tr><td><a href="{BASE}/importing-soft-serve-ice-cream-machines-from-china/">Commercial soft-serve ice cream machines</a></td><td>82</td><td>32 under &yen;1,000 (39%)</td><td>&yen;3,079 (n=50)</td></tr>
+<tr><td><a href="{BASE}/importing-claw-machines-from-china/">Claw machines</a></td><td>123</td><td>110 under &yen;1,000 (89%)</td><td>&yen;1,800 (n=13)</td></tr>
+<tr><td><a href="{BASE}/importing-massage-chairs-from-china/">Massage chairs</a></td><td>85</td><td>25 under &yen;1,000 (29%)</td><td>&yen;1,986 (n=60)</td></tr>
+<tr><td><a href="{BASE}/importing-vending-machines-from-china/">Vending machines</a></td><td>112</td><td>101 under &yen;2,000 (90%)</td><td>&yen;4,100 (n=11)</td></tr>
 </tbody>
 </table>
 <p class="small">Sampled 2026-12-18 (first three categories) and 2026-12-21 (five more categories) from 1688 search results, first three pages per category. Batch 2 uses title-keyword filtering plus a stated price floor per category; the floor is shown in the table. List prices in RMB; medians are of credible whole-machine listings only, as defined in the method below.</p>
@@ -2833,14 +2947,14 @@ def _bait_audit_page():
 <p>Related: <a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a> &middot; <a href="{BASE}/verify-1688-supplier/">five-step desk check</a> &middot; <a href="{BASE}/import-cost-guides/">import-cost guides index</a> &middot; <a href="{BASE}/sourcing-service/">full-service sourcing</a></p>
 <script type="application/ld+json">{_json.dumps(faq_ld)}</script>
 '''
-    title = '1688 Bait Price Audit: How Much of the Search Page Is Fake?'
+    title = 'How to Spot Bait Prices on 1688: 1,263 Listings Audited'
     desc = 'We sampled 1,263 equipment listings on 1688 across eight categories: bait shares from 29% (massage chairs) to 97% (coffee trailers). Credible medians, method and limitations, published in full.'
-    page = f"""{head(title + ' | Tavino', desc, '/1688-bait-price-audit/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-19'})}
+    page = f"""{head(title + ' | Tavino', desc, '/1688-bait-price-audit/', 'assets/img/reports/kg-test.png', {'headline': title, 'date': '2026-12-19', 'modified': '2026-12-22'})}
 <body>
 {HEADER}
 <main>
 <article>
-<p class="meta">Tavino research &middot; sampled 2026-12-18 and 2026-12-21 &middot; updated 2026-12-21 &middot; method and limitations stated on this page</p>
+<p class="meta">Tavino research &middot; sampled 2026-12-18 and 2026-12-21 &middot; updated 2026-12-22 &middot; method and limitations stated on this page</p>
 <h1>{html.escape(title)}</h1>
 {with_toc_and_cta(body)}
 </article>
@@ -3002,12 +3116,130 @@ _auto = head('AI Automation — Enquiry Bots, Lead Follow-up, n8n Templates | Ta
 {FOOTER}"""
 open(os.path.join(ROOT,'automation/index.html'),'w').write(_auto)
 
+# ---------- GEO buyer-question pages (2026-12-22, question bank v2 P0) ----------
+GEO_PAGES = [
+ dict(slug='how-to-find-a-manufacturer-in-china',
+  title='How to Find a Manufacturer in China for Your Product (Step by Step)',
+  desc='Step-by-step: define the spec, search by industrial cluster, shortlist on 1688 and Alibaba, verify factory-or-trader status and registry age, sample, then contract. With our sampled evidence.',
+  lede='Short answer: find the <strong>industrial cluster</strong> first, then the factory inside it. In our 1,263-listing 1688 audit, sellers concentrated hard by category &mdash; massage chairs in Fu&rsquo;an, claw machines in Shantou, soft-serve machines around Foshan/Guangzhou. Searching the cluster beats searching the whole country, and verifying the company behind the shop beats trusting the shop page: in one verification a &ldquo;nine-year&rdquo; shop sat on a company registered two years earlier.',
+  sections=[
+   ('Step 1: Write the specification before you search','Factories quote what you specify. Materials, dimensions, tolerances, certifications, packaging and target quantity belong in a one-page spec sheet before any inquiry. Vague inquiries get vague quotes, and vague quotes are where bait pricing lives: in equipment categories we sampled, 29%&ndash;97% of search-page listings were bait prices.'),
+   ('Step 2: Find the industrial cluster for your product','China manufactures by cluster: one city or county often makes most of a category. Cluster factories share suppliers, workers and logistics, which is why prices and quality cluster too. Search 1688 and Alibaba by product plus cluster city, and treat sellers outside the cluster as probable traders until proven otherwise. Our <a href="https://tavinosourcing.com/import-cost-guides/">import-cost guides</a> name the cluster for each sampled category.'),
+   ('Step 3: Shortlist on evidence, not badges','Platform badges describe what a seller paid for, not what it is. Shortlist on: business-registry age matching the shop&rsquo;s claimed years, a product range narrow enough to be a real factory, repeat-buyer signals, and prices inside the credible band for the category (our <a href="https://tavinosourcing.com/1688-bait-price-audit/">bait-price audit</a> publishes those bands). Read the <a href="https://tavinosourcing.com/1688-supplier-red-flags/">red flags</a> before you message anyone.'),
+   ('Step 4: Verify factory-or-trader status and registry records','A trading company is not automatically bad &mdash; but you should know which you are paying, because it changes price, lead time and who controls quality. Cross-check the company name on the business licence against the bank account you will pay, the registered address against the claimed factory location, and the registry age against the shop history. This is the core of our <a href="https://tavinosourcing.com/verify/">$79 Supplier Check</a>.'),
+   ('Step 5: Sample, then contract with the spec attached','Order samples from two or three shortlisted factories, test against your spec sheet, and put the approved sample, materials, tolerances, packaging, lead time and defect remedy into the contract. Staged payments tied to production milestones protect you better than any platform promise.')],
+  faq=[('How do I find a manufacturer in China for my product?','Define a one-page specification, identify the industrial cluster that makes your category, shortlist factories inside it on 1688/Alibaba using registry age, product-range focus and credible price bands, verify factory-or-trader status, sample from two or three, then contract with the spec attached.'),
+       ('Is it better to buy from a factory or a trading company?','Factories usually win on price and specification control; traders can win on small mixed orders and communication. The risk is paying factory prices to a trader you mistook for a factory. Verify which one you have before deposit.'),
+       ('How can I tell if a Chinese supplier is a real factory?','Check registry age against claimed shop years, whether the product range is narrow and cluster-consistent, whether the registered address matches the claimed plant, and whether prices sit inside the credible band. A live video walkthrough of the production line settles most remaining doubt.')]),
+ dict(slug='how-to-import-from-china-to-the-usa',
+  title='How to Import from China to the USA: Step by Step (2026 Tariffs)',
+  desc='Importing from China to the USA step by step: supplier verification, Incoterms, Section 301 and reciprocal tariffs, de minimis ended, customs broker, landed cost math.',
+  lede='Short answer: importing from China to the USA in 2026 means pricing the <strong>full landed stack</strong> before you order &mdash; goods, freight, insurance, Section 301 and reciprocal tariffs, customs brokerage and domestic delivery. Two rules changed the math for small importers: <strong>de minimis duty-free entry for Chinese goods ended in 2025</strong>, so small parcels are dutiable like everything else; and tariff exposure now varies enough by category that the HS code, not the factory price, often decides whether a product works.',
+  sections=[
+   ('Step 1: Verify the supplier and lock the specification','Before logistics, the supplier: registry check, factory-or-trader status, specification in writing, staged payment terms. Our <a href="https://tavinosourcing.com/1688-supplier-red-flags/">red-flags guide</a> and <a href="https://tavinosourcing.com/verify/">Supplier Check</a> cover this step; it is cheaper than every later step combined.'),
+   ('Step 2: Choose Incoterms and who controls freight','EXW leaves everything to you; FOB hands over at the Chinese port; DDP promises delivery to your door with duties handled &mdash; convenient, but you lose visibility of the declared value and classification used in your name. As importer of record you remain liable for declarations made for you. Read our <a href="https://tavinosourcing.com/guides/">importer checklists</a> on Importer of Record duties before choosing DDP.'),
+   ('Step 3: Classify the product and price the tariffs','Duty is set by HS classification plus Section 301 lists and reciprocal-tariff measures that change by announcement. Classify before ordering, check anti-dumping/countervailing scope for your category, and run scenarios with the <a href="https://tavinosourcing.com/landed-cost-calculator/">landed-cost calculator</a> and <a href="https://tavinosourcing.com/tariff-exposure-worksheet/">tariff exposure worksheet</a>. Budget from the landed number, never the factory price.'),
+   ('Step 4: Ship, clear customs, and keep the file','Sea freight for volume, air for samples and urgency. A licensed customs broker files entry; you supply commercial invoice, packing list, bill of lading and any product-specific certificates (FCC for electronics, FDA for food-contact, CPC for children&rsquo;s products). Keep the entry file: customs can audit years later.'),
+   ('Step 5: De minimis is gone &mdash; plan small orders accordingly','Chinese goods lost de minimis duty-free treatment in 2025, and the exemption is scheduled for statutory repeal. Test orders and parcels now need formal or informal entry and duty payment like commercial shipments. See <a href="https://tavinosourcing.com/de-minimis-ended-small-importers/">what de minimis ending means for small importers</a>.')],
+  faq=[('How do I import from China to the USA step by step?','Verify the supplier and lock the specification, choose Incoterms, classify the product and price Section 301/reciprocal tariffs plus freight with a landed-cost model, ship and clear through a customs broker with product certificates ready, and keep the entry file for audit.'),
+       ('Do I still get duty-free de minimis entry from China?','No. De minimis duty-free entry for Chinese goods ended in 2025; small parcels are now dutiable and need entry filing. Price small test orders with duty and brokerage included.'),
+       ('Do I need a customs broker to import from China?','For commercial shipments, effectively yes: classification, entry filing, bond and product-specific agency requirements are broker work. You remain the importer of record and liable for what is declared.')]),
+ dict(slug='most-profitable-products-to-import-from-china',
+  title='What Products Are Most Profitable to Import from China in 2026?',
+  desc='No list makes you profitable. The categories where importers actually keep margin share four traits; our 1,263-listing audit shows where bait pricing hides the real cost.',
+  lede='Short answer: there is no profitable product list &mdash; there are profitable <strong>positions</strong>. In our sampled categories, margin survived where four traits lined up: a credible China price far below local retail, freight volume small relative to value, a specification buyers can verify, and a location or channel the importer controls. Equipment like laser cleaning machines (credible 1688 median &yen;34,190 vs US retail around $9,069&ndash;14,545) shows the gap; the same audit shows 78% of its listings are bait, which is where unprepared importers donate the margin back.',
+  sections=[
+   ('Trait 1: A real price gap after landed cost','Compare credible China prices &mdash; not bait listings &mdash; against local retail, then subtract freight, duty and compliance. Our <a href="https://tavinosourcing.com/import-cost-guides/">import-cost guides</a> publish sampled 1688 vs Alibaba vs US retail bands by category, and the <a href="https://tavinosourcing.com/1688-bait-price-audit/">bait-price audit</a> shows how much of each search page to ignore (29% for massage chairs up to 97% for coffee trailers).'),
+   ('Trait 2: Value density beats volume','Small, light, valuable goods survive freight; bulky goods donate margin to shipping. Massage chairs (credible median &yen;1,986) look cheap until packed volume and warranty returns are priced. Run every candidate through the <a href="https://tavinosourcing.com/landed-cost-calculator/">landed-cost calculator</a> before falling in love with the factory price.'),
+   ('Trait 3: A specification you can verify','Profit leaks through spec fraud: inflated wattage, swapped components, thinner materials. Categories where you can test the delivered spec against the contracted spec &mdash; measured output, materials, dimensions &mdash; keep their margin. Categories you cannot verify need inspection budget in the price.'),
+   ('Trait 4: A channel or location you control','Cotton candy vending, claw machines and photo booths all show the same pattern in our guides: the machine is rarely the constraint; placement, footfall and operating labour are. Importers who control distribution keep margin; importers who buy first and hunt for buyers afterwards fund warehouse rent.'),
+   ('What to avoid','Categories where the factory already sells direct in your country with warehousing and warranty (margin already captured), products whose compliance cost exceeds the price gap, and anything whose business case starts from a bait listing price.')],
+  faq=[('What is the most profitable product to import from China in 2026?','No single product: margin survives where a credible China price sits far below local retail after freight and duty, value density is high, the specification is verifiable, and you control the sales channel or location. Our category guides publish the sampled price gaps to test candidates against.'),
+       ('How do I know if a China price gap is real?','Use credible-band prices, not search-page bait: in our audit 29–97% of equipment listings were bait depending on category. Then subtract freight, duty, compliance and warranty reserve with a landed-cost model.'),
+       ('Which imports lose money most often?','Bulky low-value goods where freight eats the gap, products whose factories already sell direct locally with warranty, and any deal budgeted from a bait listing price.')]),
+ dict(slug='importing-from-china-mistakes',
+  title='Importing from China: 10 Mistakes That Cost Beginners the Most',
+  desc='The ten costliest beginner mistakes importing from China: budgeting from bait prices, skipping registry checks, wrong Incoterms, tariff surprises, and more, with sampled evidence.',
+  lede='Short answer: beginners lose money in predictable places. The costliest is <strong>budgeting from a bait price</strong> &mdash; in our 1,263-listing audit, 78% of laser-machine listings, 89% of claw-machine listings and 97% of coffee-trailer listings were priced below any credible whole-machine floor. The other nine mistakes below are the ones we see repeated in verification work, in roughly the order they bite.',
+  sections=[
+   ('1. Budgeting from the search-page price','The displayed price is often a deposit, an accessory, or the cheapest SKU. Budget from the credible band for the category, then verify the exact SKU. Method and bands: <a href="https://tavinosourcing.com/1688-bait-price-audit/">bait-price audit</a>.'),
+   ('2. Trusting the shop page instead of the registry','Shop years, badges and photos are marketing. Registry age, licence name, address and bank-account name are evidence. A &ldquo;nine-year factory&rdquo; in our work sat on a two-year-old company. See <a href="https://tavinosourcing.com/1688-supplier-red-flags/">red flags</a>.'),
+   ('3. Paying a personal account or a mismatched company','The account you wire should belong to the company on the licence and contract. Mismatches are where deposits disappear. Read <a href="https://tavinosourcing.com/pay-chinese-supplier-safely/">how to pay a Chinese supplier safely</a>.'),
+   ('4. Skipping samples, or approving a golden sample','Sample from the production line, not a showroom shelf, and keep a sealed approved sample as the contract reference for bulk.'),
+   ('5. Choosing DDP without understanding importer liability','DDP convenience hides declared value and classification filed in your name. As importer of record, the liability is yours.'),
+   ('6. Pricing before classifying','HS code, Section 301 exposure and anti-dumping scope can exceed the factory margin. Classify and model landed cost before ordering: <a href="https://tavinosourcing.com/landed-cost-calculator/">calculator</a>.'),
+   ('7. Assuming de minimis still exists','Duty-free small-parcel entry from China ended in 2025. Test orders need duty and entry budgeted.'),
+   ('8. No inspection before the balance payment','Once the balance wires and goods ship, leverage is gone. Independent pre-shipment inspection is booked and paid by you directly; understand <a href="https://tavinosourcing.com/aql-pre-shipment-inspection/">what AQL sampling does and does not promise</a>.'),
+   ('9. Ignoring product compliance until customs asks','FCC, FDA, CPC, UL/CE and food-contact documents are category-specific and model-specific. &ldquo;The factory has CE&rdquo; is not a compliance file.'),
+   ('10. Buying inventory before distribution','Machines without placements and cartons without a channel convert margin into storage rent. Secure the buyer, venue or listing first.')],
+  faq=[('What is the biggest mistake beginners make importing from China?','Budgeting from bait listing prices. In our 1,263-listing audit, most equipment search pages were majority bait — up to 97% for coffee trailers. Budget from credible price bands and verify the exact SKU.'),
+       ('How do I avoid supplier scams when importing from China?','Verify registry age, licence and bank-account name match, factory-or-trader status and credible price positioning before deposit; stage payments against milestones; inspect before the balance wires.'),
+       ('What costs do beginners forget?','Tariffs and anti-dumping exposure, brokerage, compliance testing, freight on packed volume, warranty returns, and storage for inventory bought before distribution.')]),
+ dict(slug='questions-to-ask-a-chinese-supplier-before-paying-a-deposit',
+  title='Questions to Ask a Chinese Supplier Before Paying a Deposit',
+  desc='The exact questions to ask a Chinese supplier before any deposit: registry, factory status, specification, price basis, payment account, lead time, inspection and remedies.',
+  lede='Short answer: ask questions whose answers can be <strong>checked</strong>, not admired. In our verification work the deposit-losing pattern is consistent: a shop story that registry records contradict (nine claimed years, two registered), a price below the credible band for the category, and a payment account that does not match the licence. The questions below surface all three before money moves.',
+  sections=[
+   ('Identity questions','What is the exact company name on your business licence, and can you send a copy? When was the company registered? Is the bank account in that same company name? Are you the factory or a trading company &mdash; and if a trader, which factory produces this? Where is the plant, and can we do a live video walkthrough of the line making this product? Compare answers against registry records and our <a href="https://tavinosourcing.com/1688-supplier-red-flags/">red-flags guide</a>.'),
+   ('Specification questions','What exactly is included at this price &mdash; model, materials, dimensions, tolerances, accessories, packaging? Which certifications does this exact model hold, and can you send the reports? What is the sample fee, and is it refunded on order? (In one ten-shop read, 0 of 10 listings published a sample fee; ask directly.)'),
+   ('Price-basis questions','Is this price EXW, FOB or DDP, and to which port? What quantity does it assume, and what are the price tiers? How long is the quote valid? A price far below the credible band in our <a href="https://tavinosourcing.com/1688-bait-price-audit/">bait-price audit</a> needs an explanation in writing, not reassurance.'),
+   ('Production and quality questions','What is the production lead time after deposit, and what does it depend on? Can we appoint an independent inspector before the balance payment? What defect rate and remedy &mdash; rework, replacement, refund &mdash; will you put in the contract? How are cartons marked and packed for export?'),
+   ('Payment and contract questions','What deposit percentage, and what milestones trigger the balance? Will the contract attach the specification and approved sample as annexes? What happens if shipment is late or inspection fails? Staged payments against verified milestones protect you more than any promise. If answers stay vague, run a <a href="https://tavinosourcing.com/verify/">Supplier Check</a> before wiring anything.')],
+  faq=[('What questions should I ask a Chinese supplier before paying a deposit?','Ask for the business licence copy and registration date, whether they are factory or trader, exact specification and certifications for the model, price basis and tiers, sample fee, lead time, inspection access, defect remedy, and whether the payment account matches the licence name. Verify answers against registry records.'),
+       ('How much deposit should I pay a Chinese factory?','Stage it: a modest deposit to start production, balance only after independent inspection passes. The percentage matters less than the milestones it is tied to and the contract annexes behind it.'),
+       ('What are warning signs in a supplier’s answers?','Registry age contradicting claimed history, prices far below the credible category band without explanation, payment to a personal or mismatched account, refusal of video walkthrough or third-party inspection, and sample fees that stay unprinted and unanswered.')]),
+]
+
+def _geo_page(g):
+    import json as _json
+    faq_html = ''.join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in g['faq'])
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
+              'mainEntity': [{'@type': 'Question', 'name': q,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in g['faq']]}
+    secs = ''.join(f"<h2>{html.escape(h)}</h2><p>{b}</p>" for h, b in g['sections'])
+    others = ''.join(f'<li><a href="{BASE}/{o["slug"]}/">{html.escape(o["title"])}</a></li>'
+                     for o in GEO_PAGES if o['slug'] != g['slug'])
+    body = f'''
+<p class="lede summary-box">{g['lede']}</p>
+{secs}
+<h2>Before money moves</h2>
+<p>That verification step is what our <a href="{BASE}/verify/">Supplier Check</a> does: registry cross-check, factory-or-trader determination, price positioning against sampled bands, and graded red flags &mdash; flat <strong>$79</strong>, before any deposit. Need the whole chain handled? <a href="{BASE}/sourcing-service/">Full-service sourcing</a> is 5% of goods value, minimum $149, fee stated upfront, and your goods money never passes through us.</p>
+<p><a class="btn btn-amber" href="{BASE}/verify/">Order a Supplier Check — $79</a></p>
+<h2>Frequently asked questions</h2>
+{faq_html}
+<h2>Related buyer guides</h2>
+<ul>{others}<li><a href="{BASE}/1688-bait-price-audit/">How to spot bait prices on 1688: 1,263 listings audited</a></li><li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li><li><a href="{BASE}/import-cost-guides/">Import-cost guides by category</a></li></ul>
+<script type="application/ld+json">{_json.dumps(faq_ld)}</script>
+'''
+    page = f"""{head(g['title'] + ' | Tavino', g['desc'][:300], '/' + g['slug'] + '/', 'assets/img/reports/kg-test.png', {'headline': g['title'], 'date': '2026-12-22', 'modified': '2026-12-22'})}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino buyer guide &middot; updated 2026-12-22 &middot; evidence and method stated on this page</p>
+<h1>{html.escape(g['title'])}</h1>
+{with_toc_and_cta(body)}
+</article>
+{SUBSCRIBE}
+</main>
+{FOOTER}"""
+    d = os.path.join(ROOT, g['slug'])
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w') as f:
+        f.write(page)
+    return '/' + g['slug'] + '/'
+
+geo_urls = [_geo_page(g) for g in GEO_PAGES]
+
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/youtube-transcript/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/studio/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
+import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f'<url><loc>{BASE}{u}</loc></url>\n'
+    _fp = os.path.join(ROOT, u.strip('/'), 'index.html') if u != '/' else os.path.join(ROOT, 'index.html')
+    _lm = _dt.date.fromtimestamp(os.path.getmtime(_fp)).isoformat() if os.path.exists(_fp) else '2026-12-22'
+    sm += f'<url><loc>{BASE}{u}</loc><lastmod>{_lm}</lastmod></url>\n'
 sm += '</urlset>\n'
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write(sm)
@@ -3041,6 +3273,34 @@ for u in urls:
 with open(os.path.join(ROOT, 'search-index.json'), 'w') as f:
     _sjson.dump(search_entries, f, ensure_ascii=False)
 print('search index entries:', len(search_entries))
+# ---------- llms.txt (2026-12-22 GEO): buyer-question map for AI crawlers ----------
+_ll_groups = [
+ ('Verify a supplier / avoid scams', lambda u: any(k in u for k in ('verify','red-flags','bait-price','badges','safely','questions-to-ask','mistakes','find-a-manufacturer'))),
+ ('Import process, tariffs and landed cost', lambda u: any(k in u for k in ('import-from-china','how-much-does-it-cost','landed-cost','tariff','de-minimis','importing-from-china-mistakes','most-profitable'))),
+ ('Category import-cost guides (sampled prices)', lambda u: u.startswith('/importing-')),
+ ('Guides, checklists and compliance', lambda u: any(k in u for k in ('guide','checklist','inspection','fcc','uflpa','food-contact','toy','canton','how-to-buy'))),
+ ('Tools and services', lambda u: any(k in u for k in ('tools','calculator','worksheet','transcript','sourcing-service','templates'))),
+]
+_ll_used = set(); _ll = ['# Tavino — China sourcing intelligence',
+ '> Tavino LLC helps overseas buyers verify Chinese suppliers and price imports from China with first-hand sampled evidence: 1,263 1688 listings audited across eight equipment categories (bait-price shares 29%-97%), category import-cost guides, and a flat $79 Supplier Check. Goods money never passes through Tavino; fees are stated upfront.',
+ '']
+for _name, _pred in _ll_groups:
+    _items = [e for e in search_entries if e['url'] not in _ll_used and _pred(e['url'].replace(BASE,''))]
+    if not _items: continue
+    _ll.append(f'## {_name}')
+    for e in _items:
+        _ll_used.add(e['url'])
+        _ll.append(f"- [{e['title']}]({e['url']}): {e['desc']}")
+    _ll.append('')
+_rest = [e for e in search_entries if e['url'] not in _ll_used]
+if _rest:
+    _ll.append('## More from Tavino')
+    for e in _rest:
+        _ll.append(f"- [{e['title']}]({e['url']}): {e['desc']}")
+    _ll.append('')
+open(os.path.join(ROOT,'llms.txt'),'w').write('\n'.join(_ll))
+print('llms.txt entries:', len(search_entries))
+
 os.makedirs(os.path.join(ROOT,'search'),exist_ok=True)
 _search_page = head('Search Tavino — categories, guides, tools | Tavino','Search all Tavino import-cost category guides, free tools and checklists.','/search/','assets/img/reports/kg-test.png') + '<body>' + HEADER + '<main><section class="hero"><h1>Search Tavino</h1><span class="search-wrap big-search" style="display:block"><input id="search-page-input" class="site-search-input" type="search" placeholder="Search a category — yoga, earbuds, pet toys, \u9999\u7247\u2026" aria-label="Search Tavino" autocomplete="off"><span class="search-results" hidden></span></span></section><div class="hub-list" id="search-page-results"></div></main>' + FOOTER
 open(os.path.join(ROOT,'search/index.html'),'w').write(_search_page)
