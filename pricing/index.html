@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pricing — Tavino Supplier Check</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#14202b;line-height:1.55}
+h1{font-size:28px} label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:10px;border:1px solid #b9c4ce;border-radius:8px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:16px}
+#result{margin-top:24px;border:1px solid #d5dde4;border-radius:12px;padding:16px;display:none}
+.zone{font-weight:700;font-size:18px}.bait_zone{color:#b3261e}.below_band{color:#b26a00}
+.in_band{color:#137333}.above_band{color:#0b5cad}
+.small{color:#5a6b78;font-size:14px} .paid{margin-top:32px;border-top:2px solid #0b5cad;padding-top:16px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tier{border:1px solid #d5dde4;border-radius:12px;padding:14px}.tier b{font-size:20px}
+#paywall{display:none;margin-top:24px;border:2px solid #b26a00;border-radius:12px;padding:16px;background:#fff8ec}
+button.secondary{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
+#product{font-size:19px;padding:16px 18px;border:2px solid #0b5cad;border-radius:999px}
+#check{font-size:18px;padding:14px 34px;border-radius:999px}
+.understood{background:#f4f8fb;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.understood a{color:#0b5cad;cursor:pointer;text-decoration:underline}
+.refine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+details.advanced{margin-top:14px} details.advanced summary{cursor:pointer;color:#0b5cad;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1px solid #b9c4ce;background:#f4f8fb;color:#14202b;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;margin:0}
+.chip:hover{border-color:#0b5cad;color:#0b5cad}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 6px}
+.stats div{border:1px solid #d5dde4;border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:26px;color:#0b5cad}.stats span{font-size:13px;color:#5a6b78}
+.riskline{background:#fff8ec;border:1px solid #ecd9ae;border-radius:12px;padding:12px 16px}
+section{margin-top:36px}body.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+body.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.report-card{border:2px solid #0b5cad;border-radius:16px;padding:18px;background:#fbfdff}
+.verdict-sample{font-size:19px}
+.band{margin:16px 0}.band-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);overflow:visible}
+.band-marker{position:absolute;top:-6px;width:4px;height:28px;background:#14202b;border-radius:2px;transition:left 1.2s ease}
+.band-labels{display:flex;justify-content:space-between;font-size:13px;color:#5a6b78;margin-top:8px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<h1>Pricing</h1>
+<p>Start free on the <a href="/verify/">supplier check tool</a> — 2 full checks, no signup. Pay only when you want more.</p>
+<section id="pricing">
+<div class="tiers">
+<div class="tier"><b>Free</b><p>2 full checks — the complete evidence pack, same as paid. No registration.</p></div>
+<div class="tier"><b>$9 for 3 checks</b><p>Same full evidence pack, three more quotes after your 2 free ones — plus a <b>$10 credit toward the $79 deep report</b> — buy the pack first and upgrading costs $78 total, less than the report alone.</p></div>
+<div class="tier"><b>$79 deep check</b><p>Written report within 48 hours: online collection + human analysis of one supplier/product, plus a named shortlist of the most trustworthy alternatives matched to your spec.</p></div>
+</div>
+
+</section>
+
+<section id="credit"><h2>How the $10 credit works</h2>
+<p>Buy the $9 pack (3 checks) and $10 is credited toward the $79 deep report. At checkout you see it plainly: <b>$79 − $10 = $69</b>. Buying the pack first totals $78 — less than the report alone. The credit is tied to the email you paid with; there is no public coupon code.</p></section>
+<div class="paid" id="deep">
+<h2>Deep check with report — $79</h2>
+<p><b>Instant snapshot</b> the moment you order, <b>collected fields within 24 hours</b>, <b>full report within 48 hours</b> — miss the deadline and the refund is automatic. Desktop verification only — online collection + human analysis, <b>no on-site factory visit included</b>. If you want a physical inspection, we can refer third-party inspectors and you pay them directly. Your report covers, for the supplier/product you name:</p>
+<ul>
+<li>Shop age, shop badges, repeat-buyer rate, and claimed business model</li>
+<li>Certificate numbers claimed, checked for format/issuer where possible</li>
+<li>Price-band comparison against our sampled listings, with bait-price evidence</li>
+<li><b>3-5 named alternative factories</b> with shop links, matched to your spec — not just anonymized profiles</li>
+<li><b>Price band split by configuration</b> for your spec, so you compare like-for-like</li>
+<li><b>Category-specific questions</b> for this product (compressor/mechanism/certification details), answered where public</li>
+<li><b>Named shortlist of the most trustworthy alternatives</b> for your spec — scored on shop age, repeat-buyer rate, refund rate, badges and price realism, identity cross-checked</li>
+<li><b>Business-registration cross-check</b>: registered entity vs shop, operating status, licensed scope, registered/paid-in capital, insured headcount, abnormal-operation and litigation flags where public</li>
+<li>OEM/export experience and voltage/safety compliance for your destination market</li>
+<li>A clear recommendation: order a sample, negotiate, or walk away</li>
+</ul>
+<p><b>If we cannot collect the key fields</b> (dead link, closed shop, blocked
+page): full refund, or a free replacement check on another link — your choice.
+<b>If some fields are not public:</b> the report marks them "not verifiable"
+(we never guess), and your next deep check is half price.
+<b>If we miss the 48-hour deadline:</b> automatic full refund.</p>
+<p>Progress is visible at every step — received → collecting → analyzing → report complete — and we email you at each step. Collected fields are shown first; analysis and judgement follow in the full report.</p>
+<label for="specs">Key specs — size, power, material, voltage, certifications ("don't know" is fine)</label>
+<textarea id="specs" rows="2"></textarea>
+<label for="qty">First order quantity (+ expected repeat)</label>
+<input id="qty">
+<label for="dest">Ship to — country and city</label>
+<input id="dest">
+<label for="must">Must-haves (up to 3) / nice-to-haves (up to 3)</label>
+<textarea id="must" rows="2"></textarea>
+<label for="timeline">Timeline</label>
+<input id="timeline">
+<label for="email">Your email</label>
+<input id="email" type="email">
+<button id="order">Order the deep check — $79</button>
+<p class="small" id="ordernote">Desktop verification based on platform records, public registration and supplier materials. No on-site factory visit is included in the $79 — third-party inspection is quoted and paid separately, directly to the inspector.
+Sampled listing prices are asking prices, not transaction prices. Claimed is not verified.</p>
+</div>
+
+
+<div class="paid" id="sample">
+<h2>Sample report (desensitized)</h2>
+<p class="small">SAMPLE — structure and data style are real (soft-serve category, sampled 2026-12-21); supplier identity removed.</p>
+<ul>
+<li><b>Product:</b> countertop soft serve machine, 2-flavor</li>
+<li><b>Quoted:</b> CNY 2,800 · <b>Credible median:</b> CNY 3,079 (n=50 credible of 158 sampled) · <b>Bait share:</b> 39.0%</li>
+<li><b>Shop:</b> age 4 years · badge: 4-star supplier (platform display claim) · repeat-buyer rate 90% · business model: production/processing (platform-displayed claim)</li>
+<li><b>Certificates:</b> CE number on file, format valid, issuer check pending — claimed is not verified</li>
+<li><b>Comparable shops:</b> 3 sampled shops in Guangzhou/Foshan cluster, CNY 2,950–3,600, MOQ 1</li>
+<li><b>Trusted shortlist:</b> 3 named alternatives scored 70+ (12-22 years, repeat-buyer 33-47%, CNY 2,875-3,575) — identities in the paid report</li>
+<li><b>Judgement:</b> price is in band; negotiate freight and spare-parts kit before deposit. Sample first.</li>
+</ul>
+</div>
+<div id="snapshot" style="display:none;margin-top:24px;border:2px solid #137333;border-radius:12px;padding:16px">
+<h2>Your instant snapshot</h2><div id="snapshot-body"></div>
+<p><b>Deep report in progress.</b> Collected fields within 24 hours, full report within 48 hours — or an automatic full refund. We email you at each step: received → collecting → analyzing → report complete.</p>
+<p class="small" id="snapshot-order"></p>
+<button id="continue-pay">Continue to payment — $79</button>
+</div>
+<div class="paid" id="progress-box">
+<h2>Track your order</h2>
+<label for="track-id">Order ID</label><input id="track-id" placeholder="int_...">
+<label for="track-email">Email used for the order</label><input id="track-email" type="email">
+<button id="track" class="secondary">Show progress</button>
+<div id="progress" style="margin-top:16px"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+var CFG=window.VERIFY_CONFIG, pendingPayUrl=null;
+document.getElementById("order").addEventListener("click",function(){
+  var email=document.getElementById("email").value.trim();
+  var note=document.getElementById("ordernote");
+  if(!email){note.textContent="Enter your email so we can deliver the report.";return;}
+  localStorage.setItem("tv_email",email);
+  var payload={email:email,product:"",specs:document.getElementById("specs").value,
+    qty:document.getElementById("qty").value,dest:document.getElementById("dest").value,
+    must:document.getElementById("must").value,timeline:document.getElementById("timeline").value,
+    target:"",years:"",factory:"",snapshot:""};
+  fetch(CFG.API_BASE+"/intake",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email)+
+      (d.intake_id?"&client_reference_id="+encodeURIComponent(d.intake_id):"");
+    document.getElementById("snapshot-order").textContent=
+      "Order "+(d.intake_id||"")+" received. Track it with this ID + your email. Stage: received.";
+    document.getElementById("snapshot").style.display="block";
+    document.getElementById("track-id").value=d.intake_id||"";
+    document.getElementById("track-email").value=email;
+  }).catch(function(){pendingPayUrl=CFG.STRIPE_79+"?prefilled_email="+encodeURIComponent(email);
+    document.getElementById("snapshot").style.display="block";});
+});
+document.getElementById("continue-pay").addEventListener("click",function(){
+  var email=(localStorage.getItem("tv_email")||"").trim(), intakeId="";
+  try{intakeId=new URL(pendingPayUrl).searchParams.get("client_reference_id")||"";}catch(e){}
+  fetch(CFG.API_BASE+"/deep-checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:email,intake_id:intakeId})})
+  .then(function(r){return r.json();})
+  .then(function(d){window.location.href=(d&&d.ok&&d.url)?d.url:pendingPayUrl;})
+  .catch(function(){if(pendingPayUrl)window.location.href=pendingPayUrl;});
+});
+document.getElementById("track").addEventListener("click",function(){
+  var id=document.getElementById("track-id").value.trim();
+  var email=document.getElementById("track-email").value.trim();
+  var box=document.getElementById("progress");
+  fetch(CFG.API_BASE+"/order?id="+encodeURIComponent(id)+"&email="+encodeURIComponent(email))
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.ok){box.innerHTML="<p>Order not found — check the ID and email.</p>";return;}
+    var o=d.order, idx=d.stages.indexOf(o.stage||"received");
+    var steps=d.stages.map(function(st,i){
+      var label={received:"Received",collecting:"Collecting",analyzing:"Analyzing",done:"Report complete"}[st];
+      return (i<=idx?"<b>● "+label+"</b>":"○ "+label);}).join(" → ");
+    var html="<p>"+steps+"</p><p class='small'>Collected fields due: "+(o.due_collect_at||"")+
+      " UTC · Full report due: "+(o.due_report_at||"")+" UTC"+
+      (d.overdue_refund_due?" · <b>Deadline missed — refund due.</b>":"")+"</p>";
+    if(o.collected_fields)html+="<h3>Collected fields</h3><pre style='white-space:pre-wrap'>"+o.collected_fields+"</pre>";
+    if(o.report)html+="<h3>Full report</h3><pre style='white-space:pre-wrap'>"+o.report+"</pre>";
+    box.innerHTML=html;
+  }).catch(function(){box.innerHTML="<p>Progress service unavailable right now.</p>";});
+});
+(function(){var q=new URLSearchParams(location.search);
+  if(q.get("order")){document.getElementById("track-id").value=q.get("order");
+    document.getElementById("track-email").value=q.get("email")||localStorage.getItem("tv_email")||"";
+    document.getElementById("track").click();}})();
+</script>
+</body></html>

@@ -112,7 +112,9 @@ HEADER = f'''<header class="site-header">
 <a class="nav-link" data-pillar="sourcing" href="{BASE}/topics/">Sourcing</a>
 <a class="nav-link" data-pillar="automation" href="{BASE}/automation/">Automation</a>
 <a class="nav-link" data-pillar="signal" href="{BASE}/podcast/">Signal</a>
-<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Verify a supplier</a>
+<a class="nav-link" data-pillar="verify" href="{BASE}/verify/">Verify</a>
+<a class="nav-link" data-pillar="pricing" href="{BASE}/pricing/">Pricing</a>
+<a class="nav-verify" data-pillar="verify" href="{BASE}/verify/">Check a quote — 2 free</a>
 <span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
 </nav>
 </header>'''
@@ -224,7 +226,7 @@ VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
 <p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
-<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">What the check covers</a></p>
+<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote — 2 free checks</a></p>
 </section>'''
 
 CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{STRIPE_VERIFY_79}">Order verification &mdash; $79 &rarr;</a> &middot; <a href="{BASE}/verify/">Details</a></span></aside>'''
@@ -483,7 +485,7 @@ FOOTER = f'''<footer class="site-footer">
 <li><a href="{BASE}/import-cost-guides/">{GUIDE_COUNT} import-cost category guides</a></li>
 <li><a href="{BASE}/guides/">Guides &amp; checklists</a></li>
 <li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
-<li><a href="{BASE}/verify/">Verify a supplier — from $49</a></li>
+<li><a href="{BASE}/verify/">Check a supplier quote — 2 free</a></li>
 <li><a href="{BASE}/sourcing-service/">Full-service sourcing — we buy for you</a></li>
 <li><a href="{BASE}/1688-supplier-red-flags/">1688 supplier red flags</a></li>
 </ul>
@@ -1057,11 +1059,14 @@ t2, l2, b2 = md_article(os.path.join(VA, 'medium-article2/article-v2.md'),
                         os.path.join(VA, 'medium-article2'),
                         f'{BASE}/assets/img/a2', os.path.join(ROOT, 'assets/img/a2'))
 shutil.copy(os.path.join(VA, 'medium-article2/cover.png'), os.path.join(ROOT, 'assets/img/a2/cover.png'))
-# A3
-t3, l3, b3 = md_article(os.path.join(CE, 'article3/article.md'),
-                        os.path.join(CE, 'article3'),
-                        f'{BASE}/assets/img/a3', os.path.join(ROOT, 'assets/img/a3'))
-shutil.copy(os.path.join(CE, 'article3/cover.png'), os.path.join(ROOT, 'assets/img/a3/cover.png'))
+# A3 (car-export retired 2026-12-22 per silva: skip generation, keep existing page)
+if os.path.exists(os.path.join(CE, 'article3/article.md')):
+    t3, l3, b3 = md_article(os.path.join(CE, 'article3/article.md'),
+                            os.path.join(CE, 'article3'),
+                            f'{BASE}/assets/img/a3', os.path.join(ROOT, 'assets/img/a3'))
+    shutil.copy(os.path.join(CE, 'article3/cover.png'), os.path.join(ROOT, 'assets/img/a3/cover.png'))
+else:
+    t3, l3, b3 = 'What a Chinese SUV costs landed in the USA', '', ''
 # A4
 t4, l4, b4 = md_article(os.path.join(AF, 'article4/article.md'),
                         os.path.join(AF, 'article4'),
@@ -1167,10 +1172,11 @@ with open(os.path.join(ROOT, 'us-import-data-buyers/index.html'), 'w') as f:
     f.write(article_page(A2[0], t2, l2, b2, D2, '2026-11-25',
                          'assets/img/a2/cover.png',
                          [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
-with open(os.path.join(ROOT, 'chinese-suv-landed-cost/index.html'), 'w') as f:
-    f.write(article_page(A3[0], t3, l3, b3, D3, '2026-11-25',
-                         'assets/img/a3/cover.png',
-                         [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
+if b3:
+    with open(os.path.join(ROOT, 'chinese-suv-landed-cost/index.html'), 'w') as f:
+        f.write(article_page(A3[0], t3, l3, b3, D3, '2026-11-25',
+                             'assets/img/a3/cover.png',
+                             [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A1[0], t1_title), (A2[0], t2), (A4[0], t4), (A5[0], t5), (A6[0], t6)]))
 with open(os.path.join(ROOT, 'custom-car-air-freshener-cost/index.html'), 'w') as f:
     f.write(article_page(A4[0], t4, l4, b4, D8, '2026-12-01',
                          'assets/img/a4/cover.png',
@@ -1420,7 +1426,7 @@ sample_report = f'''{head('Sample supplier verification report — Tavino Suppli
 <h2>Want this check on your supplier?</h2>
 <p>Registry cross-check, factory-or-trader determination, graded red flags and a clear verdict, in a PDF report within 3 business days. Full check $79, priced against the deposit it protects.</p>
 <p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
-<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">What the check covers</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote — 2 free checks</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a></p>
 </section>
 </article>
 </main>
@@ -1587,8 +1593,16 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
 <span class="feyebrow">China sourcing intelligence + digital product studio</span>
 <h1>We find it.<br><span class="grad">We build it.</span></h1>
-<p class="flede">Sourcing intelligence, automation and a weekly China signal. Pick a door.</p>
-<p class="fhero-btns"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Verify a supplier</a><a class="fbtn fbtn-light" href="{BASE}/import-cost-guides/">Import-cost guides</a></p>
+<p class="flede">Before you pay a deposit, check the quote against 665 real 1688 shops. Two checks free, no signup.</p>
+<form class="mini-tool" onsubmit="location.href='{BASE}/verify/?q='+encodeURIComponent(document.getElementById('mini-q').value);return false" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+<input id="mini-q" type="text" placeholder="e.g. soft serve machine ¥18,500, 3-year shop" aria-label="Supplier quote to check" style="flex:1 1 340px;max-width:520px;padding:14px 18px;border:1.5px solid #cfd8e3;border-radius:999px;font-size:16px">
+<button type="submit" class="fbtn fbtn-navy" style="border:0;cursor:pointer">Check — 2 free</button>
+<button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button>
+</form>
+<div style="max-width:640px;margin:22px auto 0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
+<b style="color:#0A2E5F">Sample verdict</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">High risk</span>
+<p style="margin:8px 0 0;color:#445">A ¥3,800 claw machine from a 2-year &ldquo;factory&rdquo; sits below the credible price floor — 55.6% of factory-claimed shops in our data quote bait prices. The full report shows the price band, red flags and five questions to ask before any deposit.</p>
+</div>
 <div class="fstats"><div><b>{GUIDE_COUNT}</b><span>import-cost category guides</span></div><div><b>1,263</b><span>1688 listings audited</span></div><div><b>3 days</b><span>supplier check turnaround</span></div><div><b>Weekly</b><span>China Market Signal</span></div></div>
 <video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: sourcing, automation, signal"></video>
 <style>.freel{{display:block;width:min(880px,92vw);margin:34px auto 6px;border-radius:18px;box-shadow:0 18px 50px rgba(10,46,95,.22)}}</style>
@@ -1596,8 +1610,8 @@ home = f'''{head('Tavino — China sourcing intelligence + digital product studi
 <section id="pillars">
 <div class="fdoors">
 <a class="fdoor" style="grid-column:1/-1" href="{BASE}/topics/"><span class="fd-num">SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/automation/"><span class="fd-num">AUTOMATION</span><h3>AI automation</h3><p>Enquiry bots and lead follow-up that answer while you sleep.</p><span class="fd-go">Enter automation <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/podcast/"><span class="fd-num">SIGNAL</span><h3>China Market Signal</h3><p>A weekly podcast on what foreigners actually ask about China.</p><span class="fd-go">Enter the signal <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/pricing/"><span class="fd-num">PRICING</span><h3>Free, $9, or $79 deep check</h3><p>Two full evidence packs free. $9 buys three more checks plus $10 credit toward the $79 deep report.</p><span class="fd-go">See pricing <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/1688-bait-price-audit/"><span class="fd-num">AUDIT</span><h3>1688 bait-price audit</h3><p>What 1,109 listings across 665 shops actually charge — and where the bait sits, category by category.</p><span class="fd-go">Read the audit <span class="fd-arrow">→</span></span></a>
 </div>
 <section style="max-width:880px;margin:34px auto 0;text-align:left">
 <h2 style="text-align:center">Start here: importing from China</h2>
@@ -2432,7 +2446,8 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <main>
 <section class="hero"><h1>What do you need to know about China?</h1>
 <p class="lede">Pick the shelf that matches your question. Each one lands on dated, sourced pages — and if your question is not here yet, ask us; finding it is the job.</p>
-<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Verify a supplier</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
+<p class="fhero-btns" style="justify-content:flex-start"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check a supplier quote — 2 free</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p>
+<p class="lede"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote — 2 free</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
 <div class="hub-list">
@@ -3282,7 +3297,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

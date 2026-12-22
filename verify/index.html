@@ -1,214 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify a Chinese supplier before you pay — Tavino Supplier Check</title>
-<meta name="description" content="A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days.">
+<meta name="robots" content="noindex,nofollow">
+<title>China Supplier Price Check — Tavino (MVP preview, not published)</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#14202b;line-height:1.55}
+h1{font-size:28px} label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:10px;border:1px solid #b9c4ce;border-radius:8px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:16px}
+#result{margin-top:24px;border:1px solid #d5dde4;border-radius:12px;padding:16px;display:none}
+.zone{font-weight:700;font-size:18px}.bait_zone{color:#b3261e}.below_band{color:#b26a00}
+.in_band{color:#137333}.above_band{color:#0b5cad}
+.small{color:#5a6b78;font-size:14px} .paid{margin-top:32px;border-top:2px solid #0b5cad;padding-top:16px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tier{border:1px solid #d5dde4;border-radius:12px;padding:14px}.tier b{font-size:20px}
+#paywall{display:none;margin-top:24px;border:2px solid #b26a00;border-radius:12px;padding:16px;background:#fff8ec}
+button.secondary{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
+#product{font-size:19px;padding:16px 18px;border:2px solid #0b5cad;border-radius:999px}
+#check{font-size:18px;padding:14px 34px;border-radius:999px}
+.understood{background:#f4f8fb;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.understood a{color:#0b5cad;cursor:pointer;text-decoration:underline}
+.refine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+details.advanced{margin-top:14px} details.advanced summary{cursor:pointer;color:#0b5cad;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1px solid #b9c4ce;background:#f4f8fb;color:#14202b;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;margin:0}
+.chip:hover{border-color:#0b5cad;color:#0b5cad}
 
-<link rel="canonical" href="https://tavinosourcing.com/verify/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Verify a Chinese supplier before you pay — Tavino Supplier Check">
-<meta property="og:description" content="A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. PDF report in 3 business days.">
-<meta property="og:url" content="https://tavinosourcing.com/verify/">
-<meta property="og:image" content="https://tavinosourcing.com/assets/img/reports/kg-test.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
-<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222b.css">
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 6px}
+.stats div{border:1px solid #d5dde4;border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:26px;color:#0b5cad}.stats span{font-size:13px;color:#5a6b78}
+.riskline{background:#fff8ec;border:1px solid #ecd9ae;border-radius:12px;padding:12px 16px}
+section{margin-top:36px}body.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+body.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.report-card{border:2px solid #0b5cad;border-radius:16px;padding:18px;background:#fbfdff}
+.verdict-sample{font-size:19px}
+.band{margin:16px 0}.band-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);overflow:visible}
+.band-marker{position:absolute;top:-6px;width:4px;height:28px;background:#14202b;border-radius:2px;transition:left 1.2s ease}
+.band-labels{display:flex;justify-content:space-between;font-size:13px;color:#5a6b78;margin-top:8px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<h1>Tell us what you want to buy. We check China for you.</h1>
+<p>You don't need a 1688 link. Describe the product in English — get an instant
+preliminary price-reality check from our sampled listings. No account needed.</p>
+<p class="small" id="quota"></p>
 
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zjh5mut81j");
-</script>
-<style id="nav-critical">
-.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
-.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
-.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
-.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
-.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
-.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
-.site-nav>a.nav-verify.nav-active{background:#0A2E5F!important;color:#fff!important}
-.site-nav>a.nav-verify.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
-@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}.site-nav>a.nav-verify.nav-active{background:#0A2E5F!important;color:#fff!important}}
-</style>
-</head>
-<body>
-<header class="site-header">
-<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
-<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
-<nav id="site-nav" class="site-nav">
-<a class="nav-link" data-pillar="sourcing" href="https://tavinosourcing.com/topics/">Sourcing</a>
-<a class="nav-link" data-pillar="automation" href="https://tavinosourcing.com/automation/">Automation</a>
-<a class="nav-link" data-pillar="signal" href="https://tavinosourcing.com/podcast/">Signal</a>
-<a class="nav-verify nav-active" data-pillar="verify" aria-current="page" href="https://tavinosourcing.com/verify/">Verify a supplier</a>
-<span class="search-wrap"><input id="site-search" class="site-search-input" type="search" placeholder="Search categories, guides, tools…" aria-label="Search Tavino" autocomplete="off"><span id="search-results" class="search-results" hidden></span></span>
-</nav>
-</header>
-<main>
-<article>
-<p class="meta">Tavino Supplier Check</p>
-<h1>Before you wire the money, verify the supplier.</h1>
-<p class="lede">Send us a Chinese supplier — a company name or a 1688 shop link. Within 3 business days you get a PDF report that says who they really are, what the red flags are, and whether we would pay them. A remote desk check, done from the China side, in English.</p>
-<p>The maths is the whole pitch: a first deposit to a new supplier is usually in the thousands, and a wire sent to the wrong company does not come back. The Full check below is $79 — priced against the mistake it prevents, not against the paperwork it produces.</p>
-<p><a class="btn btn-amber" href="https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00">Order verification — $79</a></p>
-<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a></p>
-<p class="small">Prefer to learn the method first? Our book <em>Importing from China: The Supplier Vetting Playbook</em> is also on Amazon Kindle — <a href="https://www.amazon.com/dp/B0HWW7BGSM">get it there</a>.</p>
-<section style="background:#0A2E5F;color:#e8eef6;border-radius:16px;padding:24px 28px;margin:28px 0">
-<h2 style="color:#fff;margin:0 0 8px;font-size:21px">See exactly what you get — sample report</h2>
-<p style="margin:0 0 14px;font-size:15.5px;line-height:1.6">A real Supplier Check on a Dongguan watch-parts manufacturer, supplier details anonymized: verdict first, registry cross-check, factory-or-trader determination, price positioning, graded red flags, and payment terms. Read it before you pay us anything.</p>
-<p style="margin:0"><a class="btn btn-amber" href="https://tavinosourcing.com/verify/sample-report/">Read the sample report</a> &nbsp;<a href="https://tavinosourcing.com/assets/downloads/tavino-supplier-check-sample.pdf" style="color:#fff;text-decoration:underline">or download the PDF</a></p>
+<label for="product">Search a product + the price you were quoted</label>
+<input id="product" list="product-suggestions" placeholder="soft serve machine ¥800">
+<datalist id="product-suggestions"></datalist>
+<p class="small">One line is enough — product, price in CNY, shop age or "factory" if you know them.
+Examples: <i>massage chair 2500 yuan</i> · <i>ice cream machine factory 2 years</i></p>
+<div class="chips" id="category-chips"></div>
+<p class="small" style="margin:4px 0 0">Categories we have sampled — tap one to start, or search anything
+(anything else still gets cross-category guidance, free, and does not use a free check).</p>
+<button id="check">Check</button>
+<details class="advanced"><summary>Advanced options</summary>
+<label for="target">Quoted price per unit (CNY, required — overrides the search line)</label>
+<input id="target" type="number" min="0" placeholder="e.g. 3000">
+<label for="years">Shop age in years (required)</label>
+<input id="years" type="number" min="0" placeholder="e.g. 2">
+<label><input id="factory" type="checkbox" style="width:auto"> The supplier claims to be a factory</label>
+<label for="spec">Key spec / configuration (optional — tightens the price read)</label>
+<input id="spec" placeholder="e.g. 3D mechanism, SL track / 110V / EN1888">
+<label for="region">Shop region / city (optional)</label>
+<input id="region" placeholder="e.g. Guangzhou">
+<label for="badge">Shop badge shown on the page (optional)</label>
+<select id="badge"><option value="">Not shown / don't know</option>
+<option>1-star supplier</option><option>2-star supplier</option><option>3-star supplier</option>
+<option>3-star+ supplier</option><option>4-star supplier</option><option>4-star+ supplier</option>
+<option>5-star supplier</option></select>
+</details>
+
+<div id="result"></div>
+<div id="paywall">
+<h2>Your 2 free checks are used up</h2>
+<p>Keep going: <b>$9 for 3 checks</b> with the same full evidence pack, plus a <b>$10 credit toward the $79 deep report</b> — or order the
+<b>$79 deep check</b> with a written report. Paid checks are tied to your
+email — no password, no account.</p>
+<label for="payemail">Your email (your paid checks are tied to it)</label>
+<input id="payemail" type="email" placeholder="you@example.com">
+<button id="pay9">Buy 3 instant checks — $9 (incl. $10 deep-report credit)</button>
+<button id="unlock" class="secondary">I already paid — unlock with my email</button>
+<p class="small" id="paynote"></p>
+</div>
+
+<section class="reveal" id="preview">
+<h2>What a check looks like</h2>
+<div class="report-card">
+<p class="small">SAMPLE — soft serve ice cream machine, quoted CNY 650, 1-year shop claiming factory</p>
+<p class="verdict-sample"><b>Do not pay a deposit yet.</b> CNY 650 sits in the bait zone for this category.</p>
+<div class="band" aria-label="price band">
+<div class="band-track"><div class="band-credible"></div><div class="band-marker" style="left:18%"></div></div>
+<div class="band-labels"><span>bait zone</span><span>your quote CNY 650</span><span>credible band</span></div>
+</div>
+<ul>
+<li><b>Evidence pack:</b> shop age, badge, factory-claim basis, quote position, trading counters, certificate claims — each with its sample basis.</li>
+<li><b>Trusted reference:</b> anonymized profiles of the highest-scored sampled shops, and how your quote compares.</li>
+<li><b>Five questions</b> to ask before any deposit, plus the evidence to demand.</li>
+</ul>
+</div>
 </section>
-
-<h2>What we check</h2>
-<ul>
-<li><strong>Identity match</strong> — the shop name against the registered legal company behind it.</li>
-<li><strong>Official registry</strong> — registration status, capital, business scope, abnormal-operation and penalty records.</li>
-<li><strong>Factory or trader?</strong> — licence scope, self-description and product structure, cross-checked three ways.</li>
-<li><strong>Platform trade signals</strong> — shop age, transaction tier, repeat-buyer rate, any platform factory-inspection report.</li>
-<li><strong>Records</strong> — litigation and dishonesty listings (Full and Compare).</li>
-<li><strong>Price snapshot</strong> — your target product's dated tier prices and MOQ, positioned against two comparable suppliers (Full and Compare).</li>
-</ul>
-<p>Every report ends with a verdict — <strong>Verified</strong>, <strong>Partially verified</strong>, or <strong>Could not verify</strong> — a red-flag list, and a one-line ordering recommendation. Every number carries its source and date. What we cannot verify, we say so; that is part of the answer.</p>
-
-<h2>What the checks catch</h2>
-<p>From a recent check: a shop presenting itself as a 9-year factory. The registered company behind it was two years old, and the factory shown on its page belonged to a sister company. Verdict: real factory, messy paperwork — sample first, never prepay in full. That is the normal shape of a bad supplier: not a cartoon scam, just paperwork that does not match the story — invisible until someone checks.</p>
-
-<h2>See a real report first</h2>
-<p>This is an actual Supplier Check we ran on a Dongguan watch-parts manufacturer, with names and identifiers masked: <a href="https://tavinosourcing.com/verify/sample-report/">read the sample report</a> or <a href="https://tavinosourcing.com/assets/downloads/tavino-supplier-check-sample.pdf">download it as a PDF</a>.</p>
-
-<h2>Choose your check</h2>
-<p>Every check is researched by a person on the China side — registry by registry, record by record — so we take a limited number each week. If an order button below is live, a slot is open.</p>
-<ul>
-<li><strong>Basic — $49.</strong> Registry cross-check, status and penalty records, red-flag screen, verdict. One supplier. <a href="https://payhip.com/b/pAcZb">Order the Basic check</a></li>
-<li><strong>Full — $79.</strong> Everything in Basic, plus factory-or-trader determination, platform trade signals, litigation and dishonesty records, price snapshot with two comparables, contact details cross-checked against a second source. One supplier. <a href="https://buy.stripe.com/4gMfZg0AXag05NO0Yf0kE00">Order the Full check — $79</a></li>
-<li><strong>Compare — $149.</strong> The Full check on up to five suppliers for the same product, one comparative report with a ranked recommendation, within 48 hours. <a href="https://payhip.com/b/Kw4pP">Order the Compare check</a></li>
-</ul>
-
-<h2>How it works</h2>
-<ul>
-<li>1. Order above — the Full check checks out securely via Stripe; Basic and Compare via Payhip.</li>
-<li>2. Email your supplier's company name and/or 1688 shop link, plus the product you plan to buy, to <strong>tavinosourcing@proton.me</strong>.</li>
-<li>3. Your report lands in your inbox within 3 business days of us receiving the details.</li>
-</ul>
-<p class="small">Scope, stated plainly: this is a remote desk verification based on platform records, public registries and the supplier's public materials. It is not an on-site factory audit and does not replace one — it is the check you run before an audit (or a deposit) is worth paying for.</p>
-
-<h2>Want the whole order handled?</h2>
-<p>Verification is step one. If you would rather not run the rest yourself — supplier negotiation in Chinese, ordering on 1688, payment, photo QC, consolidation and international shipping — our <a href="https://tavinosourcing.com/sourcing-service/">full-service sourcing</a> does it end to end: you approve one itemized quote, pay our service fee, wire the supplier directly for the goods, and receive the shipment. You stay the importer of record; we never take title to your goods.</p>
-
-
-<!-- topic-trail --><p class="meta">Filed under <a href="https://tavinosourcing.com/topics/suppliers-sourcing/">Is This Supplier Real?</a> · <a href="https://tavinosourcing.com/topics/">All topics</a></p>
-</article>
-</main>
-<footer class="site-footer">
-<div class="footer-grid">
-<div class="footer-col">
-<p class="footer-brand">Tavino</p>
-<p>We find it. We build it. China sourcing intelligence, AI automation, and a weekly signal on what China is doing next.</p>
-<p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me ⧉</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
+<div class="stats" id="stats">
+<div><b data-count="665">665</b><span>shops sampled</span></div>
+<div><b data-count="1109">1,109</b><span>listings judged</span></div>
+<div><b data-count="7">7</b><span>categories in depth</span></div>
+<div><b>2 free</b><span>full checks, no signup</span></div>
 </div>
-<div class="footer-col">
-<p class="footer-head">Sourcing</p>
+<p class="riskline">In our sample, <b>55.6% of factory-claimed shops</b> carried a bait-priced listing, and shops aged 1–2 years bait-priced <b>49.4%</b> of judged listings. This tool shows where your quote sits before you pay a deposit.</p>
+<section class="reveal" id="boundaries">
+<h2>Honest boundaries</h2>
 <ul>
-<li><a href="https://tavinosourcing.com/topics/">Sourcing overview</a></li>
-<li><a href="https://tavinosourcing.com/import-cost-guides/">68 import-cost category guides</a></li>
-<li><a href="https://tavinosourcing.com/guides/">Guides &amp; checklists</a></li>
-<li><a href="https://tavinosourcing.com/landed-cost-calculator/">Landed cost calculator</a></li>
-<li><a href="https://tavinosourcing.com/verify/">Verify a supplier — from $49</a></li>
-<li><a href="https://tavinosourcing.com/sourcing-service/">Full-service sourcing — we buy for you</a></li>
-<li><a href="https://tavinosourcing.com/1688-supplier-red-flags/">1688 supplier red flags</a></li>
+<li>Sampled asking prices, not transaction prices. Claimed is not verified — we say so on every line.</li>
+<li>Three categories are summary-sampled only; we disclose that instead of inventing shop-level data.</li>
+<li>The $79 deep check is desktop verification. No on-site factory visit is included — third-party inspection is quoted and paid separately, directly to the inspector.</li>
+<li>Small samples are labelled small. When we cannot benchmark a price reliably, the report says so.</li>
 </ul>
-</div>
-<div class="footer-col">
-<p class="footer-head">Automation</p>
-<ul>
-<li><a href="https://tavinosourcing.com/automation/">AI automation</a></li>
-<li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
-<li><a href="https://tavinosourcing.com/templates/">Template library</a></li>
-<li><a href="https://tavinosourcing.com/tools/">Free tools</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<p class="footer-head">Signal</p>
-<ul>
-<li><a href="https://tavinosourcing.com/podcast/">China Market Signal podcast</a></li>
-<li><a href="https://tavinosourcing.com/china-trends/">China trends archive</a></li>
-<li><a href="https://tavinosourcing.com/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
-<li><a href="https://tavinosourcing.com/us-import-data-buyers/">Reading US import data</a></li>
-
-</ul>
-</div>
-</div>
-
-<p class="footer-base">© 2026 Tavino LLC · We find it. We build it. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
-</footer>
-
+</section>
+<section class="reveal" id="faq">
+<h2>FAQ</h2>
+<details><summary>Do I need a 1688 link or account?</summary><p>No. Describe the product in English with the price you were quoted and the shop age. The first 2 full checks are free, no registration.</p></details>
+<details><summary>What if my category is not sampled yet?</summary><p>You still get cross-category guidance free, it does not use a free check, and you can leave your email — we tell you when the category is sampled. Or order the $79 deep check and we collect your supplier fresh.</p></details>
+<details><summary>How does the $10 credit work?</summary><p>Buy the $9 pack (3 checks) and $10 is credited toward the $79 deep report: checkout shows $79 − $10 = $69. Buying the pack first totals $78, less than the report alone.</p></details>
+<details><summary>How fast is the deep report?</summary><p>Snapshot instantly, fields within 24 hours, written report within 48 hours. If we cannot collect it, full refund or a link swap.</p></details>
+</section>
+<p class="riskline">Free 2 full checks · $9 for 3 more (with $10 credit) · $79 deep report — <a href="/pricing/">see pricing and order the deep check</a>.</p>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('.copy-email');if(!b)return;var email=b.getAttribute('data-email')||'tavinosourcing@proton.me';var done=function(){var old=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',old);b.textContent='Copied ✓';setTimeout(function(){b.textContent=old;},2000);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,function(){fallback();});}else{fallback();}function fallback(){var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}document.body.removeChild(t);done();}});
-</script>
-
-<script>
+var CFG = window.VERIFY_CONFIG || {};
+function fingerprint(){
+  var parts=[navigator.userAgent,screen.width+"x"+screen.height,screen.colorDepth,
+    Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.language,
+    navigator.hardwareConcurrency||"",navigator.platform||""];
+  try{var c=document.createElement("canvas");var x=c.getContext("2d");
+    x.textBaseline="top";x.font="14px Arial";x.fillText("tavino-verify",2,2);
+    parts.push(c.toDataURL());}catch(e){}
+  var h1=0x811c9dc5,h2=0x01000193,str=parts.join("|");
+  for(var i=0;i<str.length;i++){h1^=str.charCodeAt(i);h1=Math.imul(h1,0x01000193);
+    h2=Math.imul(h2^str.charCodeAt(i),0x85ebca6b);}
+  return "fp_"+(h1>>>0).toString(16)+(h2>>>0).toString(16)+str.length;
+}
+function localUsed(){return parseInt(localStorage.getItem("tv_free_used")||"0",10)||0;}
+function showQuota(msg){document.getElementById("quota").textContent=msg||("Free instant checks: "+Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");}
+showQuota();
+// Category list + input suggestions (from logic.js synonym map + data.js)
 (function(){
-  var ALIAS={"香片":"car air freshener","车载香薰":"car air freshener","灯带":"led strip","手机壳":"phone case","宠物":"pet","厨房":"kitchen","瑜伽":"yoga","水杯":"water bottle","背包":"backpack","太阳镜":"sunglasses","墨镜":"sunglasses","手表":"watch","马克杯":"ceramic mug","硅胶":"silicone","发饰":"hair","美甲":"nail","玩具":"toy","渔具":"fishing","露营":"camping","汽配":"car accessories","美容":"beauty","家居":"home decor","蜡烛":"candle","帆布包":"tote bag","充电":"charger power bank","母婴":"baby","圣诞":"christmas","派对":"party","文具":"stationery office","园艺":"gardening","刀具":"knife","厨刀":"knife","炊具":"cookware","床品":"bedding","毛巾":"towel","地毯":"rug","台灯":"lamp","行李箱":"luggage suitcase","钱包":"wallet","帽子":"hat cap","袜子":"socks","运动服":"activewear leggings","瑜伽裤":"leggings","运动鞋":"sneakers shoes","首饰":"jewelry necklace","项链":"necklace jewelry","贴纸":"stickers","包装盒":"packaging boxes mailer","办公":"office","美术":"art paint","自行车":"bicycle","咖啡":"coffee","桌游":"board game","毛绒":"plush","电脑":"computer keyboard mouse","键盘":"keyboard computer","电竞":"gaming controller","手柄":"controller gaming","智能家居":"smart home plug","太阳能":"solar","充电宝":"power bank","耳机":"earbuds","音箱":"speaker bluetooth","按摩":"massage gun","健身":"fitness resistance bands","化妆刷":"makeup brushes","宠物玩具":"pet toys","关税":"tariff duty","验货":"inspection aql","供应商":"supplier verify","计算器":"calculator landed cost"};
-  var index=null,loading=false,cbs=[];
-  function load(cb){ if(index){cb&&cb();return} if(cb)cbs.push(cb); if(loading)return; loading=true;
-    fetch("https://tavinosourcing.com/search-index.json").then(function(r){return r.json()}).then(function(d){index=d;loading=false;cbs.forEach(function(f){f()});cbs=[]}).catch(function(){loading=false}); }
-  function expand(q){ var out=q; Object.keys(ALIAS).forEach(function(k){ if(q.indexOf(k)>-1) out+=" "+ALIAS[k]; }); return out; }
-  function subseq(needle,hay){ var i=0; for(var j=0;j<hay.length&&i<needle.length;j++){ if(hay[j]===needle[i])i++; } return i===needle.length; }
-  function search(q){
-    q=q.trim().toLowerCase(); if(q.length<1||!index)return[];
-    var terms=expand(q).split(/\s+/).filter(Boolean);
-    return index.map(function(it){
-      var title=it.title.toLowerCase(), hay=(it.title+" "+it.desc+" "+it.keywords+" "+(it.tag||"")+" "+(it.aliases||"")).toLowerCase(), score=0;
-      if(title.indexOf(q)>-1)score+=20;
-      if((it.aliases||"").toLowerCase().indexOf(q)>-1)score+=18;
-      terms.forEach(function(t){
-        if(title.indexOf(t)>-1)score+=6;
-        else if((it.aliases||"").toLowerCase().indexOf(t)>-1)score+=5;
-        else if(hay.indexOf(t)>-1)score+=2;
-        else if(t.length>=3&&subseq(t,title))score+=1;
-      });
-      if(it.tag==="Category")score+=1;
-      return {it:it,score:score};
-    }).filter(function(h){return h.score>2}).sort(function(a,b){return b.score-a.score});
+  var dl=document.getElementById("product-suggestions");
+  VerifyLogic.suggestions().forEach(function(s){
+    var o=document.createElement("option"); o.value=s; dl.appendChild(o);});
+  var chips=document.getElementById("category-chips");
+  VerifyLogic.DATA.categories.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="chip";
+    b.textContent=c.name_en;
+    b.addEventListener("click",function(){
+      document.getElementById("product").value=c.name_en;
+      document.getElementById("product").focus();});
+    chips.appendChild(b);});
+})();
+var lastInput=null;
+function currentInput(){
+  var parsed=VerifyLogic.parseQuery(document.getElementById("product").value);
+  var advTarget=parseFloat(document.getElementById("target").value);
+  var advYears=parseFloat(document.getElementById("years").value);
+  if(advTarget>0)parsed.targetCny=advTarget;
+  if(advYears>0){parsed.shopYears=advYears;parsed.shopYearsAssumed=false;}
+  if(document.getElementById("factory").checked)parsed.factoryClaimed=true;
+  var advSpec=document.getElementById("spec").value.trim();
+  if(advSpec)parsed.spec=advSpec;
+  var advRegion=document.getElementById("region").value.trim();
+  if(advRegion)parsed.region=advRegion;
+  var advBadge=document.getElementById("badge").value;
+  if(advBadge)parsed.badge=advBadge+" (as you entered it)";
+  return parsed;
+}
+function understoodHtml(input,r){
+  var bits=[esc(r.category||input.text.trim()||"your product")];
+  if(input.targetCny)bits.push("\u00a5"+Number(input.targetCny).toLocaleString());
+  bits.push(input.shopYears?"shop age "+input.shopYears+" years":"shop age not provided");
+  if(input.factoryClaimed)bits.push("claims factory");
+  return "<div class='understood'>We understood: <b>"+bits.join(" \u00b7 ")+
+    "</b> &nbsp;<a id='edit-search'>edit search</a></div>";
+}
+function refineHtml(input){
+  var chips=[[2,"Shop 1\u20132 yrs"],[4,"Shop 3\u20135 yrs"],[8,"Shop 6\u201310 yrs"],[12,"Shop 11+ yrs"]]
+    .map(function(c){return "<button type='button' class='chip refine-years' data-y='"+c[0]+"'>"+c[1]+"</button>";}).join("");
+  return "<div class='refine'><span class='small'>Refine (free, same check):</span>"+chips+
+    "<button type='button' class='chip' id='refine-factory'>"+(input.factoryClaimed?"Factory claimed \u2713":"Supplier claims factory?")+"</button></div>";
+}
+function wireResultExtras(input){
+  var e=document.getElementById("edit-search");
+  if(e)e.addEventListener("click",function(){var q=document.getElementById("product");
+    q.scrollIntoView({behavior:"smooth"});q.focus();q.select();});
+  Array.prototype.forEach.call(document.querySelectorAll(".refine-years"),function(b){
+    b.addEventListener("click",function(){lastInput.shopYears=parseFloat(b.getAttribute("data-y"));
+      lastInput.shopYearsAssumed=false;renderResult(VerifyLogic.judge(lastInput),lastInput);});});
+  var f=document.getElementById("refine-factory");
+  if(f)f.addEventListener("click",function(){lastInput.factoryClaimed=!lastInput.factoryClaimed;
+    renderResult(VerifyLogic.judge(lastInput),lastInput);});
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var lastTier="free";
+function riskBadge(level){
+  var map={high:["HIGH RISK","#b3261e"],medium:["MEDIUM RISK","#b26a00"],
+    low:["LOWER RISK","#137333"],unknown:["RISK UNKNOWN","#5a6b78"]};
+  var m=map[level]||map.unknown;
+  return "<span style='display:inline-block;background:"+m[1]+";color:#fff;border-radius:999px;"+
+    "padding:4px 14px;font-weight:700'>"+m[0]+"</span>";
+}
+function trustedHtml(r){
+  var t=r.trusted_reference; if(!t)return "";
+  var h="<h3>What the most trustworthy shops in this category look like</h3>";
+  if(t.top&&t.top.length){
+    h+="<p class='small'>Top "+t.top.length+" of "+t.eligible_shops+" eligible sampled shops. Anonymized — no shop names or links.</p>"+
+      t.top.map(function(s,i){
+        var bits=["score "+s.score+"/100"];
+        if(s.region_en)bits.push(s.region_en);
+        bits.push(s.shop_years+" years on platform");
+        bits.push("repeat-buyer rate "+s.repeat_buyer_rate_pct+"%");
+        if(s.badge_en)bits.push(s.badge_en);
+        if(s.chengxintong_band_en)bits.push("Chengxintong "+s.chengxintong_band_en);
+        bits.push("credible price \u00a5"+Number(s.credible_price_cny).toLocaleString());
+        if(s.quality_refund_rate_pct!=null)bits.push("quality-refund rate "+s.quality_refund_rate_pct+"%");
+        if(s.cert_number_shown)bits.push("certificate number shown");
+        return "<div style='border:1px solid #d0d7de;border-radius:10px;padding:10px 14px;margin:8px 0'><b>Reference "+(i+1)+"</b> \u00b7 "+esc(bits.join(" \u00b7 "))+"</div>";}).join("");
+    if(r.trusted_gap&&r.trusted_gap.length)
+      h+="<h3>Your supplier vs the trusted reference</h3><ul>"+
+        r.trusted_gap.map(function(g){return "<li>"+esc(g)+"</li>";}).join("")+"</ul>";
   }
-  function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-  document.querySelectorAll(".search-wrap").forEach(function(wrap){
-    var input=wrap.querySelector("input"), box=wrap.querySelector(".search-results");
-    if(!input||!box)return;
-    function render(){
-      var q=input.value.trim();
-      if(q.length<1){box.hidden=true;box.innerHTML="";return}
-      if(!index){load(render);return}
-      var hits=search(q).slice(0,8);
-      if(!hits.length){box.innerHTML='<a class="sr-item" href="https://tavinosourcing.com/search/?q='+encodeURIComponent(q)+'"><strong>No direct match — see all results</strong><small>Try a category like yoga, earbuds, pet toys, 香片</small></a>';box.hidden=false;return}
-      box.innerHTML=hits.map(function(h){return '<a class="sr-item" href="'+h.it.url+'"><span class="sr-tag">'+esc(h.it.tag||"Page")+'</span><strong>'+esc(h.it.title)+'</strong><small>'+esc(h.it.desc)+'</small></a>'}).join("");
-      box.hidden=false;
+  h+="<p class='small'>"+esc(t.note)+"</p>";
+  return h;
+}
+function decisionHtml(r){
+  var d=r.decision; if(!d)return "";
+  var color={do_not_pay:"#b3261e",sample_first:"#b26a00",negotiate_then_sample:"#0b5cad",
+    proceed_with_checks:"#137333",need_quote:"#5a6b78"}[d.deposit]||"#5a6b78";
+  return "<div style='border:2px solid "+color+";border-radius:12px;padding:12px 16px;margin:12px 0'>"+
+    "<p style='font-size:18px;margin:4px 0'><b>"+esc(d.headline)+"</b></p>"+
+    "<p style='margin:8px 0 4px'><b>Next steps</b></p><ol>"+
+    d.next_steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol>"+
+    "<p style='margin:8px 0 4px'><b>Negotiation points</b></p><ul>"+
+    d.negotiation_points.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul></div>";
+}
+function evidenceHtml(r){
+  var h=trustedHtml(r);
+  h+="<h3>Evidence pack</h3><ul>"+r.evidence.map(function(e){
+    return "<li><b>"+esc(e.label)+":</b> "+esc(e.value)+"<br><span class='small'>"+esc(e.basis)+"</span></li>";}).join("")+"</ul>";
+  h+="<h3>Red flags</h3><ul>"+r.red_flags.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+"</ul>";
+  if(r.unit_warning)h+="<p class='small'><b>Unit check:</b> "+esc(r.unit_warning)+"</p>";
+  if(r.identity_note)h+="<p class='small'><b>Identity check:</b> "+esc(r.identity_note)+"</p>";
+  if(r.neutral_notes&&r.neutral_notes.length)h+="<p class='small'><b>Neutral note:</b> "+r.neutral_notes.map(esc).join(" ")+"</p>";
+  h+="<h3>Five questions before you pay a deposit</h3><ol>"+r.five_questions.map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ol>";
+  if(r.category_questions&&r.category_questions.length)h+="<h3>Ask this category specifically</h3><ol>"+r.category_questions.map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ol>";
+  h+="<h3>Evidence to demand</h3><ul>"+r.evidence_to_request.map(function(q){return "<li>"+esc(q)+"</li>";}).join("")+"</ul>";
+  h+="<p class='small'>"+esc(r.background_note)+"</p>";
+  return h;
+}
+function renderResult(r,input,tier){
+  if(tier)lastTier=tier;
+  input = input || lastInput || currentInput(); lastInput=input;
+  r = r || VerifyLogic.judge(input);
+  var el = document.getElementById("result");
+  el.style.display = "block";
+  if (r.status !== "matched") {
+    var q=esc(document.getElementById("product").value.trim());
+    el.innerHTML = understoodHtml(input,r) + "<p>"+riskBadge(r.risk_level)+"</p>" +
+      "<p style='font-size:19px'><b>" + esc(r.verdict) + "</b></p>" +
+      "<p>" + r.message + "</p>" +
+      "<p class='small'>Background only — cross-category signals from our sampled listings:</p>" +
+      "<ul>" + r.warnings.map(function (w) { return "<li>" + w + "</li>"; }).join("") + "</ul>" +
+      "<label for='waitlist-email'>Email me when \"" + q + "\" is sampled</label>" +
+      "<input id='waitlist-email' type='email' placeholder='you@example.com'>" +
+      "<button id='waitlist-join' class='secondary'>Notify me</button> " +
+      "<button id='nomatch-deep'>Deep check this supplier now — $79</button>" +
+      "<p class='small' id='waitlist-note'></p>";
+    wireResultExtras(input);
+    document.getElementById("waitlist-join").addEventListener("click",function(){
+      var email=document.getElementById("waitlist-email").value.trim();
+      var note=document.getElementById("waitlist-note");
+      if(!email){note.textContent="Enter your email first.";return;}
+      localStorage.setItem("tv_email",email);
+      fetch(CFG.API_BASE+"/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email:email,query:document.getElementById("product").value.trim()})})
+      .then(function(resp){return resp.json();})
+      .then(function(d){note.textContent=d.ok?
+        "You are on the list — we will email you when this category is sampled.":
+        "Could not save that email — check it and try again.";})
+      .catch(function(){note.textContent="Service unavailable right now — please try again shortly.";});
+    });
+    document.getElementById("nomatch-deep").addEventListener("click",function(){
+      window.location.href="/pricing/#deep";
+    });
+    return r;
+  }
+  var html = understoodHtml(input,r) + "<p>"+riskBadge(r.risk_level)+
+    " <span class='small'>"+esc(r.category)+"</span></p>" +
+    "<p style='font-size:19px'><b>" + esc(r.verdict) + "</b></p>" + decisionHtml(r);
+  // Free and $9 are identical full evidence packs (Silva 2026-12-22:
+  // the free checks decide whether the customer pays — lock by count, not depth).
+  html += evidenceHtml(r);
+  html += "<p class='small'>Want us to collect this shop's real fields instead of judging the quote? " +
+    "The $79 deep check ($69 with your $10 credit from the $9 pack) does that.</p>";
+  html += refineHtml(input);
+  el.innerHTML = html; wireResultExtras(input);
+  return r;
+}
+function runCheck(email){
+  var input=currentInput();
+  var r=VerifyLogic.judge(input);
+  if(r.status==="matched"){
+    var missing=VerifyLogic.missingRequired(input);
+    if(missing.length){
+      var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
+      document.getElementById("paywall").style.display="none";
+      var el=document.getElementById("result"); el.style.display="block";
+      el.innerHTML="<p><b>Almost there — add "+need+".</b></p>"+
+        "<p class='small'>We judge your quote against this shop's age, so both are required. "+
+        "Example: <i>soft serve machine \u00a5650 factory 1 years</i>. No free check was used.</p>";
+      showQuota("No free check used — add the missing detail and check again.");
+      el.scrollIntoView({behavior:"smooth"});
+      return;
     }
-    input.addEventListener("input",render);
-    input.addEventListener("focus",function(){load(render)});
-    input.addEventListener("keydown",function(e){
-      if(e.key==="Enter"){ e.preventDefault();
-        var go=function(){ var hits=search(input.value); if(hits.length)window.location.href=hits[0].it.url; else window.location.href="https://tavinosourcing.com/search/?q="+encodeURIComponent(input.value.trim()); };
-        if(index)go(); else load(go);
-      }
-      if(e.key==="Escape")box.hidden=true;
-    });
-  });
-  document.addEventListener("click",function(e){ if(!e.target.closest(".search-wrap")) document.querySelectorAll(".search-results").forEach(function(b){b.hidden=true}); });
-  var resultsEl=document.getElementById("search-page-results");
-  if(resultsEl){
-    var q=new URLSearchParams(location.search).get("q")||"";
-    var big=document.getElementById("search-page-input"); if(big)big.value=q;
-    load(function(){
-      var hits=q?search(q):index.map(function(it){return{it:it,score:0}});
-      resultsEl.innerHTML=(q?'<p class="meta">'+hits.length+' result(s) for "'+esc(q)+'"</p>':"")+hits.map(function(h){return '<a class="hub-item" href="'+h.it.url+'"><span class="hub-tag">'+esc(h.it.tag||"Page")+'</span><h3>'+esc(h.it.title)+'</h3><p>'+esc(h.it.desc)+'</p></a>'}).join("");
-      if(big)big.addEventListener("input",function(){ var h2=search(big.value); resultsEl.innerHTML=h2.map(function(h){return '<a class="hub-item" href="'+h.it.url+'"><span class="hub-tag">'+esc(h.it.tag||"Page")+'</span><h3>'+esc(h.it.title)+'</h3><p>'+esc(h.it.desc)+'</p></a>'}).join("")||'<p>No matches.</p>'; });
-    });
   }
+  if(r.status!=="matched"){
+    // Not in the KB: log the search term (topic table), show generic guidance,
+    // and do NOT consume a free check — authorize is never called.
+    fetch(CFG.API_BASE+"/search",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({query:input.text,matched_category_id:null,price_cny:input.targetCny||null,shop_years:input.shopYears||null})}).catch(function(){});
+    document.getElementById("paywall").style.display="none";
+    renderResult(r,input);
+    showQuota("That category is not sampled yet — no free check used. Free instant checks: "+
+      Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");
+    document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  var btn=document.getElementById("check"); btn.disabled=true;
+  fetch(CFG.API_BASE+"/search",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({query:input.text,matched_category_id:r.category_id||null,price_cny:input.targetCny||null,shop_years:input.shopYears||null})}).catch(function(){});
+  fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({fingerprint:fingerprint(),email:email||localStorage.getItem("tv_email")||"",
+      query:input.text,matched_category_id:r.category_id})})
+  .then(function(resp){return resp.json().then(function(d){return {status:resp.status,d:d};});})
+  .then(function(x){
+    btn.disabled=false;
+    if(x.d.ok){
+      document.getElementById("paywall").style.display="none";
+      if(x.d.tier==="free"){localStorage.setItem("tv_free_used",String(x.d.free_used));
+        showQuota("Free instant checks: "+x.d.free_remaining+" of "+CFG.FREE_LIMIT+" remaining.");}
+      else showQuota("Paid check used. Balance for your email: "+x.d.balance+" check(s).");
+      renderResult(r,input,x.d.tier==="paid"?"paid":"free");
+    }else if(x.status===402){
+      localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT)); showQuota();
+      document.getElementById("result").style.display="none";
+      document.getElementById("paywall").style.display="block";
+      document.getElementById("paywall").scrollIntoView({behavior:"smooth"});
+    }else{showQuota("Check service unavailable right now — please try again shortly.");}
+  }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
+}
+document.getElementById("check").addEventListener("click",function(){runCheck();});
+(function(){var u=new URLSearchParams(location.search);var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
+document.getElementById("product").addEventListener("keydown",function(e){
+  if(e.key==="Enter")runCheck();});
+document.getElementById("unlock").addEventListener("click",function(){
+  var email=document.getElementById("payemail").value.trim();
+  if(!email){document.getElementById("paynote").textContent="Enter the email you paid with.";return;}
+  localStorage.setItem("tv_email",email); runCheck(email);
+});
+document.getElementById("pay9").addEventListener("click",function(){
+  var email=document.getElementById("payemail").value.trim();
+  if(email)localStorage.setItem("tv_email",email);
+  if(!CFG.STRIPE_9){document.getElementById("paynote").textContent=
+    "$9 checkout is being set up — email tavinosourcing@proton.me and we will send a payment link, or order the $79 deep check.";return;}
+  var url=CFG.STRIPE_9+(CFG.STRIPE_9.indexOf("?")>-1?"&":"?")+
+    (email?"prefilled_email="+encodeURIComponent(email):"");
+  window.location.href=url;
+});
+
+</script>
+<script>
+// Scroll reveal + counters (lightweight, no external library).
+(function(){
+  if(location.search.indexOf('preview=1')<0)document.body.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});},2500);
+  if(location.search.indexOf('preview=1')>-1)return;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target=+el.getAttribute("data-count"),t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);
+      el.textContent=Math.round(target*p).toLocaleString();
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+    setTimeout(function(){el.textContent=target.toLocaleString();},1600);});
 })();
 </script>
-</body>
-</html>
+</body></html>
