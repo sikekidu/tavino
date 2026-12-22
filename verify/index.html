@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Check a 1688 Supplier Quote — Tavino</title>
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#14202b;line-height:1.55}
@@ -358,7 +359,7 @@ function runCheck(email){
   }).catch(function(){btn.disabled=false;showQuota("Check service unavailable right now — please try again shortly.");});
 }
 document.getElementById("check").addEventListener("click",function(){runCheck();});
-(function(){var u=new URLSearchParams(location.search);var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
+(function(){var u=new URLSearchParams(location.search);var em=u.get("email");if(em){var b=document.createElement("div");b.className="riskline";b.style.cssText="background:#eaf7ee;border-color:#9fd3ae;margin-bottom:16px";b.innerHTML="<b>Payment received.</b> Your deep check is tied to <b>"+em.replace(/[<>&"]/g,"")+"</b> — we will email the report to that address (snapshot instant, report within 48h). Track it anytime on the <a href=\"/pricing/#deep\">pricing page</a>.";var h=document.querySelector("h1");if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);}var q=u.get("q");if(q)document.getElementById("product").value=q;var yr=u.get("years");if(yr)document.getElementById("years").value=yr;if(q&&yr)runCheck();})();
 document.getElementById("product").addEventListener("keydown",function(e){
   if(e.key==="Enter")runCheck();});
 document.getElementById("unlock").addEventListener("click",function(){
