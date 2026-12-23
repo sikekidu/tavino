@@ -166,3 +166,5 @@
 - [Is This Supplier Real?](https://tavinosourcing.com/topics/suppliers-sourcing/): Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.
 - [What Rules Apply?](https://tavinosourcing.com/topics/trade-policy/): Tariffs, importer-of-record rules and compliance files, tracked to their effective dates. Each page is a working checklist or worksheet, built to be finished before money moves — not commentary about policy.
 - [Can I Buy It Myself?](https://tavinosourcing.com/topics/buying-going-china/): The do-it-yourself shelf: order from 1688 from outside China, work the Canton Fair and visit factories in the changeover gaps, and land with visa-free entry, Alipay, WeChat Pay and connectivity already working.
+
+- Dataset: https://huggingface.co/datasets/tavino/1688-bait-price-audit
