@@ -216,5 +216,5 @@ document.addEventListener('click',function(e){var b=e.target.closest('.copy-emai
   }
 })();
 </script>
-</body>
+<script>document.addEventListener("click",function(e){var t=e.target.closest("button,a");if(!t||typeof gtag!=="function")return;var x=(t.id||"")+" "+(t.textContent||"");var ev=null;if(/check/i.test(x)&&!/deep/i.test(x))ev="check_click";else if(/deep/i.test(x))ev="deep_click";else if(/buy|pay|\|\/i.test(x))ev="buy_click";else if(/download.*pdf/i.test(x))ev="pdf_download";if(ev)gtag("event",ev,{page:location.pathname})});new MutationObserver(function(){if(typeof gtag!=="function")return;var p=document.getElementById("paywall");if(p&&p.style.display==="flex"&&!p.dataset.ga){p.dataset.ga=1;gtag("event","paywall_shown")}var r=document.querySelector(".report-modal,.modal-report");if(r&&r.offsetParent&&!r.dataset.ga){r.dataset.ga=1;gtag("event","report_shown")}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["style","class"]});</script></body>
 </html>
