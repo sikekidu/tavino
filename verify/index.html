@@ -366,10 +366,40 @@ function showReportModal(html,opts){opts=opts||{};
     document.body.appendChild(wrap);
     function done(){wrap.remove();dl.disabled=false;dl.textContent="Download PDF";}
     function gen(){
-      html2pdf().set({margin:12,filename:"Tavino-quote-check-"+when+".pdf",image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(wrap).save().then(done).catch(function(){done();alert("PDF failed — please try again.");});
+      html2canvas(wrap,{scale:2,useCORS:true,backgroundColor:"#ffffff"}).then(function(canvas){
+        var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+        var pw=210,ph=297,margin=12,iw=pw-margin*2;
+        var ih=canvas.height*iw/canvas.width;
+        var img=canvas.toDataURL("image/jpeg",0.95);
+        var y=margin,remaining=ih,srcY=0;
+        var pageH=ph-margin*2;
+        if(ih<=pageH){pdf.addImage(img,"JPEG",margin,margin,iw,ih);}
+        else{
+          var ratio=canvas.width/iw;
+          while(remaining>0){
+            var sliceH=Math.min(pageH,remaining);
+            var c2=document.createElement("canvas");c2.width=canvas.width;c2.height=sliceH*ratio;
+            c2.getContext("2d").drawImage(canvas,0,srcY*ratio,canvas.width,sliceH*ratio,0,0,canvas.width,sliceH*ratio);
+            pdf.addImage(c2.toDataURL("image/jpeg",0.95),"JPEG",margin,margin,iw,sliceH);
+            remaining-=sliceH;srcY+=sliceH;
+            if(remaining>0)pdf.addPage();
+          }
+        }
+        pdf.save("Tavino-quote-check-"+when+".pdf");
+        done();
+      }).catch(function(){done();alert("PDF failed — please try again.");});
     }
-    if(window.html2pdf)gen();
-    else{var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";sc.onload=gen;sc.onerror=function(){done();alert("PDF library failed to load — check connection and retry.");};document.head.appendChild(sc);}
+    function loadLibs(cb){
+      var urls=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+      var i=0;
+      (function next(){
+        if(i>=urls.length)return cb();
+        var sc=document.createElement("script");sc.src=urls[i++];
+        sc.onload=next;sc.onerror=function(){done();alert("PDF library failed to load — check connection and retry.");};
+        document.head.appendChild(sc);
+      })();
+    }
+    if(window.html2canvas&&window.jspdf)gen();else loadLibs(gen);
   });
 }
 function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}document.getElementById("paywall").style.display="flex";}
