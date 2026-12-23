@@ -360,7 +360,7 @@ function showReportModal(html,opts){opts=opts||{};
     dl.disabled=true; dl.textContent="Preparing PDF...";
     var when=new Date().toLocaleDateString("en-CA");
     var wrap=document.createElement("div");
-    wrap.style.cssText="position:fixed;left:-9999px;top:0;width:760px;background:#fff;padding:32px;font-family:system-ui;line-height:1.55";
+    wrap.style.cssText="position:absolute;left:0;top:0;z-index:-1;width:760px;background:#fff;padding:32px;font-family:system-ui;line-height:1.55";
     wrap.innerHTML="<div style='border-bottom:2px solid #0b5cad;padding-bottom:10px;margin-bottom:18px'><b style='color:#0b5cad;font-size:20px'>Tavino</b> — Supplier quote check <span class='small'>"+when+"</span></div>"+html+"<p style='border-top:1px solid #d5dde4;margin-top:24px;padding-top:10px;color:#5a6b78;font-size:13px'>Preliminary check from Tavino's sampled listings — claimed is not verified. tavinosourcing.com/verify/</p>";
     wrap.querySelectorAll("button,.refine").forEach(function(n){n.remove();});
     document.body.appendChild(wrap);
