@@ -110,12 +110,8 @@
         DATA.years_risk[0].bait_share_pct + "% for 1-2 year shops to " + DATA.years_risk[3].bait_share_pct +
         "% for 11+ year shops. Ask how long the shop has been on the platform.");
       if (input.factoryClaimed) generic.push(
-        "A \"factory\" claim is not proof: factory-claimed shops in our sample bait-priced " +
-        DATA.factory_claim.factory_claimed.bait_share_pct + "% of judged listings, vs " +
-        DATA.factory_claim.trader_claimed.bait_share_pct + "% for trader-claimed shops. Claimed is not verified.");
-      else generic.push("Factory claims are not proof: factory-claimed shops in our sample bait-priced " +
-        DATA.factory_claim.factory_claimed.bait_share_pct + "% of judged listings, vs " +
-        DATA.factory_claim.trader_claimed.bait_share_pct + "% for trader-claimed shops.");
+        "A \"factory claim is not proof: only 15% of sampled listings carried a factory signal, 68% neither. Claimed is not verified.");
+      else generic.push("Factory claims are not proof: only 15% of sampled listings carried a factory signal.");
       generic.push("Certificates: a CE/FCC/UL claim in a listing is a claim, not verification. " +
         "Ask for the certificate number and check it against the issuing body before paying.");
       return { status: "no_match", category_id: null, warnings: generic,
@@ -166,8 +162,7 @@
     if (yrs != null && yrs <= 2) { score += 1; flags.push("Shop is only " + yrs + " year(s) on the platform — little track record to lose."); }
     if (yrs != null && yrs >= 11) score -= 1;
     if (input.factoryClaimed && out.zone === "bait_zone") { score += 1;
-      flags.push("Claims to be a factory while quoting a bait-zone price — in our sample factory-claimed shops bait-priced more often than trader-claimed ones (" +
-        DATA.factory_claim.factory_claimed.bait_share_pct + "% vs " + DATA.factory_claim.trader_claimed.bait_share_pct + "%). Claimed is not verified."); }
+      flags.push("Claims to be a factory while quoting a bait-zone price. Claimed is not verified."); }
     else if (input.factoryClaimed) flags.push("Factory claim is unverified — claimed is not verified, whatever the price.");
     if (cat.credible_n === 1) flags.push("Our credible sample for this category is a single listing (n=1) — any price judgement here is provisional.");
     out.risk_level = (price == null && yrs == null && !input.factoryClaimed) ? "unknown"
