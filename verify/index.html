@@ -14,7 +14,7 @@ button{background:#0b5cad;color:#fff;border:0;padding:12px 20px;border-radius:8p
 .small{color:#5a6b78;font-size:14px} .paid{margin-top:32px;border-top:2px solid #0b5cad;padding-top:16px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
 .tier{border:1px solid #d5dde4;border-radius:12px;padding:14px}.tier b{font-size:20px}
-#paywall{display:none;position:fixed;inset:0;background:rgba(10,30,60,.55);z-index:999;align-items:center;justify-content:center;padding:20px}#paywall .box{background:#fff;border-radius:20px;padding:32px 28px;max-width:480px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(10,30,60,.35);text-align:center}#paywall h2{margin:0 0 12px;font-size:26px}#paywall p{color:#3d4a5c;line-height:1.55}#paywall .actions{display:flex;flex-direction:column;gap:12px;margin-top:22px}#paywall .actions button{width:100%;height:52px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}#pay9{background:#0b5cad;color:#fff;border:0}#unlock{background:#fff;color:#0b5cad;border:2px solid #0b5cad}#paywall .close{background:none;border:0;color:#7a8798;font-size:14px;cursor:pointer;margin-top:14px}
+#paywall{display:none;position:fixed;inset:0;background:rgba(10,30,60,.55);z-index:999;align-items:center;justify-content:center;padding:20px}#paywall .box{background:#fff;border-radius:20px;padding:32px 28px;max-width:480px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(10,30,60,.35);text-align:center}#paywall h2{margin:0 0 12px;font-size:26px}#paywall p{color:#3d4a5c;line-height:1.55}#paywall .actions{display:flex;flex-direction:column;gap:12px;margin-top:22px}#paywall .actions button{width:100%;height:52px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}#pay9{background:#0b5cad;color:#fff;border:0}#unlock{background:#fff;color:#0b5cad;border:2px solid #0b5cad}#paywall .close{background:none;border:0;color:#7a8798;font-size:14px;cursor:pointer;margin-top:14px}#report-modal{display:none;position:fixed;inset:0;background:rgba(10,30,60,.55);z-index:998;align-items:center;justify-content:center;padding:20px}#report-modal .box{background:#fff;border-radius:20px;padding:28px;max-width:720px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(10,30,60,.35)}#report-modal .bar{position:sticky;bottom:-28px;background:#fff;padding:14px 0 4px;display:flex;gap:12px}#report-modal .bar button{flex:1;height:50px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}#dl-report{background:#0b5cad;color:#fff;border:0}#close-report{background:#fff;color:#0b5cad;border:2px solid #0b5cad}
 button.secondary{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
 #product{font-size:19px;padding:16px 18px;border:2px solid #0b5cad;border-radius:999px}
 #check{font-size:18px;padding:14px 34px;border-radius:999px}
@@ -176,6 +176,7 @@ function fingerprint(){
 function localUsed(){return parseInt(localStorage.getItem("tv_free_used")||"0",10)||0;}
 function showQuota(msg){document.getElementById("quota").textContent=msg||("Free instant checks: "+Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");}
 showQuota();
+try{var lr=JSON.parse(localStorage.getItem("tv_last_report")||"null");if(lr&&lr.html){var rb=document.createElement("button");rb.className="secondary";rb.textContent="View my last report";rb.addEventListener("click",function(){showReportModal(lr.html);});document.getElementById("quota").after(rb);}}catch(e){}
 fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fingerprint:fingerprint(),email:localStorage.getItem("tv_email")||"",query:"",matched_category_id:null})}).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.free_remaining==="number"){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT-d.free_remaining));showQuota();}}).catch(function(){});
 // Category list + input suggestions (from logic.js synonym map + data.js)
 (function(){
@@ -341,7 +342,21 @@ function renderResult(r,input,tier){
     "The $79 deep check ($69 with your $10 credit from the $9 pack) does that.</p>";
   html += refineHtml(input);
   el.innerHTML = html; wireResultExtras(input);
+  try{localStorage.setItem("tv_last_report",JSON.stringify({html:html,at:Date.now()}));}catch(e){}
+  showReportModal(html);
   return r;
+}
+function showReportModal(html){
+  var m=document.getElementById("report-modal");
+  if(!m){m=document.createElement("div");m.id="report-modal";document.body.appendChild(m);}
+  m.innerHTML="<div class='box'><div id='report-body'>"+html+"</div><div class='bar'><button id='dl-report'>Download report</button><button id='close-report'>Close</button></div></div>";
+  m.style.display="flex";
+  document.getElementById("close-report").addEventListener("click",function(){m.style.display="none";});
+  document.getElementById("dl-report").addEventListener("click",function(){
+    var doc="<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>";
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
+    a.download="tavino-quote-check.html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
 }
 function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}document.getElementById("paywall").style.display="flex";}
 function hidePaywall(){var p=document.getElementById("paywall");if(p)p.style.display="none";}
