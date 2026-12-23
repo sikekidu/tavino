@@ -354,8 +354,8 @@ function showReportModal(html,opts){opts=opts||{};
   m.style.display="flex";
   var closeBtn=m.querySelector("#close-report");
   closeBtn.onclick=function(){m.style.display="none";};
-  m.onclick=function(e){if(e.target===m)m.style.display="none";};
-  document.onkeydown=function(e){if(e.key==="Escape")m.style.display="none";};
+  m.addEventListener("click",function(e){if(e.target===m)m.style.display="none";});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")m.style.display="none";});
   var dl=document.getElementById("dl-report"); if(dl)dl.addEventListener("click",function(){
     var w=window.open("","_blank");
     w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title><style>.refine{display:none}.understood a{display:none}button{display:none}</style></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>");
