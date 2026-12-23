@@ -176,7 +176,8 @@ function fingerprint(){
 function localUsed(){return parseInt(localStorage.getItem("tv_free_used")||"0",10)||0;}
 function showQuota(msg){document.getElementById("quota").textContent=msg||("Free instant checks: "+Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");}
 showQuota();
-try{var hist0=JSON.parse(localStorage.getItem("tv_reports")||"[]");if(hist0.length){var rb=document.createElement("button");rb.className="secondary";rb.textContent="My reports ("+hist0.length+")";rb.addEventListener("click",function(){var list=hist0.map(function(h,i){return "<p><button class='secondary' data-report='"+i+"'>"+new Date(h.at).toLocaleString()+" — "+esc(h.title)+"</button></p>";}).join("");showReportModal("<h2>My reports</h2>"+list);document.querySelectorAll("[data-report]").forEach(function(b){b.addEventListener("click",function(){showReportModal(hist0[parseInt(b.getAttribute("data-report"),10)].html);});});});document.getElementById("quota").after(rb);}}catch(e){}
+function refreshReportsButton(){try{var hist=JSON.parse(localStorage.getItem("tv_reports")||"[]");var rb=document.getElementById("my-reports");if(!hist.length){if(rb)rb.remove();return;}if(!rb){rb=document.createElement("button");rb.id="my-reports";rb.className="secondary";rb.addEventListener("click",function(){var h2=JSON.parse(localStorage.getItem("tv_reports")||"[]");var list=h2.map(function(h,i){return "<p><button class='secondary' data-report='"+i+"'>"+new Date(h.at).toLocaleString()+" \u2014 "+esc(h.title)+"</button></p>";}).join("");showReportModal("<h2>My reports</h2>"+list,{hideDownload:true});document.querySelectorAll("[data-report]").forEach(function(b){b.addEventListener("click",function(){var h3=JSON.parse(localStorage.getItem("tv_reports")||"[]");showReportModal(h3[parseInt(b.getAttribute("data-report"),10)].html);});});});document.getElementById("quota").after(rb);}rb.textContent="My reports ("+hist.length+")";}catch(e){}}
+refreshReportsButton();
 fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fingerprint:fingerprint(),email:localStorage.getItem("tv_email")||"",query:"",matched_category_id:null})}).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.free_remaining==="number"){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT-d.free_remaining));showQuota();}}).catch(function(){});
 // Category list + input suggestions (from logic.js synonym map + data.js)
 (function(){
@@ -228,14 +229,14 @@ function refineHtml(input){
 }
 function wireResultExtras(input){
   var e=document.getElementById("edit-search");
-  if(e)e.addEventListener("click",function(){var q=document.getElementById("product");
+  if(e)e.addEventListener("click",function(){var mm=document.getElementById("report-modal");if(mm)mm.style.display="none";var q=document.getElementById("product");
     q.scrollIntoView({behavior:"smooth"});q.focus();q.select();});
   Array.prototype.forEach.call(document.querySelectorAll(".refine-years"),function(b){
     b.addEventListener("click",function(){lastInput.shopYears=parseFloat(b.getAttribute("data-y"));
-      lastInput.shopYearsAssumed=false;renderResult(VerifyLogic.judge(lastInput),lastInput);});});
+      lastInput.shopYearsAssumed=false;renderResult(VerifyLogic.judge(lastInput),lastInput,null,true);});});
   var f=document.getElementById("refine-factory");
   if(f)f.addEventListener("click",function(){lastInput.factoryClaimed=!lastInput.factoryClaimed;
-    renderResult(VerifyLogic.judge(lastInput),lastInput);});
+    renderResult(VerifyLogic.judge(lastInput),lastInput,null,true);});
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -295,7 +296,7 @@ function evidenceHtml(r){
   h+="<p class='small'>"+esc(r.background_note)+"</p>";
   return h;
 }
-function renderResult(r,input,tier){
+function renderResult(r,input,tier,skipHistory){
   if(tier)lastTier=tier;
   input = input || lastInput || currentInput(); lastInput=input;
   r = r || VerifyLogic.judge(input);
@@ -303,7 +304,7 @@ function renderResult(r,input,tier){
   el.style.display = "block";
   if (r.status !== "matched") {
     var q=esc(document.getElementById("product").value.trim());
-    el.innerHTML = understoodHtml(input,r) + "<p>"+riskBadge(r.risk_level)+"</p>" +
+    var uhtml = understoodHtml(input,r) + "<p>"+riskBadge(r.risk_level)+"</p>" +
       "<p style='font-size:19px'><b>" + esc(r.verdict) + "</b></p>" +
       "<p>" + r.message + "</p>" +
       "<p class='small'>Background only — cross-category signals from our sampled listings:</p>" +
@@ -313,7 +314,7 @@ function renderResult(r,input,tier){
       "<button id='waitlist-join' class='secondary'>Notify me</button> " +
       "<button id='nomatch-deep'>Deep check this supplier now — $79</button>" +
       "<p class='small' id='waitlist-note'></p>";
-    wireResultExtras(input);
+    el.innerHTML=""; el.style.display="none"; showReportModal(uhtml); wireResultExtras(input);
     document.getElementById("waitlist-join").addEventListener("click",function(){
       var email=document.getElementById("waitlist-email").value.trim();
       var note=document.getElementById("waitlist-note");
@@ -341,20 +342,20 @@ function renderResult(r,input,tier){
   html += "<p class='small'>Want us to collect this shop's real fields instead of judging the quote? " +
     "The $79 deep check ($69 with your $10 credit from the $9 pack) does that.</p>";
   html += refineHtml(input);
-  el.innerHTML = html; el.style.display="none"; wireResultExtras(input);
-  try{var hist=JSON.parse(localStorage.getItem("tv_reports")||"[]");hist.unshift({html:html,at:Date.now(),title:(r.category||input.text||"Report")+" \u00a5"+(input.targetCny||"")});localStorage.setItem("tv_reports",JSON.stringify(hist.slice(0,20)));}catch(e){}
-  showReportModal(html);
+  el.innerHTML = ""; el.style.display="none";
+  if(!skipHistory){try{var hist=JSON.parse(localStorage.getItem("tv_reports")||"[]");hist.unshift({html:html.replace(/<div class='refine'>[\s\S]*?<\/div>/,"").replace(/<a id='edit-search'>[^<]*<\/a>/,""),at:Date.now(),title:(r.category||input.text||"Report")+" \u00a5"+(input.targetCny||"")});localStorage.setItem("tv_reports",JSON.stringify(hist.slice(0,20)));}catch(e){}refreshReportsButton();}
+  showReportModal(html); wireResultExtras(input);
   return r;
 }
-function showReportModal(html){
+function showReportModal(html,opts){opts=opts||{};
   var m=document.getElementById("report-modal");
   if(!m){m=document.createElement("div");m.id="report-modal";document.body.appendChild(m);}
-  m.innerHTML="<div class='box'><div id='report-body'>"+html+"</div><div class='bar'><button id='dl-report'>Download PDF</button><button id='close-report'>Close</button></div></div>";
+  m.innerHTML="<div class='box'><div id='report-body'>"+html+"</div><div class='bar'>"+(opts.hideDownload?"":"<button id='dl-report'>Download PDF</button>")+"<button id='close-report'>Close</button></div></div>";
   m.style.display="flex";
   document.getElementById("close-report").addEventListener("click",function(){m.style.display="none";});
-  document.getElementById("dl-report").addEventListener("click",function(){
+  var dl=document.getElementById("dl-report"); if(dl)dl.addEventListener("click",function(){
     var w=window.open("","_blank");
-    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>");
+    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title><style>.refine{display:none}.understood a{display:none}button{display:none}</style></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>");
     w.document.close();w.focus();setTimeout(function(){w.print();},400);
   });
 }
@@ -419,7 +420,6 @@ function runCheckInner(input,r,email){
     }).catch(function(){hidePaywall();renderResult(r,input);});
     showQuota("That category is not sampled yet — no free check used. Free instant checks: "+
       Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");
-    document.getElementById("result").scrollIntoView({behavior:"smooth"});
     return;
   }
   var btn=document.getElementById("check"); btn.disabled=true;
