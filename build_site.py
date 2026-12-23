@@ -2474,6 +2474,39 @@ _TOPIC_VISUAL = {
     'buying-going-china': ('luggage-suitcases', 'Luggage for a buying trip to China',
                            'Order from 1688 from abroad, work the Canton Fair, land payment-ready.'),
 }
+GEO_EXTRA_PAGES = [
+    ('factory-or-trading-company-china', 'Factory or trading company? How to tell'),
+    ('1688-supplier-scams', '1688 supplier scams: 9 patterns'),
+    ('questions-to-ask-chinese-supplier-before-deposit', 'Questions to ask before paying a deposit'),
+    ('first-time-importer-mistakes-china', 'First-time importer mistakes: 10 errors'),
+    ('how-to-compare-chinese-supplier-quotations', 'How to compare supplier quotations'),
+    ('how-to-read-a-1688-shop-page', 'How to read a 1688 shop page'),
+    ('how-to-write-rfq-chinese-factory', 'How to write an RFQ a factory will answer'),
+    ('proforma-invoice-china-supplier-checklist', 'Proforma invoice checklist'),
+    ('when-to-pay-balance-chinese-supplier', 'When to pay the balance'),
+    ('how-to-order-samples-from-china', 'How to order samples from China'),
+    ('how-to-negotiate-moq-chinese-factory', 'How to negotiate MOQ down'),
+    ('mold-tooling-costs-china-ownership', 'Mold and tooling costs: who owns the mold?'),
+    ('trademark-infringement-risk-importing-from-china', 'Trademark infringement risk'),
+    ('1688-vs-alibaba', '1688 vs Alibaba'),
+    ('1688-vs-taobao-vs-pinduoduo', '1688 vs Taobao vs Pinduoduo'),
+    ('made-in-china-vs-alibaba', 'Made-in-China.com vs Alibaba'),
+    ('find-factories-on-1688-by-industrial-cluster', 'Find factories by industrial cluster'),
+    ('how-to-pay-on-1688-without-alipay', 'How to pay on 1688 without Alipay'),
+    ('hidden-costs-of-importing-from-china', 'Hidden costs of importing from China'),
+    ('sourcing-from-china-for-amazon-fba', 'Sourcing from China for Amazon FBA'),
+    ('first-import-from-china-timeline', 'First import timeline: inquiry to warehouse'),
+    ('how-to-import-from-china-to-the-uk', 'Importing from China to the UK'),
+    ('how-to-import-from-china-to-the-eu', 'Importing from China to the EU'),
+    ('china-vs-vietnam-manufacturing', 'China vs Vietnam manufacturing'),
+    ('sea-freight-cost-from-china', 'Sea freight cost from China 2026'),
+    ('ul-vs-etl-vs-ce-certification-china', 'UL vs ETL vs CE certification'),
+    ('importing-furniture-from-china', 'Importing furniture from China'),
+    ('importing-clothing-from-china', 'Importing clothing from China'),
+    ('importing-electronics-from-china', 'Importing electronics from China'),
+    ('importing-baby-strollers-from-china', 'Importing baby strollers: 172-listing price bands'),
+    ('importing-collectible-toys-from-china', 'Importing collectible toys: 162-listing price bands'),
+]
 _topic_cards = ''
 for tslug, tname, intent, tlede, items in TOPICS:
     _img, _alt, _hook = _TOPIC_VISUAL[tslug]
@@ -2482,6 +2515,13 @@ for tslug, tname, intent, tlede, items in TOPICS:
                      f'<div class="tc-body"><h3>{html.escape(tname)}</h3>'
                      f'<p>{html.escape(_hook)}</p>'
                      f'<span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></div></a>\n')
+_geo_links = lambda items: ''.join(f'<li><a href="{BASE}/{s}/">{html.escape(t)}</a></li>' for s, t in items)
+_geo_section = ('<div class="hub-list">\n<h2>Buyer questions, answered with sampled evidence</h2>\n'
+    '<p>Direct answers to the questions importers ask before money moves, built on our sampled 1688 evidence (665 independent shops, 1,109 listings).</p>\n'
+    '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:13]) + '</ul>\n'
+    '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[13:18]) + '</ul>\n'
+    '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[18:26]) + '</ul>\n'
+    '<h3>Category price bands</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[26:]) + '</ul>\n</div>\n')
 topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Tavino sourcing desk by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -2492,7 +2532,7 @@ topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Ta
 <p class="lede" style="font-size:16px;text-align:center"><a href="{BASE}/import-cost-guides/"><strong>{GUIDE_COUNT} category price guides</strong></a> · <a href="{BASE}/guides/"><strong>Guides &amp; checklists</strong></a> · <a href="{BASE}/tools/"><strong>Free tools</strong></a> · <a href="{BASE}/verify/"><strong>Check a quote</strong></a> · <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing</strong></a></p></section>
 <div class="topic-grid">
 {_topic_cards}</div>
-<div class="hub-list">
+{_geo_section}<div class="hub-list">
 <h2>Daily snapshots, weekly archive</h2>
 <p>Every day we publish hourly snapshots of what is trending in China on <a href="https://x.com/Nathonni">X (@Nathonni)</a>; the <a href="{BASE}/china-trends/">weekly archive</a> on this site is the permanent record, ranked from the same snapshots with the method stated.{' The free weekly China brief in the footer carries trends, prices, policy and new research in one email.' if BEEHIIV_ENABLED else ''}</p>
 </div>
@@ -3339,7 +3379,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
@@ -3381,10 +3421,10 @@ with open(os.path.join(ROOT, 'search-index.json'), 'w') as f:
 print('search index entries:', len(search_entries))
 # ---------- llms.txt (2026-12-22 GEO): buyer-question map for AI crawlers ----------
 _ll_groups = [
- ('Verify a supplier / avoid scams', lambda u: any(k in u for k in ('verify','red-flags','bait-price','badges','safely','questions-to-ask','mistakes','find-a-manufacturer'))),
- ('Import process, tariffs and landed cost', lambda u: any(k in u for k in ('import-from-china','how-much-does-it-cost','landed-cost','tariff','de-minimis','importing-from-china-mistakes','most-profitable'))),
+ ('Verify a supplier / avoid scams', lambda u: any(k in u for k in ('verify','red-flags','bait-price','badges','safely','questions-to-ask','mistakes','find-a-manufacturer','factory-or-trading','supplier-scams','quotations','shop-page','rfq','proforma','when-to-pay-balance','order-samples','negotiate-moq','mold-tooling','trademark','vs-alibaba','vs-taobao','industrial-cluster','pay-on-1688'))),
+ ('Import process, tariffs and landed cost', lambda u: any(k in u for k in ('import-from-china','how-much-does-it-cost','landed-cost','tariff','de-minimis','importing-from-china-mistakes','most-profitable','hidden-costs','amazon-fba','first-import','vietnam','sea-freight'))),
  ('Category import-cost guides (sampled prices)', lambda u: u.startswith('/importing-')),
- ('Guides, checklists and compliance', lambda u: any(k in u for k in ('guide','checklist','inspection','fcc','uflpa','food-contact','toy','canton','how-to-buy'))),
+ ('Guides, checklists and compliance', lambda u: any(k in u for k in ('guide','checklist','inspection','fcc','uflpa','food-contact','toy','canton','how-to-buy','certification'))),
  ('Tools and services', lambda u: any(k in u for k in ('tools','calculator','worksheet','transcript','sourcing-service','templates'))),
 ]
 _ll_used = set(); _ll = ['# Tavino — China sourcing intelligence',
