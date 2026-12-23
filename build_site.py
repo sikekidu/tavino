@@ -1618,36 +1618,36 @@ home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_d
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5b6a78;font-weight:700">Sample verdict</div><div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><b style="color:#0A2E5F;font-size:24px">The quote is too cheap</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap;flex:none;margin-left:12px">Bait price</span></div><div style="height:13px;border-radius:7px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);position:relative;margin:16px 0 6px"><i style="position:absolute;left:18%;top:-6px;width:4px;height:25px;background:#1c2733;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6a78"><span>Bait zone</span><span>Credible band</span></div>
 <p style="margin:8px 0 0;color:#445">Across 665 sampled 1688 shops, factory-claimed listings bait-price 55.6% of the time. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for.</p>
 </div></div>
-<style>.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}.hero-left .flede{margin-left:0}.fhero h1{text-align:left}.fhero .feyebrow{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:.14em}@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}</style><script>
-(function(){
+<style>.hero-grid{{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}}.hero-left .flede{{margin-left:0}}.fhero h1{{text-align:left}}.fhero .feyebrow{{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:.14em}}@media(max-width:860px){{.hero-grid{{grid-template-columns:1fr}}</style><script>
+(function(){{
 var cards=[
-{t:"The quote is too cheap",r:"Bait price",rc:"#b3261e",rb:"#fdecec",pos:14,p:"Across 665 sampled 1688 shops, factory-claimed listings bait-price 55.6% of the time. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for."},
-{t:"“Factory” may be a trader",r:"Identity check",rc:"#b3261e",rb:"#fdecec",pos:26,p:"Factory-claimed shops bait-price more often than trader-claimed ones (55.6% vs 42.4%). The badge on the page is a claim, not a verification — we cross-check shop age, badges, repeat-buyer rate and business registration."},
-{t:"New shop, old promises",r:"Age signal",rc:"#9a6a00",rb:"#fdf0d5",pos:34,p:"Shops aged 1–2 years bait-price 49.4% of judged listings; 11+ year shops, 31.5%. Before a deposit moves, check how long the shop has actually existed — and whether the company behind it matches."},
-{t:"Certificate claimed ≠ verified",r:"Paper check",rc:"#9a6a00",rb:"#fdf0d5",pos:44,p:"Only 18% of sampled shops display a certificate number at all, and a displayed number still needs format and issuer checks. CE on the listing is not CE on your shipment — ask for the evidence before paying."}
+{{t:"The quote is too cheap",r:"Bait price",rc:"#b3261e",rb:"#fdecec",pos:14,p:"Across 665 sampled 1688 shops, factory-claimed listings bait-price 55.6% of the time. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for."}},
+{{t:"“Factory” may be a trader",r:"Identity check",rc:"#b3261e",rb:"#fdecec",pos:26,p:"Factory-claimed shops bait-price more often than trader-claimed ones (55.6% vs 42.4%). The badge on the page is a claim, not a verification — we cross-check shop age, badges, repeat-buyer rate and business registration."}},
+{{t:"New shop, old promises",r:"Age signal",rc:"#9a6a00",rb:"#fdf0d5",pos:34,p:"Shops aged 1–2 years bait-price 49.4% of judged listings; 11+ year shops, 31.5%. Before a deposit moves, check how long the shop has actually existed — and whether the company behind it matches."}},
+{{t:"Certificate claimed ≠ verified",r:"Paper check",rc:"#9a6a00",rb:"#fdf0d5",pos:44,p:"Only 18% of sampled shops display a certificate number at all, and a displayed number still needs format and issuer checks. CE on the listing is not CE on your shipment — ask for the evidence before paying."}}
 ];
 var card=document.querySelector(".hero-grid>div:last-child"); if(!card)return;
 var title=card.querySelector("b"),risk=card.querySelector("span"),marker=card.querySelector("i"),para=card.querySelector("p");
 var dots=document.createElement("div");dots.style.cssText="display:flex;gap:7px;margin-top:16px";
-cards.forEach(function(_,i){var d=document.createElement("button");d.setAttribute("aria-label","Sample "+(i+1));d.style.cssText="width:26px;height:5px;border:0;border-radius:3px;background:#d8d2c6;cursor:pointer;padding:0";d.onclick=function(){show(i);reset()};dots.appendChild(d)});
+cards.forEach(function(_,i){{var d=document.createElement("button");d.setAttribute("aria-label","Sample "+(i+1));d.style.cssText="width:26px;height:5px;border:0;border-radius:3px;background:#d8d2c6;cursor:pointer;padding:0";d.onclick=function(){{show(i);reset()}};dots.appendChild(d)}});
 card.appendChild(dots);
 var idx=0,timer;
-function show(i){idx=i;var c=cards[i];card.style.transition="opacity .35s";card.style.opacity=0;
-setTimeout(function(){title.textContent=c.t;risk.textContent=c.r;risk.style.color=c.rc;risk.style.background=c.rb;marker.style.left=c.pos+"%";para.textContent=c.p;
-Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===i?"#F5A623":"#d8d2c6"});card.style.opacity=1},360)}
-function reset(){clearInterval(timer);timer=setInterval(function(){show((idx+1)%cards.length)},4500)}
-Array.prototype.forEach.call(dots.children,function(d,j){d.style.background=j===0?"#F5A623":"#d8d2c6"});
-card.addEventListener("mouseenter",function(){clearInterval(timer)});card.addEventListener("mouseleave",reset);reset();
-})();
+function show(i){{idx=i;var c=cards[i];card.style.transition="opacity .35s";card.style.opacity=0;
+setTimeout(function(){{title.textContent=c.t;risk.textContent=c.r;risk.style.color=c.rc;risk.style.background=c.rb;marker.style.left=c.pos+"%";para.textContent=c.p;
+Array.prototype.forEach.call(dots.children,function(d,j){{d.style.background=j===i?"#F5A623":"#d8d2c6"}});card.style.opacity=1}},360)}}
+function reset(){{clearInterval(timer);timer=setInterval(function(){{show((idx+1)%cards.length)}},4500)}}
+Array.prototype.forEach.call(dots.children,function(d,j){{d.style.background=j===0?"#F5A623":"#d8d2c6"}});
+card.addEventListener("mouseenter",function(){{clearInterval(timer)}});card.addEventListener("mouseleave",reset);reset();
+}})();
 </script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>category guides (import cost)</span></div><div><b>665</b><span>shops in the structured check library (1,109 listings, 7 categories in depth)</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>1,263</b><span>listings sampled across 8 categories (bait-price audit)</span></div></div>
 <script>
-fetch("/stats.json").then(function(r){return r.json()}).then(function(s){
+fetch("/stats.json").then(function(r){{return r.json()}}).then(function(s){{
 var b=document.querySelectorAll(".fstats b");if(b.length<2)return;
 if(s.guides)b[0].textContent=s.guides;
 if(s.shops)b[1].textContent=s.shops;
-}).catch(function(){});
+}}).catch(function(){{}});
 </script><video class="freel" src="{BASE}/assets/tavino-showreel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tavino showreel: check a 1688 supplier quote before you pay"></video>
-<style>#pillars{margin-top:0}.fhero{padding-bottom:22px}.fhero{background:transparent!important;box-shadow:none!important;border:0!important}#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}.freel{{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}}</style>
+<style>#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}#pillars{{margin-top:0}}.fhero{{padding-bottom:22px}}.fhero{{background:transparent!important;box-shadow:none!important;border:0!important}}.freel{{display:block;width:calc(100% + 48px);margin:30px -24px 0;border-radius:30px;box-shadow:none}}</style>
 </section>
 <section id="pillars">
 <div class="fdoors">
@@ -1662,7 +1662,7 @@ if(s.shops)b[1].textContent=s.shops;
 <li><a href="{BASE}/how-to-import-from-china-to-the-usa/">How to import from China to the USA, step by step</a></li>
 <li><a href="{BASE}/most-profitable-products-to-import-from-china/">Most profitable products to import from China in 2026</a></li>
 <li><a href="{BASE}/importing-from-china-mistakes/">10 importing-from-China mistakes that cost beginners money</a></li>
-<li><a href="{BASE}/questions-to-ask-a-chinese-supplier-before-paying-a-deposit/">Questions to ask a Chinese supplier before paying a deposit</a></li>
+<li><a href="{BASE}/questions-to-ask-chinese-supplier-before-deposit/">Questions to ask a Chinese supplier before paying a deposit</a></li>
 </ul>
 </section>
 <p style="text-align:center;margin:26px auto 0;font-size:16px">Buying from China and want it handled end to end? <a href="{BASE}/sourcing-service/"><strong>Full-service sourcing — we find, verify, buy and ship for you →</strong></a></p>
@@ -2072,7 +2072,7 @@ start_items += hub_item('how-to-find-a-manufacturer-in-china', 'How to Find a Ma
 start_items += hub_item('how-to-import-from-china-to-the-usa', 'How to Import from China to the USA: Step by Step (2026 Tariffs)', 'The full chain from supplier verification to US customs entry: tariffs, shipping, bonds, duties and the order each step has to happen in.', 'Start here')
 start_items += hub_item('most-profitable-products-to-import-from-china', 'Most Profitable Products to Import from China in 2026', 'What actually leaves margin after freight, duty and returns — judged on sampled China price bands against US retail, not guru lists.', 'Start here')
 start_items += hub_item('importing-from-china-mistakes', '10 Importing-from-China Mistakes That Cost Beginners Money', 'Budgeting from bait prices, trusting badges over registry records, and the other eight predictable places first orders lose money.', 'Start here')
-start_items += hub_item('questions-to-ask-a-chinese-supplier-before-paying-a-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit', 'Identity, specification, payment and production questions to put in writing before any deposit moves — with the answers that should stop you.', 'Start here')
+start_items += hub_item('questions-to-ask-chinese-supplier-before-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit', 'Identity, specification, payment and production questions to put in writing before any deposit moves — with the answers that should stop you.', 'Start here')
 guides_page = f"""{head('Guides & Importer Checklists — Tavino', 'Importer checklists and field notes from Tavino: Importer of Record rules, tariff exposure, toy, FCC, UFLPA and food-contact compliance, 1688 supplier checks and AQL inspection.', '/guides/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -2395,7 +2395,7 @@ TOPICS = [
        'Margin after freight, duty and returns, judged on sampled China price bands against US retail.', 'Start here'),
       ('importing-from-china-mistakes', '10 Importing-from-China Mistakes That Cost Beginners Money',
        'Budgeting from bait prices, trusting badges over registry records, and eight more predictable first-order losses.', 'Start here'),
-      ('questions-to-ask-a-chinese-supplier-before-paying-a-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit',
+      ('questions-to-ask-chinese-supplier-before-deposit', 'Questions to Ask a Chinese Supplier Before Paying a Deposit',
        'Identity, specification, payment and production questions in writing before any deposit moves.', 'Start here'),
       ('factory-audit-vs-inspection-china', 'Factory Audit vs Pre-Shipment Inspection: Which to Buy',
        'Audit answers can this supplier produce, inspection answers does this batch match spec. Public price ranges, a decision rule by order size, and how to buy either well.', 'Audit guide'),
@@ -3321,7 +3321,7 @@ GEO_PAGES = [
   faq=[('What is the biggest mistake beginners make importing from China?','Budgeting from bait listing prices. In our 1,263-listing audit, most equipment search pages were majority bait — up to 97% for coffee trailers. Budget from credible price bands and verify the exact SKU.'),
        ('How do I avoid supplier scams when importing from China?','Verify registry age, licence and bank-account name match, factory-or-trader status and credible price positioning before deposit; stage payments against milestones; inspect before the balance wires.'),
        ('What costs do beginners forget?','Tariffs and anti-dumping exposure, brokerage, compliance testing, freight on packed volume, warranty returns, and storage for inventory bought before distribution.')]),
- dict(slug='questions-to-ask-a-chinese-supplier-before-paying-a-deposit',
+ dict(slug='questions-to-ask-chinese-supplier-before-deposit',
   title='Questions to Ask a Chinese Supplier Before Paying a Deposit',
   desc='The exact questions to ask a Chinese supplier before any deposit: registry, factory status, specification, price basis, payment account, lead time, inspection and remedies.',
   lede='Short answer: ask questions whose answers can be <strong>checked</strong>, not admired. In our verification work the deposit-losing pattern is consistent: a shop story that registry records contradict (nine claimed years, two registered), a price below the credible band for the category, and a payment account that does not match the licence. The questions below surface all three before money moves.',
