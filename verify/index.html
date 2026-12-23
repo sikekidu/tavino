@@ -341,7 +341,7 @@ function renderResult(r,input,tier){
   html += "<p class='small'>Want us to collect this shop's real fields instead of judging the quote? " +
     "The $79 deep check ($69 with your $10 credit from the $9 pack) does that.</p>";
   html += refineHtml(input);
-  el.innerHTML = html; wireResultExtras(input);
+  el.innerHTML = html; el.style.display="none"; wireResultExtras(input);
   try{var hist=JSON.parse(localStorage.getItem("tv_reports")||"[]");hist.unshift({html:html,at:Date.now(),title:(r.category||input.text||"Report")+" \u00a5"+(input.targetCny||"")});localStorage.setItem("tv_reports",JSON.stringify(hist.slice(0,20)));}catch(e){}
   showReportModal(html);
   return r;
@@ -349,13 +349,13 @@ function renderResult(r,input,tier){
 function showReportModal(html){
   var m=document.getElementById("report-modal");
   if(!m){m=document.createElement("div");m.id="report-modal";document.body.appendChild(m);}
-  m.innerHTML="<div class='box'><div id='report-body'>"+html+"</div><div class='bar'><button id='dl-report'>Download report</button><button id='close-report'>Close</button></div></div>";
+  m.innerHTML="<div class='box'><div id='report-body'>"+html+"</div><div class='bar'><button id='dl-report'>Download PDF</button><button id='close-report'>Close</button></div></div>";
   m.style.display="flex";
   document.getElementById("close-report").addEventListener("click",function(){m.style.display="none";});
   document.getElementById("dl-report").addEventListener("click",function(){
-    var doc="<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>";
-    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
-    a.download="tavino-quote-check.html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    var w=window.open("","_blank");
+    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Tavino supplier quote check</title></head><body style='font-family:system-ui;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.55'>"+html+"<p>Tavino — tavinosourcing.com/verify/</p></body></html>");
+    w.document.close();w.focus();setTimeout(function(){w.print();},400);
   });
 }
 function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}document.getElementById("paywall").style.display="flex";}
