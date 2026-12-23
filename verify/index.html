@@ -357,12 +357,19 @@ function showReportModal(html,opts){opts=opts||{};
   m.addEventListener("click",function(e){if(e.target===m)m.style.display="none";});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")m.style.display="none";});
   var dl=document.getElementById("dl-report"); if(dl)dl.addEventListener("click",function(){
-    var w=window.open("","_blank");
-    if(!w){alert("Your browser blocked the PDF window — allow pop-ups for this site, then tap Download PDF again.");return;}
-    var css="";var st=document.querySelector("style");if(st)css=st.textContent;
+    dl.disabled=true; dl.textContent="Preparing PDF...";
     var when=new Date().toLocaleDateString("en-CA");
-    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Tavino-quote-check-"+when+"</title><style>"+css+"\n.refine{display:none!important}.understood a{display:none!important}button{display:none!important}*{ -webkit-print-color-adjust:exact;print-color-adjust:exact }@page{margin:18mm}body{max-width:760px;margin:0 auto;padding:0;line-height:1.55}.pdf-head{border-bottom:2px solid #0b5cad;padding-bottom:10px;margin-bottom:18px}.pdf-head b{color:#0b5cad;font-size:20px}.pdf-foot{border-top:1px solid #d5dde4;margin-top:24px;padding-top:10px;color:#5a6b78;font-size:13px}</style></head><body><div class='pdf-head'><b>Tavino</b> — Supplier quote check <span class='small'>"+when+"</span></div>"+html+"<p class='pdf-foot'>Preliminary check from Tavino's sampled listings — claimed is not verified. tavinosourcing.com/verify/</p></body></html>");
-    w.document.close();w.focus();setTimeout(function(){w.print();},400);
+    var wrap=document.createElement("div");
+    wrap.style.cssText="position:fixed;left:-9999px;top:0;width:760px;background:#fff;padding:32px;font-family:system-ui;line-height:1.55";
+    wrap.innerHTML="<div style='border-bottom:2px solid #0b5cad;padding-bottom:10px;margin-bottom:18px'><b style='color:#0b5cad;font-size:20px'>Tavino</b> — Supplier quote check <span class='small'>"+when+"</span></div>"+html+"<p style='border-top:1px solid #d5dde4;margin-top:24px;padding-top:10px;color:#5a6b78;font-size:13px'>Preliminary check from Tavino's sampled listings — claimed is not verified. tavinosourcing.com/verify/</p>";
+    wrap.querySelectorAll("button,.refine").forEach(function(n){n.remove();});
+    document.body.appendChild(wrap);
+    function done(){wrap.remove();dl.disabled=false;dl.textContent="Download PDF";}
+    function gen(){
+      html2pdf().set({margin:12,filename:"Tavino-quote-check-"+when+".pdf",image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(wrap).save().then(done).catch(function(){done();alert("PDF failed — please try again.");});
+    }
+    if(window.html2pdf)gen();
+    else{var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";sc.onload=gen;sc.onerror=function(){done();alert("PDF library failed to load — check connection and retry.");};document.head.appendChild(sc);}
   });
 }
 function showPaywall(){var m=document.getElementById("paywall-mount");if(!document.getElementById("paywall")){m.innerHTML=PAYWALL_HTML;wirePaywall();}document.getElementById("paywall").style.display="flex";}
