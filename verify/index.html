@@ -176,7 +176,7 @@ function fingerprint(){
 function localUsed(){return parseInt(localStorage.getItem("tv_free_used")||"0",10)||0;}
 function showQuota(msg){document.getElementById("quota").textContent=msg||("Free instant checks: "+Math.max(0,CFG.FREE_LIMIT-localUsed())+" of "+CFG.FREE_LIMIT+" remaining on this device.");}
 showQuota();
-try{var lr=JSON.parse(localStorage.getItem("tv_last_report")||"null");if(lr&&lr.html){var rb=document.createElement("button");rb.className="secondary";rb.textContent="View my last report";rb.addEventListener("click",function(){showReportModal(lr.html);});document.getElementById("quota").after(rb);}}catch(e){}
+try{var hist0=JSON.parse(localStorage.getItem("tv_reports")||"[]");if(hist0.length){var rb=document.createElement("button");rb.className="secondary";rb.textContent="My reports ("+hist0.length+")";rb.addEventListener("click",function(){var list=hist0.map(function(h,i){return "<p><button class='secondary' data-report='"+i+"'>"+new Date(h.at).toLocaleString()+" — "+esc(h.title)+"</button></p>";}).join("");showReportModal("<h2>My reports</h2>"+list);document.querySelectorAll("[data-report]").forEach(function(b){b.addEventListener("click",function(){showReportModal(hist0[parseInt(b.getAttribute("data-report"),10)].html);});});});document.getElementById("quota").after(rb);}}catch(e){}
 fetch(CFG.API_BASE+"/check/authorize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fingerprint:fingerprint(),email:localStorage.getItem("tv_email")||"",query:"",matched_category_id:null})}).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.free_remaining==="number"){localStorage.setItem("tv_free_used",String(CFG.FREE_LIMIT-d.free_remaining));showQuota();}}).catch(function(){});
 // Category list + input suggestions (from logic.js synonym map + data.js)
 (function(){
@@ -342,7 +342,7 @@ function renderResult(r,input,tier){
     "The $79 deep check ($69 with your $10 credit from the $9 pack) does that.</p>";
   html += refineHtml(input);
   el.innerHTML = html; wireResultExtras(input);
-  try{localStorage.setItem("tv_last_report",JSON.stringify({html:html,at:Date.now()}));}catch(e){}
+  try{var hist=JSON.parse(localStorage.getItem("tv_reports")||"[]");hist.unshift({html:html,at:Date.now(),title:(r.category||input.text||"Report")+" \u00a5"+(input.targetCny||"")});localStorage.setItem("tv_reports",JSON.stringify(hist.slice(0,20)));}catch(e){}
   showReportModal(html);
   return r;
 }
