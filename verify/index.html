@@ -376,13 +376,28 @@ function showReportModal(html,opts){opts=opts||{};
         if(ih<=pageH){pdf.addImage(img,"JPEG",margin,margin,iw,ih);}
         else{
           var ratio=canvas.width/iw;
+          var ctx=canvas.getContext("2d");
           while(remaining>0){
             var sliceH=Math.min(pageH,remaining);
-            var c2=document.createElement("canvas");c2.width=canvas.width;c2.height=sliceH*ratio;
+            if(remaining>pageH){
+              // back off to a blank row so lines are not cut
+              var targetPx=Math.floor((srcY+sliceH)*ratio);
+              var data=ctx.getImageData(0,Math.max(0,targetPx-Math.floor(18*ratio)),canvas.width,Math.floor(18*ratio)).data;
+              var rows=Math.floor(18*ratio);
+              for(var r=rows-1;r>=0;r--){
+                var blank=true;
+                for(var x=0;x<canvas.width;x+=8){
+                  var idx=(r*canvas.width+x)*4;
+                  if(data[idx]<245||data[idx+1]<245||data[idx+2]<245){blank=false;break;}
+                }
+                if(blank){sliceH=(targetPx-rows+r)/ratio-srcY;break;}
+              }
+            }
+            var c2=document.createElement("canvas");c2.width=canvas.width;c2.height=Math.max(1,Math.floor(sliceH*ratio));
             c2.getContext("2d").drawImage(canvas,0,srcY*ratio,canvas.width,sliceH*ratio,0,0,canvas.width,sliceH*ratio);
             pdf.addImage(c2.toDataURL("image/jpeg",0.82),"JPEG",margin,margin,iw,sliceH);
             remaining-=sliceH;srcY+=sliceH;
-            if(remaining>0)pdf.addPage();
+            if(remaining>2)pdf.addPage();else remaining=0;
           }
         }
         pdf.save("Tavino-quote-check-"+when+".pdf");
