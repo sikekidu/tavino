@@ -86,7 +86,7 @@ preliminary price-reality check from our sampled listings. No account needed.</p
 <details class="advanced"><summary>Advanced options</summary>
 <label for="target">Quoted price per unit (CNY, required — overrides the search line)</label>
 <input id="target" type="number" min="0" placeholder="e.g. 3000">
-<label for="years">Shop age in years (required)</label>
+<label for="years">Shop age in years (optional)</label>
 <input id="years" type="number" min="0" placeholder="e.g. 2">
 <label><input id="factory" type="checkbox" style="width:auto"> The supplier claims to be a factory</label>
 <label for="spec">Key spec / configuration (optional — tightens the price read)</label>
@@ -150,7 +150,7 @@ preliminary price-reality check from our sampled listings. No account needed.</p
 </section>
 <section class="reveal" id="faq">
 <h2>FAQ</h2>
-<details><summary>Do I need a 1688 link or account?</summary><p>No. Describe the product in English with the price you were quoted and the shop age. The first 2 full checks are free, no registration.</p></details>
+<details><summary>Do I need a 1688 link or account?</summary><p>No. Describe the product in English with the price you were quoted. Shop age is optional — it sharpens the risk read, but price alone is enough to start. The first 2 full checks are free, no registration.</p></details>
 <details><summary>What if my category is not sampled yet?</summary><p>You still get cross-category guidance free, it does not use a free check, and you can leave your email — we tell you when the category is sampled. Or order the $79 deep check and we collect your supplier fresh.</p></details>
 <details><summary>How does the $10 credit work?</summary><p>Buy the $9 pack (3 checks) and $10 is credited toward the $79 deep report: checkout shows $79 − $10 = $69. Buying the pack first totals $78, less than the report alone.</p></details>
 <details><summary>How fast is the deep report?</summary><p>Snapshot instantly, fields within 24 hours, written report within 48 hours. If we cannot collect it, full refund or a link swap.</p></details>
@@ -380,7 +380,7 @@ function runCheckInner(input,r,email){
     if(missing.length){
       var need=missing.map(function(m){return m==="price"?"the price you were quoted (CNY)":"the shop age in years";}).join(" and ");
       hidePaywall();
-      alert("Almost there — add "+need+". Example: soft serve machine \u00a5650 factory 1 years. both are required. No free check was used.");
+      alert("Almost there — add "+need+". The quoted price is required; shop age is optional. No free check was used.");
       document.getElementById("product").focus();
       return;
     }
