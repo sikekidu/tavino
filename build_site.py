@@ -43,6 +43,19 @@ CLARITY = f'''<script type="text/javascript">
     }})(window, document, "clarity", "script", "{CLARITY_ID}");
 </script>'''
 
+GA4_ID = 'G-N4RMV23P31'
+# 2026-12-23 GA4 + funnel events were injected into generated HTML only;
+# synced into template 2026-12-24 so a full rebuild cannot drop them.
+GA4 = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA4_ID}")</script>'
+FUNNEL_JS = '<script>document.addEventListener("click",function(e){var t=e.target.closest("button,a");if(!t||typeof gtag!=="function")return;var x=(t.id||"")+" "+(t.textContent||"");var ev=null;if(/check/i.test(x)&&!/deep/i.test(x))ev="check_click";else if(/deep/i.test(x))ev="deep_click";else if(/buy|pay|\|\/i.test(x))ev="buy_click";else if(/download.*pdf/i.test(x))ev="pdf_download";if(ev)gtag("event",ev,{page:location.pathname})});new MutationObserver(function(){if(typeof gtag!=="function")return;var p=document.getElementById("paywall");if(p&&p.style.display==="flex"&&!p.dataset.ga){p.dataset.ga=1;gtag("event","paywall_shown")}var r=document.querySelector(".report-modal,.modal-report");if(r&&r.offsetParent&&!r.dataset.ga){r.dataset.ga=1;gtag("event","report_shown")}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["style","class"]});</script>'
+def inject_ga_funnel(txt):
+    if GA4_ID not in txt:
+        txt = txt.replace('</head>', GA4 + '</head>', 1)
+    if 'check_click' not in txt:
+        txt = txt.replace('</body>', FUNNEL_JS + '</body>', 1)
+    return txt
+
+
 os.makedirs(ROOT, exist_ok=True)
 for d in ['assets/img/a1', 'assets/img/a2', 'assets/img/a3', 'assets/img/a4', 'assets/img/a5', 'assets/img/a6', 'assets/brand', 'assets/img/reports',
           'assets/downloads',
@@ -106,6 +119,7 @@ def head(title, desc, path, og_img, article=None):
 {NAV_CRITICAL}
 {ld}
 {CLARITY}
+{GA4}
 </head>'''
 
 HEADER = f'''<header class="site-header">
@@ -521,6 +535,7 @@ FOOTER = f'''<footer class="site-footer">
 document.addEventListener('click',function(e){{var b=e.target.closest('.copy-email');if(!b)return;var email=b.getAttribute('data-email')||'tavinosourcing@proton.me';var done=function(){{var old=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',old);b.textContent='Copied \u2713';setTimeout(function(){{b.textContent=old;}},2000);}};if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(email).then(done,function(){{fallback();}});}}else{{fallback();}}function fallback(){{var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{{document.execCommand('copy');}}catch(_){{}}document.body.removeChild(t);done();}}}});
 </script>
 {SEARCH_JS}
+{FUNNEL_JS}
 </body>
 </html>'''
 
@@ -1359,6 +1374,8 @@ for _src, _dst in [('index.html','verify/index.html'),('pricing.html','pricing/i
     if os.path.exists(_sp):
         os.makedirs(os.path.dirname(os.path.join(ROOT,_dst)), exist_ok=True)
         _txt = open(_sp).read().replace('<meta name="robots" content="noindex,nofollow">\n','')
+        if _dst.endswith('.html'):
+            _txt = inject_ga_funnel(_txt)
         open(os.path.join(ROOT,_dst),'w').write(_txt)
 
 # ---------- Sample report page (anonymized real check; trust piece for /verify/) ----------
