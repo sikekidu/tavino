@@ -167,4 +167,6 @@
 - [What Rules Apply?](https://tavinosourcing.com/topics/trade-policy/): Tariffs, importer-of-record rules and compliance files, tracked to their effective dates. Each page is a working checklist or worksheet, built to be finished before money moves — not commentary about policy.
 - [Can I Buy It Myself?](https://tavinosourcing.com/topics/buying-going-china/): The do-it-yourself shelf: order from 1688 from outside China, work the Canton Fair and visit factories in the changeover gaps, and land with visa-free entry, Alipay, WeChat Pay and connectivity already working.
 
+- [CBP Foreign Importer Rule 2027: Declare U.S. or Foreign IOR in ACE](https://tavinosourcing.com/foreign-importer-declaration-cbp-2027/): From 5 January 2027, ACE rejects entries that do not declare whether the importer of record is a U.S. or foreign IOR. CTPAT validation grace runs to 5 July 2028 only if you apply by 31 January 2027.
+
 - Dataset: https://huggingface.co/datasets/tavino/1688-bait-price-audit

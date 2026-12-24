@@ -2492,6 +2492,7 @@ _TOPIC_VISUAL = {
                            'Order from 1688 from abroad, work the Canton Fair, land payment-ready.'),
 }
 GEO_EXTRA_PAGES = [
+    "foreign-importer-declaration-cbp-2027",
     ('factory-or-trading-company-china', 'Factory or trading company? How to tell'),
     ('1688-supplier-scams', '1688 supplier scams: 9 patterns'),
     ('questions-to-ask-chinese-supplier-before-deposit', 'Questions to ask before paying a deposit'),
