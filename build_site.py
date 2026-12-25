@@ -244,7 +244,7 @@ VERIFY_CARD = f'''<section class="verify-card">
 <p style="font-size:14.5px;margin:0"><a href="{STRIPE_VERIFY_79}" style="color:#fff;text-decoration:underline">Deep check with report — $79</a> &middot; <a href="{BASE}/sourcing-service/" style="color:#fff;text-decoration:underline">Full-service sourcing</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a></p>
 </section>'''
 
-CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{BASE}/verify/">2 free supplier checks &rarr;</a> &middot; <a href="{STRIPE_VERIFY_79}">Deep check &mdash; $79</a></span></aside>'''
+CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{BASE}/verify/">2 free supplier checks &rarr;</a> &middot; <a href="{STRIPE_VERIFY_79}">Deep check &mdash; $79</a> &middot; <a href="{BASE}/checklist/">Free bait-price checklist</a></span></aside>'''
 
 def wrap_tables(body_html):
     # Wrap every table in a scroll container; right-align numeric columns.
@@ -1627,7 +1627,7 @@ home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_d
 <div class="hero-grid"><div class="hero-left"><span class="feyebrow">China sourcing intelligence</span>
 <h1>Check the quote.<br><span class="grad">Before you pay.</span></h1>
 <p class="flede">Before you pay a deposit, check the quote against 665 real 1688 shops. Two checks free, no signup.</p>
-<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p></div>
+<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button><a class="fbtn fbtn-light" href="{BASE}/checklist/">Free checklist</a></p></div>
 <div style="margin:0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5b6a78;font-weight:700">Sample verdict</div><div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><b style="color:#0A2E5F;font-size:24px">The quote is too cheap</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap;flex:none;margin-left:12px">Bait price</span></div><div style="height:13px;border-radius:7px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);position:relative;margin:16px 0 6px"><i style="position:absolute;left:18%;top:-6px;width:4px;height:25px;background:#1c2733;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6a78"><span>Bait zone</span><span>Credible band</span></div>
 <p style="margin:8px 0 0;color:#445">Across 1,109 sampled 1688 listings, only 15% carried a factory signal and 68% carried neither factory nor trading signal. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for.</p>
@@ -3396,7 +3396,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/checklist/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
