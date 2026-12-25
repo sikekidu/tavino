@@ -1216,6 +1216,11 @@ if b6 and len(b6)>50:
 
 # ---------- Two-Sided Dossier reports (body extracted from the定版 samples) ----------
 def dossier_body(path):
+    # combined-sample sources live outside this repo (VA); when absent,
+    # skip regenerating the dossier pages and keep the committed HTML.
+    if not os.path.exists(path):
+        print('WARN combined-sample missing, keeping committed page:', path)
+        return None
     src = open(path).read()
     content = src.split('<div class="wrap">', 1)[1]
     content = content.rsplit('</div>', 1)[0]
@@ -1272,26 +1277,30 @@ R3_LEDE = 'US import records (demand side) × China-side identity check (supply 
 PACK3 = 'The full data pack for this episode — the 8 identified shippers with verdicts and evidence (plus the names just below the cut), the top-10 US importers for HS 8708, and the brake-disc price band — as CSVs with a sources README.'
 R4_LEDE = 'US import records (demand side) × China-side identity check (supply side) — HS 9405 (luminaires and lighting fittings). Episode 4 of the Two-Sided Dossier series.'
 PACK4 = 'The full data pack for this episode — the 8 identified shippers with verdicts and evidence (plus the names just below the cut), the top US importers for HS 9405, and the six export-listing price bands — as CSVs with a sources README.'
-with open(os.path.join(ROOT, 'who-supplies-americas-plastics/index.html'), 'w') as f:
-    f.write(report_page(R1[0], R1[1], R1_LEDE, r1_body, D4, '2026-11-25',
-                        'assets/img/a2/cover.png',
-                        [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
-                        'tavino-dossier-ep1-plastics-data.zip', PACK1))
-with open(os.path.join(ROOT, 'who-supplies-americas-furniture/index.html'), 'w') as f:
-    f.write(report_page(R2[0], R2[1], R2_LEDE, r2_body, D5, '2026-11-26',
-                        'assets/img/reports/kg-test.png',
-                        [(R4[0], R4[1]), (R3[0], R3[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
-                        'tavino-dossier-ep2-furniture-data.zip', PACK2))
-with open(os.path.join(ROOT, 'who-supplies-americas-auto-parts/index.html'), 'w') as f:
-    f.write(report_page(R3[0], R3[1], R3_LEDE, r3_body, D6, '2026-11-26',
-                        'assets/img/a2/cover.png',
-                        [(R4[0], R4[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
-                        'tavino-dossier-ep3-autoparts-data.zip', PACK3))
-with open(os.path.join(ROOT, 'who-supplies-americas-lighting/index.html'), 'w') as f:
-    f.write(report_page(R4[0], R4[1], R4_LEDE, r4_body, D7, '2026-11-26',
-                        'assets/img/a2/cover.png',
-                        [(R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
-                        'tavino-dossier-ep4-lighting-data.zip', PACK4))
+if r1_body is not None:
+    with open(os.path.join(ROOT, 'who-supplies-americas-plastics/index.html'), 'w') as f:
+        f.write(report_page(R1[0], R1[1], R1_LEDE, r1_body, D4, '2026-11-25',
+                            'assets/img/a2/cover.png',
+                            [(R4[0], R4[1]), (R3[0], R3[1]), (R2[0], R2[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
+                            'tavino-dossier-ep1-plastics-data.zip', PACK1))
+if r2_body is not None:
+    with open(os.path.join(ROOT, 'who-supplies-americas-furniture/index.html'), 'w') as f:
+        f.write(report_page(R2[0], R2[1], R2_LEDE, r2_body, D5, '2026-11-26',
+                            'assets/img/reports/kg-test.png',
+                            [(R4[0], R4[1]), (R3[0], R3[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
+                            'tavino-dossier-ep2-furniture-data.zip', PACK2))
+if r3_body is not None:
+    with open(os.path.join(ROOT, 'who-supplies-americas-auto-parts/index.html'), 'w') as f:
+        f.write(report_page(R3[0], R3[1], R3_LEDE, r3_body, D6, '2026-11-26',
+                            'assets/img/a2/cover.png',
+                            [(R4[0], R4[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
+                            'tavino-dossier-ep3-autoparts-data.zip', PACK3))
+if r4_body is not None:
+    with open(os.path.join(ROOT, 'who-supplies-americas-lighting/index.html'), 'w') as f:
+        f.write(report_page(R4[0], R4[1], R4_LEDE, r4_body, D7, '2026-11-26',
+                            'assets/img/a2/cover.png',
+                            [(R3[0], R3[1]), (R2[0], R2[1]), (R1[0], R1[1]), (A2[0], t2), (A1[0], t1_title), (A3[0], t3), (A4[0], t4), (A5[0], t5), (A6[0], t6)],
+                            'tavino-dossier-ep4-lighting-data.zip', PACK4))
 
 # ---------- Verify landing page (Supplier Check product; in sitemap) ----------
 PAYHIP_BASIC = 'https://payhip.com/b/pAcZb'
@@ -2050,8 +2059,8 @@ _rf_faq = [
 _rf_faq_html = '<section class="faq"><h2>Frequently asked questions</h2>' + ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in _rf_faq) + '</section>'
 _rf_faq_ld = '<script type="application/ld+json">' + __import__('json').dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _rf_faq]}) + '</script>'
 _rf_path = os.path.join(ROOT, '1688-supplier-red-flags/index.html')
-_rf_page = open(_rf_path).read()
-if 'FAQPage' not in _rf_page:
+_rf_page = open(_rf_path).read() if os.path.exists(_rf_path) else ''
+if _rf_page and 'FAQPage' not in _rf_page:
     _rf_page = _rf_page.replace('</article>', _rf_faq_html + '\n</article>', 1)
     _rf_page = _rf_page.replace('</head>', _rf_faq_ld + '\n</head>', 1)
     open(_rf_path, 'w').write(_rf_page)
