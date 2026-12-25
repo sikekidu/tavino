@@ -19,7 +19,8 @@ BRAND = os.path.expanduser('~/workspace/tavino-brand')
 BASE = 'https://tavinosourcing.com'
 # 2026-12-22 silva: email-gate (transcript) + playable/games offline but NOT deleted.
 # Pages stay live at their URLs; restore = empty this set + re-add nav/footer/home entries.
-OFFLINE_PATHS = {'/youtube-transcript/', '/studio/'}
+# 2026-12-25 silva: automation/templates/podcast offline (noindex, out of sitemap/nav), files kept.
+OFFLINE_PATHS = {'/youtube-transcript/', '/studio/', '/automation/', '/templates/', '/podcast/'}
 # Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
 GUIDE_COUNT = 68
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
@@ -238,12 +239,12 @@ SEARCH_JS = """
 
 VERIFY_CARD = f'''<section class="verify-card">
 <h2>Ordering from a supplier you have never paid?</h2>
-<p>Get them checked first — registry cross-check, factory-or-trader determination, red flags and a clear verdict, in a PDF report within 48 hours. Full check $79, priced against the deposit it protects.</p>
-<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Order verification &mdash; $79</a></p>
-<p style="font-size:14.5px;margin:0"><a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a> &middot; <a href="{STRIPE_PLAYBOOK_19}" style="color:#fff;text-decoration:underline">Not ready? Get the $19 Playbook first</a> &middot; <a href="{BASE}/verify/" style="color:#fff;text-decoration:underline">Check a quote checks</a></p>
+<p>Start with 2 free instant checks — shop age, factory-or-trader signal and price band against our sampled library. Need the named shortlist and full report? The deep check is $79, priced against the deposit it protects.</p>
+<p><a class="btn btn-amber" href="{BASE}/verify/">Check a supplier — 2 free checks</a></p>
+<p style="font-size:14.5px;margin:0"><a href="{STRIPE_VERIFY_79}" style="color:#fff;text-decoration:underline">Deep check with report — $79</a> &middot; <a href="{BASE}/sourcing-service/" style="color:#fff;text-decoration:underline">Full-service sourcing</a> &middot; <a href="mailto:tavinosourcing@proton.me" style="color:#fff;text-decoration:underline">Questions first? Email us</a></p>
 </section>'''
 
-CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{STRIPE_VERIFY_79}">Order verification &mdash; $79 &rarr;</a> &middot; <a href="{BASE}/verify/">Details</a></span></aside>'''
+CTA_STRIP = f'''<aside class="cta-strip"><span>About to pay a Chinese supplier you have never paid before?</span><span><a href="{BASE}/verify/">2 free supplier checks &rarr;</a> &middot; <a href="{STRIPE_VERIFY_79}">Deep check &mdash; $79</a></span></aside>'''
 
 def wrap_tables(body_html):
     # Wrap every table in a scroll container; right-align numeric columns.
@@ -489,7 +490,7 @@ FOOTER = f'''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>We find it. We build it. China sourcing intelligence, AI automation, and a weekly signal on what China is doing next.</p>
+<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
 <p><button type="button" class="footer-copy copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">tavinosourcing@proton.me \u29c9</button> <a class="cta-mailto" href="mailto:tavinosourcing@proton.me">(mail app)</a></p>
 </div>
 <div class="footer-col">
@@ -505,18 +506,16 @@ FOOTER = f'''<footer class="site-footer">
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">Automation</p>
+<p class="footer-head">Tools</p>
 <ul>
-<li><a href="{BASE}/automation/">AI automation</a></li>
-<li><a href="https://silvershadowwolf3.gumroad.com/l/n8n-ai-agent-template-pack">n8n template pack — $49</a></li>
-<li><a href="{BASE}/templates/">Template library</a></li>
 <li><a href="{BASE}/tools/">Free tools</a></li>
+<li><a href="{BASE}/landed-cost-calculator/">Landed cost calculator</a></li>
+<li><a href="{BASE}/pricing/">Pricing</a></li>
 </ul>
 </div>
 <div class="footer-col">
-<p class="footer-head">Signal</p>
+<p class="footer-head">Research</p>
 <ul>
-<li><a href="{BASE}/podcast/">China Market Signal podcast</a></li>
 <li><a href="{BASE}/china-trends/">China trends archive</a></li>
 <li><a href="{BASE}/who-supplies-americas-lighting/">The Two-Sided Dossier</a></li>
 <li><a href="{BASE}/us-import-data-buyers/">Reading US import data</a></li>
@@ -528,7 +527,7 @@ FOOTER = f'''<footer class="site-footer">
 <p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="''' + BEEHIIV_FORM + '''"></script>
 </section>''' if BEEHIIV_ENABLED else ''}
-<p class="footer-base">© 2026 Tavino LLC · We find it. We build it. · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
+<p class="footer-base">© 2026 Tavino LLC · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
 {'<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>' if BEEHIIV_ENABLED else ''}
 <script>
@@ -544,17 +543,15 @@ def cross_doors(current):
     doors = [
         ('sourcing', 'SOURCING', 'China sourcing intelligence',
          'What things cost, who really makes them \u2014 checked before deposits move.', '/topics/'),
-        ('automation', 'AUTOMATION', 'AI automation',
-         'Enquiry bots and lead follow-up that answer while you sleep.', '/automation/'),
-        ('signal', 'SIGNAL', 'China Market Signal',
-         'A weekly podcast on what foreigners actually ask about China.', '/podcast/'),
     ]
     cards = ''.join(
         f'<a class="cdoor cdoor-{k}" href="{BASE}{u}"><span class="cd-num">{num}</span>'
         f'<h3>{t}</h3><p>{d}</p><span class="cd-go">Enter <span class="cd-arrow">\u2192</span></span></a>'
         for k, num, t, d, u in doors if k != current)
-    return ('<section class="bsec cross-sec"><h2>The other doors</h2>'
-            '<p class="bsub">If you came in through the wrong door, start again here.</p>'
+    if not cards:
+        return ''
+    return ('<section class="bsec cross-sec"><h2>Start with sourcing</h2>'
+            '<p class="bsub">Supplier checks and sampled price evidence, before deposits move.</p>'
             f'<div class="crossdoors">{cards}</div></section>')
 
 CSS = '''
@@ -1492,7 +1489,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <li><strong>Negotiation and ordering</strong> — MOQ, tier pricing, packaging, labelling and lead time negotiated in Chinese; we place the order as your agent, and you wire the product cost directly to the supplier against their invoice.</li>
 <li><strong>Photo QC before dispatch</strong> — quantity, packaging and visible defects photographed and sent to you before the goods leave the warehouse. Third-party inspection (AQL) can be arranged at cost when the order value justifies it.</li>
 <li><strong>Export and international shipping, coordinated</strong> — a licensed Chinese export agent handles foreign-exchange settlement, customs declaration and the international leg; we coordinate the whole chain and consolidate multiple suppliers into one shipment where it saves freight. You deal with one point of contact: us.</li>
-<li><strong>Order tracking dashboard</strong> — both legs in one place: the domestic leg from supplier to consolidation warehouse, and the international leg to your door, with status in English and proactive alerts when anything stalls, so you never have to chase a Chinese tracking page.</li>
+<li><strong>Photo and email updates</strong> — we send status updates in English at each milestone, for both legs: supplier to consolidation warehouse, and the international leg to your door, so you never have to chase a Chinese tracking page.</li>
 <li><strong>One point of contact</strong> — every update, photo and document from us, in English. No supplier is ever given your contact details unless you ask us to introduce you.</li>
 </ul>
 
@@ -1503,7 +1500,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <li>3. <strong>One itemized quote</strong> — product cost, domestic freight, international freight estimate, and our service fee as separate lines. Nothing is buried in the product price.</li>
 <li>4. <strong>Service fee first, then we order</strong> — our service fee is paid to Tavino by card or bank transfer; we then negotiate and place the order with the verified supplier.</li>
 <li>5. <strong>The goods money bypasses us</strong> — depending on the supplier, you wire the product cost directly to the supplier, pay through 1688's cross-border RMB settlement, or pay a licensed export agent who settles with the supplier and handles customs and international freight (see the three payment routes below). Title to the goods is yours throughout.</li>
-<li>6. <strong>QC photos, then shipment</strong> — you see the goods before they move; freight and duties are passed through at cost with receipts, and both shipping legs are visible on your tracking dashboard until delivery.</li>
+<li>6. <strong>QC photos, then shipment</strong> — you see the goods before they move; freight and duties are passed through at cost with receipts, and we send photo and email updates on both shipping legs until delivery.</li>
 </ul>
 <p>Timelines depend on the supplier's production lead time and the shipping lane; both are stated in your quote before you pay, and we update you at every milestone rather than promising a date we do not control.</p>
 
@@ -1524,7 +1521,7 @@ sourcing_service = f'''{head('Full-Service Sourcing from China — We Find, Veri
 <h2>Factory checks, two ways</h2>
 <p>Want eyes on the factory before you commit? Two tiers, stated in your quote before you pay:</p>
 <ul>
-<li><strong>Remote factory tour — included.</strong> A supplier-led live video walkthrough of the premises, production lines, equipment and stock, which we attend remotely, with photos and recordings filed to your order record. Part of the verification step; no extra charge.</li>
+<li><strong>Remote factory walkthrough — arranged where the supplier agrees.</strong> A supplier-led live video walkthrough of the premises, production lines, equipment and stock, which we attend remotely where the supplier agrees to host one; photos from the call are filed to your order record.</li>
 <li><strong>On-site audit or inspection — third-party, always.</strong> Any in-person factory audit or inspection is done by an independent inspection firm (QIMA, SGS or similar), never by us — we have no inspectors on staff, and an independent report is worth more than our own say-so. You book and pay the firm directly; we coordinate access with the supplier, write the checklist around your product and its risks, interpret the report in plain language, and follow up on corrective actions with the supplier. You pay the firm directly — the fee never passes through us and carries no markup from us.</li>
 </ul>
 
@@ -1627,8 +1624,8 @@ home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_d
 <main>
 <section class="fhero">
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
-<div class="hero-grid"><div class="hero-left"><span class="feyebrow">China sourcing intelligence + digital product studio</span>
-<h1>We find it.<br><span class="grad">We build it.</span></h1>
+<div class="hero-grid"><div class="hero-left"><span class="feyebrow">China sourcing intelligence</span>
+<h1>Check the quote.<br><span class="grad">Before you pay.</span></h1>
 <p class="flede">Before you pay a deposit, check the quote against 665 real 1688 shops. Two checks free, no signup.</p>
 <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button></p></div>
 <div style="margin:0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
@@ -2131,7 +2128,7 @@ tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the tariff-e
 <main>
 <section class="hero"><h1>Tools</h1>
 <p class="lede">Free, no-signup utilities built from the same research desk — plus the supplier check we run for importers before a deposit moves.</p>
-<p class="lede">Most tools belong to <a href="{BASE}/topics/"><strong>Sourcing</strong></a> (landed-cost calculator, tariff worksheet, category guides); automation tools sit with <a href="{BASE}/automation/"><strong>Automation</strong></a>, and each item below is labelled with its desk. The other door: <a href="{BASE}/podcast/"><strong>Signal</strong></a>.</p></section>
+<p class="lede">All of these sit with <a href="{BASE}/topics/"><strong>Sourcing</strong></a>: landed-cost calculator, tariff worksheet, category guides and the supplier check.</p></section>
 <div class="hub-list">
 {tools_items}
 </div>
@@ -2237,7 +2234,7 @@ _calc_body = '''
 </ul>
 <h2>What this calculator does not do</h2>
 <p>It does not look up your HS code or duty rate — that depends on the product, its classification and the current tariff schedule, and getting it wrong is expensive. It does not include VAT/GST where that applies, platform referral fees, advertising, or returns; add those on top of landed cost before you call anything margin. And it cannot tell you whether the supplier behind the $1.85 quote is real — a landed cost built on a fictional factory is fiction at any precision.</p>
-<p>For the spreadsheet version that tracks several suppliers side by side — scorecard, tracker, landed-cost sheet and red-flag list in one workbook — see the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a>. And before the deposit moves, <a href="''' + BASE + '''/verify/">get the supplier verified</a>: registry cross-check, factory-or-trader determination and a clear verdict within 48 hours.</p>
+<p>Before the deposit moves, start with the <a href="''' + BASE + '''/verify/">2 free supplier checks</a> — shop age, factory-or-trader signal and price band. Need the named shortlist and full report? Order the <a href="''' + BASE + '''/deep/">$79 deep check</a>. Want the whole chain handled? See <a href="''' + BASE + '''/sourcing-service/">full-service sourcing</a>.</p>
 <script>
 (function(){
   var ids=["fob","qty","freight","insurance","duty","clearance","domestic","price"];
@@ -2780,9 +2777,9 @@ def _cat_page(c, idx):
 <li>No pre-shipment inspection planned. Balance payment before anyone has seen the goods removes your only leverage — <a href="{BASE}/aql-pre-shipment-inspection/">what a passed AQL inspection means</a>.</li>
 </ul>
 <h2>Next steps: quote, inspection, verification</h2>
-<p>Three moves before a deposit: (1) get a dated, specification-level quote and run the <a href="{calc_url}">landed cost</a>; (2) line up a pre-shipment inspection so the balance releases against checked goods; (3) verify the supplier's registry identity and factory-or-trader status. For freight and inspection quotes, or to have the supplier checked first, write to <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20—%20quote%20%2F%20inspection%20%2F%20verification">tavinosourcing@proton.me</a> with the product link and quantity — or start with the <a href="{BASE}/verify/">supplier verification</a> and the <a href="https://silvershadowwolf3.gumroad.com/l/supplier-vetting-toolkit">Supplier Vetting Toolkit ($29)</a> scorecard.</p>
-<p><a class="btn btn-amber" href="{STRIPE_VERIFY_79}">Verify your {html.escape(name.lower())} supplier — $79</a></p>
-<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a> · <a href="{STRIPE_PLAYBOOK_19}">Not ready? Get the $19 Playbook first</a></p>
+<p>Three moves before a deposit: (1) get a dated, specification-level quote and run the <a href="{calc_url}">landed cost</a>; (2) line up a pre-shipment inspection so the balance releases against checked goods; (3) verify the supplier's registry identity and factory-or-trader status. For freight and inspection quotes, or to have the supplier checked first, write to <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20—%20quote%20%2F%20inspection%20%2F%20verification">tavinosourcing@proton.me</a> with the product link and quantity — or start free: run the <a href="{BASE}/verify/">2 free supplier checks</a> first, order the <a href="{STRIPE_VERIFY_79}">$79 deep check</a> if you need the named shortlist and full report, or hand the whole chain to <a href="{BASE}/sourcing-service/">full-service sourcing</a>.</p>
+<p><a class="btn btn-amber" href="{BASE}/verify/">Check your {html.escape(name.lower())} supplier — 2 free checks</a></p>
+<p><a href="{STRIPE_VERIFY_79}">Deep check with report — $79</a> · <a href="{BASE}/sourcing-service/">Full-service sourcing</a> · <a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a></p>
 <h2>Frequently asked questions</h2>
 {faq_html}
 <!-- ad-slot: in-article (AdSense/Journey placeholder, activate after approval) -->
@@ -3011,9 +3008,9 @@ def _equipment_page(e):
 <h2>What buyers actually get hurt by</h2>
 {e['pitfalls']}
 <h2>Buying one without wiring money into the dark</h2>
-<p>Equipment orders fail differently from carton goods: one unit, one factory, one wire &mdash; and a specification that only gets tested after it lands. Our <a href="{BASE}/sourcing-service/">full-service sourcing</a> runs the chain on your side of the table: supplier verification against registry records, specification confirmed in writing before money moves, staged payment terms, remote live-video factory walkthrough, and independent on-site inspection by a firm you book and pay directly. The service fee is <strong>5% of the goods value, minimum $149 per order</strong>, stated upfront &mdash; and your goods money never passes through us: you pay the supplier or a licensed trade agency directly. Not ready for the full chain? Start with a <a href="{BASE}/verify/">supplier verification</a> of the factory you are already talking to.</p>
-<p><a class="btn btn-amber" href="{BASE}/sourcing-service/">See how full-service sourcing works</a></p>
-<p><a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20enquiry">Questions first? Email us the listing you are looking at</a></p>
+<p>Equipment orders fail differently from carton goods: one unit, one factory, one wire &mdash; and a specification that only gets tested after it lands. Start free: run the <a href="{BASE}/verify/">2 free supplier checks</a> on the factory you are already talking to. Need more? The <a href="{STRIPE_VERIFY_79}">$79 deep check</a> adds collected fields, a named shortlist and a full report within 48 hours. Want the whole chain handled? Our <a href="{BASE}/sourcing-service/">full-service sourcing</a> runs it on your side of the table: supplier verification against registry records, specification confirmed in writing before money moves, staged payment terms, a video factory walkthrough arranged where the supplier agrees, and independent on-site inspection by a firm you book and pay directly. The service fee is <strong>5% of the goods value, minimum $149 per order</strong>, stated upfront &mdash; and your goods money never passes through us: you pay the supplier or a licensed trade agency directly.</p>
+<p><a class="btn btn-amber" href="{BASE}/verify/">Check the supplier — 2 free checks</a></p>
+<p><a href="{STRIPE_VERIFY_79}">Deep check with report — $79</a> &middot; <a href="{BASE}/sourcing-service/">See how full-service sourcing works</a> &middot; <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20enquiry">Questions first? Email us the listing you are looking at</a></p>
 <h2>Frequently asked questions</h2>
 {faq_html}
 <h2>Related equipment guides</h2>
@@ -3399,7 +3396,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
@@ -3445,7 +3442,7 @@ _ll_groups = [
  ('Import process, tariffs and landed cost', lambda u: any(k in u for k in ('import-from-china','how-much-does-it-cost','landed-cost','tariff','de-minimis','importing-from-china-mistakes','most-profitable','hidden-costs','amazon-fba','first-import','vietnam','sea-freight'))),
  ('Category import-cost guides (sampled prices)', lambda u: u.startswith('/importing-')),
  ('Guides, checklists and compliance', lambda u: any(k in u for k in ('guide','checklist','inspection','fcc','uflpa','food-contact','toy','canton','how-to-buy','certification'))),
- ('Tools and services', lambda u: any(k in u for k in ('tools','calculator','worksheet','transcript','sourcing-service','templates'))),
+ ('Tools and services', lambda u: any(k in u for k in ('tools','calculator','worksheet','transcript','sourcing-service'))),
 ]
 _ll_used = set(); _ll = ['# Tavino — China sourcing intelligence',
  '> Tavino LLC helps overseas buyers verify Chinese suppliers and price imports from China with first-hand sampled evidence: 1,263 1688 listings audited across eight equipment categories (bait-price shares 29%-97%), category import-cost guides, and a flat $79 Supplier Check. Goods money never passes through Tavino; fees are stated upfront.',
@@ -3543,8 +3540,8 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
     if _path not in OFFLINE_PATHS:
         # offline 2026-12-22: strip entry links from every other page (static pages keep old nav/footer)
         _doc = re.sub(r'<div class="footer-col">\s*<p class="footer-head">Playable.*?</ul>\s*</div>', '', _doc, flags=re.S)
-        _doc = re.sub(r'<li><a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a></li>', '', _doc, flags=re.S)
-        _doc = re.sub(r'<a[^>]+href="[^"]*/(?:studio|youtube-transcript)/"[^>]*>.*?</a>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<li><a[^>]+href="[^"]*/(?:studio|youtube-transcript|automation|templates|podcast)/"[^>]*>.*?</a></li>', '', _doc, flags=re.S)
+        _doc = re.sub(r'<a[^>]+href="[^"]*/(?:studio|youtube-transcript|automation|templates|podcast)/"[^>]*>.*?</a>', '', _doc, flags=re.S)
     if not BEEHIIV_ENABLED:
         # weekly-brief form offline 2026-12-22: strip embeds from static pages too
         _doc = re.sub(r'<section class="(?:subscribe-quiet|footer-subscribe)"[^>]*>.*?</section>', '', _doc, flags=re.S)
@@ -3557,8 +3554,12 @@ for _dirpath, _dirnames, _files in os.walk(ROOT):
     # turnaround wording 2026-12-17: static guide pages keep old copy
     _doc = _doc.replace('24\u201348 hours', '48 hours').replace('24-48 hours', '48 hours')
     # slogan change 2026-12-15 (silva): static pages keep old footers
-    _doc = _doc.replace('China, first-hand. Products, shipped.', 'We find it. We build it.')
-    _doc = _doc.replace('Four desks, one team: ', 'We find it. We build it. ')
+    _doc = _doc.replace('China, first-hand. Products, shipped.', 'China sourcing intelligence.')
+    _doc = _doc.replace('Four desks, one team: ', '')
+    _doc = _doc.replace('We find it. We build it. China sourcing intelligence, AI automation, and a weekly signal on what China is doing next.', 'China sourcing intelligence — check a 1688 supplier quote before you pay.')
+    _doc = _doc.replace('© 2026 Tavino LLC · We find it. We build it. ·', '© 2026 Tavino LLC ·')
+    if _path in OFFLINE_PATHS and 'noindex' not in _doc and '</head>' in _doc:
+        _doc = _doc.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
     _doc = _doc.replace('Four desks, one team. If you came', 'If you came')
     # pillar numbers removed site-wide (2026-12-15 silva): static pages keep
     # old footers, so strip '01 \u00b7 ' style prefixes here idempotently
