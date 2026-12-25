@@ -2124,7 +2124,7 @@ tools_items += hub_item('landed-cost-calculator', 'Landed Cost Calculator — FO
 tools_items += hub_item('import-cost-guides', 'Import-Cost Guides by Category',
     f'{GUIDE_COUNT} free category guides: sampled 1688 vs Alibaba vs US retail price bands, typical MOQ, HS and compliance notes, red flags and landed-cost examples — from car air fresheners to baby products.',
     'Free guides · Sourcing', img='assets/categories/pet-supplies.webp', alt='Import-cost guides by category')
-tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours$49.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
+tools_items += hub_item('verify', 'Verify a Chinese Supplier Before You Pay', 'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours — $79.', 'Supplier check · Sourcing', img='assets/categories/led-strip-lights.webp', alt='Verify a Chinese supplier')
 tools_page = f"""{head('Tools — Tavino', 'Free tools from Tavino: the tariff-exposure worksheet, the landed-cost calculator, and the supplier verification check.', '/tools/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
@@ -2395,7 +2395,7 @@ TOPICS = [
      'Suppliers & sourcing — I want to find, check and pay a supplier safely',
      'Who really makes what. Factory-or-trader determination, registry cross-checks, the red flags listings leave out, inspection math, and the Two-Sided Dossier: US import records crossed with China-side identity checks.',
      [('verify', 'Verify a Chinese Supplier Before You Pay',
-       'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours$49.', 'Supplier check'),
+       'A desk verification of any Chinese supplier: registry cross-check, factory-or-trader determination, red flags and a clear verdict. 2 free instant checks; deep report in 48 hours — $79.', 'Supplier check'),
       (A1[0], t1_title, D1, 'Guide A1'),
       (A5[0], t5, D9, 'Guide A5'),
       (A6[0], t6, D10, 'Guide A6'),
@@ -3082,6 +3082,7 @@ def _bait_audit_page():
 <tr><td><a href="{BASE}/importing-vending-machines-from-china/">Vending machines</a></td><td>112</td><td>101 under &yen;2,000 (90%)</td><td>&yen;4,100 (n=11)</td></tr>
 </tbody>
 </table>
+<p class="small">How the 1,263 adds up: 488 listings sampled on 2026-12-18 (laser, cotton candy, 360 photo booths) + 775 sampled on 2026-12-21 (five more categories). The table shows title-matched subsets per category, so its column does not sum to 1,263.</p>
 <p class="small">Sampled 2026-12-18 (first three categories) and 2026-12-21 (five more categories) from 1688 search results, first three pages per category. Batch 2 uses title-keyword filtering plus a stated price floor per category; the floor is shown in the table. List prices in RMB; medians are of credible whole-machine listings only, as defined in the method below.</p>
 
 <h2>How we sampled, and what counts as a bait price</h2>
@@ -3398,7 +3399,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/', '/podcast/', '/automation/', '/templates/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

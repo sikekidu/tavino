@@ -152,7 +152,7 @@ preliminary price-reality check from our sampled listings. No account needed.</p
 <section class="reveal" id="faq">
 <h2>FAQ</h2>
 <details><summary>Do I need a 1688 link or account?</summary><p>No. Describe the product in English with the price you were quoted. Shop age is optional — it sharpens the risk read, but price alone is enough to start. The first 2 full checks are free, no registration.</p></details>
-<details><summary>What if my category is not sampled yet?</summary><p>You still get cross-category guidance free, it does not use a free check, and you can leave your email — we tell you when the category is sampled. Or order the $79 deep check and we collect your supplier fresh.</p></details>
+<details><summary>What if my category is not sampled yet?</summary><p>You still get cross-category guidance free, it does not use a free check, and you can leave your email and we will add it to the sampling queue. Or order the $79 deep check and we collect your supplier fresh.</p></details>
 <details><summary>How does the $10 credit work?</summary><p>Buy the $9 pack (3 checks) and $10 is credited toward the $79 deep report: checkout shows $79 − $10 = $69. Buying the pack first totals $78, less than the report alone.</p></details>
 <details><summary>How fast is the deep report?</summary><p>Snapshot instantly, fields within 24 hours, written report within 48 hours. If we cannot collect it, full refund or a link swap.</p></details>
 </section>
@@ -325,7 +325,7 @@ function renderResult(r,input,tier,skipHistory){
         body:JSON.stringify({email:email,query:document.getElementById("product").value.trim()})})
       .then(function(resp){return resp.json();})
       .then(function(d){note.textContent=d.ok?
-        "You are on the list — we will email you when this category is sampled.":
+        "You are on the list — your email is in the sampling queue for this category.":
         "Could not save that email — check it and try again.";})
       .catch(function(){note.textContent="Service unavailable right now — please try again shortly.";});
     });
