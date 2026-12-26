@@ -168,4 +168,6 @@
 
 - [Buying Export Documents in China (Maidan Export) Stops Working in 2027](https://tavinosourcing.com/buying-export-documents-china-2027/): From 1 January 2027, China customs brokers must verify a declaration instruction is genuine before accepting it (GACC Announcement No. 167 of 2026), and export agents already have to report the real goods owner for tax (STA Announcement No. 17 of 2025). If your supplier exports under an unrelated name, treat it as a risk signal.
 
+- [EU Deforestation Regulation Applies 30 December 2026: What to Ask a Chinese Supplier](https://tavinosourcing.com/eudr-china-supplier-geolocation-2026/): From 30 December 2026, large and medium EU operators placing wood, rubber, paper and other EUDR-covered products on the EU market must file a due diligence statement with plot geolocation. China is low-risk under Implementing Regulation (EU) 2025/1093, but that removes neither the geolocation nor the statement — and imported timber or rubber inputs keep their own country of production.
+
 - Dataset: https://huggingface.co/datasets/tavino/1688-bait-price-audit
