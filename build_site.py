@@ -29,6 +29,10 @@ BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 BEEHIIV_ENABLED = False
 CLARITY_ID = 'zjh5mut81j'
 STRIPE_VERIFY_79 = 'https://tavinosourcing.com/deep/'
+# Keyword Audit ($59 one-off): Stripe Payment Link NOT yet created (2026-12-27).
+# Create in Stripe dashboard (Product: "Keyword Audit Report", $59.00 one-time) and paste the
+# buy.stripe.com URL here, then rebuild. While empty, the /keyword-audit/ CTA falls back to email ordering.
+STRIPE_KW_AUDIT_59 = ''
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 # 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
 # CTA links stripped at build end; restore = set True and rebuild. Link kept above.
@@ -1383,6 +1387,82 @@ for _src, _dst in [('index.html','verify/index.html'),('pricing.html','pricing/i
         if _dst.endswith('.html'):
             _txt = inject_ga_funnel(_txt)
         open(os.path.join(ROOT,_dst),'w').write(_txt)
+
+# ---------- Keyword Audit landing page (SEO judgement report, $59 one-off; in sitemap) ----------
+os.makedirs(os.path.join(ROOT, 'keyword-audit'), exist_ok=True)
+_kw_cta = (f'<p><a class="btn btn-amber" href="{STRIPE_KW_AUDIT_59}">Order the Keyword Audit — $59</a></p>'
+           if STRIPE_KW_AUDIT_59 else
+           '''<p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Keyword%20Audit%20order%20—%20%2459&body=My%20site%3A%20">Order by email — $59</a></p>
+<p class="small">Online checkout is being switched on. Until it is live: email us your site URL and we reply with a secure Stripe payment link — same $59, and the 2-business-day clock starts when your payment lands.</p>''')
+keyword_audit = f'''{head('Keyword Audit — which keywords your small site can actually win — Tavino',
+                   'Give us your URL. We check the live top 10 for every candidate keyword and tell you which ones a site at your current weight can actually win — with the SERP evidence attached. $59, one-off, report within 2 business days.',
+                   '/keyword-audit/', 'assets/img/reports/kg-test.png')}
+<body>
+{HEADER}
+<main>
+<article>
+<p class="meta">Tavino Keyword Audit</p>
+<h1>Raw data is cheap. Knowing which keywords you can actually win is the part worth paying for.</h1>
+<p class="lede">Send us your site&rsquo;s URL. We pull the candidate keywords, open the live Google top 10 for each one, and judge — at <em>your</em> site&rsquo;s current weight, not a big site&rsquo;s — which terms are winnable, which are traps, and which to attack first. You get a finished judgement with the evidence attached. Not another dashboard, not a raw keyword dump.</p>
+{_kw_cta}
+<p><a href="mailto:tavinosourcing@proton.me">Questions first? Email us</a></p>
+
+<h2>Why a suite&rsquo;s difficulty score misleads small sites</h2>
+<p>The big SEO suites grade keyword difficulty from a large site&rsquo;s point of view. A term scored &ldquo;hard&rdquo; can have a top 10 full of small niche sites and forum threads — beatable today, by you — while a term scored &ldquo;easy&rdquo; can be owned by app-store listings or an AI Overview that eats the clicks before anyone scrolls. The score cannot see either. We look at who actually holds the top 10, term by term. That is the whole product.</p>
+
+<h2>How the audit works — three steps, three filters</h2>
+<ol>
+<li><strong>Profile and pull.</strong> We profile your site — what it already ranks for, its current weight, the topics it owns — then expand and filter a candidate keyword set (production scope: roughly 3,000 candidates filtered down).</li>
+<li><strong>Judge every serious candidate against the live SERP.</strong> For each term that survives filtering (roughly 400 at production scope), we open the actual top 10 and run three filters:
+<ul>
+<li><strong>Intent traps</strong> — terms where Google hands the clicks to platform or app-store listing pages, so content cannot win no matter how good it is. Marked: do not spend content effort here.</li>
+<li><strong>AI Overview exposure</strong> — terms where an AI answer sits on top and discounts the clicks even a #1 ranking would earn. Marked and downgraded before we tell you to write anything.</li>
+<li><strong>Incumbent composition</strong> — who really holds the top 10: big brands and medical-grade authorities, or same-weight small sites and forum threads? The count of weak incumbents is the winnability signal a difficulty score hides.</li>
+</ul></li>
+<li><strong>One order of attack.</strong> Everything is merged into a single priority sequence: terms where you already sit at positions 11&ndash;20 first, then winnable long-tail, then the terms that need authority you do not have yet — laid out as a 90-day, three-batch plan, not a spreadsheet.</li>
+</ol>
+
+<h2>What you receive</h2>
+<ul>
+<li><strong>Site status page</strong> — your current ranking footprint and the exact criteria we judged against.</li>
+<li><strong>Opportunity keyword table</strong> — every judged term with its verdict: attack / watch / skip, and the content form we recommend for it (guide, tool page, comparison, Q&amp;A).</li>
+<li><strong>Per-keyword evidence appendix</strong> — for each term, the live top-10 list we based the verdict on, so you can open the same SERP and check our call yourself.</li>
+<li><strong>90-day action sequence</strong> — three batches, in order, with the reasoning for each batch.</li>
+<li><strong>Competitor-gap overview</strong> — the same-weight rivals who keep appearing in the top 10s you are absent from, and which clusters they cover that you do not.</li>
+</ul>
+<p>One thing we will not do: promise rankings. We show you which fights are winnable at your current weight and the evidence behind each call. What we cannot verify, we mark as not fetched — we never fill a gap with an invented number.</p>
+
+<h2>From a real audit (excerpt)</h2>
+<p>We ran this audit on <strong>plungelog.app</strong>, a cold-plunge content site. In the sample pass, 11 candidate keywords were judged with live SERP evidence: <strong>8 attackable, 1 watch, 2 already held</strong> — the site itself already ranks #2 for both held terms (&ldquo;how long to cold plunge&rdquo; and &ldquo;cold plunge before or after workout&rdquo;).</p>
+<ul>
+<li><strong>None</strong> of the 11 terms&rsquo; top results was dominated by a big medical site — every one was held by same-weight niche sites. A suite difficulty score systematically overrates this whole keyword set for a site like this.</li>
+<li>The 8 attackable terms all sat in clusters the site had never touched: <em>equipment, maintenance and cost</em> — e.g. &ldquo;cold plunge chiller vs ice cost&rdquo; (5 of the top 5 are small niche sites), &ldquo;how to keep cold plunge water clean&rdquo; (5 of 5), &ldquo;how often replace cold plunge filter&rdquo; (4 of 4).</li>
+<li>The headline judgement: <strong>stop stacking articles in the protocol cluster — you have already won it. The open door is the cluster next door.</strong></li>
+<li>The 90-day order that followed: a tool page first (an ice-amount calculator, extending the calculator the site already runs), then the maintenance cluster written as one interlinked batch, then comparisons and audience terms.</li>
+<li>The competitor-gap page named the rival that kept showing up — dipandheat.com, present in the top results for 4 of the 11 terms — and the clusters it covers that plungelog.app does not.</li>
+</ul>
+<p class="small">Fields the sample did not fetch (search volume and CPC were not pulled in that pass) are marked &ldquo;not fetched&rdquo; in the report itself — the same rule applies to yours.</p>
+
+<h2>Price and terms</h2>
+<ul>
+<li><strong>$59, one-off.</strong> One site — or, if you run several small sites, your whole portfolio for the same $59.</li>
+<li><strong>Report within 2 business days</strong> of payment and your site URL reaching us.</li>
+<li><strong>No subscription, no auto-renewal.</strong> If the audit proves useful, we can re-run it periodically as competitors move — each round priced on its own, and you can stop any time.</li>
+</ul>
+{_kw_cta}
+
+<h2>How to order</h2>
+<ul>
+<li>1. Pay the $59 (Stripe checkout, or by email until checkout is live — see above).</li>
+<li>2. Email your site URL — and seed topics if you have them — to <strong>tavinosourcing@proton.me</strong>.</li>
+<li>3. Your report lands in your inbox within 2 business days.</li>
+</ul>
+<p class="small">This is a desk research product based on live search results and public data, produced by Tavino LLC. It is independent of our supplier-verification service — if you need a Chinese supplier checked instead, see <a href="{BASE}/verify/">Supplier Check</a>.</p>
+</article>
+</main>
+{FOOTER}'''
+with open(os.path.join(ROOT, 'keyword-audit/index.html'), 'w') as f:
+    f.write(keyword_audit)
 
 # ---------- Sample report page (anonymized real check; trust piece for /verify/) ----------
 os.makedirs(os.path.join(ROOT, 'verify/sample-report'), exist_ok=True)
@@ -3406,7 +3486,7 @@ geo_urls = [_geo_page(g) for g in GEO_PAGES]
 
 # ---------- sitemap + robots ----------
 urls = ['/', '/who-supplies-americas-lighting/', '/who-supplies-americas-auto-parts/', '/who-supplies-americas-furniture/', '/who-supplies-americas-plastics/',
-        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/checklist/', '/pricing/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
+        '/1688-bait-price-audit/', '/verify-1688-supplier/', '/us-import-data-buyers/', '/chinese-suv-landed-cost/', '/custom-car-air-freshener-cost/', '/1688-supplier-red-flags/', '/aql-pre-shipment-inspection/', '/verify/', '/deep/', '/checklist/', '/pricing/', '/keyword-audit/', '/verify/sample-report/', '/sourcing-service/', '/guides/', '/tools/', '/pay-chinese-supplier-safely/', '/landed-cost-calculator/'] + guide_urls + topic_urls + category_urls + geo_urls + ['/' + s + '/' for s, _t in GEO_EXTRA_PAGES]
 import datetime as _dt
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
