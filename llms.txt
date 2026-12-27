@@ -170,4 +170,6 @@
 
 - [EU Deforestation Regulation Applies 30 December 2026: What to Ask a Chinese Supplier](https://tavinosourcing.com/eudr-china-supplier-geolocation-2026/): From 30 December 2026, large and medium EU operators placing wood, rubber, paper and other EUDR-covered products on the EU market must file a due diligence statement with plot geolocation. China is low-risk under Implementing Regulation (EU) 2025/1093, but that removes neither the geolocation nor the statement — and imported timber or rubber inputs keep their own country of production.
 
+- [China's Battery Export VAT Rebate Ends 1 January 2027: What It Does to Your Quote](https://tavinosourcing.com/china-battery-export-vat-rebate-2027/): China cancels the VAT export rebate on listed battery products from 1 January 2027 (MOF/STA Announcement 2026 No. 2): the rate falls from 6% to zero, decided by the export date on the customs declaration, not your order or deposit date. Lithium-ion accumulators (85076000) are on the 22-line list; lead-acid batteries are not. What to ask your supplier before the price moves.
+
 - Dataset: https://huggingface.co/datasets/tavino/1688-bait-price-audit
