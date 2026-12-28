@@ -2582,6 +2582,7 @@ GEO_EXTRA_PAGES = [
     ('buying-export-documents-china-2027', 'Buying export documents in China (maidan) 2027'),
     ('eudr-china-supplier-geolocation-2026', 'EU deforestation regulation (EUDR) and Chinese suppliers 2026'),
     ('china-battery-export-vat-rebate-2027', 'China battery export VAT rebate ends 2027'),
+    ('section-301-china-exclusions-expire-january-2027', 'Section 301 China exclusions expire 9 January 2027'),
     ('factory-or-trading-company-china', 'Factory or trading company? How to tell'),
     ('1688-supplier-scams', '1688 supplier scams: 9 patterns'),
     ('questions-to-ask-chinese-supplier-before-deposit', 'Questions to ask before paying a deposit'),
@@ -2625,10 +2626,10 @@ for tslug, tname, intent, tlede, items in TOPICS:
 _geo_links = lambda items: ''.join(f'<li><a href="{BASE}/{s}/">{html.escape(t)}</a></li>' for s, t in items)
 _geo_section = ('<div class="hub-list">\n<h2>Buyer questions, answered with sampled evidence</h2>\n'
     '<p>Direct answers to the questions importers ask before money moves, built on our sampled 1688 evidence (665 independent shops, 1,109 listings).</p>\n'
-    '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:16]) + '</ul>\n'
-    '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[16:21]) + '</ul>\n'
-    '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[21:29]) + '</ul>\n'
-    '<h3>Category price bands</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[29:]) + '</ul>\n</div>\n')
+    '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:17]) + '</ul>\n'
+    '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[17:22]) + '</ul>\n'
+    '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[22:30]) + '</ul>\n'
+    '<h3>Category price bands</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[30:]) + '</ul>\n</div>\n')
 topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Tavino sourcing desk by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}

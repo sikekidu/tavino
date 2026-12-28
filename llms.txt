@@ -172,4 +172,8 @@
 
 - [China's Battery Export VAT Rebate Ends 1 January 2027: What It Does to Your Quote](https://tavinosourcing.com/china-battery-export-vat-rebate-2027/): China cancels the VAT export rebate on listed battery products from 1 January 2027 (MOF/STA Announcement 2026 No. 2): the rate falls from 6% to zero, decided by the export date on the customs declaration, not your order or deposit date. Lithium-ion accumulators (85076000) are on the 22-line list; lead-acid batteries are not. What to ask your supplier before the price moves.
 
+- [178 China Section 301 Exclusions Expire 9 January 2027: Check Your Entry Date](https://tavinosourcing.com/section-301-china-exclusions-expire-january-2027/): All 178 remaining Section 301 product exclusions for Chinese goods run only through 11:59 p.m. Eastern on 9 January 2027 (USTR notice published 10 November 2026), and no further extension had been published as of 27 December 2026. 164 exclusions are claimed under heading 9903.88.69 and 14 solar-equipment exclusions under 9903.88.70. The date that counts is entry for consumption, not your order or sailing date.
+
+- [Keyword Audit — which keywords your small site can actually win](https://tavinosourcing.com/keyword-audit/): Give us your URL. We check the live top 10 for every candidate keyword and tell you which ones a site at your current weight can actually win — with the SERP evidence attached. $59, one-off, report within 2 business days.
+
 - Dataset: https://huggingface.co/datasets/tavino/1688-bait-price-audit
