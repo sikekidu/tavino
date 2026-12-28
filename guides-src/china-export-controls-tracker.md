@@ -1,10 +1,10 @@
 # China Export Controls Tracker: Rare Earths, Gallium, Germanium, Antimony
 
-China's export controls now run on two different clocks, and confusing them is expensive. One set of measures — the October 2025 expansion covering five more rare earths, equipment, technologies, the extraterritorial 0.1% rule, superhard materials, and lithium batteries — is **suspended until 10 January 2027**. A separate, US-specific clause — licences for gallium, germanium, antimony, and superhard materials to the United States "in principle" refused — is **suspended until 27 January 2027**. Meanwhile the core April 2025 licensing regime for seven medium and heavy rare earths was never suspended and is in force today. This page tracks each measure against its MOFCOM announcement. Last checked 11 December 2026.
+China's export controls now run on two different clocks, and confusing them is expensive. One set of measures — the October 2025 expansion covering five more rare earths, equipment, technologies, the extraterritorial 0.1% rule, superhard materials, and lithium batteries — is **suspended until 10 January 2027**. A separate, US-specific clause — licences for gallium, germanium, antimony, and superhard materials to the United States "in principle" refused — is **suspended until 27 January 2027**. Meanwhile the core April 2025 licensing regime for seven medium and heavy rare earths was never suspended and is in force today. This page tracks each measure against its MOFCOM announcement. Last checked 28 December 2026 — as of this check, MOFCOM had published no further extension of either suspension; both still end on the dates in the table below. Secondary reporting (17 December) has both governments saying they will work toward extending the wider trade truce, but no new suspension announcement had been issued.
 
 ## Status table
 
-| Item / measure | Status (11 Dec 2026) | Key date |
+| Item / measure | Status (28 Dec 2026) | Key date |
 |---|---|---|
 | 7 medium/heavy rare earths — samarium, gadolinium, terbium, dysprosium, lutetium, scandium, yttrium, incl. Tb/Dy-bearing NdFeB and SmCo magnets (MOFCOM/GAC Announcement No. 18 of 2025) | **In force** — dual-use export licence required; never suspended. General licences issued to some qualified exporters since Dec 2025 | In force since 4 Apr 2025 |
 | 5 additional rare earths — holmium, erbium, thulium, europium, ytterbium (No. 57 of 2025) | Suspended | Suspension to **10 Jan 2027** (No. 58 of 2026) |

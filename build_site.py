@@ -2024,6 +2024,9 @@ GUIDES = [
     ('china-trends-week-2026-12-14', 'china-trends/week-of-2026-12-14', '2026-12-21', 'China Trends Weekly'),
     ('private-label-china', 'private-label-sourcing-from-china', '2026-12-21', 'Tavino guide'),
     ('de-minimis-ended', 'de-minimis-ended-small-importers', '2026-12-21', 'Tavino guide'),
+    # 2026-12-28 weekly iteration: trend edition 4 + golden sample approval
+    ('china-trends-week-2026-12-21', 'china-trends/week-of-2026-12-21', '2026-12-28', 'China Trends Weekly'),
+    ('golden-sample-china', 'golden-sample-approval-china-sourcing', '2026-12-28', 'Tavino guide'),
 ]
 def guide_src(name):
     p = os.path.join(ROOT, 'guides-src', name + '.md')
@@ -2061,6 +2064,8 @@ GUIDE_IMG = {
  'factory-audit-vs-inspection-china': 'led-strip-lights',
  'how-much-does-it-cost-to-import-from-china': 'car-air-fresheners',
  'china-trends/week-of-2026-12-14': 'party-supplies',
+ 'china-trends/week-of-2026-12-21': 'christmas-decorations',
+ 'golden-sample-approval-china-sourcing': 'packaging-boxes',
  'private-label-sourcing-from-china': 'packaging-boxes',
  'de-minimis-ended-small-importers': 'luggage-suitcases',
  'pay-chinese-supplier-safely': 'wallets',
@@ -2469,7 +2474,9 @@ TOPICS = [
      'China trends — I want to know what is happening in China',
      'What China is talking about, buying and searching for, ranked from hourly snapshots of what is trending in China and archived weekly — read for what it means outside China: products about to travel, prices about to move, policy about to land.',
      [('china-trends', 'China Trends Weekly: What China Is Talking About',
-       'The permanent archive: weekly editions ranked from hourly trending snapshots (196,862 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+       'The permanent archive: weekly editions ranked from hourly trending snapshots (220,834 since 25 October 2026), each topic with its data and what it signals for outside readers.', 'Weekly archive'),
+      ('china-trends/week-of-2026-12-21', 'China Trends, Week of 21\u201327 December 2026',
+       'Annual-report season takes over (72 hours at #1), memory prices flip from squeeze to sell-off, chip-control pushback trends as the January deadlines approach. From 23,966 snapshots.', 'Week of 21 Dec 2026'),
       ('china-trends/week-of-2026-12-14', 'China Trends, Week of 14\u201320 December 2026',
        'The Mar-a-Lago meeting and Miami G20 swallow the week, chip-export lines trend on their own, and December ritual season begins: annual reports, a gala mascot, certified power banks at \u00a5400. From 25,397 snapshots.', 'Week of 14 Dec 2026'),
       ('china-trends/week-of-2026-12-07', 'China Trends, Week of 7\u201313 December 2026',
@@ -2514,6 +2521,8 @@ TOPICS = [
        'Audit answers can this supplier produce, inspection answers does this batch match spec. Public price ranges, a decision rule by order size, and how to buy either well.', 'Audit guide'),
       ('private-label-sourcing-from-china', 'Private Label Sourcing from China: MOQs, Tooling, FBA Math',
        'Four purchases wearing one name: stock-plus-sticker at 50\u2013200 units to your own mould at 2,000\u20135,000. Packaging MOQs, sample fees, mould ownership and the FBA cost stack.', 'Private label'),
+      ('golden-sample-approval-china-sourcing', 'Golden Sample Approval: Make Production Match the Sample',
+       'Why samples lie politely — sample rooms, substituted materials, prototype tooling — and the seven-step approval workflow: spec first, PP sample on production tooling, signed and sealed reference, inspection against it before the balance.', 'Sample guide'),
       (R4[0], R4[1], D7, 'Dossier Ep.4'),
       (R3[0], R3[1], D6, 'Dossier Ep.3'),
       (R2[0], R2[1], D5, 'Dossier Ep.2'),
