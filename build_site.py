@@ -1400,6 +1400,7 @@ _kw_mini = f'''<div class="summary-box">
 <h3 style="margin:0 0 8px">Start smaller: the $9 Mini Verdict</h3>
 <p style="margin:0 0 14px">15 keywords judged with SERP evidence, a one-line diagnosis of your site, your biggest competitor gap, and your first step for the next 90 days.</p>
 <p style="margin:0"><a class="btn btn-navy" href="{STRIPE_KW_MINI_9}">Order the Mini Verdict — $9</a></p>
+<p class="small" style="margin:10px 0 0">New here? The first 3 Mini Verdicts are free — email your website URL to tavinosourcing@proton.me and ask for one. All we ask in return is a one-line testimonial if it helps you.</p>
 </div>'''
 keyword_audit = f'''{head('Keyword Audit — which keywords your small site can actually win — Tavino',
                    'Give us your URL. We check the live top 10 for every candidate keyword and tell you which ones a site at your current weight can actually win — with the SERP evidence attached. $59, one-off, report within 2 business days.',
