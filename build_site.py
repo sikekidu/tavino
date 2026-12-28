@@ -33,6 +33,8 @@ STRIPE_VERIFY_79 = 'https://tavinosourcing.com/deep/'
 # Create in Stripe dashboard (Product: "Keyword Audit Report", $59.00 one-time) and paste the
 # buy.stripe.com URL here, then rebuild. While empty, the /keyword-audit/ CTA falls back to email ordering.
 STRIPE_KW_AUDIT_59 = 'https://buy.stripe.com/7sY3cubfBco8foofT90kE04'
+# Keyword Audit Mini Verdict ($9 one-off): Stripe Payment Link (2026-12-28).
+STRIPE_KW_MINI_9 = 'https://buy.stripe.com/aFa5kCgzVfAk0tu36n0kE03'
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 # 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
 # CTA links stripped at build end; restore = set True and rebuild. Link kept above.
@@ -1394,6 +1396,11 @@ _kw_cta = (f'<p><a class="btn btn-amber" href="{STRIPE_KW_AUDIT_59}">Order the K
            if STRIPE_KW_AUDIT_59 else
            '''<p><a class="btn btn-amber" href="mailto:tavinosourcing@proton.me?subject=Keyword%20Audit%20order%20—%20%2459&body=My%20site%3A%20">Order by email — $59</a></p>
 <p class="small">Online checkout is being switched on. Until it is live: email us your site URL and we reply with a secure Stripe payment link — same $59, and the 2-business-day clock starts when your payment lands.</p>''')
+_kw_mini = f'''<div class="summary-box">
+<h3 style="margin:0 0 8px">Start smaller: the $9 Mini Verdict</h3>
+<p style="margin:0 0 14px">15 keywords judged with SERP evidence, a one-line diagnosis of your site, your biggest competitor gap, and your first step for the next 90 days.</p>
+<p style="margin:0"><a class="btn btn-navy" href="{STRIPE_KW_MINI_9}">Order the Mini Verdict — $9</a></p>
+</div>'''
 keyword_audit = f'''{head('Keyword Audit — which keywords your small site can actually win — Tavino',
                    'Give us your URL. We check the live top 10 for every candidate keyword and tell you which ones a site at your current weight can actually win — with the SERP evidence attached. $59, one-off, report within 2 business days.',
                    '/keyword-audit/', 'assets/img/reports/kg-test.png')}
@@ -1450,10 +1457,11 @@ keyword_audit = f'''{head('Keyword Audit — which keywords your small site can 
 <li><strong>No subscription, no auto-renewal.</strong> If the audit proves useful, we can re-run it periodically as competitors move — each round priced on its own, and you can stop any time.</li>
 </ul>
 {_kw_cta}
+{_kw_mini}
 
 <h2>How to order</h2>
 <ul>
-<li>1. Pay the $59 (Stripe checkout, or by email until checkout is live — see above).</li>
+<li>1. Pay the $59 (Stripe checkout — see above).</li>
 <li>2. Email your site URL — and seed topics if you have them — to <strong>tavinosourcing@proton.me</strong>.</li>
 <li>3. Your report lands in your inbox within 2 business days.</li>
 </ul>
