@@ -32,7 +32,7 @@ STRIPE_VERIFY_79 = 'https://tavinosourcing.com/deep/'
 # Keyword Audit ($59 one-off): Stripe Payment Link NOT yet created (2026-12-27).
 # Create in Stripe dashboard (Product: "Keyword Audit Report", $59.00 one-time) and paste the
 # buy.stripe.com URL here, then rebuild. While empty, the /keyword-audit/ CTA falls back to email ordering.
-STRIPE_KW_AUDIT_59 = ''
+STRIPE_KW_AUDIT_59 = 'https://buy.stripe.com/7sY3cubfBco8foofT90kE04'
 STRIPE_PLAYBOOK_19 = 'https://buy.stripe.com/7sYfZg4Rd0Fq5NOdL10kE01'
 # 2026-12-22 silva: $19 Playbook delisted from site (Kindle/Kobo keep selling).
 # CTA links stripped at build end; restore = set True and rebuild. Link kept above.
