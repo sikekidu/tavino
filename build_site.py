@@ -1398,7 +1398,7 @@ _kw_cta = (f'<p><a class="btn btn-amber" href="{STRIPE_KW_AUDIT_59}">Order the K
 <p class="small">Online checkout is being switched on. Until it is live: email us your site URL and we reply with a secure Stripe payment link — same $59, and the 2-business-day clock starts when your payment lands.</p>''')
 _kw_mini = f'''<div class="summary-box">
 <h3 style="margin:0 0 8px">Start smaller: the $9 Mini Verdict</h3>
-<p style="margin:0 0 14px">15 keywords judged with SERP evidence, a one-line diagnosis of your site, your biggest competitor gap, and your first step for the next 90 days.</p>
+<p style="margin:0 0 14px">15 keywords judged with SERP evidence, a one-line diagnosis of your site, your biggest competitor gap, and your first step for the next 90 days. Report within 2 business days.</p>
 <p style="margin:0"><a class="btn btn-navy" href="{STRIPE_KW_MINI_9}">Order the Mini Verdict — $9</a></p>
 <p class="small" style="margin:10px 0 0">New here? The first 3 Mini Verdicts are free — email your website URL to tavinosourcing@proton.me and ask for one. All we ask in return is a one-line testimonial if it helps you.</p>
 </div>'''
@@ -1463,7 +1463,7 @@ keyword_audit = f'''{head('Keyword Audit — which keywords your small site can 
 <h2>How to order</h2>
 <ul>
 <li>1. Pay the $59 (Stripe checkout — see above).</li>
-<li>2. Email your site URL — and seed topics if you have them — to <strong>tavinosourcing@proton.me</strong>.</li>
+<li>2. The checkout page asks for your website URL — that is all we need to start. Seed topics, if you have them, are welcome by email.</li>
 <li>3. Your report lands in your inbox within 2 business days.</li>
 </ul>
 <p class="small">Ordering the $9 Mini Verdict instead? The checkout page asks for your website URL — that's all we need to start.</p>
