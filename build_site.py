@@ -533,7 +533,7 @@ FOOTER = f'''<footer class="site-footer">
 <p><strong>One free China brief a week</strong> — trends, prices, policy and new research, in your inbox.</p>
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="''' + BEEHIIV_FORM + '''"></script>
 </section>''' if BEEHIIV_ENABLED else ''}
-<p class="footer-base">© 2026 Tavino LLC · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
+<p class="footer-base">© 2026 Tavino LLC · <a href="{BASE}/support/">Support</a> · <a href="{BASE}/privacy/">Privacy</a> · <a href="{BASE}/terms/">Terms</a> · <a href="https://medium.com/@TavinoLLC">Medium</a> · <a href="https://x.com/Nathonni">X</a> · <a href="https://www.linkedin.com/company/tavinosourcing/">LinkedIn</a></p>
 </footer>
 {'<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>' if BEEHIIV_ENABLED else ''}
 <script>
@@ -1388,6 +1388,8 @@ for _src, _dst in [('index.html','verify/index.html'),('pricing.html','pricing/i
         _txt = open(_sp).read().replace('<meta name="robots" content="noindex,nofollow">\n','')
         if _dst.endswith('.html'):
             _txt = inject_ga_funnel(_txt)
+            if 'tavino-footer-links' not in _txt and '</body>' in _txt:
+                _txt = _txt.replace('</body>', '<footer class="tavino-footer-links" style="border-top:1px solid #e3e6eb;margin-top:44px;padding:18px 20px;text-align:center;color:#5b6572;font-size:14px"><a href="https://tavinosourcing.com/support/">Support</a> \u00b7 <a href="https://tavinosourcing.com/privacy/">Privacy</a> \u00b7 <a href="https://tavinosourcing.com/terms/">Terms</a></footer>\n</body>', 1)
         open(os.path.join(ROOT,_dst),'w').write(_txt)
 
 # ---------- Keyword Audit landing page (SEO judgement report, $59 one-off; in sitemap) ----------
