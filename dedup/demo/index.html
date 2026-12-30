@@ -50,6 +50,23 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
 .cta-btn{display:inline-block;background:#0A2E5F;color:#fff!important;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none!important}
 .cta-btn.amber{background:#F5A623;color:#231a00!important}
+.mini-btn{display:inline-block;margin-top:8px;background:#fff;color:#0A2E5F;border:1.5px solid #0A2E5F;font-weight:600;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit}
+.mini-btn:hover{background:#0A2E5F;color:#fff}
+.group-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sim-btn{background:#0A2E5F;color:#fff;border:1.5px solid #0A2E5F;font-weight:700;font-size:13.5px;padding:8px 18px;border-radius:999px;cursor:pointer;font-family:inherit}
+.sim-btn:hover{background:#0d3a78}
+.sim-btn.undo{background:#fff;color:#0A2E5F}
+.sim-state{font-size:13px;color:#1d7a3a;font-weight:700}
+.group.simulated{border-color:#1d7a3a;box-shadow:0 0 0 1px #1d7a3a inset}
+.sim-preview{margin-top:12px;background:#f4faf4;border:1px solid #cfe5cf;border-radius:10px;padding:12px 14px}
+.sim-preview h4{margin:0 0 8px;font-size:15px}
+.sim-preview table{width:100%;border-collapse:collapse}
+.sim-preview td{padding:5px 8px;border-top:1px solid #dde9dd;font-size:14px;vertical-align:top}
+.sim-preview td.f{color:#5a6a82;width:110px;font-weight:600}
+.gained-tag{font-size:11.5px;font-weight:700;color:#1d7a3a;background:#e2f2e2;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.sim-progress{background:#eef4fb;border:1px solid #cfdeef;border-radius:12px;padding:12px 16px;margin:0 0 6px;font-size:14.5px}
+.sim-progress .bar{height:8px;background:#dbe6f3;border-radius:99px;margin-top:8px;overflow:hidden}
+.sim-progress .fill{height:100%;background:#F5A623;width:0;transition:width .3s}
 </style>
 </head>
 <body>
@@ -78,54 +95,55 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 <div class="stat"><div class="num">9</div><div class="lab">dirty records flagged</div></div>
 <div class="stat"><div class="num">34</div><div class="lab">records after cleanup (from 43)</div></div>
 </div>
+<div class="sim-progress" id="simProgress"><strong>Make it yours:</strong> this report is interactive. On any group below, switch the keeper or hit <em>Simulate merge</em> to see the surviving record before anything would happen.<div style="margin-top:6px" id="simProgressText">Merge simulation: 0 of 8 groups simulated · records remaining: 43 (a full cleanup leaves 34)</div><div class="bar"><div class="fill" id="simProgressFill"></div></div></div>
 
 <h2>Contacts — 4 duplicate groups</h2>
-<div class="group">
+<div class="group" id="g1">
 <div class="group-head"><h3>Contact group 1 — 3 records</h3><span class="matched">Matched on: Same email address, Same email (dot / +tag variant), Same phone number, Same name at same company</span></div>
 <table class="members"><tr class=""><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span><br><span class="dim">5 fields filled · last updated Jun 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
 <tr class="keeper"><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span><br><span class="dim">9 fields filled · last updated Nov 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Johnny Smith</strong><br><span class="dim">j.smith@acme.com · 212-555-0147 · Acme</span><br><span class="dim">5 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — 9 fields filled, against 5 on each of the other two — and the most recently updated (Nov 2025; the others were last touched in Jun and Mar 2025).</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “john.smith@acme.com”, discards “j.smith@acme.com”</li><li><code>firstname</code>: keeps “John”, discards “Johnny”</li><li><code>phone</code>: keeps “+1 212 555 0147”, discards “212-555-0147”</li></ul></div>
-<div class="group">
+<div class="group" id="g2">
 <div class="group-head"><h3>Contact group 2 — 2 records</h3><span class="matched">Matched on: Same email (dot / +tag variant), Same name at same company</span></div>
 <table class="members"><tr class="keeper"><td><strong>Jane Doe</strong><br><span class="dim">jane.doe@gmail.com · +1 628 555 0119 · Self-employed</span><br><span class="dim">6 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Jane Doe</strong><br><span class="dim">janedoe+newsletter@gmail.com · Self-employed</span><br><span class="dim">4 fields filled · last updated Feb 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “jane.doe@gmail.com”, discards “janedoe+newsletter@gmail.com”</li></ul></div>
-<div class="group">
+<div class="group" id="g3">
 <div class="group-head"><h3>Contact group 3 — 2 records</h3><span class="matched">Matched on: Same phone number</span></div>
 <table class="members"><tr class=""><td><strong>Bob Wilson</strong><br><span class="dim">bob.wilson@initech.com · +1 (415) 555-0132 · Initech</span><br><span class="dim">5 fields filled · last updated May 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
 <tr class="keeper"><td><strong>Robert Wilson</strong><br><span class="dim">r.wilson@initech.com · Initech</span><br><span class="dim">7 fields filled · last updated Sep 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>phone</code> filled in from a duplicate: “+1 (415) 555-0132”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “r.wilson@initech.com”, discards “bob.wilson@initech.com”</li><li><code>firstname</code>: keeps “Robert”, discards “Bob”</li></ul></div>
-<div class="group">
+<div class="group" id="g4">
 <div class="group-head"><h3>Contact group 4 — 2 records</h3><span class="matched">Matched on: Same name at same company</span></div>
 <table class="members"><tr class="keeper"><td><strong>Sarah Lee</strong><br><span class="dim">sarah.lee@globex.com · +1 312 555 0176</span><br><span class="dim">6 fields filled · last updated Aug 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Sarah Lee</strong><br><span class="dim">sarah@globex.com · Globex Inc</span><br><span class="dim">4 fields filled · last updated Apr 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>company</code> filled in from a duplicate: “Globex Inc”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “sarah.lee@globex.com”, discards “sarah@globex.com”</li></ul></div>
 <h2>Companies — 2 duplicate groups</h2>
-<div class="group">
+<div class="group" id="g5">
 <div class="group-head"><h3>Company group 1 — 2 records</h3><span class="matched">Matched on: Same website domain</span></div>
 <table class="members"><tr class="keeper"><td><strong>Initech LLC</strong><br><span class="dim">initech.com · Software · Austin</span><br><span class="dim">7 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Initech</strong><br><span class="dim">www.initech.com</span><br><span class="dim">2 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Initech LLC”, discards “Initech”</li><li><code>domain</code>: keeps “initech.com”, discards “www.initech.com”</li></ul></div>
-<div class="group">
+<div class="group" id="g6">
 <div class="group-head"><h3>Company group 2 — 2 records</h3><span class="matched">Matched on: Near-identical company name</span></div>
 <table class="members"><tr class="keeper"><td><strong>Umbrella Corporation</strong><br><span class="dim">umbrella-corp.com · Pharmaceuticals · Raccoon City</span><br><span class="dim">5 fields filled · last updated Sep 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Umbrella Corporaton</strong><br><span class="dim">—</span><br><span class="dim">1 field filled · last updated Feb 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Umbrella Corporation”, discards “Umbrella Corporaton”</li></ul></div>
 <h2>Deals — 2 duplicate groups</h2>
-<div class="group">
+<div class="group" id="g7">
 <div class="group-head"><h3>Deal group 1 — 2 records</h3><span class="matched">Matched on: Same deal name on same company</span></div>
 <table class="members"><tr class="keeper"><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · contractsent · Initech LLC</span><br><span class="dim">8 fields filled · last updated Nov 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · appointmentscheduled · Initech LLC</span><br><span class="dim">4 fields filled · last updated May 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Further along the pipeline and more complete: in HubSpot&#x27;s default pipeline, Contract sent comes after Appointment scheduled; this record also has more filled in (8 fields against 4) and was updated most recently (Nov 2025 against May 2025).</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>dealstage</code>: keeps “contractsent”, discards “appointmentscheduled”</li></ul></div>
-<div class="group">
+<div class="group" id="g8">
 <div class="group-head"><h3>Deal group 2 — 2 records</h3><span class="matched">Matched on: Same name, amount &amp; pipeline</span></div>
 <table class="members"><tr class="keeper"><td><strong>Website Redesign</strong><br><span class="dim">$5,000 · qualifiedtobuy</span><br><span class="dim">6 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
 <tr class=""><td><strong>Website Redesign</strong><br><span class="dim">$5,000</span><br><span class="dim">3 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
@@ -182,5 +200,176 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 </div>
 </div>
 </footer>
+<script>
+(function(){
+"use strict";
+var TOTAL_RECORDS=43, FULL_CLEANUP_LEFT=34;
+var FIELDS={
+ contact:["email","firstname","lastname","phone","company"],
+ company:["name","domain","industry","city"],
+ deal:["dealname","amount","dealstage","company"]
+};
+var PREVIEW_FIELDS={
+ contact:[["Name","__name"],["Email","email"],["Phone","phone"],["Company","company"]],
+ company:[["Name","name"],["Domain","domain"],["Industry","industry"],["City","city"]],
+ deal:[["Deal","dealname"],["Amount","amount"],["Stage","dealstage"],["Company","company"]]
+};
+var GROUPS={
+ g1:{type:"contact",keeper:1,records:[
+   {f:{firstname:"John",lastname:"Smith",email:"john.smith@acme.com",phone:"+1 212 555 0147",company:"Acme"}},
+   {f:{firstname:"John",lastname:"Smith",email:"john.smith@acme.com",phone:"+1 212 555 0147",company:"Acme"}},
+   {f:{firstname:"Johnny",lastname:"Smith",email:"j.smith@acme.com",phone:"212-555-0147",company:"Acme"}}]},
+ g2:{type:"contact",keeper:0,records:[
+   {f:{firstname:"Jane",lastname:"Doe",email:"jane.doe@gmail.com",phone:"+1 628 555 0119",company:"Self-employed"}},
+   {f:{firstname:"Jane",lastname:"Doe",email:"janedoe+newsletter@gmail.com",phone:"",company:"Self-employed"}}]},
+ g3:{type:"contact",keeper:1,records:[
+   {f:{firstname:"Bob",lastname:"Wilson",email:"bob.wilson@initech.com",phone:"+1 (415) 555-0132",company:"Initech"}},
+   {f:{firstname:"Robert",lastname:"Wilson",email:"r.wilson@initech.com",phone:"",company:"Initech"}}]},
+ g4:{type:"contact",keeper:0,records:[
+   {f:{firstname:"Sarah",lastname:"Lee",email:"sarah.lee@globex.com",phone:"+1 312 555 0176",company:""}},
+   {f:{firstname:"Sarah",lastname:"Lee",email:"sarah@globex.com",phone:"",company:"Globex Inc"}}]},
+ g5:{type:"company",keeper:0,records:[
+   {f:{name:"Initech LLC",domain:"initech.com",industry:"Software",city:"Austin"}},
+   {f:{name:"Initech",domain:"www.initech.com",industry:"",city:""}}]},
+ g6:{type:"company",keeper:0,records:[
+   {f:{name:"Umbrella Corporation",domain:"umbrella-corp.com",industry:"Pharmaceuticals",city:"Raccoon City"}},
+   {f:{name:"Umbrella Corporaton",domain:"",industry:"",city:""}}]},
+ g7:{type:"deal",keeper:0,records:[
+   {f:{dealname:"Initech Expansion",amount:"$45,000",dealstage:"contractsent",company:"Initech LLC"}},
+   {f:{dealname:"Initech Expansion",amount:"$45,000",dealstage:"appointmentscheduled",company:"Initech LLC"}}]},
+ g8:{type:"deal",keeper:0,records:[
+   {f:{dealname:"Website Redesign",amount:"$5,000",dealstage:"qualifiedtobuy",company:""}},
+   {f:{dealname:"Website Redesign",amount:"$5,000",dealstage:"",company:""}}]}
+};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function displayName(g,r){
+ if(g.type==="contact") return (r.f.firstname+" "+r.f.lastname).trim();
+ if(g.type==="company") return r.f.name;
+ return r.f.dealname;
+}
+function computePlan(g,ki){
+ var keeper=g.records[ki], gains=[], discards=[];
+ FIELDS[g.type].forEach(function(field){
+  var kv=keeper.f[field]||"", otherVals=[], gainVal=null;
+  g.records.forEach(function(r,i){
+   if(i===ki) return;
+   var v=r.f[field]||"";
+   if(!v) return;
+   if(kv && v!==kv && otherVals.indexOf(v)===-1) otherVals.push(v);
+   if(!kv && !gainVal) gainVal=v;
+  });
+  if(kv && otherVals.length) discards.push({field:field,keep:kv,drop:otherVals});
+  if(!kv && gainVal) gains.push({field:field,value:gainVal});
+ });
+ return {gains:gains,discards:discards};
+}
+function planHTML(plan){
+ var h="";
+ if(plan.gains.length){
+  h+='<p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini">';
+  plan.gains.forEach(function(gn){ h+='<li><code>'+esc(gn.field)+'</code> filled in from a duplicate: &ldquo;'+esc(gn.value)+'&rdquo;</li>'; });
+  h+='</ul>';
+ }
+ if(plan.discards.length){
+  h+='<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini">';
+  plan.discards.forEach(function(d){
+   var drops=d.drop.map(function(v){return "&ldquo;"+esc(v)+"&rdquo;";}).join(", ");
+   h+='<li><code>'+esc(d.field)+'</code>: keeps &ldquo;'+esc(d.keep)+'&rdquo;, discards '+drops+'</li>';
+  });
+  h+='</ul>';
+ }
+ return h;
+}
+function previewHTML(g){
+ var plan=computePlan(g,g.keeper), keeper=g.records[g.keeper], merged={};
+ FIELDS[g.type].forEach(function(f){ merged[f]=keeper.f[f]||""; });
+ var gainedFields={};
+ plan.gains.forEach(function(gn){ merged[gn.field]=gn.value; gainedFields[gn.field]=true; });
+ var h='<h4>Simulated merge — the surviving record</h4><table>';
+ PREVIEW_FIELDS[g.type].forEach(function(pf){
+  var label=pf[0], key=pf[1];
+  var val = key==="__name" ? displayName(g,keeper) : (merged[key]||"");
+  if(!val) return;
+  h+='<tr><td class="f">'+esc(label)+'</td><td>'+esc(val)+(gainedFields[key]?'<span class="gained-tag">filled in from a duplicate</span>':"")+'</td></tr>';
+ });
+ h+='</table>';
+ h+='<p class="dim" style="margin:8px 0 0">This group: '+g.records.length+' records &rarr; 1 record. Simulation only — in the real tool nothing merges until you confirm the plan, and a snapshot backup is taken first.</p>';
+ return h;
+}
+function updateProgress(){
+ var done=0, removed=0, total=0;
+ Object.keys(GROUPS).forEach(function(id){ var g=GROUPS[id]; total++; if(g.simulated){ done++; removed+=g.records.length-1; } });
+ var t=document.getElementById("simProgressText"), f=document.getElementById("simProgressFill");
+ if(t) t.textContent="Merge simulation: "+done+" of "+total+" groups simulated · records remaining: "+(TOTAL_RECORDS-removed)+" (a full cleanup leaves "+FULL_CLEANUP_LEFT+")";
+ if(f) f.style.width=(total? (done/total*100):0)+"%";
+}
+function refreshGroup(g){
+ var rows=g.el.querySelectorAll("table.members tr");
+ rows.forEach(function(row,i){
+  var badge=row.querySelector(".badge"); if(!badge) return;
+  var cell=badge.parentNode, wrap=cell.querySelector(".kbw");
+  if(wrap) wrap.remove();
+  if(i===g.keeper){
+   row.classList.add("keeper"); badge.className="badge keep"; badge.textContent="★ Keep this one";
+  } else {
+   row.classList.remove("keeper"); badge.className="badge merge"; badge.textContent="Merge in & remove";
+   var w=document.createElement("div"); w.className="kbw";
+   var b=document.createElement("button"); b.type="button"; b.className="mini-btn"; b.textContent="Make this the keeper";
+   (function(idx){ b.addEventListener("click",function(){ g.keeper=idx; refreshGroup(g); }); })(i);
+   w.appendChild(b); cell.appendChild(w);
+  }
+ });
+ var reasonEl=g.el.querySelector(".keeper-reason");
+ if(reasonEl){
+  if(g.keeper===g.suggested){ reasonEl.innerHTML=g.reasonHTML; }
+  else{
+   var orig=g.reasonHTML.replace(/<strong>Why this keeper:<\/strong>\s*/,"");
+   reasonEl.innerHTML="<strong>Why this keeper:</strong> Your pick — you chose this record to survive, so the gains and discards below are recomputed around it. The scanner&rsquo;s suggestion was "+esc(displayName(g,g.records[g.suggested]))+": "+orig;
+  }
+ }
+ g.planEl.innerHTML=planHTML(computePlan(g,g.keeper));
+ if(g.simulated){ g.previewEl.innerHTML=previewHTML(g); }
+}
+function toggleSim(g){
+ g.simulated=!g.simulated;
+ if(g.simulated){
+  g.previewEl.innerHTML=previewHTML(g);
+  g.previewEl.style.display="";
+  g.el.classList.add("simulated");
+  g.simBtn.textContent="Undo simulation"; g.simBtn.classList.add("undo");
+  g.simState.textContent="✓ Simulated — the plan above is what would happen";
+ } else {
+  g.previewEl.style.display="none";
+  g.el.classList.remove("simulated");
+  g.simBtn.textContent="Simulate merge"; g.simBtn.classList.remove("undo");
+  g.simState.textContent="";
+ }
+ updateProgress();
+}
+Object.keys(GROUPS).forEach(function(id){
+ var g=GROUPS[id];
+ g.el=document.getElementById(id);
+ if(!g.el) return;
+ g.suggested=g.keeper; g.simulated=false;
+ var reasonEl=g.el.querySelector(".keeper-reason");
+ g.reasonHTML=reasonEl?reasonEl.innerHTML:"";
+ g.el.querySelectorAll(".note, ul.mini").forEach(function(n){ n.remove(); });
+ var plan=document.createElement("div"); plan.className="plan";
+ if(reasonEl) reasonEl.after(plan); else g.el.appendChild(plan);
+ g.planEl=plan;
+ var actions=document.createElement("div"); actions.className="group-actions";
+ var btn=document.createElement("button"); btn.type="button"; btn.className="sim-btn"; btn.textContent="Simulate merge";
+ var state=document.createElement("span"); state.className="sim-state";
+ actions.appendChild(btn); actions.appendChild(state);
+ g.el.appendChild(actions);
+ var preview=document.createElement("div"); preview.className="sim-preview"; preview.style.display="none";
+ g.el.appendChild(preview);
+ g.simBtn=btn; g.simState=state; g.previewEl=preview;
+ btn.addEventListener("click",function(){ toggleSim(g); });
+ refreshGroup(g);
+});
+updateProgress();
+})();
+</script>
 </body>
 </html>
