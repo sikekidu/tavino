@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Tavino</title>
+<meta name="description" content="How Tavino handles data: the supplier-check tools on this site and the Tavino Sheets Sync app for HubSpot and Google Sheets.">
+<link rel="canonical" href="https://tavinosourcing.com/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — Tavino">
+<meta property="og:description" content="What data Tavino touches, where it goes, and how to have it deleted.">
+<meta property="og:url" content="https://tavinosourcing.com/privacy/">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222c.css">
+<style id="nav-critical">
+.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
+.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
+.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a class="nav-link" data-pillar="sourcing" href="https://tavinosourcing.com/topics/">Sourcing</a>
+<a class="nav-link" data-pillar="pricing" href="https://tavinosourcing.com/pricing/">Pricing</a>
+<a class="nav-verify" data-pillar="verify" href="https://tavinosourcing.com/verify/">Check a quote</a>
+</nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino — Privacy Policy</p>
+<h1>Privacy Policy</h1>
+<p class="lede">Last updated: December 30, 2026. Tavino LLC (&ldquo;Tavino&rdquo;, &ldquo;we&rdquo;) operates tavinosourcing.com and the Tavino Sheets Sync app. This page describes what data we handle and what we do with it. The short version: we process the data needed to run the service you asked for, we do not sell data, and we do not use your business data for advertising.</p>
+
+<h2>Tavino Sheets Sync (HubSpot &rarr; Google Sheets)</h2>
+<h3>What the app accesses</h3>
+<ul>
+<li><strong>HubSpot:</strong> read-only access to the one CRM object type you choose (contacts, companies, or deals) and its property definitions. The app cannot create, edit, or delete anything in your HubSpot account.</li>
+<li><strong>Google:</strong> access to Google Sheets and to Drive files the app itself creates. The app creates one spreadsheet per synced object in your Drive and writes only to that spreadsheet. It does not list, read, or modify your other Drive files.</li>
+</ul>
+<h3>Where your data goes</h3>
+<p>Your CRM records are copied to a spreadsheet in <em>your own</em> Google account. That copy belongs to you and stays under your control. During each sync run, records pass through our sync server in memory and are written to your sheet; we do not keep a separate copy of your CRM records after the run completes. Our run logs record only operational metadata — timestamps, record counts, success or failure, and error types — never record contents.</p>
+<h3>Authorization tokens</h3>
+<p>To sync on a schedule, the app stores OAuth refresh tokens for your HubSpot and Google connections. Tokens are stored on our sync server in access-restricted files (server directory accessible only to the service account; token files readable only by their owner). Tokens are used only to run your sync and to send you a failure alert if a connection breaks. They are never shared with third parties.</p>
+<h3>What we never do</h3>
+<ul>
+<li>We do not sell, rent, or trade your data or your customers&rsquo; data.</li>
+<li>We do not use your CRM data to train models, build profiles, or advertise.</li>
+<li>We do not access objects or files outside the permissions you approved.</li>
+</ul>
+<h3>Disconnecting and deletion</h3>
+<p>Uninstalling the app in HubSpot and revoking access in your Google account stops all syncing immediately. On disconnect we delete the stored authorization tokens for your account. The spreadsheet already written to your Drive remains yours — deleting it is your choice. To request deletion of any remaining account information we hold (such as your contact email), write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> and we will confirm deletion by reply.</p>
+<h3>Failure alert emails</h3>
+<p>If a sync fails, we email the contact address on file for your account with the failure type and how to restore the connection. These emails contain no CRM record contents.</p>
+
+<h2>This website</h2>
+<p>The supplier-check tools on tavinosourcing.com run the quote or keyword you submit against our reference data to produce your result. If you email us or buy a report, we keep the correspondence and order details needed to deliver it and to meet accounting obligations. We use privacy-respecting analytics (Microsoft Clarity and Google Analytics) to understand which pages are useful; we do not sell analytics data.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes in a way that affects the Sheets Sync app&rsquo;s data handling, we will update this page and note the new date above before the change takes effect.</p>
+
+<h2>Contact</h2>
+<p>Tavino LLC — <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a>. Support for the app: <a href="https://tavinosourcing.com/support/">tavinosourcing.com/support/</a>.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
+<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Tavino Sheets Sync</p>
+<ul>
+<li><a href="https://tavinosourcing.com/support/">Support</a></li>
+<li><a href="https://tavinosourcing.com/privacy/">Privacy policy</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>

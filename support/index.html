@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Tavino Sheets Sync — Tavino</title>
+<meta name="description" content="Support for Tavino Sheets Sync, the HubSpot app that syncs one CRM object to Google Sheets on a schedule, with alerts when a sync fails.">
+<link rel="canonical" href="https://tavinosourcing.com/support/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support — Tavino Sheets Sync — Tavino">
+<meta property="og:description" content="Install help, how syncing and failure alerts work, and how to reach us for Tavino Sheets Sync.">
+<meta property="og:url" content="https://tavinosourcing.com/support/">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222c.css">
+<style id="nav-critical">
+.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
+.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
+.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a class="nav-link" data-pillar="sourcing" href="https://tavinosourcing.com/topics/">Sourcing</a>
+<a class="nav-link" data-pillar="pricing" href="https://tavinosourcing.com/pricing/">Pricing</a>
+<a class="nav-verify" data-pillar="verify" href="https://tavinosourcing.com/verify/">Check a quote</a>
+</nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino Sheets Sync — Support</p>
+<h1>Support for Tavino Sheets Sync</h1>
+<p class="lede">Tavino Sheets Sync keeps one HubSpot CRM object — contacts, companies, or deals — synced to a Google Sheet on a schedule, and emails you when a sync fails instead of letting it break silently.</p>
+
+<h2>Getting started</h2>
+<ol>
+<li><strong>Install the app</strong> from the HubSpot Marketplace listing and approve the requested permissions. The app only asks for read access to the contacts, companies, and deals objects and their property definitions — it never writes to your HubSpot account.</li>
+<li><strong>Connect Google</strong> with the Google authorization link we send you, and approve access to Google Sheets and Drive. The app creates its own spreadsheet in your Drive; it does not read your other files.</li>
+<li><strong>Pick one object</strong> — contacts, companies, or deals. One sync pipeline covers one object type; all of that object&rsquo;s properties are synced by default.</li>
+<li><strong>Done.</strong> The first run copies your existing records into a new sheet named &ldquo;Tavino Sheets Sync&rdquo;; after that, the sync runs hourly and updates rows in place (matched by HubSpot record ID), so your sheet never fills with duplicates.</li>
+</ol>
+
+<h2>How syncing works</h2>
+<ul>
+<li>Runs run <strong>hourly</strong> and pull only records changed since the previous run.</li>
+<li>Rows are <strong>updated in place</strong> by HubSpot record ID — edit a record in HubSpot and the same row changes in your sheet.</li>
+<li>The sheet is yours: point Looker Studio or any other tool at it, share it with your team, or download it. Disconnecting the app does not delete the sheet.</li>
+</ul>
+
+<h2>Failure alerts</h2>
+<p>If a sync fails — most commonly because an authorization was revoked or expired — we send an alert email to the address on file for your account, saying which connection failed and what to do next. You do not need to notice a stale spreadsheet three weeks later; the alert is the point. Re-authorizing from the link in that email restores syncing, and the next run picks up everything that changed in the meantime.</p>
+
+<h2>Pricing</h2>
+<p>One flat monthly price per pipeline, starting at $19/month. Billed monthly, cancel anytime — there is no annual contract and no auto-renew trap. The price does not change with the number of records in your object.</p>
+
+<h2>Disconnecting</h2>
+<p>You can disconnect at any time: uninstall the app in HubSpot (Settings &rarr; Integrations &rarr; Connected Apps) and remove the app&rsquo;s access in your Google account permissions. When you disconnect, we stop syncing and delete the stored authorization tokens for your account; the spreadsheet already written to your Drive stays yours. To have any remaining account data deleted, email us and we will confirm deletion.</p>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> — include your HubSpot portal ID and a one-line description of the problem. We reply within 2 business days.</p>
+<p>Privacy: see our <a href="https://tavinosourcing.com/privacy/">privacy policy</a> for exactly what data the app touches and how it is stored.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
+<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Tavino Sheets Sync</p>
+<ul>
+<li><a href="https://tavinosourcing.com/support/">Support</a></li>
+<li><a href="https://tavinosourcing.com/privacy/">Privacy policy</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>
