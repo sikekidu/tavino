@@ -82,53 +82,53 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 <h2>Contacts — 4 duplicate groups</h2>
 <div class="group">
 <div class="group-head"><h3>Contact group 1 — 3 records</h3><span class="matched">Matched on: Same email address, Same email (dot / +tag variant), Same phone number, Same name at same company</span></div>
-<table class="members"><tr class=""><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
-<tr class="keeper"><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Johnny Smith</strong><br><span class="dim">j.smith@acme.com · 212-555-0147 · Acme</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
-<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<table class="members"><tr class=""><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span><br><span class="dim">5 fields filled · last updated Jun 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
+<tr class="keeper"><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span><br><span class="dim">9 fields filled · last updated Nov 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Johnny Smith</strong><br><span class="dim">j.smith@acme.com · 212-555-0147 · Acme</span><br><span class="dim">5 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — 9 fields filled, against 5 on each of the other two — and the most recently updated (Nov 2025; the others were last touched in Jun and Mar 2025).</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “john.smith@acme.com”, discards “j.smith@acme.com”</li><li><code>firstname</code>: keeps “John”, discards “Johnny”</li><li><code>phone</code>: keeps “+1 212 555 0147”, discards “212-555-0147”</li></ul></div>
 <div class="group">
 <div class="group-head"><h3>Contact group 2 — 2 records</h3><span class="matched">Matched on: Same email (dot / +tag variant), Same name at same company</span></div>
-<table class="members"><tr class="keeper"><td><strong>Jane Doe</strong><br><span class="dim">jane.doe@gmail.com · +1 628 555 0119 · Self-employed</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Jane Doe</strong><br><span class="dim">janedoe+newsletter@gmail.com · Self-employed</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<table class="members"><tr class="keeper"><td><strong>Jane Doe</strong><br><span class="dim">jane.doe@gmail.com · +1 628 555 0119 · Self-employed</span><br><span class="dim">6 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Jane Doe</strong><br><span class="dim">janedoe+newsletter@gmail.com · Self-employed</span><br><span class="dim">4 fields filled · last updated Feb 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “jane.doe@gmail.com”, discards “janedoe+newsletter@gmail.com”</li></ul></div>
 <div class="group">
 <div class="group-head"><h3>Contact group 3 — 2 records</h3><span class="matched">Matched on: Same phone number</span></div>
-<table class="members"><tr class=""><td><strong>Bob Wilson</strong><br><span class="dim">bob.wilson@initech.com · +1 (415) 555-0132 · Initech</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
-<tr class="keeper"><td><strong>Robert Wilson</strong><br><span class="dim">r.wilson@initech.com · Initech</span></td><td><span class="badge keep">★ Keep this one</span></td></tr></table>
+<table class="members"><tr class=""><td><strong>Bob Wilson</strong><br><span class="dim">bob.wilson@initech.com · +1 (415) 555-0132 · Initech</span><br><span class="dim">5 fields filled · last updated May 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
+<tr class="keeper"><td><strong>Robert Wilson</strong><br><span class="dim">r.wilson@initech.com · Initech</span><br><span class="dim">7 fields filled · last updated Sep 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>phone</code> filled in from a duplicate: “+1 (415) 555-0132”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “r.wilson@initech.com”, discards “bob.wilson@initech.com”</li><li><code>firstname</code>: keeps “Robert”, discards “Bob”</li></ul></div>
 <div class="group">
 <div class="group-head"><h3>Contact group 4 — 2 records</h3><span class="matched">Matched on: Same name at same company</span></div>
-<table class="members"><tr class="keeper"><td><strong>Sarah Lee</strong><br><span class="dim">sarah.lee@globex.com · +1 312 555 0176</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Sarah Lee</strong><br><span class="dim">sarah@globex.com · Globex Inc</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<table class="members"><tr class="keeper"><td><strong>Sarah Lee</strong><br><span class="dim">sarah.lee@globex.com · +1 312 555 0176</span><br><span class="dim">6 fields filled · last updated Aug 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Sarah Lee</strong><br><span class="dim">sarah@globex.com · Globex Inc</span><br><span class="dim">4 fields filled · last updated Apr 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>company</code> filled in from a duplicate: “Globex Inc”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “sarah.lee@globex.com”, discards “sarah@globex.com”</li></ul></div>
 <h2>Companies — 2 duplicate groups</h2>
 <div class="group">
-<div class="group-head"><h3>Companie group 1 — 2 records</h3><span class="matched">Matched on: Same website domain</span></div>
-<table class="members"><tr class="keeper"><td><strong>Initech LLC</strong><br><span class="dim">initech.com · Software · Austin</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Initech</strong><br><span class="dim">www.initech.com</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<div class="group-head"><h3>Company group 1 — 2 records</h3><span class="matched">Matched on: Same website domain</span></div>
+<table class="members"><tr class="keeper"><td><strong>Initech LLC</strong><br><span class="dim">initech.com · Software · Austin</span><br><span class="dim">7 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Initech</strong><br><span class="dim">www.initech.com</span><br><span class="dim">2 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Initech LLC”, discards “Initech”</li><li><code>domain</code>: keeps “initech.com”, discards “www.initech.com”</li></ul></div>
 <div class="group">
-<div class="group-head"><h3>Companie group 2 — 2 records</h3><span class="matched">Matched on: Near-identical company name</span></div>
-<table class="members"><tr class="keeper"><td><strong>Umbrella Corporation</strong><br><span class="dim">umbrella-corp.com · Pharmaceuticals · Raccoon City</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Umbrella Corporaton</strong><br><span class="dim">—</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<div class="group-head"><h3>Company group 2 — 2 records</h3><span class="matched">Matched on: Near-identical company name</span></div>
+<table class="members"><tr class="keeper"><td><strong>Umbrella Corporation</strong><br><span class="dim">umbrella-corp.com · Pharmaceuticals · Raccoon City</span><br><span class="dim">5 fields filled · last updated Sep 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Umbrella Corporaton</strong><br><span class="dim">—</span><br><span class="dim">1 field filled · last updated Feb 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Umbrella Corporation”, discards “Umbrella Corporaton”</li></ul></div>
 <h2>Deals — 2 duplicate groups</h2>
 <div class="group">
 <div class="group-head"><h3>Deal group 1 — 2 records</h3><span class="matched">Matched on: Same deal name on same company</span></div>
-<table class="members"><tr class="keeper"><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · contractsent · Initech LLC</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · appointmentscheduled · Initech LLC</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
-<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<table class="members"><tr class="keeper"><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · contractsent · Initech LLC</span><br><span class="dim">8 fields filled · last updated Nov 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · appointmentscheduled · Initech LLC</span><br><span class="dim">4 fields filled · last updated May 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Further along the pipeline and more complete: in HubSpot&#x27;s default pipeline, Contract sent comes after Appointment scheduled; this record also has more filled in (8 fields against 4) and was updated most recently (Nov 2025 against May 2025).</p>
 <p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>dealstage</code>: keeps “contractsent”, discards “appointmentscheduled”</li></ul></div>
 <div class="group">
 <div class="group-head"><h3>Deal group 2 — 2 records</h3><span class="matched">Matched on: Same name, amount &amp; pipeline</span></div>
-<table class="members"><tr class="keeper"><td><strong>Website Redesign</strong><br><span class="dim">$5,000 · qualifiedtobuy</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
-<tr class=""><td><strong>Website Redesign</strong><br><span class="dim">$5,000</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<table class="members"><tr class="keeper"><td><strong>Website Redesign</strong><br><span class="dim">$5,000 · qualifiedtobuy</span><br><span class="dim">6 fields filled · last updated Oct 2025</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Website Redesign</strong><br><span class="dim">$5,000</span><br><span class="dim">3 fields filled · last updated Mar 2025</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
 <p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
 </div>
 
@@ -138,10 +138,12 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 <tr><td>Contact</td><td><strong>No Email</strong></td><td>No email address</td><td class="dim">Can&#x27;t be emailed or matched by email</td></tr>
 <tr><td>Contact</td><td><strong>noname@wayneenterprises.com</strong></td><td>No name</td><td class="dim">Shows up as a blank row in lists and reports</td></tr>
 <tr><td>Contact</td><td><strong>Solo Person</strong></td><td>No company linked</td><td class="dim">Invisible in account-based reporting</td></tr>
-<tr><td>Contact</td><td><strong>Test User, Demo Account</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
-<tr><td>Companie</td><td><strong>Umbrella Corporaton, No Domain Ltd</strong></td><td>No website domain</td><td class="dim">Can&#x27;t be matched or enriched</td></tr>
-<tr><td>Companie</td><td><strong>Record 2008</strong></td><td>No name</td><td class="dim">Shows up as a blank row in lists and reports</td></tr>
-<tr><td>Companie</td><td><strong>Test Company</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
+<tr><td>Contact</td><td><strong>Test User</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
+<tr><td>Contact</td><td><strong>Demo Account</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
+<tr><td>Company</td><td><strong>Umbrella Corporaton</strong></td><td>No website domain</td><td class="dim">Can&#x27;t be matched or enriched</td></tr>
+<tr><td>Company</td><td><strong>No Domain Ltd</strong></td><td>No website domain</td><td class="dim">Can&#x27;t be matched or enriched</td></tr>
+<tr><td>Company</td><td><strong>Record 2008</strong></td><td>No name</td><td class="dim">Shows up as a blank row in lists and reports</td></tr>
+<tr><td>Company</td><td><strong>Test Company</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
 </table>
 
 <h2>How a cleanup runs</h2>
@@ -166,8 +168,8 @@ ul.mini{margin:2px 0 6px;padding-left:20px}
 <div class="footer-grid">
 <div class="footer-col">
 <p class="footer-brand">Tavino</p>
-<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
-<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+<p>Tavino — small tools &amp; sourcing.</p>
+<p><a href="https://tavinosourcing.com/support/">Contact &amp; support</a></p>
 </div>
 <div class="footer-col">
 <p class="footer-head">Tavino Dedup</p>
