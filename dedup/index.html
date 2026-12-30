@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavino Dedup — HubSpot Duplicate Finder &amp; Safe Merge — Tavino</title>
+<meta name="description" content="Tavino Dedup scans your HubSpot contacts, companies and deals for duplicates, shows a free health report, and merges duplicates safely — one group at a time, with a full snapshot backup first. One-time cleanup, no subscription.">
+<link rel="canonical" href="https://tavinosourcing.com/dedup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tavino Dedup — HubSpot Duplicate Finder &amp; Safe Merge">
+<meta property="og:description" content="Free duplicate health scan for HubSpot. Safe, confirmed, one-group-at-a-time merging with a snapshot backup before anything changes.">
+<meta property="og:url" content="https://tavinosourcing.com/dedup/">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222c.css">
+<style id="nav-critical">
+.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
+.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
+.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById(site-nav);var o=n.classList.toggle(open);this.setAttribute(aria-expanded,o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a class="nav-link" data-pillar="sourcing" href="https://tavinosourcing.com/topics/">Sourcing</a>
+<a class="nav-link" data-pillar="pricing" href="https://tavinosourcing.com/pricing/">Pricing</a>
+<a class="nav-verify" data-pillar="verify" href="https://tavinosourcing.com/verify/">Check a quote</a>
+</nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino Dedup — HubSpot duplicate finder &amp; safe merge</p>
+<h1>Find the duplicates hiding in your HubSpot CRM — and merge them safely</h1>
+<p class="lede">Duplicate contacts, companies and deals creep in through imports, form fills and integrations, and most cleanup tools want an annual subscription priced by your record count. Tavino Dedup works differently: the health scan is free, cleanup is a one-time job, and nothing in your CRM changes until you confirm it — group by group, with a full backup first.</p>
+
+<h2>How it works</h2>
+<ol>
+<li><strong>Connect HubSpot.</strong> Install the app and approve the requested permissions: read access to contacts, companies and deals (to find duplicates), plus write access to those same objects — used only to run merges you explicitly confirm.</li>
+<li><strong>Run the free health scan.</strong> The scan reads every contact, company and deal and groups likely duplicates: same email (including Gmail dot and +tag variants), same phone number, same name at the same company, same company domain, near-identical company names, and deals that repeat a name on the same company. You also get a dirty-data summary — records missing an email, a name, or a company.</li>
+<li><strong>Review the merge plan.</strong> For every duplicate group, the plan names the record that should survive and why (most complete, most recently updated), shows which empty fields the survivor will gain, and lists every value that would be discarded. Nothing is merged at this stage.</li>
+<li><strong>Download your snapshot backup.</strong> Before any merge, the app exports the complete current records of every record in the plan into snapshot files you download and keep. Merging in HubSpot cannot be undone — the snapshot is your restore-by-hand backup, and the app refuses to merge a group whose snapshot is missing.</li>
+<li><strong>Confirm each group, one at a time.</strong> There is no &ldquo;merge all&rdquo; button. Each group merges only after you tick its own confirmation. After merging, the app re-checks that the duplicates are gone and the surviving record is intact, and every step is written to an audit log you can view at any time.</li>
+</ol>
+
+<h2>Pricing</h2>
+<p>The scan and the report are <strong>free</strong>. If you want us to run the cleanup, it is a <strong>one-time $29 per cleanup</strong> — no subscription, no per-record pricing, no annual plan for a job you do twice a year. If the scan finds nothing worth merging, you pay nothing.</p>
+
+<h2>Safety promises</h2>
+<ul>
+<li><strong>Snapshot before merge, always.</strong> No snapshot on file, no merge — enforced by the software, not by policy.</li>
+<li><strong>One group at a time.</strong> Every merge needs its own explicit confirmation. We never bulk-merge your CRM.</li>
+<li><strong>Audit log.</strong> Authorizations, scans, snapshot exports, merges and verifications are logged with timestamps, so you can replay exactly what happened.</li>
+<li><strong>Your data stays yours.</strong> Authorization tokens are encrypted at rest (AES-256-GCM). We do not sell data and never use your CRM data for advertising or model training. See the <a href="https://tavinosourcing.com/privacy/">privacy policy</a>.</li>
+</ul>
+
+<h2>Disconnecting</h2>
+<p>Uninstall the app in HubSpot (Settings &rarr; Integrations &rarr; Connected Apps) at any time. On disconnect we delete the stored authorization tokens for your account. Snapshots you downloaded stay with you; snapshot copies held for your plan are deleted on request.</p>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> — include your HubSpot portal ID and a one-line description of the problem. We reply within 2 business days.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
+<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Tavino Dedup</p>
+<ul>
+<li><a href="https://tavinosourcing.com/dedup/">Tavino Dedup</a></li>
+<li><a href="https://tavinosourcing.com/privacy/">Privacy policy</a></li>
+<li><a href="https://tavinosourcing.com/terms/">Terms of service</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>

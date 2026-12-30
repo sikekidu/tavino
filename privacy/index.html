@@ -36,7 +36,7 @@
 <article>
 <p class="meta">Tavino — Privacy Policy</p>
 <h1>Privacy Policy</h1>
-<p class="lede">Last updated: December 30, 2026. Tavino LLC (&ldquo;Tavino&rdquo;, &ldquo;we&rdquo;) operates tavinosourcing.com and the Tavino Sheets Sync app. This page describes what data we handle and what we do with it. The short version: we process the data needed to run the service you asked for, we do not sell data, and we do not use your business data for advertising.</p>
+<p class="lede">Last updated: December 30, 2026. Tavino LLC (&ldquo;Tavino&rdquo;, &ldquo;we&rdquo;) operates tavinosourcing.com and the Tavino Sheets Sync and Tavino Dedup apps. This page describes what data we handle and what we do with it. The short version: we process the data needed to run the service you asked for, we do not sell data, and we do not use your business data for advertising.</p>
 
 <h2>Tavino Sheets Sync (HubSpot &rarr; Google Sheets)</h2>
 <h3>What the app accesses</h3>
@@ -80,6 +80,25 @@
 <h3>Failure alert emails</h3>
 <p>If a sync fails, we email the contact address on file for your account with the failure type and how to restore the connection. These emails contain no store record contents.</p>
 
+<h2>Tavino Dedup (HubSpot duplicate finder &amp; safe merge)</h2>
+<h3>What the app accesses</h3>
+<ul>
+<li><strong>Read access</strong> to your contacts, companies and deals and their property definitions, used to scan for duplicates and dirty data (records missing an email, a name, or a company).</li>
+<li><strong>Write access</strong> to those same three objects, used for exactly one thing: running a merge you have explicitly confirmed for a specific duplicate group. The app never creates, edits, or deletes records outside a confirmed merge.</li>
+</ul>
+<h3>Where your data goes</h3>
+<p>During a scan, your records pass through our server in memory and are reduced to a duplicate report: groupings, counts, and the field comparisons shown in your merge plan. Before a merge can run, the app exports a <strong>snapshot</strong> — the complete current records of every record in the plan — which you download and keep as your backup. Snapshot copies are also held on our server with your plan so the merge gate can verify them; they are deleted when you disconnect or on request. Our logs record operational metadata and an audit trail of actions (scan, snapshot export, merge, verification) — the audit entries name record IDs and actions, not record contents beyond the field values shown in your own merge plan.</p>
+<h3>Authorization tokens</h3>
+<p>The app stores the OAuth refresh token for your HubSpot connection so scans and confirmed merges can run without asking you to sign in each time. Tokens are encrypted at rest on our server using AES-256-GCM authenticated encryption, inside a server directory that only the service account can access; the encryption key is kept in a separate file readable only by that account. Tokens are never shared with third parties.</p>
+<h3>What we never do</h3>
+<ul>
+<li>We do not sell, rent, or trade your data or your customers&rsquo; data.</li>
+<li>We do not use your CRM data to train models, build profiles, or advertise.</li>
+<li>We never merge without your per-group confirmation, and never merge a group whose snapshot backup is missing.</li>
+</ul>
+<h3>Disconnecting and deletion</h3>
+<p>Uninstalling the app in HubSpot (Settings &rarr; Integrations &rarr; Connected Apps) revokes access immediately. On disconnect we delete the stored authorization tokens and the server-held snapshot copies for your account; snapshots you downloaded remain yours. To request deletion of any remaining account information we hold, write to <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a> and we will confirm deletion by reply.</p>
+
 <h2>This website</h2>
 <p>The supplier-check tools on tavinosourcing.com run the quote or keyword you submit against our reference data to produce your result. If you email us or buy a report, we keep the correspondence and order details needed to deliver it and to meet accounting obligations. We use privacy-respecting analytics (Microsoft Clarity and Google Analytics) to understand which pages are useful; we do not sell analytics data.</p>
 
@@ -87,7 +106,7 @@
 <p>If this policy changes in a way that affects the Sheets Sync app&rsquo;s data handling, we will update this page and note the new date above before the change takes effect.</p>
 
 <h2>Contact</h2>
-<p>Tavino LLC — <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a>. Support for the HubSpot app: <a href="https://tavinosourcing.com/support/">tavinosourcing.com/support/</a>. Support for the Shopify app: <a href="https://tavinosourcing.com/support-shopify/">tavinosourcing.com/support-shopify/</a>.</p>
+<p>Tavino LLC — <a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a>. Support for the HubSpot app: <a href="https://tavinosourcing.com/support/">tavinosourcing.com/support/</a>. Support for the Shopify app: <a href="https://tavinosourcing.com/support-shopify/">tavinosourcing.com/support-shopify/</a>. Tavino Dedup: <a href="https://tavinosourcing.com/dedup/">tavinosourcing.com/dedup/</a>.</p>
 </article>
 </main>
 <footer class="site-footer">
