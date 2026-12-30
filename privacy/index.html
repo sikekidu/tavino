@@ -47,7 +47,7 @@
 <h3>Where your data goes</h3>
 <p>Your CRM records are copied to a spreadsheet in <em>your own</em> Google account. That copy belongs to you and stays under your control. During each sync run, records pass through our sync server in memory and are written to your sheet; we do not keep a separate copy of your CRM records after the run completes. Our run logs record only operational metadata — timestamps, record counts, success or failure, and error types — never record contents.</p>
 <h3>Authorization tokens</h3>
-<p>To sync on a schedule, the app stores OAuth refresh tokens for your HubSpot and Google connections. Tokens are stored on our sync server in access-restricted files (server directory accessible only to the service account; token files readable only by their owner). Tokens are used only to run your sync and to send you a failure alert if a connection breaks. They are never shared with third parties.</p>
+<p>To sync on a schedule, the app stores OAuth refresh tokens for your HubSpot and Google connections. Tokens are encrypted at rest on our sync server using AES-256-GCM authenticated encryption, inside a server directory that only the service account can access; the encryption key is kept in a separate file readable only by that account. Tokens are used only to run your sync and to send you a failure alert if a connection breaks. They are never shared with third parties.</p>
 <h3>What we never do</h3>
 <ul>
 <li>We do not sell, rent, or trade your data or your customers&rsquo; data.</li>
