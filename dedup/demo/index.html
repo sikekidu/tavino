@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Health Report — Tavino Dedup for HubSpot — Tavino</title>
+<meta name="description" content="A sample Tavino Dedup health report on sample data: duplicate groups for contacts, companies and deals, suggested keepers with reasons, discarded values, and a dirty-data list — exactly what the free scan produces for your HubSpot portal.">
+<link rel="canonical" href="https://tavinosourcing.com/dedup/demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tavino Dedup — Sample Health Report">
+<meta property="og:description" content="See exactly what the free HubSpot duplicate health scan finds: groups, keepers, discarded values and dirty data. Sample data, real report format.">
+<meta property="og:url" content="https://tavinosourcing.com/dedup/demo/">
+<link rel="icon" href="https://tavinosourcing.com/assets/brand/favicon.ico">
+<link rel="stylesheet" href="https://tavinosourcing.com/style-20261222c.css">
+<style id="nav-critical">
+.site-nav>a{margin-left:6px!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;padding:8px 14px!important;border-radius:999px!important;color:#0A2E5F!important;background:transparent!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;border:none!important}
+.site-nav>a:hover{background:rgba(10,46,95,.08)!important;color:#0A2E5F!important;text-decoration:none!important}
+.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+.site-nav>a.nav-active:hover{background:#0A2E5F!important;color:#fff!important}
+.site-nav>a.nav-verify{background:#F5A623!important;color:#231a00!important;font-weight:700!important;padding:8px 16px!important;border:1.5px solid transparent!important;border-radius:999px!important;margin-left:10px!important}
+.site-nav>a.nav-verify:hover{background:#ffb93e!important;color:#231a00!important;text-decoration:none!important}
+@media (max-width:860px){.site-nav>a{margin:2px 0!important;padding:11px 14px!important;font-size:16px!important;border-radius:12px!important}.site-nav>a.nav-active{background:#0A2E5F!important;color:#fff!important}.site-nav>a.nav-verify{margin:8px 0!important;text-align:center!important}}
+</style>
+<style>
+.sample-banner{background:#F5A623;color:#231a00;font-weight:700;text-align:center;padding:12px 16px;border-radius:12px;margin:18px 0;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat{background:#0A2E5F;color:#fff;border-radius:12px;padding:16px}
+.stat .num{font-size:30px;font-weight:800;line-height:1.1}
+.stat .lab{font-size:13px;opacity:.85}
+.stat.amber{background:#F5A623;color:#231a00}
+.group{border:1px solid #d7dee9;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+.group-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+.group-head h3{margin:0}
+.matched{font-size:13px;color:#5a6a82}
+table.members,table.dirty{width:100%;border-collapse:collapse;margin:10px 0}
+table.members td,table.dirty td,table.dirty th{padding:8px 10px;border-top:1px solid #e6ebf2;text-align:left;vertical-align:top}
+tr.keeper{background:#eef7ee}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.keep{background:#1d7a3a;color:#fff}
+.badge.merge{background:#eef1f6;color:#42506a}
+.dim{color:#5a6a82;font-size:13px}
+.keeper-reason{margin:8px 0 0}
+.note{margin:10px 0 2px}
+ul.mini{margin:2px 0 6px;padding-left:20px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.step{border:1px solid #d7dee9;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.step .n{font-size:22px;font-weight:800;color:#0A2E5F}
+.beforeafter{background:#0A2E5F;color:#fff;border-radius:12px;padding:18px;text-align:center;font-size:18px;margin:18px 0}
+.beforeafter strong{font-size:26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.cta-btn{display:inline-block;background:#0A2E5F;color:#fff!important;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none!important}
+.cta-btn.amber{background:#F5A623;color:#231a00!important}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://tavinosourcing.com/"><img src="https://tavinosourcing.com/assets/brand/avatar.png" alt="Tavino logo" width="36" height="36"><span>Tavino</span></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+<nav id="site-nav" class="site-nav">
+<a class="nav-link" data-pillar="sourcing" href="https://tavinosourcing.com/topics/">Sourcing</a>
+<a class="nav-link" data-pillar="pricing" href="https://tavinosourcing.com/pricing/">Pricing</a>
+<a class="nav-verify" data-pillar="verify" href="https://tavinosourcing.com/verify/">Check a quote</a>
+</nav>
+</header>
+<main>
+<article>
+<p class="meta">Tavino Dedup — Sample health report</p>
+<h1>This is what a Tavino Dedup health report looks like</h1>
+<div class="sample-banner">Sample data — 示例数据 · This report was generated by the real Tavino Dedup scanner, run on a made-up demo CRM. The people and companies below are fictional; the format, rules and wording are exactly what you get for your own portal.</div>
+<p class="lede">The free scan reads every contact, company and deal in the portal, groups the duplicates, names the record that should survive in each group — and shows you every value that would be discarded <em>before</em> anything is merged. Here is a complete sample run.</p>
+
+<h2>Scan summary</h2>
+<div class="stats">
+<div class="stat"><div class="num">43</div><div class="lab">records scanned (24 contacts · 12 companies · 7 deals)</div></div>
+<div class="stat"><div class="num">8</div><div class="lab">duplicate groups found</div></div>
+<div class="stat"><div class="num">17</div><div class="lab">records sitting in those groups</div></div>
+<div class="stat amber"><div class="num">9</div><div class="lab">redundant records to remove</div></div>
+<div class="stat"><div class="num">9</div><div class="lab">dirty records flagged</div></div>
+<div class="stat"><div class="num">34</div><div class="lab">records after cleanup (from 43)</div></div>
+</div>
+
+<h2>Contacts — 4 duplicate groups</h2>
+<div class="group">
+<div class="group-head"><h3>Contact group 1 — 3 records</h3><span class="matched">Matched on: Same email address, Same email (dot / +tag variant), Same phone number, Same name at same company</span></div>
+<table class="members"><tr class=""><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
+<tr class="keeper"><td><strong>John Smith</strong><br><span class="dim">john.smith@acme.com · +1 212 555 0147 · Acme</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Johnny Smith</strong><br><span class="dim">j.smith@acme.com · 212-555-0147 · Acme</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “john.smith@acme.com”, discards “j.smith@acme.com”</li><li><code>firstname</code>: keeps “John”, discards “Johnny”</li><li><code>phone</code>: keeps “+1 212 555 0147”, discards “212-555-0147”</li></ul></div>
+<div class="group">
+<div class="group-head"><h3>Contact group 2 — 2 records</h3><span class="matched">Matched on: Same email (dot / +tag variant), Same name at same company</span></div>
+<table class="members"><tr class="keeper"><td><strong>Jane Doe</strong><br><span class="dim">jane.doe@gmail.com · +1 628 555 0119 · Self-employed</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Jane Doe</strong><br><span class="dim">janedoe+newsletter@gmail.com · Self-employed</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “jane.doe@gmail.com”, discards “janedoe+newsletter@gmail.com”</li></ul></div>
+<div class="group">
+<div class="group-head"><h3>Contact group 3 — 2 records</h3><span class="matched">Matched on: Same phone number</span></div>
+<table class="members"><tr class=""><td><strong>Bob Wilson</strong><br><span class="dim">bob.wilson@initech.com · +1 (415) 555-0132 · Initech</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr>
+<tr class="keeper"><td><strong>Robert Wilson</strong><br><span class="dim">r.wilson@initech.com · Initech</span></td><td><span class="badge keep">★ Keep this one</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>phone</code> filled in from a duplicate: “+1 (415) 555-0132”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “r.wilson@initech.com”, discards “bob.wilson@initech.com”</li><li><code>firstname</code>: keeps “Robert”, discards “Bob”</li></ul></div>
+<div class="group">
+<div class="group-head"><h3>Contact group 4 — 2 records</h3><span class="matched">Matched on: Same name at same company</span></div>
+<table class="members"><tr class="keeper"><td><strong>Sarah Lee</strong><br><span class="dim">sarah.lee@globex.com · +1 312 555 0176</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Sarah Lee</strong><br><span class="dim">sarah@globex.com · Globex Inc</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note gain"><strong>Survivor gains:</strong></p><ul class="mini"><li><code>company</code> filled in from a duplicate: “Globex Inc”</li></ul><p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>email</code>: keeps “sarah.lee@globex.com”, discards “sarah@globex.com”</li></ul></div>
+<h2>Companies — 2 duplicate groups</h2>
+<div class="group">
+<div class="group-head"><h3>Companie group 1 — 2 records</h3><span class="matched">Matched on: Same website domain</span></div>
+<table class="members"><tr class="keeper"><td><strong>Initech LLC</strong><br><span class="dim">initech.com · Software · Austin</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Initech</strong><br><span class="dim">www.initech.com</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Initech LLC”, discards “Initech”</li><li><code>domain</code>: keeps “initech.com”, discards “www.initech.com”</li></ul></div>
+<div class="group">
+<div class="group-head"><h3>Companie group 2 — 2 records</h3><span class="matched">Matched on: Near-identical company name</span></div>
+<table class="members"><tr class="keeper"><td><strong>Umbrella Corporation</strong><br><span class="dim">umbrella-corp.com · Pharmaceuticals · Raccoon City</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Umbrella Corporaton</strong><br><span class="dim">—</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>name</code>: keeps “Umbrella Corporation”, discards “Umbrella Corporaton”</li></ul></div>
+<h2>Deals — 2 duplicate groups</h2>
+<div class="group">
+<div class="group-head"><h3>Deal group 1 — 2 records</h3><span class="matched">Matched on: Same deal name on same company</span></div>
+<table class="members"><tr class="keeper"><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · contractsent · Initech LLC</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Initech Expansion</strong><br><span class="dim">$45,000 · appointmentscheduled · Initech LLC</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+<p class="note drop"><strong>Values that would be discarded</strong> (shown before you confirm — nothing is lost silently):</p><ul class="mini"><li><code>dealstage</code>: keeps “contractsent”, discards “appointmentscheduled”</li></ul></div>
+<div class="group">
+<div class="group-head"><h3>Deal group 2 — 2 records</h3><span class="matched">Matched on: Same name, amount &amp; pipeline</span></div>
+<table class="members"><tr class="keeper"><td><strong>Website Redesign</strong><br><span class="dim">$5,000 · qualifiedtobuy</span></td><td><span class="badge keep">★ Keep this one</span></td></tr>
+<tr class=""><td><strong>Website Redesign</strong><br><span class="dim">$5,000</span></td><td><span class="badge merge">Merge in &amp; remove</span></td></tr></table>
+<p class="keeper-reason"><strong>Why this keeper:</strong> Most complete record — most recently updated.</p>
+</div>
+
+<h2>Dirty data — 9 records flagged</h2>
+<p>Not duplicates, but records that quietly break emailing, reporting and routing. The scan lists them; cleaning them up is your call.</p>
+<table class="dirty"><tr><th>Type</th><th>Record</th><th>Issue</th><th>Why it matters</th></tr>
+<tr><td>Contact</td><td><strong>No Email</strong></td><td>No email address</td><td class="dim">Can&#x27;t be emailed or matched by email</td></tr>
+<tr><td>Contact</td><td><strong>noname@wayneenterprises.com</strong></td><td>No name</td><td class="dim">Shows up as a blank row in lists and reports</td></tr>
+<tr><td>Contact</td><td><strong>Solo Person</strong></td><td>No company linked</td><td class="dim">Invisible in account-based reporting</td></tr>
+<tr><td>Contact</td><td><strong>Test User, Demo Account</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
+<tr><td>Companie</td><td><strong>Umbrella Corporaton, No Domain Ltd</strong></td><td>No website domain</td><td class="dim">Can&#x27;t be matched or enriched</td></tr>
+<tr><td>Companie</td><td><strong>Record 2008</strong></td><td>No name</td><td class="dim">Shows up as a blank row in lists and reports</td></tr>
+<tr><td>Companie</td><td><strong>Test Company</strong></td><td>Looks like test data</td><td class="dim">Inflates counts and skews metrics</td></tr>
+</table>
+
+<h2>How a cleanup runs</h2>
+<div class="flow">
+<div class="step"><div class="n">1</div><strong>You review the plan</strong><br>Every group above, with its keeper, its reasons and its discarded values. Nothing has changed in the CRM yet.</div>
+<div class="step"><div class="n">2</div><strong>Snapshot backup</strong><br>The full current records are exported to files you download and keep. No snapshot, no merge — the software refuses.</div>
+<div class="step"><div class="n">3</div><strong>Merge, one group at a time</strong><br>Each group merges only after its own confirmation. There is no “merge all” button.</div>
+<div class="step"><div class="n">4</div><strong>Re-scan verifies zero</strong><br>A fresh scan confirms the duplicates are gone and the survivors are intact; every step lands in an audit log.</div>
+</div>
+<div class="beforeafter">Before: <strong>43 records · 8 duplicate groups</strong> &nbsp;→&nbsp; After: <strong>34 records · 0 duplicate groups</strong></div>
+
+<h2>Run it on your own HubSpot — free</h2>
+<p>The scan and the report cost nothing, and the scan is read-only: nothing in your CRM changes until you confirm a merge plan, group by group. If you later want us to run the cleanup, it is a one-time $29 per cleanup — no subscription.</p>
+<div class="cta-row">
+<a class="cta-btn amber" href="https://dedup.tavinosourcing.com/install">Install Tavino Dedup &amp; run my free scan</a>
+<a class="cta-btn" href="https://tavinosourcing.com/dedup/">Back to the Tavino Dedup product page</a>
+</div>
+<p class="dim">Sample data notice: the CRM above is fictional demo data (24 contacts, 12 companies, 7 deals) shipped with the scanner for demonstration. Your report is generated from your portal only, and your data is never used for advertising or model training.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-col">
+<p class="footer-brand">Tavino</p>
+<p>China sourcing intelligence — check a 1688 supplier quote before you pay.</p>
+<p><a href="mailto:tavinosourcing@proton.me">tavinosourcing@proton.me</a></p>
+</div>
+<div class="footer-col">
+<p class="footer-head">Tavino Dedup</p>
+<ul>
+<li><a href="https://tavinosourcing.com/dedup/">Tavino Dedup</a></li>
+<li><a href="https://tavinosourcing.com/dedup/demo/">Sample health report</a></li>
+<li><a href="https://tavinosourcing.com/privacy/">Privacy policy</a></li>
+<li><a href="https://tavinosourcing.com/terms/">Terms of service</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>
