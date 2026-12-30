@@ -37,19 +37,17 @@
 <p class="meta">Tavino Dedup — HubSpot duplicate finder &amp; safe merge</p>
 <h1>Find the duplicates hiding in your HubSpot CRM — and merge them safely</h1>
 <p class="lede">Duplicate contacts, companies and deals creep in through imports, form fills and integrations, and most cleanup tools want an annual subscription priced by your record count. Tavino Dedup works differently: the health scan is free, cleanup is a one-time job, and nothing in your CRM changes until you confirm it — group by group, with a full backup first.</p>
-<p style="margin:20px 0"><a href="https://tavinosourcing.com/dedup/demo/" style="display:inline-block;background:#F5A623;color:#231a00;font-weight:700;font-size:16px;padding:12px 24px;border-radius:999px;text-decoration:none">See a sample report &rarr;</a> <span style="color:#5a6a82;font-size:14px">A complete health report on sample data — see exactly what the free scan finds before you install.</span></p>
+<p style="margin:20px 0 8px"><a href="https://dedup.tavinosourcing.com/install" style="display:inline-block;background:#F5A623;color:#231a00;font-weight:700;font-size:16px;padding:12px 24px;border-radius:999px;text-decoration:none">Run the free scan &rarr;</a> <a href="https://tavinosourcing.com/dedup/demo/" style="display:inline-block;background:#fff;color:#0A2E5F;border:1.5px solid #0A2E5F;font-weight:700;font-size:16px;padding:10.5px 22px;border-radius:999px;text-decoration:none">See a sample report</a></p>
+<p style="color:#5a6a82;font-size:14px;margin:0 0 4px">The scan is read-only &mdash; nothing changes in your HubSpot unless you approve a merge. New here? The sample report shows exactly what the free scan finds, on sample data.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;background:#eef4fb;border:1px solid #cfdeef;border-radius:12px;padding:12px 16px;margin:16px 0 4px;font-size:14px"><span>&check; <strong>Read-only</strong> scan</span><span>&check; <strong>Full snapshot</strong> before any merge</span><span>&check; <strong>You approve</strong> every group</span><span>&check; Tokens <strong>AES-256 encrypted</strong></span><span>&check; <strong>Disconnect deletes</strong> your tokens</span></div>
 
 <h2>How it works</h2>
 <ol>
-<li><strong>Connect HubSpot.</strong> Install the app and approve the requested permissions: read access to contacts, companies and deals (to find duplicates), plus write access to those same objects — used only to run merges you explicitly confirm.</li>
-<li><strong>Run the free health scan.</strong> The scan reads every contact, company and deal and groups likely duplicates: same email (including Gmail dot and +tag variants), same phone number, same name at the same company, same company domain, near-identical company names, and deals that repeat a name on the same company. You also get a dirty-data summary — records missing an email, a name, or a company.</li>
-<li><strong>Review the merge plan.</strong> For every duplicate group, the plan names the record that should survive and why (most complete, most recently updated), shows which empty fields the survivor will gain, and lists every value that would be discarded. Nothing is merged at this stage.</li>
-<li><strong>Download your snapshot backup.</strong> Before any merge, the app exports the complete current records of every record in the plan into snapshot files you download and keep. Merging in HubSpot cannot be undone — the snapshot is your restore-by-hand backup, and the app refuses to merge a group whose snapshot is missing.</li>
-<li><strong>Confirm each group, one at a time.</strong> There is no &ldquo;merge all&rdquo; button. Each group merges only after you tick its own confirmation. After merging, the app re-checks that the duplicates are gone and the surviving record is intact, and every step is written to an audit log you can view at any time.</li>
+<li><strong>Install &amp; connect.</strong> Install the app and approve the requested permissions: read access to contacts, companies and deals (to find duplicates), plus write access to those same objects &mdash; used only to run merges you explicitly confirm.</li>
+<li><strong>Free scan &amp; report.</strong> The scan reads every contact, company and deal and groups likely duplicates: same email (including Gmail dot and +tag variants), same phone number, same name at the same company, same company domain, near-identical company names, and deals that repeat a name on the same company. You also get a dirty-data summary &mdash; records missing an email, a name, or a company. The full report is yours to keep.</li>
+<li><strong>Review the plan (switch any keeper).</strong> For every duplicate group, the plan names the record that should survive and why (most complete, most recently updated), shows which empty fields the survivor will gain, and lists every value that would be discarded. If you disagree with a pick, switch the keeper &mdash; the plan updates to match. Nothing is merged at this stage.</li>
+<li><strong>Approve merges group by group.</strong> Before any merge, the app exports a complete snapshot of every record in the plan &mdash; a backup you download and keep. Merging in HubSpot cannot be undone, and the app refuses to merge a group whose snapshot is missing. There is no &ldquo;merge all&rdquo; button: each group merges only after you tick its own confirmation. After merging, the app re-checks that the duplicates are gone and the surviving record is intact, and every step is written to an audit log you can view at any time.</li>
 </ol>
-
-<h2>Pricing</h2>
-<p>The scan and the report are <strong>free</strong>. If you want us to run the cleanup, it is a <strong>one-time $29 per cleanup</strong> — no subscription, no per-record pricing, no annual plan for a job you do twice a year. If the scan finds nothing worth merging, you pay nothing.</p>
 
 <h2>Safety promises</h2>
 <ul>
@@ -64,6 +62,23 @@
 
 <h2>Contact</h2>
 <p>Questions or a problem to report? Use our <a href="https://tavinosourcing.com/support/">support page</a> — include your HubSpot portal ID and a one-line description of the problem. We reply within 2 business days.</p>
+
+<h2>FAQ</h2>
+<h3>Is my data safe?</h3>
+<p>The scan only reads &mdash; it never changes anything in your HubSpot. Your authorization tokens are stored encrypted (AES-256-GCM); we do not sell your data and never use it for advertising or model training. Merges run only on groups you approve, and only after a full snapshot backup you can download. Uninstall the app at any time and the stored tokens are deleted.</p>
+<h3>What if I disagree with which record should survive?</h3>
+<p>The plan is a proposal, not a decision. In the plan you can switch the keeper in any group &mdash; the fields the survivor would gain and the values that would be discarded update to match &mdash; and a group is merged only when you confirm it. Groups you never confirm are never touched.</p>
+<h3>How long does a scan take?</h3>
+<p>It depends on how many records your portal holds: most portals finish within a few minutes, and very large portals take longer. You get the full report as soon as the scan completes.</p>
+
+<h2>Pricing</h2>
+<p>The scan and the report are <strong>free</strong>. If you want us to run the cleanup, it is a <strong>one-time $29 per cleanup</strong> — no subscription, no per-record pricing, no annual plan for a job you do twice a year. If the scan finds nothing worth merging, you pay nothing.</p>
+
+<div style="background:#0A2E5F;color:#fff;border-radius:12px;padding:22px;text-align:center;margin:24px 0 4px">
+<p style="font-size:19px;font-weight:700;margin:0 0 6px">See what the free scan finds in your own HubSpot</p>
+<p style="opacity:.85;margin:0 0 14px">Free scan &amp; full report &middot; Cleanup is a one-time $29 if you want it &middot; No subscription</p>
+<p style="margin:0"><a href="https://dedup.tavinosourcing.com/install" style="display:inline-block;background:#F5A623;color:#231a00;font-weight:700;font-size:16px;padding:12px 24px;border-radius:999px;text-decoration:none">Run the free scan &rarr;</a></p>
+</div>
 </article>
 </main>
 <footer class="site-footer">
