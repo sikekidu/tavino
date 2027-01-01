@@ -2606,6 +2606,7 @@ GEO_EXTRA_PAGES = [
     ('section-301-china-exclusions-expire-january-2027', 'Section 301 China exclusions expire 9 January 2027'),
     ('us-kitchen-cabinet-vanity-tariff-50-percent-january-2027', 'US kitchen cabinet and vanity tariff 50% from 1 January 2027'),
     ('eu-battery-passport-february-2027-china-supplier', 'EU battery passport from 18 February 2027: data to get from a Chinese supplier'),
+    ('cbam-default-value-mark-up-20-percent-2027-china-supplier', 'CBAM default values get a 20% mark-up in 2027: verified data from a Chinese supplier'),
     ('factory-or-trading-company-china', 'Factory or trading company? How to tell'),
     ('1688-supplier-scams', '1688 supplier scams: 9 patterns'),
     ('questions-to-ask-chinese-supplier-before-deposit', 'Questions to ask before paying a deposit'),
@@ -2658,10 +2659,10 @@ for tslug, tname, intent, tlede, items in TOPICS:
 _geo_links = lambda items: ''.join(f'<li><a href="{BASE}/{s}/">{html.escape(t)}</a></li>' for s, t in items)
 _geo_section = ('<div class="hub-list">\n<h2>Buyer questions, answered with sampled evidence</h2>\n'
     '<p>Direct answers to the questions importers ask before money moves, built on our sampled 1688 evidence (665 independent shops, 1,109 listings).</p>\n'
-    '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:19]) + '</ul>\n'
-    '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[19:24]) + '</ul>\n'
-    '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[24:32]) + '</ul>\n'
-    '<h3>Category price bands</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[32:38]) + '</ul>\n' + '<h3>Keyword audit: which keywords can a small site win?</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[38:]) + '</ul>\n</div>\n')
+    '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:20]) + '</ul>\n'
+    '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[20:25]) + '</ul>\n'
+    '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[25:33]) + '</ul>\n'
+    '<h3>Category price bands</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[33:39]) + '</ul>\n' + '<h3>Keyword audit: which keywords can a small site win?</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[39:]) + '</ul>\n</div>\n')
 topics_page = f"""{head('Sourcing — China sourcing intelligence | Tavino', 'Tavino sourcing desk by topic: What is trending in China, what things cost, whether a supplier is real, which trade rules apply, and data & tools. First-hand information from China, routed by what you came to find out.', '/topics/', 'assets/img/reports/kg-test.png')}
 <body>
 {HEADER}
