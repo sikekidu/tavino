@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """1688 Bait-Price Checklist PDF v2 — table-first, report standard.
-Data: Tavino KB, 665 shops / 1,109 listings, 7 categories (Dec 2026)."""
+Data: Tavino KB, 1,301 sampled shops / 2,684 listings, 16 categories in depth (Jan 2027); price-band table shows original 7."""
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor, white
@@ -55,7 +55,7 @@ c.setAuthor("Tavino")
 
 y = header(c, "TAVINO · CHINA SOURCING INTELLIGENCE",
            "1688 Bait-Price Checklist",
-           "7 signs a quote is fake — built from 665 sampled shops / 1,109 listings, 7 categories")
+           "7 signs a quote is fake — built from 1,301 sampled shops / 2,684 listings, 16 categories in depth (table: original 7)")
 c.setFillColor(RED); c.roundRect(MX, y-11*mm, CW, 12*mm, 2*mm, fill=1, stroke=0)
 c.setFillColor(white); c.setFont("Helvetica-Bold", 11.5)
 c.drawString(MX+4*mm, y-7.5*mm, "Verdict first: in equipment categories, most quotes are bait. Check before you chat.")

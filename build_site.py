@@ -11,7 +11,7 @@ def _safe_copy(src,dst):
     if os.path.exists(src):
         os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy(src,dst)
 
-ROOT = os.path.expanduser('~/workspace/tavino-site')
+ROOT = os.path.dirname(os.path.abspath(__file__))  # 2027-01-02: build in place (clone-safe)
 VA = os.path.expanduser('~/workspace/tavino-verify-agent')
 CE = os.path.expanduser('~/workspace/tavino-car-export')
 AF = os.path.expanduser('~/workspace/tavino-air-freshener')
@@ -22,7 +22,7 @@ BASE = 'https://tavinosourcing.com'
 # 2026-12-25 silva: automation/templates/podcast offline (noindex, out of sitemap/nav), files kept.
 OFFLINE_PATHS = {'/youtube-transcript/', '/studio/', '/automation/', '/templates/', '/podcast/'}
 # Import-cost guide pages total: 60 sampled categories + 3 equipment guides (2026-12-18). Update when adding guide pages; hub meta uses len(CATEGORIES)+len(EQUIPMENT).
-GUIDE_COUNT = 68
+GUIDE_COUNT = 74  # 2027-01-02: +6 KB-expansion equipment guides
 BEEHIIV_FORM = '555f4204-f902-49b1-97fd-2a1af6e33046'
 # 2026-12-22 silva: email gate incl. weekly-brief Beehiiv form offline, NOT deleted.
 # Restore = set True (form id/embed code kept below; Beehiiv account untouched).
@@ -1718,7 +1718,7 @@ guide_cards += guide_card(A3[0], t3, D3, 'Field note', '$15,020',
                           'what an $8,900 Chery costs landed in Lagos — FOB, freight and the full tax stack')
 guide_cards += guide_card(A1[0], t1_title, D1, 'Guide', '5 steps',
                           'the desk check to run on any 1688 supplier before money moves')
-home_desc = 'Check a 1688 supplier quote before you pay: 2 free instant checks from 665 sampled shops and 1,109 listings across 7 categories in depth, plus 68 import-cost category guides.'
+home_desc = 'Check a 1688 supplier quote before you pay: 2 free instant checks from 1,301 sampled shops and 2,684 listings across 16 categories in depth, plus 74 import-cost category guides.'
 home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_desc, '/', 'assets/img/a1/img-1.jpg')}
 <body>
 {HEADER}
@@ -1727,16 +1727,16 @@ home = f'''{head('Tavino — Check a 1688 Supplier Quote Before You Pay', home_d
 <span class="fshape s1" aria-hidden="true"></span><span class="fshape s2" aria-hidden="true"></span><span class="fshape s3" aria-hidden="true"></span><span class="fshape s4" aria-hidden="true"></span>
 <div class="hero-grid"><div class="hero-left"><span class="feyebrow">China sourcing intelligence</span>
 <h1>Check the quote.<br><span class="grad">Before you pay.</span></h1>
-<p class="flede">Before you pay a deposit, check the quote against 665 real 1688 shops. Two checks free, no signup.</p>
+<p class="flede">Before you pay a deposit, check the quote against 1,301 sampled 1688 shops. Two checks free, no signup.</p>
 <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px"><a class="fbtn fbtn-navy" href="{BASE}/verify/">Check</a><button type="button" class="fbtn fbtn-light copy-email" data-email="tavinosourcing@proton.me" title="Click to copy">Copy our email</button><a class="fbtn fbtn-light" href="{BASE}/checklist/">Free checklist</a></p></div>
 <div style="margin:0;background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:18px 22px;text-align:left;box-shadow:0 10px 30px rgba(10,46,95,.08)">
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5b6a78;font-weight:700">Sample verdict</div><div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><b style="color:#0A2E5F;font-size:24px">The quote is too cheap</b> <span style="background:#fdecec;color:#b3261e;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap;flex:none;margin-left:12px">Bait price</span></div><div style="height:13px;border-radius:7px;background:linear-gradient(90deg,#e8a09a 0 32%,#f3d9a4 32% 48%,#a8d5b5 48% 100%);position:relative;margin:16px 0 6px"><i style="position:absolute;left:18%;top:-6px;width:4px;height:25px;background:#1c2733;border-radius:2px"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6a78"><span>Bait zone</span><span>Credible band</span></div>
-<p style="margin:8px 0 0;color:#445">Across 1,109 sampled 1688 listings, only 15% carried a factory signal and 68% carried neither factory nor trading signal. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for.</p>
+<p style="margin:8px 0 0;color:#445">In our Dec 2026 sample of 1,109 sampled 1688 listings, only 15% carried a factory signal and 68% carried neither factory nor trading signal. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for.</p>
 </div></div>
 <style>.hero-grid{{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left;max-width:1060px;margin:0 auto}}.hero-left .flede{{margin-left:0}}.fhero h1{{text-align:left}}.fhero .feyebrow{{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:.14em}}@media(max-width:860px){{.hero-grid{{grid-template-columns:1fr}}</style><script>
 (function(){{
 var cards=[
-{{t:"The quote is too cheap",r:"Bait price",rc:"#b3261e",rb:"#fdecec",pos:14,p:"Across 1,109 sampled 1688 listings, only 15% carried a factory signal and 68% carried neither factory nor trading signal. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for."}},
+{{t:"The quote is too cheap",r:"Bait price",rc:"#b3261e",rb:"#fdecec",pos:14,p:"In our Dec 2026 sample of 1,109 sampled 1688 listings, only 15% carried a factory signal and 68% carried neither factory nor trading signal. A price far below the credible band is usually a deposit, a part, or a different configuration — not the product you asked for."}},
 {{t:"“Factory” may be a trader",r:"Identity check",rc:"#b3261e",rb:"#fdecec",pos:26,p:"Only 15% of sampled listings carried a factory signal; 68% carried neither signal. The badge on the page is a claim, not a verification — we cross-check shop age, badges, repeat-buyer rate and business registration."}},
 {{t:"New shop, old promises",r:"Age signal",rc:"#9a6a00",rb:"#fdf0d5",pos:34,p:"Shops aged 1–2 years bait-price 49.4% of judged listings; 11+ year shops, 31.5%. Before a deposit moves, check how long the shop has actually existed — and whether the company behind it matches."}},
 {{t:"Certificate claimed ≠ verified",r:"Paper check",rc:"#9a6a00",rb:"#fdf0d5",pos:44,p:"Only 18% of sampled shops display a certificate number at all, and a displayed number still needs format and issuer checks. CE on the listing is not CE on your shipment — ask for the evidence before paying."}}
@@ -1754,7 +1754,7 @@ function reset(){{clearInterval(timer);timer=setInterval(function(){{show((idx+1
 Array.prototype.forEach.call(dots.children,function(d,j){{d.style.background=j===0?"#F5A623":"#d8d2c6"}});
 card.addEventListener("mouseenter",function(){{clearInterval(timer)}});card.addEventListener("mouseleave",reset);reset();
 }})();
-</script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>category guides (import cost)</span></div><div><b>665</b><span>shops in the structured check library (1,109 listings, 7 categories in depth)</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>1,263</b><span>listings sampled across 8 categories (bait-price audit)</span></div></div>
+</script><div class="fstats"><div><b>{GUIDE_COUNT}</b><span>category guides (import cost)</span></div><div><b>1,301</b><span>sampled shops in the structured check library (2,684 listings, 16 categories in depth)</span></div><div><b>48h</b><span>deep report turnaround</span></div><div><b>1,263</b><span>listings sampled across 8 categories (bait-price audit)</span></div></div>
 <script>
 fetch("/stats.json").then(function(r){{return r.json()}}).then(function(s){{
 var b=document.querySelectorAll(".fstats b");if(b.length<2)return;
@@ -1768,7 +1768,7 @@ if(s.shops)b[1].textContent=s.shops;
 <div class="fdoors">
 <a class="fdoor" style="grid-column:1/-1" href="{BASE}/topics/"><span class="fd-num">SOURCING</span><h3>China sourcing intelligence</h3><p>What things cost, who really makes them — checked before deposits move.</p><span class="fd-go">Enter sourcing <span class="fd-arrow">→</span></span></a>
 <a class="fdoor" href="{BASE}/pricing/"><span class="fd-num">PRICING</span><h3>Free, $9, or $79 deep check</h3><p>Two full evidence packs free. $9 buys three more checks plus $10 credit toward the $79 deep report.</p><span class="fd-go">See pricing <span class="fd-arrow">→</span></span></a>
-<a class="fdoor" href="{BASE}/1688-bait-price-audit/"><span class="fd-num">AUDIT</span><h3>1688 bait-price audit</h3><p>What 1,109 listings across 665 shops actually charge — and where the bait sits, category by category.</p><span class="fd-go">Read the audit <span class="fd-arrow">→</span></span></a>
+<a class="fdoor" href="{BASE}/1688-bait-price-audit/"><span class="fd-num">AUDIT</span><h3>1688 bait-price audit</h3><p>What 1,263 audited listings actually charge — and where the bait sits, category by category.</p><span class="fd-go">Read the audit <span class="fd-arrow">→</span></span></a>
 </div>
 <section style="max-width:880px;margin:34px auto 0;text-align:left">
 <h2 style="text-align:center">Start here: importing from China</h2>
@@ -2658,7 +2658,7 @@ for tslug, tname, intent, tlede, items in TOPICS:
                      f'<span class="topic-meta">{html.escape(intent)} · {len(items)} pages</span></div></a>\n')
 _geo_links = lambda items: ''.join(f'<li><a href="{BASE}/{s}/">{html.escape(t)}</a></li>' for s, t in items)
 _geo_section = ('<div class="hub-list">\n<h2>Buyer questions, answered with sampled evidence</h2>\n'
-    '<p>Direct answers to the questions importers ask before money moves, built on our sampled 1688 evidence (665 independent shops, 1,109 listings).</p>\n'
+    '<p>Direct answers to the questions importers ask before money moves, built on our sampled 1688 evidence (1,301 sampled independent shops, 2,684 listings, 16 categories in depth).</p>\n'
     '<h3>Verify a supplier / avoid scams</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[:20]) + '</ul>\n'
     '<h3>Platforms and finding factories</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[20:25]) + '</ul>\n'
     '<h3>Import process, cost and compliance</h3><ul>' + _geo_links(GEO_EXTRA_PAGES[25:33]) + '</ul>\n'
@@ -2945,7 +2945,7 @@ EQUIPMENT = [
   rows=[('Alibaba (export list prices)','$800&ndash;6,380','Extremely wide band: 100W&ndash;3000W, pulsed vs continuous, handheld vs cabinet mixed together. List prices, not quotes.'),
         ('1688 (domestic wholesale)','&yen;15,000&ndash;57,000 credible whole machines','Sampled 180 listings on 1688, 2026-12-18. Credible whole-machine list prices (&ge;&yen;10,000, n=40) median &yen;34,190: pulsed 100&ndash;300W median &yen;35,496; continuous 1500&ndash;6000W median &yen;23,996. Roughly three quarters of search results are bait prices &mdash; deposits, accessories, or cheapest-SKU figures like &yen;12&ndash;40 &mdash; so every listing needs SKU-by-SKU verification before its price means anything. That verification is exactly what our check does.'),
         ('US retail (US warehouse)','1000W &asymp;$9,069; 3000W &asymp;$14,545','Landed, supported, and priced with US-side compliance and warranty baked in.')],
-  source='Price anchors checked 2026-12-18 from Alibaba category listings, US retail listings, and a 180-listing 1688 sample (2026-12-18). Alibaba and 1688 figures are list prices across mixed specifications &mdash; compare like-for-like wattage and laser type only.',
+  source='Re-sampled 2026-12-24: 180 listings, 69 shops (all with detail); 59.4% of title-matched listings (95/160) under the ¥10,000 floor, credible median ¥26,000 (n=65). Earlier anchors checked 2026-12-18 from Alibaba category listings, US retail listings, and a 180-listing 1688 sample (2026-12-18). Alibaba and 1688 figures are list prices across mixed specifications &mdash; compare like-for-like wattage and laser type only.',
   payback='''<p>Short-video math usually divides the Alibaba price by a day rate and calls it payback. The honest stack is: machine + sea/air freight for a heavy, fragile optical system + duty + FDA compliance work + safety eyewear, fume extraction and training + the jobs you cannot take while the machine is down waiting on a part from Shenzhen. Run your own numbers as break-even jobs: <em>landed total &divide; net margin per job</em>. Purely as arithmetic, a $9,000 landed machine needs 30 jobs at $300 net margin or 90 jobs at $100 &mdash; your local demand for rust removal, paint stripping and weld cleaning decides which side of that line you land on, not the listing price. Beware the $150&ndash;300 &ldquo;cordless laser guns&rdquo; in social ads: real industrial machines start around $5,100, and the cheap guns are the scam that creates demand for verification in the first place.</p>''',
   pitfalls='''<ul>
 <li><strong>Spec fraud is the core trap.</strong> A &ldquo;3000W&rdquo; listing may be peak power, a smaller source overdriven, or a continuous-wave unit sold where a pulsed unit was promised. The laser source brand and model, measured output, and cooling type belong in the contract &mdash; not in a chat screenshot.</li>
@@ -2966,7 +2966,7 @@ EQUIPMENT = [
   rows=[('Factory-direct US price (Guangzhou makers)','$4,800&ndash;5,299','Exported to 130+ countries, US warehousing offered. The factory has already captured most of the import margin.'),
         ('1688 (domestic wholesale)','Manual stall machines &yen;215&ndash;988; vending listings mostly bait','Sampled 180 listings on 1688, 2026-12-18. Of 21 fully automatic vending listings, 18 are priced at or below &yen;1,000 &mdash; deposit or cheapest-SKU bait figures, not machine prices; the only credible whole-machine list price in the sample is &yen;24,120 (one listing, an anchor not a band). Manual stall machines are the honest end of the search page: core band &yen;215&ndash;988, median &yen;384 (n=52), cart models at the top. Home and toy machines (median &asymp;&yen;72) dominate the results and drag every average down. No 1688 price in this category means anything until the exact SKU is verified &mdash; that verification is exactly what our check does.'),
         ('Vendor payback claims','&asymp;$0.31 cost vs $5&ndash;10 selling price','Manufacturer marketing figures &mdash; directionally useful, not a promise. Location decides the real number.')],
-  source='Price anchors checked 2026-12-18 from Guangzhou factory-direct US listings, vendor economics pages, and a 180-listing 1688 sample (2026-12-18). Payback figures are vendor-stated and downgraded accordingly; 1688 figures are list prices across mixed machine types &mdash; compare like-for-like only.',
+  source='Re-sampled 2026-12-24: 180 listings, 107 shops (all with detail); 95.1% of title-matched listings (154/162) under the ¥5,000 floor, credible median ¥25,500 (n=8, thin — treat as anchor, not band). Earlier anchors checked 2026-12-18 from Guangzhou factory-direct US listings, vendor economics pages, and a 180-listing 1688 sample (2026-12-18). Payback figures are vendor-stated and downgraded accordingly; 1688 figures are list prices across mixed machine types &mdash; compare like-for-like only.',
   payback='''<p>The vendor version: sugar and stick cost about $0.31, a cotton candy sells for $5&ndash;10, so the machine &ldquo;pays back in weeks.&rdquo; The honest version adds the three lines vendors leave out: <strong>location rent or revenue share (typically 10&ndash;30%)</strong>, your time restocking and cleaning a sugar machine in a public place, and downtime when a heating head or payment module fails. At a strong location &mdash; mall, cinema, tourist flow &mdash; the unit economics can genuinely work. At a weak location the same machine is a $5,000 ornament. Price the location before you price the machine: footfall, opening hours, who else sells snacks within sight, and what the venue charges for the corner.</p>''',
   pitfalls='''<ul>
 <li><strong>Food safety is local.</strong> CE/UKCA/RoHS from the factory does not replace your city or state food-vending rules, health permits, and cleaning requirements for a machine that heats sugar in public.</li>
@@ -2987,7 +2987,7 @@ EQUIPMENT = [
   rows=[('Import-channel platform units','$1,099&ndash;2,199','Platform and rotating arm; camera, lighting, props and software often extra. Confirm what is in the crate.'),
         ('1688 (domestic wholesale)','&yen;2,000&ndash;5,000 core band','Sampled 128 listings on 2026-12-18: of 86 rotating-platform units, 34 listed under &yen;1,000 are deposit or entry-SKU bait prices; credible complete units (52 listings at &yen;1,000+) median &yen;2,645. Mirror booths, overhead rigs and inflatable enclosures are different products mixed into the same search page &mdash; without checking the specification, the price means nothing.'),
         ('US complete setups','$1,949&ndash;3,349','Bundled with local support, financing and software onboarding &mdash; the competition is service, not hardware.')],
-  source='Price and rental anchors checked 2026-12-18 from US operator and booking-platform sources (average booking &asymp;$681 across roughly 118,000 bookings) and import-channel listings. Rental figures are market benchmarks, not guaranteed income.',
+  source='Re-sampled 2026-12-28: 180 listings, 39 shops (32 with detail); 38.2% of title-matched listings (68/178) under the ¥1,000 floor, credible median ¥2,645 (n=110). Earlier price and rental anchors checked 2026-12-18 from US operator and booking-platform sources (average booking &asymp;$681 across roughly 118,000 bookings) and import-channel listings. Rental figures are market benchmarks, not guaranteed income.',
   payback='''<p>At an average booking near $681, a $2,500 landed setup grosses its cost back in about four events &mdash; before the lines the ads omit: <strong>software subscriptions of roughly $499&ndash;1,799 per year</strong> for capture, effects and sharing, liability insurance venues increasingly require, transport and an attendant for every event, and the seasonality of weddings and corporate parties in your city. The honest question is not &ldquo;how many events to pay back?&rdquo; but &ldquo;how many events can I actually book per month, at what price, against how many local competitors?&rdquo; Count competitors within driving distance before you count profit.</p>''',
   pitfalls='''<ul>
 <li><strong>Software is the product.</strong> Guests judge the video, not the platform. Confirm which app the unit runs, subscription cost after year one, offline behaviour at venues with bad signal, and whether your branding can replace the vendor watermark.</li>
@@ -3109,6 +3109,125 @@ EQUIPMENT = [
         'Payment-system compatibility with your market, refrigeration performance and refrigerant legality, telemetry that works in your country, and signed placement locations before purchase.')]),
 ]
 
+# 2027-01-02 KB expansion: 6 new equipment guides (sampled 2026-12-28/29, floors Silva-approved 2027-01-02)
+NEW_EQUIPMENT = [
+ dict(slug='cold-plunge-tubs', name='Cold Plunge Tubs',
+  title='Importing Cold Plunge Tubs from China: 1688 Prices & Bait Share',
+  desc='Cold plunge tub prices on 1688: 74.0% of title-matched listings sit under the ¥2,000 credible floor; credible median ¥5,240 (n=38). Sampled 180 listings, 2026-12-28.',
+  lede='We sampled <strong>180 cold plunge tub listings</strong> on 1688 (first three search pages, 2026-12-28; 78 shops, 67 with shop detail collected). <strong>74.0% of title-matched listings (108/146)</strong> sit under the &yen;2,000 credible floor &mdash; deposits, inflatable pools, or chiller-only SKUs wearing a tub photo. Credible complete units median <strong>&yen;5,240 (n=38)</strong>.',
+  rows=[('1688 title-matched listings','146 of 180 sampled','First three search pages, 2026-12-28; 24 promoted listings included and flagged in our data.'),
+        ('Bait share','74.0% under &yen;2,000','108 of 146 title-matched listings below the credible floor.'),
+        ('Credible median','&yen;5,240 (n=38)','Complete-unit list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-28 (180 listings, 78 shops, 67 with detail; shop years shown for 88.9% of listings, repeat-buyer rate for 84.4%, MOQ=1 on 80.0%). First three search pages, not whole-site. Floor &yen;2,000 set from the sampled price distribution.',
+  payback='''<p>Cold plunge payback is utilisation math: sessions per day, membership or rental price, water treatment and chiller running costs, and downtime when a chiller or pump fails far from the factory. Budget from the credible band (&yen;5,240 median in our sample), then add freight for a bulky insulated tub, duty, and a spare chiller/pump plan &mdash; the search-page price will not survive contact with a specification.</p>''',
+  pitfalls='''<ul>
+<li><strong>Chiller spec is the product.</strong> Cooling capacity, lowest temperature held under load, and insulation decide whether the tub works; a cheap listing often prices the tub without the chiller.</li>
+<li><strong>Water hygiene.</strong> Filtration, ozone/UV and drainage design matter for commercial use; confirm what is included and what consumables cost.</li>
+<li><strong>Electrical and safety.</strong> Voltage, plug, RCD/GFCI expectations and local rules for water-plus-electricity equipment differ by market.</li>
+<li><strong>Freight volume.</strong> Insulated tubs ship mostly air; quote freight on packed dimensions before comparing factory prices.</li>
+</ul>''',
+  faq=[('How much does a cold plunge tub cost from China?',
+        'Credible complete-unit list prices on 1688 median ¥5,240 across 38 listings (sampled 2026-12-28); 74.0% of title-matched listings were under the ¥2,000 credible floor. Chiller capacity and insulation decide the real quote.'),
+       ('Why are cold plunge tubs on 1688 listed so cheap?',
+        'Most cheap listings are deposits, inflatable pools, or tub-only/chiller-only SKUs. Only 38 of 146 title-matched listings in our sample carried credible complete-unit prices.')]),
+ dict(slug='sauna-rooms', name='Sauna Rooms',
+  title='Importing Sauna Rooms from China: 1688 Prices & Bait Share',
+  desc='Sauna room prices on 1688: 68.8% of title-matched listings sit under the ¥3,000 credible floor; credible median ¥8,434 (n=48). Sampled 173 listings, 2026-12-28.',
+  lede='We sampled <strong>173 sauna room listings</strong> on 1688 (first three search pages, 2026-12-28; 53 shops, 34 with shop detail collected). <strong>68.8% of title-matched listings (106/154)</strong> sit under the &yen;3,000 credible floor, and 116 of the 173 listings were promoted placements &mdash; this search page is mostly advertising. Credible complete units median <strong>&yen;8,434 (n=48)</strong>. Shop-signal coverage here is thin (years shown for 41.0% of listings), so treat seller claims with extra care.',
+  rows=[('1688 title-matched listings','154 of 173 sampled','First three search pages, 2026-12-28; 116 promoted listings (67%) included and flagged in our data.'),
+        ('Bait share','68.8% under &yen;3,000','106 of 154 title-matched listings below the credible floor.'),
+        ('Credible median','&yen;8,434 (n=48)','Complete-unit list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-28 (173 listings, 53 shops, 34 with detail; shop years and repeat-buyer rate shown for only 41.0% of listings, MOQ=1 on 62.4%). First three search pages, not whole-site. Floor &yen;3,000 set from the sampled price distribution.',
+  payback='''<p>Sauna payback depends on whether the unit is for home resale, a gym, or a rental property: installation, electrical work, heater replacement and timber quality decide lifetime cost more than the factory price. Budget from the credible band (&yen;8,434 median in our sample) plus freight for flat-packed timber, duty, and local electrical certification.</p>''',
+  pitfalls='''<ul>
+<li><strong>Timber species and thickness.</strong> Cheap listings substitute fast-grown softwood for cedar/hemlock; species, board thickness and moisture content belong in the contract.</li>
+<li><strong>Heater and controls.</strong> Heater brand/power, control panel and safety cut-offs must match your voltage and local electrical rules.</li>
+<li><strong>Promoted-page distortion.</strong> Two thirds of sampled listings were promoted placements; ranking on this page is bought, not earned.</li>
+<li><strong>Thin shop signals.</strong> Years/repeat-rate were shown for only 41.0% of sampled listings &mdash; verify the factory identity before any deposit.</li>
+</ul>''',
+  faq=[('How much does a sauna room cost from China?',
+        'Credible complete-unit list prices on 1688 median ¥8,434 across 48 listings (sampled 2026-12-28); 68.8% of title-matched listings were under the ¥3,000 credible floor. Timber species, size and heater decide the real quote.'),
+       ('Why are sauna rooms on 1688 listed so cheap?',
+        'Most cheap listings are deposits, sauna blankets/tents, or heater-only SKUs, and 67% of the sampled page was promoted placements. Only 48 of 154 title-matched listings carried credible complete-unit prices.')]),
+ dict(slug='golf-simulators', name='Golf Simulators',
+  title='Importing Golf Simulators from China: 1688 Prices & Bait Share',
+  desc='Golf simulator prices on 1688: 63.3% of title-matched listings sit under the ¥3,000 credible floor; credible median ¥7,857 (n=36). Sampled 175 listings, 2026-12-29.',
+  lede='We sampled <strong>175 golf simulator listings</strong> on 1688 (first three search pages, 2026-12-29; 85 shops, 73 with shop detail collected). <strong>63.3% of title-matched listings (62/98)</strong> sit under the &yen;3,000 credible floor &mdash; practice nets, mats and sensors sold under simulator photos. Credible complete setups median <strong>&yen;7,857 (n=36)</strong>.',
+  rows=[('1688 title-matched listings','98 of 175 sampled','First three search pages, 2026-12-29; 42 promoted listings included and flagged in our data.'),
+        ('Bait share','63.3% under &yen;3,000','62 of 98 title-matched listings below the credible floor.'),
+        ('Credible median','&yen;7,857 (n=36)','Complete-setup list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-29 (175 listings, 85 shops, 73 with detail; shop years shown for 83.4% of listings, repeat-buyer rate for 79.4%, MOQ=1 on 84.0%). First three search pages, not whole-site. Floor &yen;3,000 set from the sampled price distribution.',
+  payback='''<p>A golf simulator is a system, not a box: launch monitor, impact screen, enclosure, projector, hitting mat and software licences. Payback for a commercial bay is booked hours; for home resale it is whether the software keeps working and updating. Budget from the credible band (&yen;7,857 median in our sample) and price every component in writing &mdash; the cheap listing is usually one component.</p>''',
+  pitfalls='''<ul>
+<li><strong>Component bait.</strong> The displayed price is often a net, mat or sensor alone; confirm the full bill of materials.</li>
+<li><strong>Software and licences.</strong> Course libraries and launch-monitor software may be subscription, region-locked, or Chinese-language only.</li>
+<li><strong>Accuracy claims.</strong> Camera vs radar measurement and ball/club data quality vary hugely; ask what is measured vs estimated.</li>
+<li><strong>Room fit.</strong> Ceiling height and enclosure dimensions decide usability; measure before ordering.</li>
+</ul>''',
+  faq=[('How much does a golf simulator cost from China?',
+        'Credible complete-setup list prices on 1688 median ¥7,857 across 36 listings (sampled 2026-12-29); 63.3% of title-matched listings were under the ¥3,000 credible floor. Launch monitor type and software decide the real quote.'),
+       ('Why are golf simulators on 1688 listed so cheap?',
+        'Most cheap listings price a single component — net, mat or sensor — under a full simulator photo. Only 36 of 98 title-matched listings in our sample carried credible complete-setup prices.')]),
+ dict(slug='smart-cat-litter-boxes', name='Smart Cat Litter Boxes',
+  title='Importing Smart Cat Litter Boxes from China: 1688 Prices & Bait Share',
+  desc='Smart cat litter box prices on 1688: 55.2% of title-matched listings sit under the ¥300 credible floor; credible median ¥543 (n=78). Sampled 175 listings, 2026-12-29.',
+  lede='We sampled <strong>175 smart cat litter box listings</strong> on 1688 (first three search pages, 2026-12-29; 70 shops, 58 with shop detail collected). <strong>55.2% of title-matched listings (96/174)</strong> sit under the &yen;300 credible floor &mdash; manual boxes and accessories under automatic-box photos. Credible automatic units median <strong>&yen;543 (n=78)</strong>.',
+  rows=[('1688 title-matched listings','174 of 175 sampled','First three search pages, 2026-12-29; 65 promoted listings included and flagged in our data.'),
+        ('Bait share','55.2% under &yen;300','96 of 174 title-matched listings below the credible floor.'),
+        ('Credible median','&yen;543 (n=78)','Automatic-unit list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-29 (175 listings, 70 shops, 58 with detail; shop years and repeat-buyer rate shown for 68.0% of listings, MOQ=1 on 75.4%). First three search pages, not whole-site. Floor &yen;300 set from the sampled price distribution.',
+  payback='''<p>For resale, margin lives in returns and warranty: motor/gear failures, sensor false triggers and app quality drive refund rates more than factory price. Budget from the credible band (&yen;543 median in our sample), then add freight for a bulky low-density box, duty, and a returns allowance.</p>''',
+  pitfalls='''<ul>
+<li><strong>Safety sensors.</strong> Weight/infrared anti-pinch behaviour is the category&rsquo;s known hazard; ask how the unit stops when a cat enters mid-cycle.</li>
+<li><strong>App and cloud.</strong> App language, server region and whether the box works offline decide usability abroad.</li>
+<li><strong>Consumables.</strong> Waste-bag and litter compatibility lock buyers in; confirm generic consumables fit.</li>
+<li><strong>Manual-box bait.</strong> Over half the sampled page priced manual boxes or accessories as if automatic.</li>
+</ul>''',
+  faq=[('How much does a smart cat litter box cost from China?',
+        'Credible automatic-unit list prices on 1688 median ¥543 across 78 listings (sampled 2026-12-29); 55.2% of title-matched listings were under the ¥300 credible floor.'),
+       ('Why are smart litter boxes on 1688 listed so cheap?',
+        'Most cheap listings are manual litter boxes or accessories under automatic-box photos. Only 78 of 174 title-matched listings in our sample carried credible automatic-unit prices.')]),
+ dict(slug='laser-hair-removal-devices', name='Laser Hair Removal Devices',
+  title='Importing Laser Hair Removal Devices from China: 1688 Prices & Bait Share',
+  desc='Laser hair removal device prices on 1688: only 14.0% of title-matched listings sit under the ¥50 floor; credible median ¥140 (n=147). Sampled 182 listings, 2026-12-29.',
+  lede='We sampled <strong>182 laser hair removal device listings</strong> on 1688 (first three search pages, 2026-12-29; 70 shops, 66 with shop detail collected). This is the cleanest page we have sampled: only <strong>14.0% of title-matched listings (24/171)</strong> sit under the &yen;50 floor, and credible units median <strong>&yen;140 (n=147)</strong>. The risk here is not bait pricing &mdash; it is regulation and claims.',
+  rows=[('1688 title-matched listings','171 of 182 sampled','First three search pages, 2026-12-29; only 9 promoted listings.'),
+        ('Bait share','14.0% under &yen;50','24 of 171 title-matched listings below the floor — the lowest bait share in our 16 sampled categories.'),
+        ('Credible median','&yen;140 (n=147)','Unit list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-29 (182 listings, 70 shops, 66 with detail; shop years and repeat-buyer rate shown for 96.7% of listings, MOQ=1 on 75.3%). First three search pages, not whole-site. Floor &yen;50 set from the sampled price distribution.',
+  payback='''<p>Home IPL/laser devices are a claims-and-compliance business: marketplace listing survival, advertising rules and returns decide profit more than the &yen;140 median factory price. Budget for certification, compliant marketing copy, and a returns rate driven by unrealistic expectations.</p>''',
+  pitfalls='''<ul>
+<li><strong>Regulatory status.</strong> Hair-removal devices are regulated as medical/cosmetic devices in many markets (e.g. FDA clearance in the US); a factory CE mark is not clearance.</li>
+<li><strong>IPL vs laser wording.</strong> Most home devices are IPL, not laser; mislabelling gets listings removed and ads rejected.</li>
+<li><strong>Skin-tone and safety claims.</strong> Unsubstantiated &ldquo;permanent removal&rdquo; or all-skin-tone claims create liability.</li>
+<li><strong>Battery and shipping.</strong> Lithium batteries add freight restrictions; confirm battery specs and transport documents.</li>
+</ul>''',
+  faq=[('How much does a laser hair removal device cost from China?',
+        'Credible unit list prices on 1688 median ¥140 across 147 listings (sampled 2026-12-29); only 14.0% of title-matched listings were under the ¥50 floor — an unusually honest search page.'),
+       ('What is the main risk importing hair removal devices?',
+        'Regulation and claims, not bait pricing: device clearance status in your market, IPL-vs-laser labelling, and substantiation for removal claims.')]),
+ dict(slug='electric-bikes', name='Electric Bikes',
+  title='Importing Electric Bikes from China: 1688 Prices & Bait Share',
+  desc='Electric bike prices on 1688: 33.1% of title-matched listings sit under the ¥800 credible floor; credible median ¥1,518 (n=93). Sampled 150 listings, 2026-12-29.',
+  lede='We sampled <strong>150 electric bike listings</strong> on 1688 (first three search pages, 2026-12-29; 65 shops, 54 with shop detail collected). <strong>33.1% of title-matched listings (46/139)</strong> sit under the &yen;800 credible floor &mdash; deposits, frames and battery-only SKUs. Credible complete bikes median <strong>&yen;1,518 (n=93)</strong>.',
+  rows=[('1688 title-matched listings','139 of 150 sampled','First three search pages, 2026-12-29; 22 promoted listings included and flagged in our data.'),
+        ('Bait share','33.1% under &yen;800','46 of 139 title-matched listings below the credible floor.'),
+        ('Credible median','&yen;1,518 (n=93)','Complete-bike list prices at or above the floor; list prices, not transaction prices.')],
+  source='1688 sample 2026-12-29 (150 listings, 65 shops, 54 with detail; shop years shown for 74.7% of listings, repeat-buyer rate for 70.7%, MOQ=1 on 72.0%). First three search pages, not whole-site. Floor &yen;800 set from the sampled price distribution.',
+  payback='''<p>E-bike economics are battery economics: cell brand/grade, capacity honesty, charger quality and warranty handling decide returns. Budget from the credible band (&yen;1,518 median in our sample) plus dangerous-goods freight for lithium batteries, duty, and local road-legality compliance (motor power and speed limits differ by market).</p>''',
+  pitfalls='''<ul>
+<li><strong>Battery honesty.</strong> Capacity (Ah), cell brand and BMS quality are where cheap bikes cheat; get the battery spec in writing.</li>
+<li><strong>Road legality.</strong> Motor wattage, throttle and top speed decide whether the bike is a bicycle or a moped in your market.</li>
+<li><strong>Dangerous-goods freight.</strong> Lithium batteries restrict carriers and add cost; confirm UN38.3 and transport documents.</li>
+<li><strong>Deposit bait.</strong> A third of the sampled page priced deposits or components as complete bikes.</li>
+</ul>''',
+  faq=[('How much does an electric bike cost from China?',
+        'Credible complete-bike list prices on 1688 median ¥1,518 across 93 listings (sampled 2026-12-29); 33.1% of title-matched listings were under the ¥800 credible floor. Battery capacity and motor spec decide the real quote.'),
+       ('Why are electric bikes on 1688 listed so cheap?',
+        'Most cheap listings are deposits, frames, or battery-only SKUs. Only 93 of 139 title-matched listings in our sample carried credible complete-bike prices.')]),
+]
+EQUIPMENT = EQUIPMENT + NEW_EQUIPMENT
+
 def _equipment_page(e):
     import json as _json
     slug, name = e['slug'], e['name']
@@ -3120,7 +3239,7 @@ def _equipment_page(e):
     others = ''.join(f'<li><a href="{BASE}/importing-{o["slug"]}-from-china/">Importing {o["name"]} from China</a></li>'
                      for o in EQUIPMENT if o['slug'] != slug)
     body = f'''
-<figure class="cat-hero"><img src="{BASE}/assets/equipment/{slug}.webp{'?v=2' if slug == '360-photo-booths' else '?v=3'}" alt="{html.escape(name)} from China — China price guide, illustrative product image" width="1200" height="800" fetchpriority="high"><figcaption style="font-family:system-ui,sans-serif;font-size:13.5px;color:var(--mut);margin-top:6px">Illustrative image &mdash; actual model photos provided during verification.</figcaption></figure>
+{('<figure class="cat-hero"><img src="' + BASE + '/assets/equipment/' + slug + '.webp' + ('?v=2' if slug == '360-photo-booths' else '?v=3') + '" alt="' + html.escape(name) + ' from China — China price guide, illustrative product image" width="1200" height="800" fetchpriority="high"><figcaption style="font-family:system-ui,sans-serif;font-size:13.5px;color:var(--mut);margin-top:6px">Illustrative image &mdash; actual model photos provided during verification.</figcaption></figure>') if os.path.exists(os.path.join(ROOT, 'assets/equipment', slug + '.webp')) else ''}
 <p class="lede summary-box">{e['lede']}</p>
 <h2>Price bands: China vs overseas retail</h2>
 <table>
@@ -3135,7 +3254,7 @@ def _equipment_page(e):
 <h2>Buying one without wiring money into the dark</h2>
 <p>Equipment orders fail differently from carton goods: one unit, one factory, one wire &mdash; and a specification that only gets tested after it lands. Start free: run the <a href="{BASE}/verify/">2 free supplier checks</a> on the factory you are already talking to. Need more? The <a href="{STRIPE_VERIFY_79}">$79 deep check</a> adds collected fields, a named shortlist and a full report within 48 hours. Want the whole chain handled? Our <a href="{BASE}/sourcing-service/">full-service sourcing</a> runs it on your side of the table: supplier verification against registry records, specification confirmed in writing before money moves, staged payment terms, a video factory walkthrough arranged where the supplier agrees, and independent on-site inspection by a firm you book and pay directly. The service fee is <strong>5% of the goods value, minimum $149 per order</strong>, stated upfront &mdash; and your goods money never passes through us: you pay the supplier or a licensed trade agency directly.</p>
 <p><a class="btn btn-amber" href="{BASE}/verify/">Check the supplier — 2 free checks</a></p>
-<p><a href="{STRIPE_VERIFY_79}">Deep check with report — $79</a> &middot; <a href="{BASE}/sourcing-service/">See how full-service sourcing works</a> &middot; <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20enquiry">Questions first? Email us the listing you are looking at</a></p>
+<p><a href="{STRIPE_VERIFY_79}">Deep check with report — $79</a> &middot; <a href="{BASE}/checklist/">Free bait-price checklist (PDF)</a> &middot; <a href="{BASE}/sourcing-service/">See how full-service sourcing works</a> &middot; <a href="mailto:tavinosourcing@proton.me?subject={html.escape(name)}%20import%20enquiry">Questions first? Email us the listing you are looking at</a></p>
 <h2>Frequently asked questions</h2>
 {faq_html}
 <h2>Related equipment guides</h2>
@@ -3258,7 +3377,7 @@ def _bait_audit_page():
 bait_audit_url = _bait_audit_page()
 _equipment_items = ''.join(hub_item(f"importing-{e['slug']}-from-china", f"Importing {e['name']} from China",
                                     e['desc'], 'Equipment import guide',
-                                    img=f"assets/equipment/{e['slug']}.webp{'?v=2' if e['slug'] == '360-photo-booths' else ''}",
+                                    img=(f"assets/equipment/{e['slug']}.webp{'?v=2' if e['slug'] == '360-photo-booths' else ''}" if os.path.exists(os.path.join(ROOT, 'assets/equipment', e['slug'] + '.webp')) else None),
                                     alt=f"{e['name']} imported from China — illustrative product image") for e in EQUIPMENT)
 
 # Category hub
@@ -3570,7 +3689,7 @@ _ll_groups = [
  ('Tools and services', lambda u: any(k in u for k in ('tools','calculator','worksheet','transcript','sourcing-service'))),
 ]
 _ll_used = set(); _ll = ['# Tavino — China sourcing intelligence',
- '> Tavino LLC helps overseas buyers verify Chinese suppliers and price imports from China with first-hand sampled evidence: 1,263 1688 listings audited across eight equipment categories (bait-price shares 29%-97%), category import-cost guides, and a flat $79 Supplier Check. Goods money never passes through Tavino; fees are stated upfront.',
+ '> Tavino LLC helps overseas buyers verify Chinese suppliers and price imports from China with first-hand sampled evidence: 1,301 sampled 1688 shops / 2,684 listings across 16 categories in depth, 1,263 listings audited across eight equipment categories (bait-price shares 29%-97%), category import-cost guides, and a flat $79 Supplier Check. Goods money never passes through Tavino; fees are stated upfront.',
  '']
 for _name, _pred in _ll_groups:
     _items = [e for e in search_entries if e['url'] not in _ll_used and _pred(e['url'].replace(BASE,''))]
